@@ -28,7 +28,11 @@ SLIDES = [
 FPS, W, H = 30, 1080, 1920
 LEAD = 0.30  # seconds of picture before the first word
 CAP_Y = [1080, 1222, 1364]  # caption lines sit on the chest, never over the face
-ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS)]
+# Scene clips are near-lossless so the final encode is the only real compression step.
+ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "8", "-pix_fmt", "yuv420p", "-r", str(FPS)]
+# Instagram and iPhones read untagged video as BT.709; convert and tag it so the colours don't shift.
+YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 LOOP = ["-framerate", str(FPS), "-loop", "1"]
 
 
@@ -61,8 +65,8 @@ def scene_before(dur, caps, out):
     ff(*LOOP, "-i", SHEET, "-filter_complex",
        f"[0:v]crop=576:1024:42:0,scale=2160:3840:flags=lanczos,"
        f"zoompan=z='1+0.10*on/{n}':x='iw/2-iw/zoom/2':y='ih/3-ih/zoom/3':d=1:s={W}x{H}:fps={FPS},"
-       f"eq=saturation=0.72:brightness=-0.03,colorbalance=bs=0.06:bm=0.03,vignette=angle=PI/4.5,{caps},format=yuv420p",
-       "-frames:v", str(n), *ENC, out)
+       f"eq=saturation=0.72:brightness=-0.03,colorbalance=bs=0.06:bm=0.03,vignette=angle=PI/4.5,{caps},{YUV}",
+       "-frames:v", str(n), *ENC, *TAGS, out)
 
 
 def scene_after(dur, caps, out):
@@ -73,8 +77,8 @@ def scene_after(dur, caps, out):
        f":x='iw/2-iw/zoom/2+if(lt(on,14),sin(on*2.1)*24*(1-on/14),0)'"
        f":y='ih/3-ih/zoom/3+if(lt(on,14),cos(on*2.7)*24*(1-on/14),0)':d=1:s={W}x{H}:fps={FPS},"
        f"eq=saturation=1.12:contrast=1.04:brightness=0.02,colorbalance=rs=0.04:gs=0.01:bs=-0.05,"
-       f"vignette=angle=PI/6,{caps},format=yuv420p",
-       "-frames:v", str(n), *ENC, out)
+       f"vignette=angle=PI/6,{caps},{YUV}",
+       "-frames:v", str(n), *ENC, *TAGS, out)
 
 
 def slide_still(name, hide_top, keep_h, out_png):
@@ -96,8 +100,8 @@ def scene_slide(png, dur, out):
     n = round(dur * FPS)
     ff(*LOOP, "-i", png, "-filter_complex",
        f"[0:v]scale=2160:3840:flags=lanczos,zoompan=z='1+0.05*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'"
-       f":d=1:s={W}x{H}:fps={FPS},format=yuv420p",
-       "-frames:v", str(n), *ENC, out)
+       f":d=1:s={W}x{H}:fps={FPS},{YUV}",
+       "-frames:v", str(n), *ENC, *TAGS, out)
 
 
 def scene_end(dur, t_store, out):
@@ -107,8 +111,8 @@ def scene_end(dur, t_store, out):
        f"[0:v]scale=2160:3840:flags=lanczos,zoompan=z='1+0.04*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'"
        f":d=1:s={W}x{H}:fps={FPS}[bg];"
        f"[1:v]format=rgba,fade=t=in:st={t_store:.3f}:d=0.3:alpha=1[pill];"
-       f"[bg][pill]overlay=x=0:y='if(lt(t,{t_store:.3f}),40,max(0,40-(t-{t_store:.3f})*160))',format=yuv420p",
-       "-frames:v", str(n), *ENC, out)
+       f"[bg][pill]overlay=x=0:y='if(lt(t,{t_store:.3f}),40,max(0,40-(t-{t_store:.3f})*160))',{YUV}",
+       "-frames:v", str(n), *ENC, *TAGS, out)
 
 
 def loudnorm(path):
@@ -155,8 +159,8 @@ def build(voice, cfg, tmp):
                  f"aresample=48000,pan=stereo|c0=c0|c1=c0[a]")
     out = os.path.join(REPO, "promo-sample", f"reel_{voice}.mp4")
     ff(*inputs, "-filter_complex", ";".join(graph), "-map", prev, "-map", "[a]",
-       "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(FPS),
-       "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{total:.3f}", out)
+       "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p",
+       "-r", str(FPS), "-g", str(FPS * 2), *TAGS, "-tag:v", "avc1", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-t", f"{total:.3f}", out)
     return out, total
 
 
