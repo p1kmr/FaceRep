@@ -1,0 +1,114 @@
+FACEREP PROMO REEL: POSTING GUIDE (YouTube Shorts + Instagram Reels)
+=====================================================================
+
+Videos (both 1080x1920, about 27 s):
+  reel_fenrir.mp4  - energetic voice (best for Shorts and Reels)
+  reel_charon.mp4  - deep, calm voice (post later as a second video)
+
+Before you post, replace [APP STORE LINK] below with your real link.
+  To find it: App Store Connect > your app > App Information > "View on App Store",
+  or open FaceRep in the App Store on your iPhone > Share > Copy Link.
+
+Rules for every post (App Store and platform rules):
+  - Only say "Available on the App Store". No offers, no plan or price talk.
+  - No promises like "get a jawline in X days" or "change your face shape".
+  - Organic posts only. Don't run this video as a paid ad (Meta and TikTok reject before/after ads),
+    and never use it as the App Store app preview.
+
+
+---------------------------------------------------------------------
+1) YOUTUBE SHORTS
+---------------------------------------------------------------------
+
+STEPS (YouTube app on your phone)
+  1. Tap +  >  "Upload a video"  >  pick reel_fenrir.mp4.
+     It's vertical and under 60 s, so YouTube makes it a Short by itself.
+  2. Skip "Add sound": the voice and music are already in the video. Tap Next.
+  3. Paste the TITLE below.
+  4. Tap "Show more" and paste the DESCRIPTION below.
+  5. Visibility: Public.
+  6. Audience: "No, it's not made for kids".
+  7. Show more > Tags: paste the TAGS line below.
+  8. Paid promotion: leave OFF (it's your own app, no one paid you).
+  9. Altered or synthetic content: "No" is fine (cartoon style, the voice isn't a real person).
+     Turning it on is also fine if you prefer to be extra open about the AI voice.
+ 10. Tap Upload.
+ 11. After it's live: comment the PINNED COMMENT below on your Short, then
+     tap the three dots on that comment > Pin. (Links in a Shorts description can't be tapped.)
+
+TITLE (max 100 characters; pick one)
+  I trained my face like I train at the gym 💪 #Shorts
+  Gym for my body. FaceRep for my face. #Shorts
+  Same guy. Just showing up every day. #Shorts
+
+DESCRIPTION
+  Then I hit the gym. And along with the gym, I trained my face with FaceRep.
+
+  FaceRep: Face Yoga & Jawline
+  • Quick guided face workouts you just listen to and follow
+  • A face scan that shows how your movement changes
+  • An AI coach whenever you're stuck
+
+  Available on the App Store: search "FaceRep"
+  [APP STORE LINK]
+
+  #faceyoga #faceworkout #jawline #gymmotivation #shorts
+
+TAGS (paste into the Tags box)
+  facerep, face yoga, face workout, face exercises, facial exercises, jawline exercises,
+  jawline workout, face fitness, gym motivation, self improvement, discipline, daily routine,
+  men's grooming, iphone app, ios app, anime
+
+PINNED COMMENT
+  Get FaceRep on the App Store 👉 [APP STORE LINK]  (or search "FaceRep")
+
+
+---------------------------------------------------------------------
+2) INSTAGRAM REELS
+---------------------------------------------------------------------
+
+STEPS (Instagram app on your phone)
+  0. One-time: Profile > ☰ > Settings > Data usage and media quality >
+     turn ON "Upload at highest quality".
+  1. Tap +  >  Reel  >  pick reel_fenrir.mp4 from your gallery
+     (upload the original file; don't send it through WhatsApp first).
+  2. Don't add music: the voice-over is already in the video. Tap Next.
+  3. Edit cover: pick the frame with the sharp-jaw guy or the end card.
+     Tip: keep the important part in the middle, since the profile grid crops it.
+  4. Paste the CAPTION below.
+  5. Add topics if asked: Fitness, Self improvement.
+  6. More options > "AI label": turn ON (the voice is made with AI; Meta asks for this
+     with realistic AI audio).
+  7. Turn on "Also share to Facebook" if you have a page.
+  8. Tap Share.
+  9. Links in Reel captions can't be tapped. Put [APP STORE LINK] in your bio
+     (Edit profile > Links), and the caption says "link in bio".
+ 10. Optional: share the Reel to your Story and add a Link sticker with [APP STORE LINK].
+
+CAPTION
+  Then I hit the gym. And along with the gym… I trained my face with FaceRep 💪
+
+  Quick guided face workouts. A face scan that shows how your movement changes.
+  An AI coach whenever you're stuck.
+
+  Same guy. Just showing up every single day.
+
+  FaceRep: Face Yoga & Jawline. Available on the App Store, link in bio 📲
+
+  #faceyoga #faceworkout #jawline #gymmotivation #selfimprovement
+
+  (Instagram allows only a few hashtags per post now; these 5 are the ones to use.)
+
+FIRST COMMENT (optional, post it yourself right after sharing)
+  Search "FaceRep" on the App Store, or tap the link in bio 👆
+
+
+---------------------------------------------------------------------
+3) GOOD HABITS
+---------------------------------------------------------------------
+  - Post the Fenrir version first. Post the Charon version 3-5 days later with another title,
+    so it doesn't look like the same video twice.
+  - Good times to post: evening in the US (about 6-9 pm Eastern).
+  - Reply to comments in the first hour; it helps the video spread.
+  - If someone asks "does it work?", answer honestly: it's a guided face workout routine,
+    results differ for everyone, and it measures movement, not looks.
