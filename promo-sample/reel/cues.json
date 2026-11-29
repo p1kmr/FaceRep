@@ -1,21 +1,22 @@
 {
-  "_about": "Times in seconds on the narration file (make_reel.py adds a short lead-in). Found with ffmpeg silencedetect and checked by transcription.",
+  "_about": "Times in seconds on the narration file (make_reel.py adds a short lead-in), found with ffmpeg silencedetect. 'slides' has one time per SLIDES entry in make_reel.py. _script is the text sent to tts.py: 'Face Rep' is split only so the voice says the name right; on screen it is always FaceRep.",
+  "_script": "This was me. No routine. No discipline. ... Then I hit the gym. And along with the gym... I trained my face with Face Rep. ... A quick guided face workout every day. A face scan that shows how my movement changes. And an AI coach whenever I'm stuck. ... Same guy. Just showing up... every single day. ... Face Rep. Available on the App Store.",
   "charon": {
     "narration": "narration_charon.wav",
-    "before": [["THIS WAS ME.", 0.00], ["NO ROUTINE.", 1.59], ["NO DISCIPLINE.", 3.00]],
-    "slides": [4.55, 8.20, 12.06, 14.59],
-    "after": [["SAME GUY.", 17.48], ["JUST SHOWING UP", 18.61], ["EVERY SINGLE DAY.", 20.13]],
-    "endcard": 21.91,
-    "store": 23.01,
+    "before": [["THIS WAS ME.", 0.00], ["NO ROUTINE.", 1.35], ["NO DISCIPLINE.", 2.52]],
+    "slides": [4.30, 6.28, 10.10, 12.53, 15.12],
+    "after": [["SAME GUY.", 17.74], ["JUST SHOWING UP", 18.74], ["EVERY SINGLE DAY.", 20.18]],
+    "endcard": 22.31,
+    "store": 23.34,
     "hold": 1.6
   },
   "fenrir": {
     "narration": "narration_fenrir.wav",
-    "before": [["THIS WAS ME.", 0.00], ["NO ROUTINE.", 1.21], ["NO DISCIPLINE.", 2.73]],
-    "slides": [4.53, 8.97, 12.79, 15.59],
-    "after": [["SAME GUY.", 18.78], ["JUST SHOWING UP", 20.26], ["EVERY SINGLE DAY.", 22.35]],
-    "endcard": 24.36,
-    "store": 25.65,
+    "before": [["THIS WAS ME.", 0.00], ["NO ROUTINE.", 1.81], ["NO DISCIPLINE.", 3.10]],
+    "slides": [4.72, 6.43, 10.56, 13.23, 16.13],
+    "after": [["SAME GUY.", 18.98], ["JUST SHOWING UP", 19.93], ["EVERY SINGLE DAY.", 21.28]],
+    "endcard": 23.15,
+    "store": 24.14,
     "hold": 1.5
   }
 }

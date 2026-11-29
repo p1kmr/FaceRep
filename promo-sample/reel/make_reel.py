@@ -16,12 +16,14 @@ FONT = os.path.join(REPO, "app", "assets", "fonts", "Anton-Regular.ttf").replace
 SHEET = os.path.join(REPO, "promo-sample", "sheet.png")
 SLIDES_DIR = os.path.join(REPO, "store-screenshots", "export", "en")
 # One App Store slide per narration line: (file, hide the small line above the headline, keep only the top N px).
-# The reel only sends people to the App Store, so lines about plans and limits are hidden.
+# The reel's story is a man, so the first app screen shows a man. The reel only sends people to the App Store,
+# so lines about plans and limits are hidden.
 SLIDES = [
-    ("01.jpg", False, None),  # "training my face like I train my body"  -> TRAIN YOUR FACE LIKE YOUR BODY
-    ("06.jpg", False, None),  # "a quick guided face workout every day"   -> JUST LISTEN AND FOLLOW
-    ("03.jpg", True, None),   # "a face scan that shows how my movement…" -> SCAN. MEASURE. COMPARE.
-    ("09.jpg", True, 2548),   # "an AI coach whenever I'm stuck"          -> ASK THE COACH
+    ("02.jpg", False, None),  # "Then I hit the gym."                      -> SEE THE MUSCLE YOU TRAIN (his Chin Lift)
+    ("01.jpg", False, None),  # "along with the gym, I trained my face…"  -> TRAIN YOUR FACE LIKE YOUR BODY
+    ("06.jpg", False, None),  # "a quick guided face workout every day"    -> JUST LISTEN AND FOLLOW (his Brow Lift)
+    ("03.jpg", True, None),   # "a face scan that shows how my movement…"  -> SCAN. MEASURE. COMPARE.
+    ("09.jpg", True, 2548),   # "an AI coach whenever I'm stuck"           -> ASK THE COACH
 ]
 FPS, W, H = 30, 1080, 1920
 LEAD = 0.30  # seconds of picture before the first word
@@ -122,8 +124,10 @@ def loudnorm(path):
 def build(voice, cfg, tmp):
     narration = os.path.join(HERE, cfg["narration"])
     total = LEAD + duration(narration) + cfg["hold"]
+    assert len(cfg["slides"]) == len(SLIDES), "cues.json needs one time in 'slides' per entry in SLIDES"
     # Transition into each scene after the first: (ffmpeg xfade type, length, how early it starts before the word).
-    trans = [("slideleft", 0.30, 0.20)] + [("slideleft", 0.25, 0.15)] * 3 + [("fadewhite", 0.50, 0.30), ("fade", 0.35, 0.25)]
+    trans = ([("slideleft", 0.30, 0.20)] + [("slideleft", 0.25, 0.15)] * (len(SLIDES) - 1)
+             + [("fadewhite", 0.50, 0.30), ("fade", 0.35, 0.25)])
     cues = cfg["slides"] + [cfg["after"][0][1], cfg["endcard"]]
     starts = [0.0] + [c + LEAD - early for c, (_, _, early) in zip(cues, trans)]
     lens = [0.0] + [d for _, d, _ in trans]
@@ -135,8 +139,9 @@ def build(voice, cfg, tmp):
         png = os.path.join(tmp, f"slide{i}.png")
         slide_still(name, hide_top, keep_h, png)
         scene_slide(png, durs[i], clips[i])
-    scene_after(durs[5], captions(cfg["after"], starts[5], "0xFFC53D"), clips[5])
-    scene_end(durs[6], cfg["store"] + LEAD - starts[6] - 0.05, clips[6])
+    a, e = len(SLIDES) + 1, len(SLIDES) + 2  # the after scene and the end card
+    scene_after(durs[a], captions(cfg["after"], starts[a], "0xFFC53D"), clips[a])
+    scene_end(durs[e], cfg["store"] + LEAD - starts[e] - 0.05, clips[e])
 
     inputs = []
     for c in clips:
