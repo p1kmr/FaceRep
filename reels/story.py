@@ -116,8 +116,11 @@ def mix(story, plan, total, pcm):
             b = _beep(name)[:n - at]
             fx[at:at + len(b)] += b
     talking = np.convolve(np.abs(vo) > 0.02, np.ones(int(0.25 * RATE)) / (0.25 * RATE), "same")
-    bed = beat(total, RATE)[:n] * (0.16 - 0.09 * np.clip(talking * 3, 0, 1))
-    out = 0.9 * vo + 0.32 * fx + bed[:n] if len(bed) >= n else 0.9 * vo + 0.32 * fx
+    bed = np.zeros(n, np.float32)
+    b = beat(total, RATE)[:n]
+    bed[:len(b)] = b
+    bed *= 0.16 - 0.09 * np.clip(talking[:n] * 3, 0, 1)
+    out = 0.9 * vo + 0.32 * fx + bed
     return np.clip(out / max(1, np.abs(out).max()), -1, 1)
 
 
