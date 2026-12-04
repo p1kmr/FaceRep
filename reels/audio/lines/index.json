@@ -25,3 +25,5 @@
 {"file": "puck-b30e8752607c.pcm", "model": "gemini-3.1-flash-tts-preview", "speaker": "Puck", "text": "Hold."}
 {"file": "puck-e04fb87c5bf8.pcm", "model": "gemini-3.1-flash-tts-preview", "speaker": "Puck", "text": "And let them drop."}
 {"file": "puck-a01e5d1fd536.pcm", "model": "gemini-3.1-flash-tts-preview", "speaker": "Puck", "text": "That's your face break. Face Rep."}
+{"file": "zephyr-f8df27ede1c0.pcm", "model": "gemini-3.8-flash-lite-tts", "speaker": "Zephyr", "text": "That's Wide Eyes. Try it in Face Rep."}
+{"file": "puck-cc50b05242d5.pcm", "model": "gemini-3.8-flash-tts", "speaker": "Puck", "text": "Him versus her."}

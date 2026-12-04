@@ -73,6 +73,8 @@ def rep_pose(anim, t):
         return {"wide": 0.9 + 0.1 * math.sin(t * 20), "shake": 5, "look": 0.3 * math.sin(t * 3)}, 1
     if anim == "tired":
         return {"tired": 0.7 + 0.3 * wave(t, 2.2), "squash": 0.25, "blink": blink}, 1
+    if anim == "laugh":
+        return {"smile": 1, "squash": 0.3 * abs(math.sin(t * 14)), "shake": 2.5, "curl": 0.3 * hop}, 1
     if anim == "proud":
         return {"smile": 1, "squash": 0.15 * hop}, 1
     if anim in ("lift", "wide", "smile", "pout"):
@@ -89,15 +91,32 @@ def rep_canvas(anim, t, size=780, cy=1010, bg=None, seed=0):
     return img
 
 
-def clip_canvas(guide, ex, mode, t, dur, zoom=0.0):
+def clip_canvas(guide, ex, mode, t, dur, zoom=0.0, speed=1.0):
     img = Image.new("RGBA", (W, H), draw.PAGE + (255,))
-    pic = big(guide, ex, playhead(mode, t, dur))
+    pic = big(guide, ex, playhead(mode, t * speed, dur))
     if zoom:
         z = 1 + zoom * ease(t / max(dur, 0.1))
         w, h = int(972 * z), int(1728 * z)
         img.paste(pic.resize((w, h), Image.BILINEAR), (54 - (w - 972) // 2, 330 - int((h - 1728) * 0.33)))
     else:
         img.paste(pic, (54, 330))
+    return img
+
+
+@lru_cache(maxsize=None)
+def panel(guide, ex, k):
+    """One guide's half of a side-by-side shot: face and shoulders, edges faded into the page."""
+    return soften([frames(guide, ex)[k].crop((60, 120, 660, 1100)).resize((540, 882), Image.LANCZOS)],
+                  (540, 882), 50, 140)[0]
+
+
+def split_canvas(him, her, t, dur, speed=1.0):
+    """Him on the left, her on the right; each side is (exercise, mode)."""
+    img = Image.new("RGBA", (W, H), draw.PAGE + (255,))
+    for x, guide, (ex, mode) in ((0, "man", him), (540, "woman", her)):
+        img.paste(panel(guide, ex, playhead(mode, t * speed, dur)), (x, 600))
+    img.alpha_composite(draw.tag("HIM", 270, 560))
+    img.alpha_composite(draw.tag("HER", 810, 560))
     return img
 
 

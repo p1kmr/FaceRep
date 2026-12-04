@@ -41,8 +41,8 @@ def timeline(story, spans):
         out.append(s)
     # a loop that goes on in the next shot keeps playing instead of starting again
     for prev, cur in zip(out, out[1:]):
-        same = prev["show"][:3] == cur["show"][:3] and prev["show"][0] == "clip"
-        cur["from"] = prev.get("from", 0) + prev["dur"] if same and cur["show"][3] == prev["show"][3] else 0
+        same = prev["show"] == cur["show"] and prev["show"][0] == "clip" and cur["show"][3] == "loop"
+        cur["from"] = prev.get("from", 0) + prev["dur"] if same else 0
     return out, t
 
 
@@ -67,8 +67,11 @@ def frame(s, t):
     if kind == "rep":
         img, theme = shots.rep_canvas(show[1], local), "red"
     elif kind == "clip":
-        img = shots.clip_canvas(show[1], show[2], show[3], local + s.get("from", 0), s["dur"], s.get("zoom", 0))
+        img = shots.clip_canvas(show[1], show[2], show[3], local + s.get("from", 0), s["dur"], s.get("zoom", 0),
+                                s.get("speed", 1.0))
         theme = "page"
+    elif kind == "split":
+        img, theme = shots.split_canvas(show[1], show[2], local, s["dur"], s.get("speed", 1.0)), "page"
     elif kind == "versus":
         img, theme = shots.versus_canvas(show[1], show[2], show[3], local, s["dur"]), "red"
         img.alpha_composite(draw.chip(s["say"].strip("."), True, 960))
@@ -76,8 +79,10 @@ def frame(s, t):
         img, theme = shots.end_canvas(END, local), "red"
     if s.get("label"):
         img.alpha_composite(draw.headline(s["label"], "", top=170, size=10))
-    if kind == "clip" and s.get("chip", True) and not s.get("count") and not s.get("badge"):
-        word = chip_for(show, local + s.get("from", 0))
+    if s.get("pill"):
+        img.alpha_composite(draw.chip(s["pill"], True))
+    elif kind in ("clip", "split") and s.get("chip", True) and not s.get("count") and not s.get("badge"):
+        word = chip_for(("clip", "man") + tuple(show[1]) if kind == "split" else show, local + s.get("from", 0))
         if word:
             img.alpha_composite(draw.chip(word, word != "Relax"))
     if s.get("count"):
@@ -109,7 +114,7 @@ def mix(story, plan, total, pcm):
             a, b = (int(x * RATE) for x in s["voice"])
             seg = v[a:b][:n - at - int(0.05 * RATE)]
             vo[at + int(0.05 * RATE):at + int(0.05 * RATE) + len(seg)] += seg
-        mode = s["show"][3] if s["show"][0] == "clip" else None
+        mode = s["show"][3] if s["show"][0] == "clip" else s["show"][1][1] if s["show"][0] == "split" else None
         name = "count" if s.get("count") else "go" if mode == "in" else "release" if mode == "out" else \
             "done" if s["show"][0] == "end" else None
         if name:

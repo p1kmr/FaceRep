@@ -13,7 +13,7 @@ THEMES = {"page": (draw.INK, draw.RED), "red": (draw.WHITE, draw.INK)}
 
 
 def timed(line, start, end):
-    words = line.split()
+    words = [w[:-1] if len(w) == 2 and w[0].isdigit() and w[1] == "." else w for w in line.split()]  # "3." -> "3"
     weights = [len(w) + 2 for w in words]
     total, at, out = sum(weights), start, []
     for w, k in zip(words, weights):

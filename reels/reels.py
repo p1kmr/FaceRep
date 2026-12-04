@@ -1,13 +1,14 @@
 """The reels: which guide, which free exercises, and the words. Each rep is about 4 s; 6 reps + the 3 s end card ≈ 27 s.
 
 Words follow CLAUDE.md's Text and Health rules and docs/screenshots.md: no results, no looks or face-shape claims, no
-prices, no "#1". Cues are the app's own (exercises.json, workout.json). The end card says what is free.
+prices, no "#1". Cues are the app's own (exercises.json, workout.json). The end card names the App Store in words only
+(no Apple badge or logo).
 """
 
 # constants/exercises.ts FREE_EXERCISE_IDS that have a clip (Chin Lift keeps the app's crossfade, no clip)
 FREE = {"06-cheek-lift", "07-fish-face", "19-pout", "09-brow-lift", "16-wide-eyes", "27-temple-circles"}
 
-END = ["FACE YOGA & JAWLINE", "Days 1–3 are free", "For iPhone"]
+END = ["FACE YOGA & JAWLINE", "Available on the App Store"]
 
 CUES = {
     "06-cheek-lift": ("Cheek Lift", "Smile wide.\n*Lift* your cheeks"),
