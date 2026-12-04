@@ -1,4 +1,5 @@
-"""Voiced reels: python3 story.py [name ...] [--stills DIR]. Scripts are in stories.py, voice in voice.py.
+"""Voiced reels: python3 story.py [name ...] [--stills DIR] [--captions]. Scripts are in stories.py, voice in voice.py.
+--captions makes a reel without its voice (captions at reading pace, the beat up front), e.g. when the speech quota is out.
 
 A shot lasts as long as its line is spoken (plus a breath), or its `min`. The sound is the voice, the app's beeps and a
 soft beat made by code (beat.py) that ducks under the voice.
@@ -129,8 +130,8 @@ def mix(story, plan, total, pcm):
     return np.clip(out / max(1, np.abs(out).max()), -1, 1)
 
 
-def make(name, stills=None):
-    story = STORIES[name]
+def make(name, stills=None, silent=False):
+    story = dict(STORIES[name], model=None) if silent else STORIES[name]
     pcm, spans = voice([s["say"] for s in story["shots"] if s.get("say")], story["voice"], story["model"],
                        preview=bool(stills) or not story["model"])
     plan, total = timeline(story, spans)
@@ -168,10 +169,11 @@ def make(name, stills=None):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    stills = None
+    stills, silent = None, "--captions" in args
+    args = [a for a in args if a != "--captions"]
     if "--stills" in args:
         i = args.index("--stills")
         stills = args[i + 1]
         del args[i:i + 2]
     for n in args or STORIES:
-        make(n, stills)
+        make(n, stills, silent)
