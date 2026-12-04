@@ -15,7 +15,7 @@ def _env(n, rate, decay):
 
 def beat(seconds, rate):
     n = int(seconds * rate)
-    out = np.zeros(n + rate, dtype=np.float32)
+    out = np.zeros(n + 4 * rate, dtype=np.float32)    # room for the last bass note to ring
     step = 60 / BPM / 2                                      # eighth notes
     rng = np.random.default_rng(7)
     for i in range(int(seconds / step) + 1):

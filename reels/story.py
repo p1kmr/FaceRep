@@ -126,7 +126,8 @@ def mix(story, plan, total, pcm):
 
 def make(name, stills=None):
     story = STORIES[name]
-    pcm, spans = voice(name, [s["say"] for s in story["shots"] if s.get("say")], story["voice"], preview=bool(stills))
+    pcm, spans = voice([s["say"] for s in story["shots"] if s.get("say")], story["voice"], story["model"],
+                       preview=bool(stills))
     plan, total = timeline(story, spans)
     os.makedirs(OUT, exist_ok=True)
     video, audio, out = f"{OUT}/{name}.video.mp4", f"{OUT}/{name}.wav", f"{OUT}/{name}.mp4"
