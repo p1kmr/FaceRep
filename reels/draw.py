@@ -78,16 +78,17 @@ def tag(word, cx, cy):
     return layer
 
 
-def end_card(lines):
+def end_card(lines, mark=True):
     """Brand gradient, the barbell-smile mark, the name and what is free. Returns an RGB image."""
     grad = Image.linear_gradient("L").resize((W, H)).rotate(-20, expand=False, fillcolor=255)
     img = Image.composite(Image.new("RGB", (W, H), (178, 30, 26)), Image.new("RGB", (W, H), RED), grad)
-    mark = Image.open(MARK).convert("RGBA")
-    white = Image.new("RGBA", mark.size, WHITE + (255,))
-    white.putalpha(mark.getchannel("A"))
-    mw = 520
-    white = white.resize((mw, int(mark.height * mw / mark.width)), Image.LANCZOS)
-    img.paste(white, ((W - mw) // 2, 470), white)
+    if mark:
+        logo = Image.open(MARK).convert("RGBA")
+        white = Image.new("RGBA", logo.size, WHITE + (255,))
+        white.putalpha(logo.getchannel("A"))
+        mw = 520
+        white = white.resize((mw, int(logo.height * mw / logo.width)), Image.LANCZOS)
+        img.paste(white, ((W - mw) // 2, 470), white)
     d = ImageDraw.Draw(img)
     d.text((W / 2, 900), "FACEREP", font=font(190), fill=WHITE, anchor="mt")
     d.text((W / 2, 1140), lines[0], font=font(60), fill=INK, anchor="mt")

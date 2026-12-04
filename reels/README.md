@@ -16,3 +16,25 @@ Needs `ffmpeg`, Pillow and NumPy. `reels.py` holds the reels and their words; `d
 - **Words** follow CLAUDE.md's Text and Health rules: the app's own cues, no results, no looks or face-shape claims, no
   prices, no "#1". The end card says what is free ("Days 1–3 are free").
 - **Sound:** only the app's beeps (Squeeze, Relax, done); add music in the posting app.
+
+## Voiced reels (Rep, the mascot)
+
+```bash
+python3 story.py                       # all voiced reels -> out/<name>.mp4
+python3 story.py --stills /tmp/look    # 3 stills a second with a silent stand-in voice (spends nothing)
+```
+
+| File | Job |
+|---|---|
+| `stories.py` | the scripts: each line is spoken, shown as captions, and has a shot |
+| `rep.py` | Rep, the barbell-smile logo drawn as a character by code (never AI); a mascot for videos, not in the app |
+| `shots.py` | the shots: Rep on red, an exercise clip (in, hold, out, loop), Rep beside a guide, the end card |
+| `captions.py` | word-by-word captions |
+| `voice.py` | the voiceover: one Gemini speech request per reel, cached in `audio/` (re-making it spends a request) |
+| `align.py` | finds each line in the voice (Gemini listens; the edges snap to the real pauses) and transcribes it |
+| `beat.py` | a soft beat made by code, ducked under the voice |
+
+- The key is `GEMINI_API_KEY` from the environment, sent only to Google. Never printed or saved.
+- Gemini speech can add words of its own (it read the style note aloud, or opened with "Alright team"). Only the
+  script's lines are used, and `voice.transcript()` checks what was said. "FaceRep" is spoken as "Face Rep".
+- Rep never says or implies he is in the app. The same words rules as above apply to every line.
