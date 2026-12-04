@@ -119,7 +119,7 @@ def mix(story, plan, total, pcm):
     bed = np.zeros(n, np.float32)
     b = beat(total, RATE)[:n]
     bed[:len(b)] = b
-    bed *= 0.16 - 0.09 * np.clip(talking[:n] * 3, 0, 1)
+    bed *= (0.16 - 0.09 * np.clip(talking[:n] * 3, 0, 1)) if story["model"] else 0.6
     out = 0.9 * vo + 0.32 * fx + bed
     return np.clip(out / max(1, np.abs(out).max()), -1, 1)
 
@@ -127,7 +127,7 @@ def mix(story, plan, total, pcm):
 def make(name, stills=None):
     story = STORIES[name]
     pcm, spans = voice([s["say"] for s in story["shots"] if s.get("say")], story["voice"], story["model"],
-                       preview=bool(stills))
+                       preview=bool(stills) or not story["model"])
     plan, total = timeline(story, spans)
     os.makedirs(OUT, exist_ok=True)
     video, audio, out = f"{OUT}/{name}.video.mp4", f"{OUT}/{name}.wav", f"{OUT}/{name}.mp4"

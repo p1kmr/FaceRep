@@ -9,6 +9,7 @@ show: ("rep", anim) | ("clip", guide, exercise, in|hold|out|loop|still) | ("vers
 END = ["FACE YOGA & JAWLINE", "Days 1–3 are free", "For iPhone"]
 HER, HIM = "Zephyr", "Puck"
 # Each reel's speech model: the free tier allows 10 requests a day per model, and a reel needs up to 10 lines.
+# model None: no voice, captions at reading pace and the beat up front (2.5-pro speech has no free tier).
 
 
 def clip(guide, ex, mode):
@@ -32,7 +33,7 @@ STORIES = {
         {"say": "That's Wide Eyes. One of the free moves in FaceRep.", "show": ("end",), "min": 3.2},
     ]},
     # The mascot: a character people remember, then the real guides doing the same move
-    "meet-rep": {"voice": HIM, "model": "gemini-2.5-pro-preview-tts", "shots": [
+    "meet-rep": {"voice": HIM, "model": None, "shots": [
         {"say": "This is Rep.", "show": ("rep", "hello"), "min": 1.5},
         {"say": "Rep never skips a workout.", "show": ("rep", "curl"), "min": 2.0},
         {"say": "Not arms. Not legs.", "show": ("rep", "no"), "min": 1.6},
