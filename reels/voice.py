@@ -79,11 +79,12 @@ def line_audio(line, speaker, model):
     return np.fromfile(path, dtype=np.int16)
 
 
-def stand_in(lines):
-    """Silence timed like speech (about 14 letters a second): to look at the shots before spending a request."""
+def stand_in(lines, pace=14):
+    """Silence timed like speech (about 14 letters a second): to look at the shots before spending a request.
+    A reel with no voice uses a slower pace, so its captions can be read."""
     spans, t = [], 0.0
     for line in lines:
-        d = max(0.45, len(line) / 14)
+        d = max(0.45, len(line) / pace)
         spans.append((t, t + d))
         t += d + GAP
     return np.zeros(int(t * RATE), dtype=np.int16), spans
@@ -92,7 +93,7 @@ def stand_in(lines):
 def voice(lines, speaker, model, preview=False):
     """Returns (pcm int16 at RATE, [(start, end) per line]): the lines joined with short gaps."""
     if preview:
-        return stand_in(lines)
+        return stand_in(lines, 14 if model else 9)
     parts, spans, t = [], [], 0.0
     gap = np.zeros(int(GAP * RATE), dtype=np.int16)
     for line in lines:
