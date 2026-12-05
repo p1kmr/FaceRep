@@ -67,3 +67,6 @@
 {"file": "zephyr-a19018c5a0f7.pcm", "model": "gemini-3.8-flash-lite-tts", "speaker": "Zephyr", "text": "C tier."}
 {"file": "zephyr-152ab38a4cb4.pcm", "model": "gemini-3.8-flash-lite-tts", "speaker": "Zephyr", "text": "B tier."}
 {"file": "zephyr-6756410008e9.pcm", "model": "gemini-3.8-flash-lite-tts", "speaker": "Zephyr", "text": "A tier."}
+{"file": "zephyr-c1be0e17a320.pcm", "model": "gemini-3.8-flash-lite-tts", "speaker": "Zephyr", "text": "S tier."}
+{"file": "zephyr-bcc1245f6678.pcm", "model": "gemini-3.8-flash-lite-tts", "speaker": "Zephyr", "text": "That needs a new tier."}
+{"file": "puck-32643286c4bd.pcm", "model": "gemini-2.5-flash-preview-tts", "speaker": "Puck", "text": "Looksmaxxing?"}
