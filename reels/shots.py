@@ -19,7 +19,9 @@ W, H = draw.W, draw.H
 IN, HOLD, OUT, REP = (12, 48), (50, 76), (78, 112), 119
 
 
-@lru_cache(maxsize=None)
+# Bounded caches: a clip's frames are about 330 MB, and one process may render many reels (three at once ran out of
+# memory with unbounded caches).
+@lru_cache(maxsize=6)
 def frames(guide, ex):
     assert ex in FREE, f"{ex} is not a free exercise"
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{CLIPS}/{guide}/{ex}.mp4", "-f", "rawvideo", "-pix_fmt",
@@ -28,7 +30,7 @@ def frames(guide, ex):
     return [Image.frombytes("RGB", (720, 1280), raw[i * size:(i + 1) * size]) for i in range(len(raw) // size)][:REP]
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=240)
 def big(guide, ex, k):
     return soften([frames(guide, ex)[k].resize((972, 1728), Image.LANCZOS)], (972, 1728))[0]
 
@@ -103,7 +105,7 @@ def clip_canvas(guide, ex, mode, t, dur, zoom=0.0, speed=1.0):
     return img
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=480)
 def panel(guide, ex, k):
     """One guide's half of a side-by-side shot: face and shoulders, edges faded into the page."""
     return soften([frames(guide, ex)[k].crop((60, 120, 660, 1100)).resize((540, 882), Image.LANCZOS)],
