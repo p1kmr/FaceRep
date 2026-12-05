@@ -60,7 +60,7 @@ def red():
 
 def rep_pose(anim, t):
     """Rep's moves over time, by name."""
-    blink = 1 if (t % 2.6) < 0.12 else 0
+    blink = 1 if ((t + 1.3) % 2.6) < 0.12 else 0          # never on the first frame
     hop = abs(math.sin(t * math.pi * 1.8))
     if anim == "hello":
         pop = min(1, t / 0.35)

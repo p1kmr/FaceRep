@@ -2,6 +2,7 @@
 
 cards_canvas(pick, moves, t): three cards (1, 2, 3) on red. pick None: they float; 0..2: that card comes forward and
   flips to show Rep doing its move; "all": every card flips.
+strike_canvas(word, cross, t): a trend word, big, struck through when `cross`.
 call_canvas(state, t): a generic video call (no real app's look), two tiles HIM and HER: "off" (camera off),
   "busted" (camera on mid-move) or "normal" (camera on, faces relaxed).
 """
@@ -116,6 +117,25 @@ def call_canvas(state, t):
     d.rounded_rectangle((684, 1686, 756, 1710), 12, fill=draw.WHITE)        # leave
     if state == "busted" and t < 0.18:
         img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(255 * (1 - t / 0.18)))))
+    return img
+
+
+def strike_canvas(word, cross, t):
+    """A trend word, big (lines split by \\n), with Rep shaking his head below; `cross` strikes each line through."""
+    img = shots.rep_canvas("no", t, size=520, cy=1150)
+    d = ImageDraw.Draw(img)
+    lines, size = word.split("\n"), 260
+    while max(d.textlength(ln, font=draw.font(size)) for ln in lines) > W - 110:
+        size -= 4
+    f, gap = draw.font(size), int(size * 1.02)
+    for k, ln in enumerate(lines):
+        y = 640 - gap * (len(lines) - 1) / 2 + k * gap
+        d.text((W / 2 + 6, y + 9), ln, font=f, fill=(90, 10, 8), anchor="mm")
+        d.text((W / 2, y), ln, font=f, fill=draw.WHITE, anchor="mm")
+        half = d.textlength(ln, font=f) / 2 + 24
+        p = shots.ease((t - 0.1 - 0.2 * k) / 0.3) if cross else 0
+        if p > 0:
+            d.line((W / 2 - half, y + 24, W / 2 - half + 2 * half * p, y - 24), fill=draw.INK, width=30)
     return img
 
 

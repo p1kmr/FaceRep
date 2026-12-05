@@ -27,6 +27,7 @@ python3 story.py --stills /tmp/look    # 3 stills a second with a silent stand-i
 | File | Job |
 |---|---|
 | `stories.py` | the scripts: each line is spoken, shown as captions, and has a shot |
+| `games.py` | the game reels' scripts: guess the move, pick a card, camera off, 20 seconds, skip the hacks |
 | `rep.py` | Rep, the barbell-smile logo drawn as a character by code (never AI); a mascot for videos, not in the app |
 | `shots.py` | the shots: Rep on red, an exercise clip (in, hold, out, loop), him and her side by side, Rep beside a guide, the end card |
 | `scenes.py` | the game reels' scenes: three cards to pick from, a plain video call (camera off / on), the quiz bubble, a 3-second timer, the 20-second clock |

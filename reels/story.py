@@ -1,4 +1,5 @@
-"""Voiced reels: python3 story.py [name ...] [--stills DIR] [--captions]. Scripts are in stories.py, voice in voice.py.
+"""Voiced reels: python3 story.py [name ...] [--stills DIR] [--captions]. Voice in voice.py.
+Scripts: stories.py and games.py.
 --captions makes a reel without its voice (captions at reading pace, the beat up front), e.g. when the speech quota is out.
 
 A shot lasts as long as its line is spoken (plus a breath), or its `min`. The sound (sound.py) is the voice, the app's
@@ -16,6 +17,7 @@ import captions
 import draw
 import scenes
 import shots
+from games import GAMES
 from stories import END, STORIES
 from sound import mix
 from voice import RATE, voice
@@ -23,6 +25,7 @@ from voice import RATE, voice
 HERE = os.path.dirname(__file__)
 OUT = os.path.join(HERE, "out")
 FPS = 30
+REELS = {**STORIES, **GAMES}
 
 
 def timeline(story, spans):
@@ -76,6 +79,8 @@ def frame(s, t):
         img, theme = scenes.cards_canvas(show[1], show[2], run), "red"
     elif kind == "call":
         img, theme = scenes.call_canvas(show[1], run), "dark"
+    elif kind == "strike":
+        img, theme = scenes.strike_canvas(show[1], show[2], run), "red"
     elif kind == "clip":
         img = shots.clip_canvas(show[1], show[2], show[3], local + s.get("from", 0), s["dur"], s.get("zoom", 0),
                                 s.get("speed", 1.0))
@@ -100,7 +105,7 @@ def frame(s, t):
     if s.get("badge"):
         img.alpha_composite(shots.badge(s["badge"]))
     scenes.overlay(img, s, local, t)
-    if kind not in ("versus", "end") and s["words"]:
+    if kind not in ("versus", "end") and s["words"] and not s.get("quiet"):
         cap = captions.caption(s["words"], t, theme, top=s.get("cap_top", 300 if kind == "clip" else 240))
         if cap:
             img.alpha_composite(cap)
@@ -108,7 +113,7 @@ def frame(s, t):
 
 
 def make(name, stills=None, silent=False):
-    story = dict(STORIES[name], model=None) if silent else STORIES[name]
+    story = dict(REELS[name], model=None) if silent else REELS[name]
     pcm, spans = voice([s["say"] for s in story["shots"] if s.get("say")], story["voice"], story["model"],
                        preview=bool(stills) or not story["model"])
     plan, total = timeline(story, spans)
@@ -152,5 +157,5 @@ if __name__ == "__main__":
         i = args.index("--stills")
         stills = args[i + 1]
         del args[i:i + 2]
-    for n in args or STORIES:
+    for n in args or REELS:
         make(n, stills, silent)
