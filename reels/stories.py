@@ -4,7 +4,8 @@ Words follow CLAUDE.md's Text and Health rules: move cues from the app (exercise
 face-shape claims, no prices, no "#1". Numbers are digits in captions. Free exercises only. Rep is the logo drawn as a
 character (rep.py): a mascot for these videos, not something the app shows, so the words never say he is in the app.
 show: ("rep", anim) | ("clip", guide, exercise, in|hold|out|loop|still) | ("split", (ex, mode) him, (ex, mode) her)
-      | ("versus", guide, exercise, anim) | ("end",). "speed" plays a clip faster.
+      | ("versus", guide, exercise, anim) | ("cards", pick, CARDS) | ("call", off|busted|normal) | ("end",).
+"speed" plays a clip faster; "timer", "ask" and "clock" are the game overlays (scenes.py).
 """
 
 END = ["FACE YOGA & JAWLINE", "Available on the App Store"]   # words only: no Apple badge or logo
@@ -24,6 +25,21 @@ def both(ex, mode):
 
 def countdown(show, label):
     return [{"say": f"{n}.", "show": show, "count": n, "label": label, "min": 0.95} for n in (3, 2, 1)]
+
+
+def quiz(n, anim, guide, ex, name):
+    """A round: Rep pulls a face while a 3-second timer runs, then a guide shows the move with its name."""
+    return [{"say": f"Round {n}.", "show": ("rep", anim), "timer": 3, "ask": True, "min": 2.4},
+            {"say": f"{name}!", "show": ("versus", guide, ex, anim), "beep": "done", "min": 2.2}]
+
+
+def rep(ex, guide):
+    """One whole rep of a move against the clock (a clip loop is 119 frames, 3.97 s)."""
+    show = both(ex, "loop") if guide == "both" else clip(guide, ex, "loop")
+    return {"show": show, "clock": True, "min": 3.97, "cap_top": 300}
+
+
+CARDS = (("lift", "Brow Lift"), ("pout", "Pout"), ("wide", "Wide Eyes"))   # Rep's pose and the move on each card
 
 
 STORIES = {
@@ -136,6 +152,54 @@ STORIES = {
         {"say": "Hold.", "show": both("09-brow-lift", "hold"), "label": "Brow Lift", "min": 1.5},
         {"say": "And relax.", "show": both("09-brow-lift", "out"), "label": "Brow Lift", "min": 1.3},
         {"say": "Couples who train together...", "show": ("rep", "proud"), "min": 2.0},
+        {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
+    ]},
+    # A quiz: Rep pulls a face, the viewer names the move before the timer runs out, then a guide shows it
+    "guess-the-move": {"voice": HER, "model": "gemini-3.8-flash-tts", "shots": [
+        {"say": "Guess the move.", "show": ("rep", "hello"), "min": 1.6},
+        *quiz(1, "lift", "man", "09-brow-lift", "Brow Lift"),
+        *quiz(2, "pout", "woman", "19-pout", "Pout"),
+        *quiz(3, "wide", "man", "16-wide-eyes", "Wide Eyes"),
+        *quiz(4, "smile", "woman", "06-cheek-lift", "Cheek Lift"),
+        {"say": "Your score? Comment it.", "show": ("rep", "proud"), "min": 2.2},
+        {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
+    ]},
+    # Pick a card: the viewer chooses before the reveal, then does that move with him, her or both
+    "pick-a-card": {"voice": HIM, "model": "gemini-2.5-flash-preview-tts", "shots": [
+        {"say": "Pick a card.", "show": ("cards", None, CARDS), "min": 2.0},
+        {"say": "Don't change it.", "show": ("cards", None, CARDS), "min": 1.6},
+        {"say": "That's your move.", "show": ("cards", None, CARDS), "min": 1.6},
+        {"say": "Card 1.", "show": ("cards", 0, CARDS), "min": 1.6},
+        {"say": "Brow Lift. Raise your brows high.", "show": clip("man", "09-brow-lift", "in"), "label": "Card 1"},
+        {"say": "Card 2.", "show": ("cards", 1, CARDS), "min": 1.6},
+        {"say": "Pout. Lips forward, like a kiss.", "show": clip("woman", "19-pout", "in"), "label": "Card 2"},
+        {"say": "Card 3.", "show": ("cards", 2, CARDS), "min": 1.6},
+        {"say": "Wide Eyes. Keep your brows still.", "show": both("16-wide-eyes", "in"), "label": "Card 3"},
+        {"say": "Which card did you get?", "show": ("cards", "all", CARDS), "min": 2.4},
+        {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
+    ]},
+    # A POV everyone knows: camera off in a meeting means a face workout, until the camera comes on
+    "camera-off": {"voice": HER, "model": "gemini-3.1-flash-tts-preview", "shots": [
+        {"say": "POV: your camera is off in the meeting.", "show": ("call", "off"), "min": 2.4},
+        {"say": "So you sneak in a face workout.", "show": both("07-fish-face", "in"), "label": "Fish Face"},
+        {"say": "Fish Face.", "show": both("07-fish-face", "hold"), "label": "Fish Face", "min": 1.6},
+        {"say": "Brow Lift.", "show": both("09-brow-lift", "in"), "label": "Brow Lift", "min": 1.8},
+        {"say": "Pout.", "show": both("19-pout", "in"), "label": "Pout", "min": 1.8},
+        {"say": "Cheek Lift.", "show": both("06-cheek-lift", "in"), "label": "Cheek Lift", "min": 1.8},
+        {"say": "Wait. Your camera's on!", "show": ("call", "busted"), "beep": "count", "min": 2.2},
+        {"say": "Act normal.", "show": ("call", "normal"), "min": 1.6},
+        {"say": "Nobody saw that.", "show": ("rep", "no"), "min": 1.8},
+        {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
+    ]},
+    # A whole face break against the clock: 5 moves, one rep each, him and her taking turns
+    "twenty-seconds": {"voice": HIM, "model": "gemini-3.8-flash-lite-tts", "shots": [
+        {"say": "Got 20 seconds?", "show": ("rep", "hello"), "min": 1.8},
+        {"say": "Brow Lift.", **rep("09-brow-lift", "man")},
+        {"say": "Wide Eyes.", **rep("16-wide-eyes", "woman")},
+        {"say": "Pout.", **rep("19-pout", "man")},
+        {"say": "Cheek Lift.", **rep("06-cheek-lift", "woman")},
+        {"say": "Fish Face. Both!", **rep("07-fish-face", "both")},
+        {"say": "Done. Face break over.", "show": ("rep", "proud"), "min": 2.2},
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
     ]},
 }

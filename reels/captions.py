@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 import draw
 
 W, H = draw.W, draw.H
-THEMES = {"page": (draw.INK, draw.RED), "red": (draw.WHITE, draw.INK)}
+THEMES = {"page": (draw.INK, draw.RED), "red": (draw.WHITE, draw.INK), "dark": (draw.WHITE, draw.RED)}
 
 
 def timed(line, start, end):

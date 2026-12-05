@@ -1,8 +1,8 @@
 """Voiced reels: python3 story.py [name ...] [--stills DIR] [--captions]. Scripts are in stories.py, voice in voice.py.
 --captions makes a reel without its voice (captions at reading pace, the beat up front), e.g. when the speech quota is out.
 
-A shot lasts as long as its line is spoken (plus a breath), or its `min`. The sound is the voice, the app's beeps and a
-soft beat made by code (beat.py) that ducks under the voice.
+A shot lasts as long as its line is spoken (plus a breath), or its `min`. The sound (sound.py) is the voice, the app's
+beeps and a soft beat made by code (beat.py) that ducks under the voice.
 """
 import os
 import subprocess
@@ -14,15 +14,15 @@ from PIL import Image
 
 import captions
 import draw
+import scenes
 import shots
-from beat import beat
 from stories import END, STORIES
+from sound import mix
 from voice import RATE, voice
 
 HERE = os.path.dirname(__file__)
 OUT = os.path.join(HERE, "out")
 FPS = 30
-SOUNDS = os.path.join(HERE, "../app/assets/sounds")
 
 
 def timeline(story, spans):
@@ -40,10 +40,15 @@ def timeline(story, spans):
         s["words"] = captions.chunks(captions.timed(s["say"], t + 0.05, t + 0.05 + (b - a))) if s.get("say") else []
         t += s["dur"]
         out.append(s)
-    # a loop that goes on in the next shot keeps playing instead of starting again
+    # a loop, Rep or a scene that goes on in the next shot keeps playing instead of starting again
     for prev, cur in zip(out, out[1:]):
-        same = prev["show"] == cur["show"] and prev["show"][0] == "clip" and cur["show"][3] == "loop"
+        kind = prev["show"][0]
+        same = prev["show"] == cur["show"] and (kind in ("rep", "cards", "call") or kind == "clip" and
+                                                cur["show"][3] == "loop")
         cur["from"] = prev.get("from", 0) + prev["dur"] if same else 0
+    timed = [s for s in out if s.get("clock")]          # the clock runs over every shot that asks for it
+    for i, s in enumerate(timed):
+        s["clock"] = (timed[0]["start"], timed[-1]["start"] + timed[-1]["dur"], i, len(timed))
     return out, t
 
 
@@ -64,9 +69,13 @@ def chip_for(show, t):
 
 def frame(s, t):
     show, local = s["show"], t - s["start"]
-    kind = show[0]
+    kind, run = show[0], local + s.get("from", 0)
     if kind == "rep":
-        img, theme = shots.rep_canvas(show[1], local), "red"
+        img, theme = shots.rep_canvas(show[1], run), "red"
+    elif kind == "cards":
+        img, theme = scenes.cards_canvas(show[1], show[2], run), "red"
+    elif kind == "call":
+        img, theme = scenes.call_canvas(show[1], run), "dark"
     elif kind == "clip":
         img = shots.clip_canvas(show[1], show[2], show[3], local + s.get("from", 0), s["dur"], s.get("zoom", 0),
                                 s.get("speed", 1.0))
@@ -90,44 +99,12 @@ def frame(s, t):
         img.alpha_composite(shots.count_ring(s["count"], max(0, 1 - local / s["dur"])))
     if s.get("badge"):
         img.alpha_composite(shots.badge(s["badge"]))
+    scenes.overlay(img, s, local, t)
     if kind not in ("versus", "end") and s["words"]:
         cap = captions.caption(s["words"], t, theme, top=s.get("cap_top", 300 if kind == "clip" else 240))
         if cap:
             img.alpha_composite(cap)
     return img.convert("RGB")
-
-
-def _beep(name):
-    with wave.open(f"{SOUNDS}/{name}.wav") as w:
-        pcm = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-        rate = w.getframerate()
-    return np.interp(np.arange(0, len(pcm), rate / RATE), np.arange(len(pcm)), pcm)
-
-
-def mix(story, plan, total, pcm):
-    n = int(total * RATE) + 1
-    vo, fx = np.zeros(n, np.float32), np.zeros(n, np.float32)
-    v = pcm.astype(np.float32) / 32768
-    v /= max(1e-6, np.abs(v).max())
-    for s in plan:
-        at = int(s["start"] * RATE)
-        if s.get("voice"):
-            a, b = (int(x * RATE) for x in s["voice"])
-            seg = v[a:b][:n - at - int(0.05 * RATE)]
-            vo[at + int(0.05 * RATE):at + int(0.05 * RATE) + len(seg)] += seg
-        mode = s["show"][3] if s["show"][0] == "clip" else s["show"][1][1] if s["show"][0] == "split" else None
-        name = "count" if s.get("count") else "go" if mode == "in" else "release" if mode == "out" else \
-            "done" if s["show"][0] == "end" else None
-        if name:
-            b = _beep(name)[:n - at]
-            fx[at:at + len(b)] += b
-    talking = np.convolve(np.abs(vo) > 0.02, np.ones(int(0.25 * RATE)) / (0.25 * RATE), "same")
-    bed = np.zeros(n, np.float32)
-    b = beat(total, RATE)[:n]
-    bed[:len(b)] = b
-    bed *= (0.16 - 0.09 * np.clip(talking[:n] * 3, 0, 1)) if story["model"] else 0.6
-    out = 0.9 * vo + 0.32 * fx + bed
-    return np.clip(out / max(1, np.abs(out).max()), -1, 1)
 
 
 def make(name, stills=None, silent=False):
