@@ -66,7 +66,7 @@ GAMES = {
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
     ]},
     # A whole face break against the clock: 5 moves, one rep each, him and her taking turns
-    "twenty-seconds": {"voice": HIM, "model": "gemini-3.8-flash-lite-tts", "shots": [
+    "twenty-seconds": {"voice": HIM, "model": "gemini-3.1-flash-tts-preview", "shots": [
         {"say": "Got 20 seconds?", "show": ("rep", "hello"), "min": 1.8},
         {"say": "Brow Lift.", **rep("09-brow-lift", "man")},
         {"say": "Wide Eyes.", **rep("16-wide-eyes", "woman")},
