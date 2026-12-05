@@ -97,3 +97,40 @@ def end_card(lines, mark=True):
     if len(lines) > 2:
         d.text((W / 2, 1450), lines[2], font=font(48), fill=WHITE, anchor="mt")
     return img
+
+
+STICK = 3.0   # seconds the trend sticker stays at the start of a reel
+
+
+def sticker(word, t, cy=145, angle=-4):
+    """A tilted red sticker with the owner's label ("LOOKSMAX"), popping in at a reel's start, gone after STICK s.
+    A label, not a promise: it never comes with words about how anyone will look."""
+    base = _sticker_base(word, angle)
+    grow = min(1.0, t / 0.22)
+    s = (0.55 + 0.53 * grow) if grow < 1 else 1.08 - 0.08 * min(1.0, (t - 0.22) / 0.15)
+    a = max(0.0, min(1.0, (STICK - t) / 0.3))
+    pic = base.resize((max(2, int(base.width * s)), max(2, int(base.height * s))), Image.BILINEAR)
+    if a < 1:
+        pic.putalpha(pic.getchannel("A").point(lambda v: int(v * a)))
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    layer.alpha_composite(pic, (int(W / 2 - pic.width / 2), int(cy - pic.height / 2)))
+    return layer
+
+
+_stickers = {}
+
+
+def _sticker_base(word, angle):
+    if (word, angle) not in _stickers:
+        f = font(88)
+        probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        pw, ph = int(probe.textlength(word, font=f) + 100), 124
+        img = Image.new("RGBA", (pw + 60, ph + 60), (0, 0, 0, 0))
+        shade = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(shade).rounded_rectangle((30, 42, 30 + pw, 42 + ph), 30, fill=(0, 0, 0, 90))
+        img.alpha_composite(shade.filter(ImageFilter.GaussianBlur(10)))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((30, 30, 30 + pw, 30 + ph), 30, fill=RED, outline=WHITE, width=8)
+        d.text((30 + pw / 2, 30 + ph / 2 + 3), word, font=f, fill=WHITE, anchor="mm")
+        _stickers[(word, angle)] = img.rotate(angle, expand=True, resample=Image.BICUBIC)
+    return _stickers[(word, angle)]

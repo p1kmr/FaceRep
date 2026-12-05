@@ -32,7 +32,7 @@ def timeline(story, spans):
     """Each shot gets start, dur and its line's voice span on the reel's clock."""
     t, out, said = 0.0, [], iter(spans)
     for shot in story["shots"]:
-        s = dict(shot)
+        s = dict(shot, sticker=story.get("sticker", "LOOKSMAX"))
         if s.get("say"):
             a, b = next(said)
             s["voice"] = (a, b)
@@ -109,6 +109,8 @@ def frame(s, t):
         cap = captions.caption(s["words"], t, theme, top=s.get("cap_top", 300 if kind == "clip" else 240))
         if cap:
             img.alpha_composite(cap)
+    if s["sticker"] and t < draw.STICK:
+        img.alpha_composite(draw.sticker(s["sticker"], t))
     return img.convert("RGB")
 
 

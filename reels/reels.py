@@ -28,27 +28,28 @@ def seg(ex, reps=2, text=None, split=False):
 
 
 REELS = {
+    # a hook has no small label: the LOOKSMAX sticker sits there for the first 3 s
     "train-your-face": {
         "guide": "woman",
-        "hook": ("Face yoga", "Train your *face*\nlike your body"),
+        "hook": ("", "Train your *face*\nlike your body"),
         "segments": [seg("06-cheek-lift"), seg("07-fish-face"), seg("09-brow-lift")],
         "end": END,
     },
     "for-him-for-her": {
         "guide": None,
-        "hook": ("Face exercises", "For *him*.\nFor *her*."),
+        "hook": ("", "For *him*.\nFor *her*."),
         "segments": [seg(e, split=True) for e in ("09-brow-lift", "16-wide-eyes", "19-pout")],
         "end": END,
     },
     "desk-break": {
         "guide": "man",
-        "hook": ("Desk break", "Give your *face*\na break too"),
+        "hook": ("", "Give your *face*\na break too"),
         "segments": [seg("27-temple-circles"), seg("09-brow-lift"), seg("06-cheek-lift")],
         "end": END,
     },
     "just-follow": {
         "guide": "woman",
-        "hook": ("Face workout", "Just *listen*\nand follow"),
+        "hook": ("", "Just *listen*\nand follow"),
         "segments": [seg("19-pout"), seg("16-wide-eyes"), seg("27-temple-circles")],
         "end": END,
     },

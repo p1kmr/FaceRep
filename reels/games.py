@@ -71,7 +71,7 @@ GAMES = {
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
     ]},
     # Rides the looksmax trend: hacks are struck out, then plain face training (the word is a label, never a promise)
-    "skip-the-hacks": {"voice": HIM, "model": "gemini-3.8-flash-tts", "shots": [
+    "skip-the-hacks": {"voice": HIM, "model": "gemini-3.8-flash-tts", "sticker": None, "shots": [
         {"say": "Looksmaxxing?", "show": ("strike", "LOOKS\nMAXXING?", False), "quiet": True, "min": 1.6},
         {"say": "Skip the hacks.", "show": ("strike", "HACKS", True), "min": 2.0, "cap_top": 1500},
         {"say": "Just train your face.", "show": both("09-brow-lift", "in"), "label": "Brow Lift"},

@@ -88,7 +88,7 @@ def frames_of(reel):
         for rep in range(seg["reps"]):
             hook = first and rep == 0 and reel.get("hook")
             label, text = hook if hook else (seg["label"], seg["text"])
-            head = draw.headline(label, text)
+            head = draw.headline(label, text, top=190 if label else 268)
             for k in range(REP):
                 t = k / FPS
                 img = Image.new("RGB", (draw.W, draw.H), draw.PAGE)
@@ -106,6 +106,8 @@ def frames_of(reel):
                     if key not in chips:
                         chips[key] = draw.chip(key[0], key[0] != "Relax", cy)
                     img.alpha_composite(chips[key])
+                if t0 + t < draw.STICK:
+                    img.alpha_composite(draw.sticker(reel.get("sticker", "LOOKSMAX"), t0 + t))
                 last = img.convert("RGB")
                 yield last, []
             yield None, [("go", t0 + SQUEEZE), ("release", t0 + RELAX)]
