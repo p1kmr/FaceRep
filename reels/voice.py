@@ -38,20 +38,27 @@ def _request(text, speaker, model):
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": speaker}}}}}
     req = urllib.request.Request(url, json.dumps(body).encode(), {"content-type": "application/json"})
-    for attempt in range(3):
+    empty = False
+    for attempt in range(4):
         try:
             reply = json.load(urllib.request.urlopen(req, timeout=180))
-            break
         except urllib.error.HTTPError as e:
             said = e.read()[:600].decode(errors="replace")
             if e.code in (429, 500, 503) and attempt < 2 and "PerDay" not in said:
                 time.sleep(60)
                 continue
             raise SystemExit(f"Gemini speech failed ({model}): HTTP {e.code} {said[:300]}")
-    for part in reply["candidates"][0]["content"]["parts"]:
-        if "inlineData" in part:
-            return np.frombuffer(base64.b64decode(part["inlineData"]["data"]), dtype=np.int16)
-    raise SystemExit("Gemini's reply had no sound in it.")
+        cand = (reply.get("candidates") or [{}])[0]
+        for part in cand.get("content", {}).get("parts", []):
+            if "inlineData" in part:
+                return np.frombuffer(base64.b64decode(part["inlineData"]["data"]), dtype=np.int16)
+        why = cand.get("finishReason") or reply.get("promptFeedback", {}).get("blockReason") or "no reason given"
+        if not empty:            # a short line sometimes comes back with no sound: ask once more
+            empty = True
+            time.sleep(WAIT)
+            continue
+        raise SystemExit(f"Gemini's reply had no sound in it ({model}: {why}).")
+    raise SystemExit(f"Gemini speech failed ({model}): no reply.")
 
 
 def trim(pcm, keep=0.04):
