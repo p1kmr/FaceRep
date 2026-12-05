@@ -4,7 +4,7 @@ python3 record.py name ... [--fresh name ...]
 A reel keeps its own model (one voice model per reel, so the voice sounds the same all through). A reel named after
 --fresh (none of its lines recorded yet) takes the first model that still has requests today; set its `model` in
 stories.py / games.py to that model afterwards, so the next day goes on with the same one.
-Prints DONE / PART / OUT / WAIT. The free tier allows about 10 speech requests a day per model; the count starts again
+Prints DONE / PART / OUT / WAIT. The free tier allows 10 to 15 speech requests a day per model; the count starts again
 at midnight Pacific time (08:00 UTC in winter). Each request is made once: lines are cached in audio/lines/.
 """
 import hashlib
@@ -14,8 +14,10 @@ import sys
 from story import REELS
 from voice import LINES, line_audio, spoken
 
-MODELS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts",
-          "gemini-3.8-flash-lite-tts"]       # the free speech models, in the order a fresh reel tries them
+# The free speech models, in the order a fresh reel tries them: put first the ones the partly recorded reels need
+# least that day. The daily limit differs by model and day (10 to 15 requests have been seen).
+MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts",
+          "gemini-3.1-flash-tts-preview"]
 
 
 def have(line, speaker, model):
