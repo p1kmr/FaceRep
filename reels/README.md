@@ -14,7 +14,9 @@ Needs `ffmpeg`, Pillow and NumPy. `reels.py` holds the reels and their words; `d
 
 - **Free exercises only** (`FREE`, the clips of `FREE_EXERCISE_IDS`): a Premium exercise's drawings never leave the Worker.
 - **Words** follow CLAUDE.md's Text and Health rules: the app's own cues, no results, no looks or face-shape claims, no
-  prices, no "#1". The end card says what is free ("Days 1–3 are free").
+  prices, no "#1". The end card (`END` in `reels.py`, shared by every reel): "FaceRep", "Looksmax & Jawline" (the
+  owner's label, the store subtitle to be) and "Available on the App Store" in words (no Apple badge). "Looksmax" is
+  only a label: no line says the moves change how anyone looks. Post "Available on the App Store" once the app is live.
 - **Sound:** only the app's beeps (Squeeze, Relax, done); add music in the posting app.
 
 ## Voiced reels (Rep, the mascot)

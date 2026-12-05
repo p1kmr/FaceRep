@@ -70,10 +70,10 @@ GAMES = {
         {"say": "Done. Face break over.", "show": ("rep", "proud"), "min": 2.2},
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
     ]},
-    # Rides the looksmax trend without its promise: the word is struck out, then plain face training (no looks claims)
+    # Rides the looksmax trend: hacks are struck out, then plain face training (the word is a label, never a promise)
     "skip-the-hacks": {"voice": HIM, "model": "gemini-3.8-flash-tts", "shots": [
         {"say": "Looksmaxxing?", "show": ("strike", "LOOKS\nMAXXING?", False), "quiet": True, "min": 1.6},
-        {"say": "Skip the hacks.", "show": ("strike", "LOOKS\nMAXXING?", True), "min": 2.0, "cap_top": 1500},
+        {"say": "Skip the hacks.", "show": ("strike", "HACKS", True), "min": 2.0, "cap_top": 1500},
         {"say": "Just train your face.", "show": both("09-brow-lift", "in"), "label": "Brow Lift"},
         {"say": "Brows up. Hold.", "show": both("09-brow-lift", "hold"), "label": "Brow Lift", "min": 1.8},
         {"say": "Lips closed. Cheeks up.", "show": both("06-cheek-lift", "in"), "label": "Cheek Lift"},

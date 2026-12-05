@@ -9,7 +9,7 @@ show: ("rep", anim) | ("clip", guide, exercise, in|hold|out|loop|still) | ("spli
 "speed" plays a clip faster; "timer", "ask" and "clock" are the game overlays (scenes.py).
 """
 
-END = ["FACE YOGA & JAWLINE", "Available on the App Store"]   # words only: no Apple badge or logo
+from reels import END      # the end card's words (words only: no Apple badge or logo), shared with the first reels
 HER, HIM = "Zephyr", "Puck"
 # Each reel's speech model: the free tier allows 10 requests a day per model, and a reel needs up to 10 lines.
 # model None: no voice, captions at reading pace and the beat up front (2.5-pro speech has no free tier).

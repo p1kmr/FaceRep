@@ -8,7 +8,9 @@ prices, no "#1". Cues are the app's own (exercises.json, workout.json). The end 
 # constants/exercises.ts FREE_EXERCISE_IDS that have a clip (Chin Lift keeps the app's crossfade, no clip)
 FREE = {"06-cheek-lift", "07-fish-face", "19-pout", "09-brow-lift", "16-wide-eyes", "27-temple-circles"}
 
-END = ["FACE YOGA & JAWLINE", "Available on the App Store"]
+# The end card's line under the name: the owner's chosen label (the store subtitle is to become "Looksmax"). It is a
+# label for the kind of app, never a promise: no line in a reel says the moves change how anyone looks.
+END = ["LOOKSMAX & JAWLINE", "Available on the App Store"]
 
 CUES = {
     "06-cheek-lift": ("Cheek Lift", "Smile wide.\n*Lift* your cheeks"),
