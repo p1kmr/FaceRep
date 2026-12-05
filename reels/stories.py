@@ -5,7 +5,8 @@ face-shape claims, no prices, no "#1". Numbers are digits in captions. Free exer
 character (rep.py): a mascot for these videos, not something the app shows, so the words never say he is in the app.
 show: ("rep", anim) | ("clip", guide, exercise, in|hold|out|loop|still) | ("split", (ex, mode) him, (ex, mode) her)
       | ("versus", guide, exercise, anim) | ("cards", pick, CARDS) | ("call", off|busted|normal)
-      | ("strike", word, crossed) | ("end",). "quiet" hides a line's captions (the word is already on screen).
+      | ("strike", word, crossed) | ("tier", k) | ("end",).
+"quiet" hides a line's captions (the word is already on screen).
 "speed" plays a clip faster; "timer", "ask" and "clock" are the game overlays (scenes.py).
 """
 

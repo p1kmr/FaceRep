@@ -1,7 +1,7 @@
-"""The game reels: a quiz, a card pick, a video-call POV, a 20-second clock and the looksmax hook.
+"""The game reels: a quiz, a card pick, a video-call POV, a 20-second clock, the looksmax hook and a tier list.
 
 Same words rules as stories.py (no results, no looks or face-shape claims, free exercises only). The scenes they use
-are drawn in scenes.py.
+are drawn in scenes.py and tier.py (the tier list ranks how hard a move is to do, never what it does).
 """
 from stories import HER, HIM, both, clip
 
@@ -19,6 +19,12 @@ def rep(ex, guide):
 
 
 CARDS = (("lift", "Brow Lift"), ("pout", "Pout"), ("wide", "Wide Eyes"))   # Rep's pose and the move on each card
+
+
+def rank(k, name, row):
+    """A tier-list move (tier.MOVES[k]): its name while the guide holds it, then its row as its card lands."""
+    return [{"say": name, "show": ("tier", k), "beep": "tick", "min": 1.6},
+            {"say": row, "show": ("tier", k), "phase": "land", "beep": "done", "beep_at": 0.3, "min": 1.2}]
 
 
 GAMES = {
@@ -80,6 +86,22 @@ GAMES = {
         {"say": "Pout. Like a kiss.", "show": both("19-pout", "in"), "label": "Pout"},
         {"say": "Fish Face. Hold it.", "show": both("07-fish-face", "in"), "label": "Fish Face"},
         {"say": "No hacks. Just reps.", "show": ("rep", "curl"), "min": 2.2},
+        {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
+    ]},
+    # A tier list by how hard each move is, with a twist (the last move gets its own row): made for comments. Most lines
+    # are keep-up's and eyebrow-test's (same voice and model), so it needs few new speech requests.
+    "tier-list": {"voice": HER, "model": "gemini-3.8-flash-lite-tts", "shots": [
+        {"say": "Face workout tier list.", "show": ("tier", None), "min": 2.0},
+        {"say": "Ranked by how hard they are.", "show": ("tier", None), "min": 2.0},
+        *rank(0, "Pout.", "C tier."),
+        *rank(1, "Cheek Lift.", "B tier."),
+        *rank(2, "Brow Lift.", "A tier."),
+        *rank(3, "Fish Face.", "S tier."),
+        {"say": "Wide Eyes.", "show": ("tier", 4), "beep": "tick", "min": 1.5},
+        {"say": "But your eyebrows can't move.", "show": ("tier", 4), "phase": "stuck", "min": 2.0},
+        {"say": "That needs a new tier.", "show": ("tier", 4), "phase": "new", "beep": "done", "beep_at": 0.75,
+         "min": 2.0},
+        {"say": "Agree? Comment your list.", "show": ("tier", "all"), "mascot": "no", "min": 2.4},
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
     ]},
 }

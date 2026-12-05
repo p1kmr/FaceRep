@@ -9,7 +9,8 @@ from PIL import Image, ImageDraw
 import draw
 
 W, H = draw.W, draw.H
-THEMES = {"page": (draw.INK, draw.RED), "red": (draw.WHITE, draw.INK), "dark": (draw.WHITE, draw.RED)}
+THEMES = {"page": (draw.INK, draw.RED), "red": (draw.WHITE, draw.INK), "dark": (draw.WHITE, draw.RED),
+          "face": (draw.INK, draw.RED)}        # face: over a guide's hair, so the words get a white outline
 
 
 def timed(line, start, end):
@@ -59,7 +60,8 @@ def _render(words, lit, theme, top, size):
             fill = hi if j == lit else color
             if theme == "red":                             # a soft shadow keeps white words clear on red
                 d.text((x + 4, y + 6), text[j], font=f, fill=(90, 10, 8, 120))
-            d.text((x, y), text[j], font=f, fill=fill)
+            edge = {"stroke_width": 10, "stroke_fill": draw.WHITE} if theme == "face" else {}
+            d.text((x, y), text[j], font=f, fill=fill, **edge)
             x += d.textlength(text[j], font=f) + space
         y += int(size * 1.1)
     return layer

@@ -20,14 +20,14 @@ def _beep(name):
 
 
 def cues(plan):
-    """Beeps: the player's cue at the start of a shot (or the shot's own `beep`), each second of a timer, the clock's end."""
+    """Beeps: the player's cue at the start of a shot (or the shot's own `beep`, `beep_at` s in), each second of a timer, the clock's end."""
     out = []
     for s in plan:
         show = s["show"]
         mode = show[3] if show[0] == "clip" else show[1][1] if show[0] == "split" else None
         name = s.get("beep") or ("count" if s.get("count") else "go" if mode == "in" else "release" if mode == "out"
                                  else "done" if show[0] == "end" else None)
-        out += [(s["start"], name)] if name else []
+        out += [(s["start"] + s.get("beep_at", 0), name)] if name else []
         out += [(s["start"] + s["dur"] * i / s["timer"], "count") for i in range(s.get("timer", 0))]
         c = s.get("clock")
         if c and c[2] == c[3] - 1:

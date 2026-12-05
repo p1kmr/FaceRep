@@ -2,3 +2,4 @@ __pycache__/
 *.video.mp4
 out/*.wav
 out/*.mp4
+out/covers/

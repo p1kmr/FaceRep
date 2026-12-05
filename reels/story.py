@@ -17,6 +17,7 @@ import captions
 import draw
 import scenes
 import shots
+import tier
 from games import GAMES
 from stories import END, STORIES
 from sound import mix
@@ -46,7 +47,7 @@ def timeline(story, spans):
     # a loop, Rep or a scene that goes on in the next shot keeps playing instead of starting again
     for prev, cur in zip(out, out[1:]):
         kind = prev["show"][0]
-        same = prev["show"] == cur["show"] and (kind in ("rep", "cards", "call") or kind == "clip" and
+        same = prev["show"] == cur["show"] and (kind in ("rep", "cards", "call", "tier") or kind == "clip" and
                                                 cur["show"][3] == "loop")
         cur["from"] = prev.get("from", 0) + prev["dur"] if same else 0
     timed = [s for s in out if s.get("clock")]          # the clock runs over every shot that asks for it
@@ -79,6 +80,9 @@ def frame(s, t):
         img, theme = scenes.cards_canvas(show[1], show[2], run), "red"
     elif kind == "call":
         img, theme = scenes.call_canvas(show[1], run), "dark"
+    elif kind == "tier":
+        img = tier.tier_canvas(show[1], s.get("phase", "show"), local, run, s.get("mascot", "hello"))
+        theme = "dark" if show[1] in (None, "all") else "face"
     elif kind == "strike":
         img, theme = scenes.strike_canvas(show[1], show[2], run), "red"
     elif kind == "clip":
@@ -106,7 +110,7 @@ def frame(s, t):
         img.alpha_composite(shots.badge(s["badge"]))
     scenes.overlay(img, s, local, t)
     if kind not in ("versus", "end") and s["words"] and not s.get("quiet"):
-        cap = captions.caption(s["words"], t, theme, top=s.get("cap_top", 300 if kind == "clip" else 240))
+        cap = captions.caption(s["words"], t, theme, top=s.get("cap_top", 300 if kind == "clip" else 40 if theme == "face" else 240))
         if cap:
             img.alpha_composite(cap)
     if s["sticker"] and t < draw.STICK:
