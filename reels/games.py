@@ -61,7 +61,7 @@ GAMES = {
         {"say": "Pout.", "show": both("19-pout", "in"), "label": "Pout", "min": 1.8},
         {"say": "Cheek Lift.", "show": both("06-cheek-lift", "in"), "label": "Cheek Lift", "min": 1.8},
         {"say": "Wait. Your camera's on!", "show": ("call", "busted"), "beep": "count", "min": 2.2},
-        {"say": "Act normal.", "show": ("call", "normal"), "min": 1.6},
+        {"say": "Play it cool.", "show": ("call", "normal"), "min": 1.6},     # "Act normal.": refused, twice
         {"say": "Nobody saw that.", "show": ("rep", "no"), "min": 1.8},
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
     ]},
