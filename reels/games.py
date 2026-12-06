@@ -39,7 +39,7 @@ GAMES = {
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
     ]},
     # Pick a card: the viewer chooses before the reveal, then does that move with him, her or both
-    "pick-a-card": {"voice": HIM, "model": "gemini-2.5-flash-preview-tts", "shots": [
+    "pick-a-card": {"voice": HIM, "model": "gemini-3.8-flash-lite-tts", "shots": [
         {"say": "Pick a card.", "show": ("cards", None, CARDS), "min": 2.0},
         {"say": "Don't change it.", "show": ("cards", None, CARDS), "min": 1.6},
         {"say": "That's your move.", "show": ("cards", None, CARDS), "min": 1.6},
