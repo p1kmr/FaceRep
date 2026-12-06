@@ -83,7 +83,7 @@ GAMES = {
         {"say": "Just train your face.", "show": both("09-brow-lift", "in"), "label": "Brow Lift"},
         {"say": "Brows up. Hold.", "show": both("09-brow-lift", "hold"), "label": "Brow Lift", "min": 1.8},
         {"say": "Lips closed. Cheeks up.", "show": both("06-cheek-lift", "in"), "label": "Cheek Lift"},
-        {"say": "Pout. Like a kiss.", "show": both("19-pout", "in"), "label": "Pout"},
+        {"say": "Pout. Lips forward.", "show": both("19-pout", "in"), "label": "Pout"},   # "Like a kiss": no sound
         {"say": "Fish Face. Hold it.", "show": both("07-fish-face", "in"), "label": "Fish Face"},
         {"say": "No hacks. Just reps.", "show": ("rep", "curl"), "min": 2.2},
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
