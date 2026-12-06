@@ -22,6 +22,19 @@ drag into Google Drive. The screens come from `reels/screens/` (not in git, see 
 
 A new post: copy a post folder to the next number, change `1.html` and `post.txt`, then render it.
 
+## Hooks (picture 1)
+
+The owner wants every first picture to be scroll-stopping bait. Picture 2 must answer what picture 1 teases.
+
+- Kinds that work: a curiosity gap ("The one muscle you skip every day 😳"), a Leo meme ("Me trying to looksmax
+  without FaceRep"), a do-it-now challenge ("Raise your eyebrows. Hold 5 seconds. Can't? 😳"), a quiz ("Guess which
+  muscle this works 👇"), a hot take ("Guys train everything except the thing people look at first").
+- The look: one line of 8 words or fewer in Anton, two colours at most plus one emoji, a face with an expression (Leo
+  or the app's drawings), text in the upper middle, clear of the top 150 px, the right 140 px and the bottom 450 px
+  (TikTok's buttons and caption). No "swipe": the post may play as a slideshow.
+- Never: adult or sexual bait, fake "banned"/"removed" warnings, fake notifications or prizes, "free", before/after,
+  promised results. TikTok keeps misleading bait out of For You, and a strike hits the account with the App Store link.
+
 Rules (the reels' rules, reels/README.md):
 - no results promised ("work on your jawline", never "get a jawline"), no before/after pictures, no prices, never
   "free", no other apps, no adult or misleading bait;

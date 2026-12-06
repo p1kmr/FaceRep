@@ -1,0 +1,9 @@
+chloe-gym-crush.png: Figma generate_image, OpenAI gpt-image-2.5-flare, 1024 x 1536 (the largest it gives).
+Reuse the "Chloe" paragraph word for word in every later picture of her, so she stays the same.
+(maya-gym-crush.png is the first version with Maya from reel 012; the owner chose a white girl for the US audience.)
+
+Hand-painted 2D anime film still: soft watercolor background painting, gentle cel shading on the character, warm natural light, fine painterly detail. Clearly a drawing, not a photo. Vertical portrait. No text, no letters, no numbers, no logos, no watermark, no speech bubbles.
+
+Chloe (an original character): a pretty, confident, friendly 22-year-old white American woman, fair skin with a soft natural blush, long wavy honey-blonde hair tied up in a high ponytail with a few loose strands framing her face, light-brown eyebrows, bright blue eyes, small gold stud earrings, a loose white T-shirt, grey joggers and white sneakers.
+
+Scene: a bright neighborhood gym in the US in the late afternoon, golden light through tall windows, a squat rack, dumbbell racks (plain dumbbells), a few potted plants, all softly blurred. Close-up of Chloe from the chest up, facing the viewer, a light-blue towel over one shoulder. She looks straight into the camera with a teasing, playful smirk, one eyebrow raised high, as if catching the viewer skipping something. With one index finger she taps the side of her own jaw, near her chin. Pretty, warm and charming, modest and casual (the loose T-shirt, nothing revealing). Her face is in the middle of the frame; the top quarter of the picture is calm soft background (bright windows and a plain wall) with nothing important there.
