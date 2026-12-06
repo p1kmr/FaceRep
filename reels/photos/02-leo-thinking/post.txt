@@ -4,7 +4,10 @@
 
 HOW TO POST (TikTok app on the phone)
   + > Upload > select 1.png then 2.png > Next
-  It becomes a photo post (swipe). Keep "Photo" mode, not "Video".
+  Photo or Video mode both work (the pictures don't say "swipe"):
+    Photo = people can swipe, and it moves on by itself after a few seconds.
+    Video = a slideshow that plays by itself.
+  Post 01 and 02 in the same mode, so only the first picture differs.
   Add sound: pick a trending sound from the Commercial Music Library.
     With "Your brand" turned on below, TikTok only allows sounds from that library.
 
