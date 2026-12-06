@@ -47,7 +47,7 @@ STORIES = {
         {"say": "That's Wide Eyes. Try it in FaceRep.", "show": ("end",), "min": 3.2},
     ]},
     # The mascot: a character people remember, then the real guides doing the same move
-    "meet-rep": {"voice": HIM, "model": None, "shots": [
+    "meet-rep": {"voice": HIM, "model": "gemini-3.8-flash-tts", "shots": [
         {"say": "This is Rep.", "show": ("rep", "hello"), "min": 1.5},
         {"say": "Rep never skips a workout.", "show": ("rep", "curl"), "min": 2.0},
         {"say": "Not arms. Not legs.", "show": ("rep", "no"), "min": 1.6},

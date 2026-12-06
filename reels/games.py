@@ -61,7 +61,7 @@ GAMES = {
         {"say": "Pout.", "show": both("19-pout", "in"), "label": "Pout", "min": 1.8},
         {"say": "Cheek Lift.", "show": both("06-cheek-lift", "in"), "label": "Cheek Lift", "min": 1.8},
         {"say": "Wait. Your camera's on!", "show": ("call", "busted"), "beep": "count", "min": 2.2},
-        {"say": "Play it cool.", "show": ("call", "normal"), "min": 1.6},     # "Act normal.": refused, twice
+        {"say": "Play it cool.", "show": ("call", "normal"), "min": 1.6},    # Gemini refused "Act normal." twice
         {"say": "Nobody saw that.", "show": ("rep", "no"), "min": 1.8},
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
     ]},
@@ -81,10 +81,11 @@ GAMES = {
         {"say": "Looksmaxxing?", "show": ("strike", "LOOKS\nMAXXING?", False), "quiet": True, "min": 1.6},
         {"say": "Skip the hacks.", "show": ("strike", "HACKS", True), "min": 2.0, "cap_top": 1500},
         {"say": "Just train your face.", "show": both("09-brow-lift", "in"), "label": "Brow Lift"},
-        {"say": "Brows up. Hold.", "show": both("09-brow-lift", "hold"), "label": "Brow Lift", "min": 1.8},
-        {"say": "Lips closed. Cheeks up.", "show": both("06-cheek-lift", "in"), "label": "Cheek Lift"},
-        {"say": "Pout. Lips forward.", "show": both("19-pout", "in"), "label": "Pout"},   # "Like a kiss": no sound
-        {"say": "Fish Face. Hold it.", "show": both("07-fish-face", "in"), "label": "Fish Face"},
+        {"say": "Brows up. Hold.", "show": both("09-brow-lift", "hold"), "label": "Brow Lift", "min": 2.2},
+        {"say": "Lips closed. Cheeks up.", "show": both("06-cheek-lift", "in"), "label": "Cheek Lift", "min": 2.0},
+        # "Pout. Like a kiss." came back without sound twice
+        {"say": "Pout. Lips forward.", "show": both("19-pout", "in"), "label": "Pout", "min": 1.9},
+        {"say": "Fish Face. Hold it.", "show": both("07-fish-face", "in"), "label": "Fish Face", "min": 2.1},
         {"say": "No hacks. Just reps.", "show": ("rep", "curl"), "min": 2.2},
         {"say": "FaceRep. Available on the App Store.", "show": ("end",), "min": 3.2},
     ]},
