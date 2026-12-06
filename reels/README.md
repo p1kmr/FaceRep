@@ -20,6 +20,10 @@ Needs `ffmpeg`, Pillow and NumPy. `reels.py` holds the reels and their words; `d
 - **Sound:** only the app's beeps (Squeeze, Relax, done); add music in the posting app.
 - **Finished files are committed:** `out/*.mp4` and `out/covers/*.png`, full quality, so the owner can download the
   originals from GitHub (open a file, then Download raw file). Commit a reel again after re-rendering it.
+- **Never lower the quality, for any reel (the owner's rule):** keep the render settings (1080×1920, 30 fps, x264
+  CRF 20), and never re-encode, compress or resize a finished video or cover to make it fit somewhere (an upload
+  limit, the Google Drive connector's ~7.5 MB per file). A file a tool can't take goes up as the original another way
+  (the owner copies it from the Mac). GitHub and Drive ("FaceRep reels") hold the files in `out/`, byte for byte.
 
 ## Voiced reels (Rep, the mascot)
 
