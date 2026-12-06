@@ -18,6 +18,8 @@ Needs `ffmpeg`, Pillow and NumPy. `reels.py` holds the reels and their words; `d
   owner's label, the store subtitle to be) and "Available on the App Store" in words (no Apple badge). "Looksmax" is
   only a label: no line says the moves change how anyone looks. Post "Available on the App Store" once the app is live.
 - **Sound:** only the app's beeps (Squeeze, Relax, done); add music in the posting app.
+- **Finished files are committed:** `out/*.mp4` and `out/covers/*.png`, full quality, so the owner can download the
+  originals from GitHub (open a file, then Download raw file). Commit a reel again after re-rendering it.
 
 ## Voiced reels (Rep, the mascot)
 
