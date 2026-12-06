@@ -17,7 +17,7 @@ from reels import FREE, REELS
 HERE = os.path.dirname(__file__)
 CLIPS = os.path.join(HERE, "../videos")
 SOUNDS = os.path.join(HERE, "../app/assets/sounds")
-OUT = os.path.join(HERE, "out")
+OUT = os.path.join(HERE, "out", "silent")   # the first four reels without a voice (kept; the voiced ones: follow.py)
 FPS, RATE = 30, 44100
 REP = 119                          # frames in one clip: relaxed 0.4 s, squeeze 1.2, hold 1.0, release 1.0, rest 0.3
 SQUEEZE, RELAX = 0.4, 2.6          # seconds into a rep (videos/tools/make.py TIMING)

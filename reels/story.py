@@ -18,6 +18,7 @@ import draw
 import scenes
 import shots
 import tier
+from follow import FOLLOW
 from games import GAMES
 from stories import END, STORIES
 from sound import mix
@@ -26,7 +27,7 @@ from voice import RATE, voice
 HERE = os.path.dirname(__file__)
 OUT = os.path.join(HERE, "out")
 FPS = 30
-REELS = {**STORIES, **GAMES}
+REELS = {**STORIES, **GAMES, **FOLLOW}
 
 
 def timeline(story, spans):
