@@ -255,9 +255,11 @@ those features, it means the next build (14) from `main`. Never submit with buil
 - [x] **Subscriptions** (2026-10-19): the description in seven locales on all three ("Every day and exercise, unlimited
       Coach and face scans.", at most 55 characters) and the three review notes (docs/launch.md). Names, prices and
       the trial unchanged. The review screenshot is the current paywall (2026-10-19, §1).
-- [ ] **Free trial** (decided: 3 days on all three plans; money, so the owner's OK on the day): add a 3-day free trial
-      to Weekly and Monthly, and change Yearly from 1 week to 3 days, in every territory. The paywall reads the trial
-      from the App Store, so the app needs no change. Needs the agreement first.
+- [x] **Free trial** (owner, 2026-12-11): **Monthly has a 3-day free trial**; Weekly has none; Yearly keeps its 1-week
+      trial. Created by CLI on 2026-12-11 (`asc subscriptions offers introductory create --all-territories`) and read
+      back: 175 territories, free, 3 days, no end date. Apple gives one free trial per Apple ID in the group, and the
+      paywall shows it only to people who can still get it, so no app change and no build. The 1.0.1 review notes,
+      docs/launch.md and docs/premium.md say so.
 - [x] **Screenshots** (2026-10-19): the 9 slides of Step 3 in all 7 locales (they replaced the 8 old ones; checksums
       and order 01–09 checked against `export/`).
 - [x] **Review notes for 1.0** (2026-10-19): the text in docs/launch.md §6 (free and Premium with the way to a locked
@@ -293,8 +295,8 @@ npx wrangler secret put DEVICECHECK_KEY < /path/to/AuthKey_XXXXXXXXXX.p8
 npm run deploy
 ```
 - [x] On build 15 without Premium: 3 answers, then the paywall (2026-11-25).
-- [ ] With the next submission, add a line to the review notes (§3): "Free Coach answers are tied to the device with
-      Apple DeviceCheck."
+- [x] In the 1.0.1 review notes since 2026-12-11: "Free AI uses are verified with Apple DeviceCheck." (The check
+      proves a request comes from the app on a real device; nothing is tied to the device, so not "tied to the device".)
 
 ## 3. App Store Connect: done by CLI on 2026-10-09
 - App Review details: contact Pawan Kumar, phone set, email kindcodelabs@gmail.com, no sign-in needed, and review notes
@@ -429,10 +431,13 @@ rating with the overall score and summary; Premium: every part, the focus and a 
       paragraph, and `/chat`, `/content` and `/rate` answering).
 - [ ] Owner: try the AI rating with two or three of your own photos (`node scripts/rate-test.mjs photo.jpg` in
       `worker/`, the key only in your terminal, or the dev build on your iPhone) before submitting 1.0.1.
-- [ ] App Store Connect, version 1.0.1: subtitle, keywords, promotional text, description and What's New in every
-      locale; the review notes and the subscriptions' review note.
+- [x] App Store Connect, version 1.0.1: name, subtitle, keywords, promotional text, description and What's New in all
+      13 locales, and the review notes (2026-12-11: eight languages, the DeviceCheck line, Monthly's trial; 3,962
+      characters), read back 2026-12-11. The subscriptions' review note can't change on approved subscriptions: it goes
+      in at their next review (docs/launch.md §6).
 - [ ] App Privacy: add **Photos or Videos** (App Functionality, not linked to the user, no tracking): Google keeps API
-      requests for a limited time against abuse. Needs the web session (the owner logs in with two-factor). The scan's
+      requests for a limited time against abuse. Needs the web session: the owner runs `asc web auth login` in
+      Terminal (two-factor), then `asc web privacy pull | plan | apply | publish`, or the owner clicks it in the browser. The scan's
       numbers that go with a rating are exercise data, so they fall under **Fitness**, already declared (App
       Functionality, not linked, no tracking): no new label needed for them (the owner decides; Other Data if in doubt).
 - [ ] Simulator check after the deploy (the scan's AI rating switch and consent, the photo during the relaxed face, the

@@ -114,7 +114,7 @@ Status codes the app understands (`app/src/services/ai/client.ts`): 429 `rateLim
   | Plan | Product ID | Price | Trial | Why |
   |---|---|---|---|---|
   | Weekly | `facerep_premium_weekly` | **$1.99** | none | A short try. About $8.60 a month if kept (52 weeks ÷ 12). |
-  | Monthly | `facerep_premium_monthly` | **$3.99** | none | Less than half the cost of paying weekly. |
+  | Monthly | `facerep_premium_monthly` | **$3.99** | 3 days free | Less than half the cost of paying weekly. |
   | Yearly | `facerep_premium_yearly` | **$29.99** | 7 days free | About $2.50 a month, 37% under monthly. Pre-selected. |
 
   Rank them in the group Yearly, Monthly, Weekly (Apple uses the order for upgrades and downgrades). Other
@@ -122,7 +122,8 @@ Status codes the app understands (`app/src/services/ai/client.ts`): 429 `rateLim
 - App Store Connect status (2026-10-08, written through the RevenueCat MCP): all three are **READY_TO_SUBMIT**.
   Prices in all 175 territories (Apple's equalization from the US price, so not the same number everywhere:
   Yearly is €34.99 in the eurozone and £29.99 in the UK; "Save X%" is computed from each storefront's prices).
-  The 1-week free trial is live in every territory. Names and descriptions, and the group name "FaceRep Premium",
+  Yearly's 1-week free trial is live in every territory, and Monthly's 3-day one since 2026-12-11 (the owner's choice;
+  Weekly has none; Apple gives one free trial per Apple ID in the group). Names and descriptions, and the group name "FaceRep Premium",
   in en-US, es-MX, es-ES, pt-BR, de-DE, fr-FR and it. Review notes and a review screenshot (the paywall rendered
   from the web build at 1290×2796; replace it with an iPhone screenshot from a TestFlight build if you like).
   The first subscriptions must be submitted together with app version 1.0.
