@@ -8,7 +8,7 @@ description: Check a FaceRep change against Apple's App Review Guidelines before
 The rules live in `docs/app-review.md` (§1 by area, §2 the automatic check, §3 the 1.0 audit). This skill is the
 procedure for using them.
 
-1. **List what the change touches**: files, user-visible texts (all six languages), data that leaves the iPhone,
+1. **List what the change touches**: files, user-visible texts (every app language), data that leaves the iPhone,
    permissions, purchases, server responses, store metadata, screenshots.
 2. **Go through every matching area in `docs/app-review.md` §1.** Read the real code and text; don't assume. For words,
    read the translations too: a translation is never stronger than the English.
@@ -20,7 +20,7 @@ procedure for using them.
    - new data or a new third party: the consent screen, the privacy page (`worker/src/pages.js`, then deploy), App
      Privacy in App Store Connect, `privacyManifests` in `app.json`, the review notes;
    - a new paid feature: the PREMIUM list in docs/store-listing.md, the review notes, the Premium label on screenshots;
-   - a new permission: the purpose string in all six `app/locales-native/*.json`, asked only when used;
+   - a new permission: the purpose string in every `app/locales-native/*.json`, asked only when used;
    - a changed screen shown in the screenshots: re-capture (store-screenshots/README.md);
    - anything in the binary (icon, `app.json`, native code, texts): it only reaches the store with a new build.
 5. **Unsure, or a rule seems missing?** Fetch https://developer.apple.com/app-store/review/guidelines/ and compare the
