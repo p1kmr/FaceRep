@@ -24,6 +24,17 @@ State on 2026-11-25:
   glow-up format, softmaxxing, the girlfriend-effect trend, a pushy mascot). New script from it: `007-rep-effect`.
   Suggested, not done: move `004-day-30`'s reveal to the beat drop at about 2 s.
 
+- 2026-12-07: the owner sent a looksmax app's faceless explainer reel (a posture reel: one illustrated guy in profile,
+  a narrator, 2–3 word captions with a yellow keyword, label chips, jaw lines, the app in the middle, "comment if you
+  just sat up straight"; studied frame by frame: still pictures and code animation, no AI video) and asked for reels
+  like it, up to 30 s. First sample: `014-phone-neck/` (29 s), captions timed to the voice (`page/explain.js`,
+  `words.mjs`), a soft bed (`page/bed.js`). The owner also said the README's rules don't overrule the owner (written
+  at the top of its rules). The guy was first drawn in code, as the owner asked; the owner said it didn't look human,
+  so he is AI pictures now (`art/`), and code makes his double chin on the straight picture (`page/profile/posture.js`;
+  the AI wouldn't draw one). The owner OK'd that chin. Waiting for the owner's OK on the reel and the voice (Puck).
+- 2026-12-08: the owner asked for 014's upload files. It's in `all-reels-for-gdrive/` as `25 Phone neck` (the video
+  byte for byte, the upload text for Instagram, YouTube and TikTok, and a cover from its first frame).
+
 ## What the research found (2026-11-25)
 
 - Faces help reach and recall. A creator's face gave +148% brand recall and a creator's voiceover +63% purchase

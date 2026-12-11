@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- The man from the app's welcome screen (app/assets/brand/welcome.webp, AI-made) inside the face scan's oval, drawn
+     as in FaceGuide.tsx: oval 72% of the width, 1.32 times as tall, a white ring and the green progress arc. His face
+     is placed as in store-screenshots/capture/camera.js (face centre x 552, y 312 of the 762 x 1355 picture, 2.37x).
+     1-leo.html is the first version, with Leo. -->
+<style>
+@font-face { font-family: Anton; src: url("../../assets/Anton-Regular.ttf"); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+body {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 53%, rgba(229,50,45,0.45) 0%, rgba(229,50,45,0.12) 55%, rgba(229,50,45,0) 80%),
+    #0a0a0b;
+  font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+}
+/* 762 x 1355 at 2.373: 1808 x 3215; face centre (552, 312) lands on (540, 1025). */
+.cam { position: absolute; left: -770px; top: 285px; width: 1808px; height: 3215px; }
+/* Outside the oval: the scan's dark overlay, darker at the top (headline) and the left edge (the woman's hair). */
+.dim { position: absolute; inset: 0; }
+.fade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, #0a0a0b 0%, #0a0a0b 16%, rgba(10,10,11,0) 30%),
+    linear-gradient(90deg, #0a0a0b 0%, rgba(10,10,11,0) 14%);
+}
+.h {
+  position: absolute; top: 140px; left: 0; right: 0; text-align: center;
+  font-family: Anton, Impact, sans-serif; color: #fff; text-transform: uppercase;
+  font-size: 104px; line-height: 1.04; letter-spacing: 1px;
+  text-shadow: 0 4px 0 #000, 0 0 18px rgba(0,0,0,0.6);
+  -webkit-text-stroke: 3px #000; paint-order: stroke fill;
+}
+.h .red { color: #FF4B45; }
+.e { font-family: "Apple Color Emoji"; -webkit-text-stroke: 0; text-shadow: none; }
+.step {
+  position: absolute; top: 1392px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  padding: 16px 34px; border-radius: 40px; background: rgba(22,22,24,0.88);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45); font-size: 34px; font-weight: 600; color: #c9c9ce;
+}
+.step b { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 44px; color: #fff; letter-spacing: 1px; }
+</style></head>
+<body>
+<img class="cam" src="../../../app/assets/brand/welcome.webp">
+<!-- Oval: centre (540, 1000), rx 389, ry 513. -->
+<svg class="dim" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <path fill="rgba(10,10,11,0.62)" fill-rule="evenodd"
+    d="M0 0H1080V1920H0Z M540 487 A389 513 0 1 1 540 1513 A389 513 0 1 1 540 487Z"/>
+</svg>
+<div class="fade"></div>
+<svg class="dim" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <path d="M540 487 A389 513 0 1 1 540 1513 A389 513 0 1 1 540 487" fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="5"/>
+  <path d="M540 487 A389 513 0 1 1 540 1513 A389 513 0 1 1 540 487" fill="none" stroke="#4CC285" stroke-width="11"
+    stroke-linecap="round" pathLength="100" stroke-dasharray="82 100"/>
+</svg>
+<div class="h"><span class="red">Looksmaxxing?</span><br>Scan your face<br>first <span class="e">👀</span></div>
+<div class="step"><b>RELAX YOUR FACE</b></div>
+</body></html>

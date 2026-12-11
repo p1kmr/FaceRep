@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Anton; src: url("../../assets/Anton-Regular.ttf"); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+body { position: relative; background: #e2c9a0; font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif; }
+.bg { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; }
+.shade { position: absolute; left: 0; right: 0; top: 0; height: 560px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0) 100%); }
+.h {
+  position: absolute; top: 140px; left: 0; right: 0; text-align: center;
+  font-family: Anton, Impact, sans-serif; color: #fff; text-transform: uppercase;
+  font-size: 104px; line-height: 1.04; letter-spacing: 1px;
+  text-shadow: 0 4px 0 #000, 0 0 18px rgba(0,0,0,0.6);
+  -webkit-text-stroke: 3px #000; paint-order: stroke fill;
+}
+.h .red { color: #FF4B45; }
+.bubble {
+  position: absolute; left: 70px; top: 1130px; white-space: nowrap; padding: 26px 34px;
+  background: #fff; border-radius: 48px; box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  font-size: 54px; line-height: 1.12; font-weight: 800; color: #111; text-align: center;
+}
+.bubble .red { color: #E5322D; }
+.tail {
+  position: absolute; left: 390px; top: 1078px; width: 0; height: 0;
+  border-left: 30px solid transparent; border-right: 22px solid transparent; border-bottom: 62px solid #fff;
+  transform: rotate(24deg);
+}
+.e { font-family: "Apple Color Emoji"; -webkit-text-stroke: 0; text-shadow: none; }
+</style></head>
+<body>
+<img class="bg" src="art/leo-scan.png">
+<div class="shade"></div>
+<div class="h"><span class="red">Looksmaxxing?</span><br>Scan your face<br>first <span class="e">👀</span></div>
+<div class="tail"></div>
+<div class="bubble">my left brow<br>is <span class="red">lazy?!</span> <span class="e">😳</span></div>
+</body></html>

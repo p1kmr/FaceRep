@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Anton; src: url("../../assets/Anton-Regular.ttf"); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+body {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 62%, rgba(229,50,45,0.85) 0%, rgba(229,50,45,0.25) 50%, rgba(229,50,45,0) 75%),
+    linear-gradient(180deg, #121214 0%, #0b0b0c 100%);
+  font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+}
+.h {
+  position: absolute; top: 110px; left: 0; right: 0; text-align: center;
+  font-family: Anton, Impact, sans-serif; color: #fff; text-transform: uppercase;
+  font-size: 132px; line-height: 1.02; letter-spacing: 1px;
+}
+.h .red { color: #FF4B45; }
+.sub { position: absolute; top: 400px; left: 0; right: 0; text-align: center; font-size: 40px; font-weight: 600; color: #d8d8dc; }
+.phone {
+  position: absolute; width: 440px; padding: 14px; border-radius: 78px;
+  background: #050505; box-shadow: 0 0 0 4px #3a3a3e, 0 40px 90px rgba(0,0,0,0.65);
+}
+.phone img { display: block; width: 100%; border-radius: 64px; }
+.phone .island {
+  position: absolute; top: 34px; left: 50%; width: 132px; height: 38px; margin-left: -66px;
+  background: #000; border-radius: 20px;
+}
+.back { left: 545px; top: 560px; transform: rotate(7deg); }
+.front { left: 95px; top: 510px; transform: rotate(-5deg); }
+/* The Brow raise row of the result screen (x 40-1040, y 1022-1255 of the 1080 px screen), lifted out at 0.8. */
+.lift {
+  position: absolute; left: 140px; top: 1255px; width: 800px; height: 186px; border-radius: 34px;
+  background: url("../../screens/scan-result.jpg") -32px -817.6px / 864px auto no-repeat #fff;
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.9), 0 30px 70px rgba(0,0,0,0.6); transform: rotate(-2deg);
+}
+.cta {
+  position: absolute; left: 90px; right: 90px; top: 1515px;
+  display: flex; align-items: center; gap: 30px;
+  padding: 28px 34px; border-radius: 44px;
+  background: rgba(255,255,255,0.96); box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+.cta img { width: 132px; height: 132px; border-radius: 30px; }
+.cta .name { font-family: Anton, Impact, sans-serif; font-size: 70px; line-height: 1; color: #111; }
+.cta .sub2 { font-size: 34px; color: #555; margin-top: 10px; font-weight: 500; }
+.cta .go {
+  margin-left: auto; padding: 22px 30px; border-radius: 30px; color: #fff; font-weight: 700; font-size: 34px;
+  background: linear-gradient(90deg, #E5322D, #FF6B2C); white-space: nowrap;
+}
+</style></head>
+<body>
+<div class="h">Scan how your<br><span class="red">face</span> moves</div>
+<div class="sub">How your face moves, never how it looks</div>
+
+<div class="phone back"><img src="../../screens/scan.jpg"><div class="island"></div></div>
+<div class="phone front"><img src="../../screens/scan-result.jpg"><div class="island"></div></div>
+<div class="lift"></div>
+
+<div class="cta">
+  <img src="../../assets/icon.png">
+  <div><div class="name">FaceRep</div><div class="sub2">On the App Store</div></div>
+  <div class="go">Download</div>
+</div>
+</body></html>

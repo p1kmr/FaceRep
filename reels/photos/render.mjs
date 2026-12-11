@@ -3,7 +3,8 @@
 //   node reels/photos/render.mjs                    every post
 //   node reels/photos/render.mjs 02-leo-thinking    one post
 // Each post folder (NN-name/) has pictures.txt (the pages in posting order, one per line) and post.txt (the post
-// text). The output goes to reels/all-reels-for-gdrive/photo-posts/<NN Name>/: 1.png, 2.png, ... and post.txt.
+// text). The output goes to reels/all-reels-for-gdrive/photo-posts/<NN Name>/: 1.png, 2.png, ..., post.txt and, on a
+// Mac, slideshow.mp4 (the pictures as a looping video, made by slideshow.swift).
 
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -56,6 +57,13 @@ try {
     });
     copyFileSync(join(dir, 'post.txt'), join(out, 'post.txt'));
     console.log(`${title(post)}: ${pages.length} pictures + post.txt`);
+    if (process.platform !== 'darwin') {
+      console.log('  no slideshow.mp4: it needs macOS (AVFoundation)');
+      continue;
+    }
+    const video = spawnSync('swift', [join(here, 'slideshow.swift'), out], { encoding: 'utf8' });
+    if (video.status !== 0) throw new Error(`slideshow.mp4 failed for ${post}:\n${video.stderr}`);
+    console.log(`  ${video.stdout.trim()}`);
   }
 } finally {
   rmSync(profile, { recursive: true, force: true });

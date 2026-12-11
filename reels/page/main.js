@@ -65,7 +65,7 @@ async function main() {
   };
   await stills(canvas, draw);
   if (!job.stillsOnly) {
-    const beat = await makeSound(REEL);
+    const beat = await (REEL.makeSound ?? makeSound)(REEL); // a reel can bring its own music (page/bed.js)
     const sound = job.voice ? await withVoice(beat, REEL) : beat;
     if (REEL.voice?.length && !job.voice) await say('     no voice clips yet (reels/voice.mjs): the beat alone');
     await say(`     sound level: ${loudness(sound)}`);

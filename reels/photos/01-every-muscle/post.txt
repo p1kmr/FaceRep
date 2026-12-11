@@ -1,15 +1,16 @@
-01 Every muscle: TikTok photo post (US)
+01 Every muscle: TikTok slideshow post (US)
   1.png  the text hook ("You train every muscle except your face")
   2.png  the app
+  slideshow.mp4  the video to post: 1, then 2, then 1 again (7 seconds, loops)
 
 HOW TO POST (TikTok app on the phone)
-  + > Upload > select 1.png then 2.png > Next
-  Photo or Video mode both work (the pictures don't say "swipe"):
-    Photo = people can swipe, and it moves on by itself after a few seconds.
-    Video = a slideshow that plays by itself.
-  Post every photo post in the same mode, so only the first picture differs.
+  + > Upload > slideshow.mp4 > Next
+    A 7-second video that loops: the hook, a slide to the app, a slide back to the hook.
+    It plays by itself every time (there is no photo or video mode to pick).
   Add sound: pick a trending sound from the Commercial Music Library.
     With "Your brand" turned on below, TikTok only allows sounds from that library.
+    Pick one with a clear beat, and trim it so a beat lands on the first slide (2 seconds in).
+  1.png and 2.png are the same two pictures, for an Instagram carousel.
 
 CAPTION
   You train every muscle except your face 😳 FaceRep has face yoga and jawline workouts that talk you through every rep. Search FaceRep on the App Store or tap the link in bio.

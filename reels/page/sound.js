@@ -1,10 +1,10 @@
 // The reel's sound, made in code (no recordings, no AI, nothing downloaded): a phonk-style beat at the reel's tempo
 // (808 bass, kick, clap, hats and a cowbell riff with an echo), a whoosh into each cut, deep hits and a ding where
 // the reel's cues ask, and one last hit where the pattern stops. Optional cues: quiet ([from, to] pairs: the beat
-// stops there), ticks and hearts (a clock and a heartbeat, page/suspense.js). Returns one stereo AudioBuffer as long
-// as the reel.
+// stops there), ticks, hearts and scratches (a clock, a heartbeat, a record scratch: page/suspense.js). Returns one
+// stereo AudioBuffer as long as the reel.
 
-import { heart, tick } from '/page/suspense.js';
+import { heart, scratch, tick } from '/page/suspense.js';
 
 const RATE = 48000;
 const KICK = [0, 10], CLAP = [4, 12], HATS = [0, 2, 4, 6, 8, 10, 12, 14, 15]; // 16th steps of a bar
@@ -50,6 +50,7 @@ export async function makeSound(reel) {
   for (const t of reel.cues.dings) ding(s, t);
   (reel.cues.ticks ?? []).forEach((t, i) => tick(s, t, i));
   for (const t of reel.cues.hearts ?? []) heart(s, t);
+  for (const t of reel.cues.scratches ?? []) scratch(s, t);
   return level(await ctx.startRendering());
 }
 

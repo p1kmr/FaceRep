@@ -1,0 +1,17 @@
+{
+  "cast": {
+    "mia": { "voice": "Aoede", "style": "A young American woman, about 22, filming a cozy get-ready-with-me at her vanity at night, talking to the camera like a close friend: relaxed, a little conspiratorial, dry and funny, quick (reels are fast). 'The part of my routine nobody posts.' is a confiding half-whisper with a tiny smile. 'Skincare. Sleep. Water. Everyone posts that.' is light and breezy, a little bored on the last part. 'Nobody posts face reps.' is slow, serious and dramatic. 'Five minutes. Every night.' is matter-of-fact and confident. 'Cheek Lift.' and 'Chin Lift. Feel your neck stretch.' are calm and clear, like a chill coach. 'Shh. Rep six.' is a deadpan whisper, totally serious, not breaking" },
+    "jess": { "voice": "Laomedeia", "style": "A cheerful young American woman, about 22, the roommate who just walked in, like a funny anime short. 'Um... are you okay?' is honestly confused and a little worried, slow, with a short pause after 'Um'. 'Okay... scoot over.' is giving in, amused, half laughing, with a short pause after 'Okay'" }
+  },
+  "lines": [
+    { "id": "m-1", "who": "mia", "text": "The part of my routine nobody posts." },
+    { "id": "m-2", "who": "mia", "text": "Skincare. Sleep. Water. Everyone posts that." },
+    { "id": "m-3", "who": "mia", "text": "Nobody posts face reps." },
+    { "id": "m-4", "who": "mia", "text": "Five minutes. Every night." },
+    { "id": "m-5", "who": "mia", "text": "Cheek Lift." },
+    { "id": "m-6", "who": "mia", "text": "Chin Lift. Feel your neck stretch." },
+    { "id": "j-1", "who": "jess", "text": "Um... are you okay?" },
+    { "id": "m-7", "who": "mia", "text": "Shh. Rep six." },
+    { "id": "j-2", "who": "jess", "text": "Okay... scoot over." }
+  ]
+}

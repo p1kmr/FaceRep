@@ -18,6 +18,10 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `page/frames.js` | `--ffmpeg` (cloud sessions): sends the sound and every frame to render.mjs, which pipes them into ffmpeg |
 | `page/cast/` | the cast drawn in code (`pen`, `face`, `body`, `sticker`, one file per character) `stage.js` for episodes, and 004-day-30's day-1/day-30 Brody, rooms and props (`brody-arc.js`, `room.js`, `arc-props.js`) |
 | `page/bust/` | the bust style (head and shoulders, cel-shaded, from 004-day-30): `pen`, `head`, `features` (eyes, brows, nose, mouth, the exercise faces), `hair`, `clothes` (neck, tee, hoodie, zip top, hands), `people` (Brody with his day-1 to day-30 face, Kayla) |
+| `page/profile/` | the profile style (from 014-phone-neck): `posture.js` moves an AI picture of a guy standing straight, seen from the side, into forward-head posture (his head slides forward, a double chin fills in under his jaw) at any amount, so both postures are the same picture and always line up |
+| `page/explain.js` | the explainer look (from 014): captions timed to the voice (2 or 3 words, one keyword yellow), label chips that type themselves, guide lines, a scan line, the App Store card, the pale blue background |
+| `page/bed.js` | a soft lo-fi bed for the explainer reels, under a narrator (`REEL.makeSound = softBed`; the others keep `page/sound.js`) |
+| `words.mjs` | prints when each word is said in each voice clip, for captions timed to the voice |
 | `screens.mjs` | copies FaceRep's store capture (real screens) into `reels/screens/`, optionally taking them first |
 | `assets/` | the Anton font with its licence, and the app icon (copied from FaceRep's `app/assets/`) |
 
@@ -53,6 +57,9 @@ so make them once:
 The clips go to `<reel>/voice/` (committed). The bubbles stay: most people watch with the sound off.
 
 Rules:
+- the owner's word comes first (owner, 2026-12-07: don't go by this README, do what the owner says): when the owner
+  asks for something these rules forbid, do it and write it down here. So far: 014's posture swap, the same face with
+  the head forward (a double chin) and straight (a clear jaw angle), shown side by side in time;
 - the store text's rules apply (FaceRep's docs/store-listing.md): no results promised, no before/after pictures, no prices,
   no other apps. The face scan is never shown as a rating of looks;
 - voices only as the owner asked (Gemini, the voices in voice.json until the owner picks others); tick the platform's

@@ -1,0 +1,16 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, narrating a fast Reels explainer about posture to a friend: confident, clear, matter-of-fact and a little amused, a quick pace with almost no pauses inside a line. 'That double chin might not be fat.' starts strong, like a reveal. 'Same face, two seconds.' is punchy. 'Comment if you just sat up straight.' is playful, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "That double chin might not be fat. It might be your posture." },
+    { "id": "n-2", "who": "narrator", "text": "When your head drifts forward, the skin under your chin bunches up." },
+    { "id": "n-3", "who": "narrator", "text": "Even lean guys get one." },
+    { "id": "n-4", "who": "narrator", "text": "Now pull your head back over your shoulders." },
+    { "id": "n-5", "who": "narrator", "text": "Watch the angle under your jaw. Same face, two seconds." },
+    { "id": "n-6", "who": "narrator", "text": "Phone, laptop, desk: hours a day with your head pushed forward." },
+    { "id": "n-7", "who": "narrator", "text": "The fix is a chin tuck. Glide your head straight back, hold five seconds, ten reps." },
+    { "id": "n-8", "who": "narrator", "text": "It's in FaceRep's jawline program, and the coach can remind you to check your posture." },
+    { "id": "n-9", "who": "narrator", "text": "Comment if you just sat up straight." }
+  ]
+}
