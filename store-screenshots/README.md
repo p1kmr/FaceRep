@@ -1,7 +1,7 @@
 # FaceRep App Store screenshots
 
-Nine iPhone 6.9" screenshots (1320 × 2868) in six of the app languages, and slides 1–8 in Japanese and Korean (their Coach
-slide needs Coach answers in the Simulator: docs/screenshots.md §4 and §6), made from the **real app in the iOS Simulator**
+Nine iPhone 6.9" screenshots (1320 × 2868) in all eight app languages (Japanese and Korean are built on their own:
+docs/screenshots.md §6), made from the **real app in the iOS Simulator**
 (a free user with demo data) and laid out in the
 [app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) editor by Parth Jadhav (MIT, see
 `LICENSE`). The method, the rules and the checklist before uploading are in

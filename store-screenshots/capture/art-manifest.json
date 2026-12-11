@@ -350,5 +350,21 @@
   "ko/pop-chart.png": {
     "w": 1014,
     "h": 720
+  },
+  "ja/pop-card.png": {
+    "w": 1014,
+    "h": 437
+  },
+  "ja/pop-routine.png": {
+    "w": 1014,
+    "h": 545
+  },
+  "ko/pop-card.png": {
+    "w": 1014,
+    "h": 437
+  },
+  "ko/pop-routine.png": {
+    "w": 1014,
+    "h": 545
   }
 }

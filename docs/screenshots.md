@@ -242,9 +242,10 @@ deck.js` tries another look without changing the file.
 - **A new language:** it must exist in the app first (docs/i18n.md). Add its block, with `asc` locales, to `copy.js`
   and capture again.
 - **One language only:** put `LANGS=en` in front of any step.
-- **Japanese and Korean** have no Coach slide yet: the Simulator gets no Coach answers while DeviceCheck is on (§4).
-  Build them on their own (`LANGS=ja,ko` in front of `deck.js` and `export.js`; `deck.js` leaves slide 9 out), then
-  `LANGS=en,es,pt-BR,de,fr,it node deck.js` puts the editor's deck back.
+- **Japanese and Korean** are built on their own (`LANGS=ja,ko` in front of `deck.js` and `export.js`; `deck.js` leaves
+  out a slide whose screen is missing), then `LANGS=en,es,pt-BR,de,fr,it node deck.js` puts the editor's deck back.
+  Their Coach slide (2026-12-11) needed DeviceCheck off for the capture (§4). Their status bar has the green charging
+  battery (owner: fine), so capture them with `--batteryState charged` to match.
 - **Upload:** export writes `export/<lang>/01–09.jpg`. `git status store-screenshots/export` shows which slides
   changed: replace only those, in every App Store locale that uses that folder (`asc` in `copy.js`: Spanish goes to es-MX and
   es-ES, English to en-US, en-GB, en-AU and en-CA, French to fr-FR and fr-CA).

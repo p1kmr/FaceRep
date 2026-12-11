@@ -424,9 +424,11 @@ rating with the overall score and summary; Premium: every part, the focus and a 
       refuses new languages on the approved subscriptions ("Version is not in modifiable state"); it needs a new version
       of each, reviewed with the app (the owner decides). Until then Apple's purchase sheet shows the English names.
       Proposed: プレミアム（週額／月額／年額）, 프리미엄 주간／월간／연간; the description in docs/store-listing.md.
-- [ ] Owner, from `worker/`: `npm run db:migrate` (adds `rating_usage`), then `node scripts/rate-test.mjs photo.jpg` with
-      two or three of your own photos (the key only in your terminal), then `npm run deploy`. Before the deploy the app's
-      AI rating answers "The AI couldn't rate it".
+- [x] Owner, from `worker/`: `npm run db:migrate` (adds `rating_usage`) and `npm run deploy`: done 2026-12-11, live
+      version `079607fc` with the Japanese and Korean Premium texts (checked live: the pages, the "AI rating photo"
+      paragraph, and `/chat`, `/content` and `/rate` answering).
+- [ ] Owner: try the AI rating with two or three of your own photos (`node scripts/rate-test.mjs photo.jpg` in
+      `worker/`, the key only in your terminal, or the dev build on your iPhone) before submitting 1.0.1.
 - [ ] App Store Connect, version 1.0.1: subtitle, keywords, promotional text, description and What's New in every
       locale; the review notes and the subscriptions' review note.
 - [ ] App Privacy: add **Photos or Videos** (App Functionality, not linked to the user, no tracking): Google keeps API
@@ -462,11 +464,13 @@ rating with the overall score and summary; Premium: every part, the focus and a 
       DeepSeek for exactly this in 2025). Children: "under 14 in Korea" in the privacy page's Children line.
 - [x] Screenshots for the new store languages (2026-12-10): the English set went to en-GB, en-AU and en-CA, and the
       French set to fr-CA, in App Store Connect 1.0.1. They are the same files as en-US and fr-FR (checksums compared).
-- [ ] Japanese and Korean screenshots, slides 1–8 (`store-screenshots/export/ja`, `ko`, made 2026-12-10 from the 1.0.1
-      Release build): upload to ja and ko after the owner's OK. Their status bar shows the green charging battery
-      (the other languages a plain one); the owner said that's fine (2026-12-11).
-- [ ] Japanese and Korean slide 9 (the Coach): needs the 1.0.1 Worker deployed and DeviceCheck off during the capture
-      (docs/screenshots.md §4), then `LANGS=ja,ko` again.
+- [x] Japanese and Korean screenshots, slides 1–8 (`store-screenshots/export/ja`, `ko`, made 2026-12-10 from the 1.0.1
+      Release build): uploaded to ja and ko of 1.0.1 on the owner's OK (2026-12-11) and read back: 8 each, in order,
+      the same files. Their status bar shows the green charging battery (the other languages a plain one); the owner
+      said that's fine.
+- [x] Japanese and Korean slide 9 (the Coach): captured 2026-12-11 with DeviceCheck off for a few minutes (the owner
+      deleted and put back `DEVICECHECK_KEY`; checked live before and after), uploaded on the owner's OK and read back:
+      ja and ko have 9 slides each, in order (slides 1–8 unchanged).
 - [x] Slide 7 of the six older sets showed her picture in his phone as well (the app's image cache, fixed in
       `sim-capture.js`). On the owner's request (2026-12-11), his screen was captured again and only 07 was replaced in
       the 11 locales of 1.0.1, then read back: 9 slides each, in order, the other 8 unchanged.
