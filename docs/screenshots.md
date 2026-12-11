@@ -28,6 +28,8 @@ Files and commands in detail: [store-screenshots/README.md](../store-screenshots
   the app's limits.
 - **The face scan measures movement** (1.4.1, docs/face-scan.md). Never looks, face shape, attractiveness or
   "symmetry" on a slide, and never a promise that the numbers rise: the demo scans go up and down a little.
+- **The AI rating** (docs/face-rating.md), if a slide ever shows it: labelled an AI estimate, Premium parts labelled,
+  never a real person's photo next to a score, never two ratings compared (no before/after, no "your score went up").
 - **No prices, claims or other apps** (2.3.7, 1.4.1, 2.3.1, 2.3.10, 2.3.8). No "$", no "#1", no before/after, no
   "sharper jawline", no Android, no competitor names, nothing unsuitable for 4+. `npm test` in `app/` checks the slide
   words.
@@ -47,6 +49,10 @@ next slide, so the set reads as one story when people swipe.
 | Phone | Dark titanium iPhone frame, about 1000 px wide (three quarters of the slide), top edge at y 900–1080, **tilted ±3°** (alternate the direction), cut off by the bottom edge so it feels close. Soft shadow |
 | Two phones | The front one left, tilted −5°; the one behind right, tilted +6°, a little higher |
 | The hook | **One** thing lifted out of the screen and overlapping the phone's edge (see below) |
+
+**Japanese and Korean:** Anton has no letters for them. The editor sets their label and headline in the Mac's heavy font
+for the language (Hiragino Sans, Apple SD Gothic Neo; `slide-canvas.tsx`), the headline 80% as big. A Japanese or
+Korean letter is as wide as it is tall, so a headline line holds about 6 of them.
 
 The hook, one per slide (slide 3 keeps the scan's privacy chip as well):
 - **Magnifier:** a circle 540–580 px across, zoomed 2.2–2.3×, on the thing that matters (the timer ring, the red
@@ -104,9 +110,11 @@ with an error on any other size. Open the app once (it makes its database), then
 cd ..
 ```
 
-**2. Make the Simulator look like a store screenshot** and let the app use the camera (the mirror needs it):
+**2. Make the Simulator look like a store screenshot** and let the app use the camera (the mirror needs it). The
+battery must be the plain full one of the live slides: `discharging` at 100 draws it, while `charged` draws a green
+charging battery in the Xcode 27 Simulator (it didn't in October):
 ```
-xcrun simctl status_bar booted override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+xcrun simctl status_bar booted override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
 ```
 ```
 xcrun simctl ui booted appearance light
@@ -234,8 +242,12 @@ deck.js` tries another look without changing the file.
 - **A new language:** it must exist in the app first (docs/i18n.md). Add its block, with `asc` locales, to `copy.js`
   and capture again.
 - **One language only:** put `LANGS=en` in front of any step.
+- **Japanese and Korean** have no Coach slide yet: the Simulator gets no Coach answers while DeviceCheck is on (§4).
+  Build them on their own (`LANGS=ja,ko` in front of `deck.js` and `export.js`; `deck.js` leaves slide 9 out), then
+  `LANGS=en,es,pt-BR,de,fr,it node deck.js` puts the editor's deck back.
 - **Upload:** export writes `export/<lang>/01–09.jpg`. `git status store-screenshots/export` shows which slides
-  changed: replace only those, in every App Store locale that uses that folder (Spanish goes to es-MX and es-ES).
+  changed: replace only those, in every App Store locale that uses that folder (`asc` in `copy.js`: Spanish goes to es-MX and
+  es-ES, English to en-US, en-GB, en-AU and en-CA, French to fr-FR and fr-CA).
   The `strip-<lang>.jpg` files are for looking at; never upload them.
 
 ## 7. Checklist before uploading
@@ -244,8 +256,8 @@ deck.js` tries another look without changing the file.
 - [ ] No text is cut off or overflowing, and long words aren't split badly (German).
 - [ ] French has a no-break space before `? ! : ;`, so the mark never sits alone on a line.
 - [ ] The text inside the phones matches the current app: placeholders, button labels, names.
-- [ ] The status bar shows 9:41 with full signal and battery. There's no developer overlay, error, keyboard or
-      half-loaded screen.
+- [ ] The status bar shows 9:41 with full signal and a plain full battery (never the green charging one). There's no
+      developer overlay, error, keyboard or half-loaded screen.
 - [ ] Premium content is labelled, and there are no prices anywhere.
 - [ ] Simulator Coach answers were read and are honest in every language.
 - [ ] Only free exercises in the phones; the scan slide shows a face in the oval and no "pretend face" caption.
@@ -272,6 +284,14 @@ deck.js` tries another look without changing the file.
   `capture/icons.js`.
 - **The app icon is not on any slide,** so a new app icon doesn't need new screenshots.
 - **Never edit files in `export/` by hand.** Rebuild them instead.
+- **The app's image cache kept the stand-in picture by its file name** (every mirror stand-in is `mirror.jpg`), so
+  his mirror screen showed her picture: slide 7 of the six older sets had her in both phones. `sim-capture.js` empties
+  the cache whenever it swaps the pictures (2026-12-10). On 2026-12-11 his screen was captured again in the six
+  languages and only slide 7 was replaced in the 11 store locales of 1.0.1 (version 1.0 keeps the old one: a released
+  version's screenshots can't change).
+- **Exporting again re-renders slides 3 and 6 a few pixels differently** (the caption chip and the voice bubbles: their
+  art was made again when Japanese and Korean were added). When only one slide changes, keep the other files from git
+  and upload only that slide.
 
 ## 9. App Preview video (not made yet)
 15–30 seconds, captures of the app only, muted autoplay in the store. Open with the relaxed → squeeze glow in the

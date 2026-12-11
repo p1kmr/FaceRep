@@ -9,99 +9,99 @@
   },
   "en/streak.png": {
     "w": 805,
-    "h": 205
+    "h": 221
   },
   "en/voice-start.png": {
     "w": 1301,
-    "h": 205
+    "h": 221
   },
   "en/voice-hold.png": {
     "w": 545,
-    "h": 205
+    "h": 221
   },
   "en/voice-relax.png": {
     "w": 607,
-    "h": 205
+    "h": 221
   },
   "es/streak.png": {
     "w": 805,
-    "h": 205
+    "h": 221
   },
   "es/voice-start.png": {
     "w": 1301,
-    "h": 205
+    "h": 221
   },
   "es/voice-hold.png": {
     "w": 545,
-    "h": 205
+    "h": 221
   },
   "es/voice-relax.png": {
     "w": 607,
-    "h": 205
+    "h": 221
   },
   "pt-BR/streak.png": {
     "w": 805,
-    "h": 205
+    "h": 221
   },
   "pt-BR/voice-start.png": {
     "w": 1301,
-    "h": 205
+    "h": 221
   },
   "pt-BR/voice-hold.png": {
     "w": 545,
-    "h": 205
+    "h": 221
   },
   "pt-BR/voice-relax.png": {
     "w": 607,
-    "h": 205
+    "h": 221
   },
   "de/streak.png": {
     "w": 805,
-    "h": 205
+    "h": 221
   },
   "de/voice-start.png": {
     "w": 1301,
-    "h": 205
+    "h": 221
   },
   "de/voice-hold.png": {
     "w": 545,
-    "h": 205
+    "h": 221
   },
   "de/voice-relax.png": {
     "w": 607,
-    "h": 205
+    "h": 221
   },
   "fr/streak.png": {
     "w": 805,
-    "h": 205
+    "h": 221
   },
   "fr/voice-start.png": {
     "w": 1301,
-    "h": 205
+    "h": 221
   },
   "fr/voice-hold.png": {
     "w": 545,
-    "h": 205
+    "h": 221
   },
   "fr/voice-relax.png": {
     "w": 607,
-    "h": 205
+    "h": 221
   },
   "it/streak.png": {
     "w": 805,
-    "h": 205
+    "h": 221
   },
   "it/voice-start.png": {
     "w": 1301,
-    "h": 205
+    "h": 221
   },
   "it/voice-hold.png": {
     "w": 545,
-    "h": 205
+    "h": 221
   },
   "it/voice-relax.png": {
     "w": 607,
-    "h": 205
+    "h": 221
   },
   "en/pop-grid.png": {
     "w": 1018,
@@ -213,27 +213,27 @@
   },
   "en/scan-private.png": {
     "w": 1291,
-    "h": 205
+    "h": 221
   },
   "es/scan-private.png": {
     "w": 1291,
-    "h": 205
+    "h": 221
   },
   "pt-BR/scan-private.png": {
     "w": 1291,
-    "h": 205
+    "h": 221
   },
   "de/scan-private.png": {
     "w": 1291,
-    "h": 205
+    "h": 221
   },
   "fr/scan-private.png": {
     "w": 1291,
-    "h": 205
+    "h": 221
   },
   "it/scan-private.png": {
     "w": 1291,
-    "h": 205
+    "h": 221
   },
   "es/pop-routine.png": {
     "w": 1014,
@@ -292,6 +292,62 @@
     "h": 747
   },
   "it/pop-chart.png": {
+    "w": 1014,
+    "h": 720
+  },
+  "ja/streak.png": {
+    "w": 805,
+    "h": 221
+  },
+  "ja/voice-start.png": {
+    "w": 1301,
+    "h": 221
+  },
+  "ja/voice-hold.png": {
+    "w": 545,
+    "h": 221
+  },
+  "ja/voice-relax.png": {
+    "w": 607,
+    "h": 221
+  },
+  "ja/scan-private.png": {
+    "w": 1291,
+    "h": 221
+  },
+  "ko/streak.png": {
+    "w": 805,
+    "h": 221
+  },
+  "ko/voice-start.png": {
+    "w": 1301,
+    "h": 221
+  },
+  "ko/voice-hold.png": {
+    "w": 545,
+    "h": 221
+  },
+  "ko/voice-relax.png": {
+    "w": 607,
+    "h": 221
+  },
+  "ko/scan-private.png": {
+    "w": 1291,
+    "h": 221
+  },
+  "ja/pop-rings.png": {
+    "w": 1018,
+    "h": 747
+  },
+  "ja/pop-chart.png": {
+    "w": 1014,
+    "h": 720
+  },
+  "ko/pop-rings.png": {
+    "w": 1018,
+    "h": 747
+  },
+  "ko/pop-chart.png": {
     "w": 1014,
     "h": 720
   }

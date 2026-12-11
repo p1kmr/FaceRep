@@ -1,4 +1,4 @@
-// Writes ../app-store-screenshots.json: FaceRep's App Store deck (9 iPhone slides, six languages) for the editor.
+// Writes ../app-store-screenshots.json: FaceRep's App Store deck (9 iPhone slides, every language in copy.js) for the editor.
 // Run it once to (re)build the deck from copy.js; after that, fine-tune in the editor (npm run dev), which saves
 // to the same file. Running this again replaces those edits.
 // Coordinates are canvas pixels of one slide (1320 × 2868); x below 0 or above 1320 crosses into the next slide.
@@ -145,6 +145,21 @@ const slides = [
   }),
 ];
 
+// A slide whose screen isn't in public/screenshots in any of these languages is left out, so no phone is ever empty
+// (the Coach slide while the Worker can't answer the Simulator, docs/screenshots.md §4). A screen missing in only some
+// of them stops here: build those languages on their own (LANGS=…).
+const FRAMED = path.join(HERE, '../public/screenshots/apple/iphone');
+const deck = slides.filter((s) => {
+  const files = [s.screenshot, s.screenshotSecondary].filter(Boolean).map((f) => path.basename(f));
+  const missing = LANGS.filter((l) => files.some((f) => !fs.existsSync(path.join(FRAMED, l, f))));
+  if (!missing.length) return true;
+  if (missing.length === LANGS.length) {
+    console.warn(`  slide ${s.id} left out: no ${files.join(', ')} in ${LANGS.join(', ')}`);
+    return false;
+  }
+  throw new Error(`slide ${s.id}: ${files.join(', ')} missing in ${missing.join(', ')}; build them on their own (LANGS=…)`);
+});
+
 const project = {
   schemaVersion: 2,
   appName: 'FaceRep',
@@ -164,8 +179,8 @@ const project = {
     // SCENE='{"backdrop":"spotlight","glow":30}' node deck.js tries other looks (editor: Scene).
     ...(process.env.SCENE ? JSON.parse(process.env.SCENE) : {}),
   },
-  slidesByDevice: { iphone: slides },
+  slidesByDevice: { iphone: deck },
 };
 
 fs.writeFileSync(path.join(HERE, '../app-store-screenshots.json'), JSON.stringify(project, null, 2) + '\n');
-console.log(`app-store-screenshots.json: ${slides.length} slides ×`, LANGS.join(', '));
+console.log(`app-store-screenshots.json: ${deck.length} slides ×`, LANGS.join(', '));

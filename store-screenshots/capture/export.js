@@ -17,6 +17,8 @@ const EDITOR = process.env.EDITOR_URL || 'http://localhost:3000';
 const LOCAL_CHROMIUM = '/opt/pw-browsers/chromium';
 const executablePath = process.env.CHROMIUM_PATH || (fs.existsSync(LOCAL_CHROMIUM) ? LOCAL_CHROMIUM : undefined);
 const SIZE = '1320x2868';
+// deck.js leaves out a slide whose screen wasn't captured in these languages, so count the deck's slides.
+const SLIDES = JSON.parse(fs.readFileSync(path.join(HERE, '../app-store-screenshots.json'), 'utf8')).slidesByDevice.iphone.length;
 
 const browser = await chromium.launch({ executablePath });
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, acceptDownloads: true });
@@ -36,7 +38,7 @@ for (const lang of LANGS) {
   fs.rmSync(path.join(OUT, lang), { recursive: true, force: true });
   const dir = path.join(tmp, 'ios', 'iphone', SIZE, lang);
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.png')).sort();
-  if (files.length !== COPY[lang].slides.length) throw new Error(`${lang}: expected ${COPY[lang].slides.length} slides, got ${files.length}`);
+  if (files.length !== SLIDES) throw new Error(`${lang}: expected ${SLIDES} slides, got ${files.length}`);
   fs.mkdirSync(path.join(OUT, lang), { recursive: true });
   for (const [i, f] of files.entries()) {
     // Flatten to RGB JPEG: App Store Connect rejects images with an alpha channel.

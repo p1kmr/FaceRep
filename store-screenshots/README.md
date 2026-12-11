@@ -1,6 +1,7 @@
 # FaceRep App Store screenshots
 
-Nine iPhone 6.9" screenshots (1320 × 2868) in all six app languages, made from the **real app in the iOS Simulator**
+Nine iPhone 6.9" screenshots (1320 × 2868) in six of the app languages, and slides 1–8 in Japanese and Korean (their Coach
+slide needs Coach answers in the Simulator: docs/screenshots.md §4 and §6), made from the **real app in the iOS Simulator**
 (a free user with demo data) and laid out in the
 [app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) editor by Parth Jadhav (MIT, see
 `LICENSE`). The method, the rules and the checklist before uploading are in
@@ -24,7 +25,7 @@ capture) is kept in `export/v1-web/`, the earlier slide 3 (the scan without its 
 
 ```
 capture/
-  copy.js      every word that isn't the app's own: headlines, labels, the Coach's demo chat (6 languages)
+  copy.js      every word that isn't the app's own: headlines, labels, the scan chip, the Coach's demo chat (8 languages)
   seed.js      demo data: Thu 15 Oct 2026 9:41, Days 1–11 of the plan done (11-day streak), Premium on
   lib.js       opens the web build like the iPhone app (font, SF Symbol look-alikes, demo database, Premium,
                the Coach and /plan answered locally: no Worker, no AI, no RevenueCat)
@@ -86,15 +87,23 @@ App Store Connect needs only the 6.9" set; it scales it for smaller iPhones. iPh
 
 | Folder | App Store Connect locales |
 |---|---|
-| `export/en` | en-US |
+| `export/en` | en-US, en-GB, en-AU and en-CA (same set) |
 | `export/es` | es-MX and es-ES (same set) |
 | `export/pt-BR` | pt-BR |
 | `export/de` | de-DE |
-| `export/fr` | fr-FR |
+| `export/fr` | fr-FR and fr-CA (same set) |
 | `export/it` | it |
+| `export/ja` | ja |
+| `export/ko` | ko |
 
-Upload with the project's asc CLI from the repo root, one locale at a time (check the exact flags first with
-`./.tools/asc screenshots upload --help`), or drag the files into App Store Connect → 1.0 → each language → iPhone.
+Upload with the project's asc CLI from the repo root, one locale at a time (the 6.9" set is `IPHONE_67`; check the flags
+with `./.tools/asc screenshots upload --help`), or drag the files into App Store Connect → the version → each language →
+iPhone:
+```
+./.tools/asc screenshots upload --app 6820638812 --version-id <version ID> --locale <locale> --path store-screenshots/export/<lang> --device-type IPHONE_67
+```
+An Apple server error (500) in the middle leaves part of a set, in the wrong order: run it again with
+`--replace --confirm`, which empties that locale's set first.
 
 ## Subscription promotional images
 

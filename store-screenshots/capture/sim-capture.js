@@ -22,7 +22,7 @@ const opt = (name) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}
 const DEVICE = opt('device') ?? 'booted';
 const ONLY = opt('only')?.split(',') ?? null;
 const langs = args.filter((a, i) => !a.startsWith('--') && !['--only', '--device'].includes(args[i - 1]));
-const LOCALES = { en: 'en_US', es: 'es_ES', 'pt-BR': 'pt_BR', de: 'de_DE', fr: 'fr_FR', it: 'it_IT' };
+const LOCALES = { en: 'en_US', es: 'es_ES', 'pt-BR': 'pt_BR', de: 'de_DE', fr: 'fr_FR', it: 'it_IT', ja: 'ja_JP', ko: 'ko_KR' };
 
 // Free exercises only: the Simulator shows what a free user gets (docs/screenshots.md §1).
 const workout = (ids) => `facerep://workout?ids=${ids.join(',')}&kind=single`;
@@ -71,6 +71,9 @@ function seed(options) {
 }
 
 function cameras(pictures = {}) {
+  // The app's image cache keys pictures by file address, and every stand-in for the mirror is mirror.jpg: without
+  // this, his mirror screen showed her picture from the screen before.
+  fs.rmSync(path.join(container(), 'Library/Caches/com.hackemist.SDImageCache'), { recursive: true, force: true });
   const dir = path.join(container(), 'Documents/SimulatorCamera');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });

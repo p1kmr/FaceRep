@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 
-import { LANGS } from './copy.js';
+import { COPY, LANGS } from './copy.js';
 import { FONT_CSS, ICON_SVGS, simRegions, simShot } from './lib.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -28,8 +28,10 @@ const t = (lang, ns, key) => key.split('.').reduce((o, k) => o[k], JSON.parse(fs
 const icon = (name, color) => ICON_SVGS[name].replaceAll('COLOR', color);
 const webp = (file) => `data:image/webp;base64,${fs.readFileSync(file).toString('base64')}`;
 
+// Japanese and Korean letters come from the Mac's own fonts (Hiragino Sans, Apple SD Gothic Neo); `lang` on the page
+// keeps Chrome from drawing Japanese kanji with a Chinese font.
 const CSS = `* { margin: 0; box-sizing: border-box; } html, body { background: transparent; }
-  body { font-family: SFLike, sans-serif; -webkit-font-smoothing: antialiased; display: inline-block; padding: 40px; }
+  body { font-family: SFLike, "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; -webkit-font-smoothing: antialiased; display: inline-block; padding: 40px; }
   .chip { display: inline-flex; align-items: center; gap: 22px; padding: 30px 48px 30px 36px; border-radius: 999px; background: #fff;
           color: ${INK}; font-size: 54px; font-weight: 700; letter-spacing: -0.5px; white-space: nowrap;
           box-shadow: 0 24px 50px rgba(20, 0, 0, .35), 0 4px 10px rgba(20, 0, 0, .15); }
@@ -53,7 +55,8 @@ const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 
 
 /** Renders `inner` and saves the body box (transparent around it). Sizes are recorded in canvas pixels (1×). */
 async function draw(rel, inner) {
-  await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${FONT_CSS}${CSS}</style></head><body>${inner}</body></html>`, { waitUntil: 'load' });
+  const lang = rel.includes('/') ? rel.split('/')[0] : 'en';
+  await page.setContent(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${FONT_CSS}${CSS}</style></head><body>${inner}</body></html>`, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   const box = await page.locator('body').boundingBox();
   const file = path.join(OUT, rel);
@@ -77,8 +80,9 @@ for (const lang of LANGS) {
   await draw(`${lang}/voice-start.png`, `<div class="bubble">${speaker(RED)}<span>${start}</span></div>`);
   await draw(`${lang}/voice-hold.png`, `<div class="bubble red">${speaker('#fff')}<span>${t(lang, 'workout', 'voice.hold')}</span></div>`);
   await draw(`${lang}/voice-relax.png`, `<div class="bubble">${speaker(RED)}<span>${t(lang, 'workout', 'voice.relax')}</span></div>`);
-  // The face scan slide: the scan intro's privacy line, its first sentence ("The scan runs on this iPhone").
-  const onDevice = t(lang, 'scan', 'intro.private').split(/(?<=[.!?])\s/)[0].replace(/[.!?]$/, '');
+  // The face scan slide's chip ("The scan runs on this iPhone"): copy.js `scanChip`, else the first sentence of the
+  // scan intro's privacy line.
+  const onDevice = COPY[lang].scanChip ?? t(lang, 'scan', 'intro.private').split(/(?<=[.!?])\s/)[0].replace(/[.!?]$/, '');
   await draw(`${lang}/scan-private.png`, `<div class="chip">${icon('lock.fill', RED)}<span>${onDevice}</span></div>`);
 }
 

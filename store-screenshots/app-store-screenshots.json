@@ -193,7 +193,7 @@
               "x": 100,
               "y": 1057,
               "width": 1033,
-              "height": 164,
+              "height": 177,
               "rotation": -1,
               "zIndex": 8
             },
@@ -351,7 +351,7 @@
               "x": 30,
               "y": 850,
               "width": 1106,
-              "height": 174,
+              "height": 188,
               "rotation": 0,
               "zIndex": 6
             },
@@ -364,7 +364,7 @@
               "x": 10,
               "y": 1600,
               "width": 600,
-              "height": 226,
+              "height": 243,
               "rotation": -4,
               "zIndex": 6
             },
@@ -377,7 +377,7 @@
               "x": 50,
               "y": 2040,
               "width": 668,
-              "height": 226,
+              "height": 243,
               "rotation": 3,
               "zIndex": 6
             },
@@ -567,7 +567,7 @@
     ],
     "android": [
       {
-        "id": "s_mvewhazl_5",
+        "id": "s_mxhxbxeu_5",
         "layout": "hero",
         "label": {
           "en": "MEET YOUR APP"
@@ -578,7 +578,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_6",
+        "id": "s_mxhxbxeu_6",
         "layout": "device-bottom",
         "label": {
           "en": "FEATURE 01"
@@ -589,7 +589,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_7",
+        "id": "s_mxhxbxeu_7",
         "layout": "two-devices",
         "label": {
           "en": "FEATURE 02"
@@ -601,7 +601,7 @@
         "screenshotSecondary": ""
       },
       {
-        "id": "s_mvewhazl_8",
+        "id": "s_mxhxbxeu_8",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 03"
@@ -613,7 +613,7 @@
         "inverted": true
       },
       {
-        "id": "s_mvewhazl_9",
+        "id": "s_mxhxbxeu_9",
         "layout": "no-device",
         "label": {
           "en": "MORE"
@@ -626,7 +626,7 @@
     ],
     "ipad": [
       {
-        "id": "s_mvewhazl_a",
+        "id": "s_mxhxbxeu_a",
         "layout": "hero",
         "label": {
           "en": "MEET YOUR APP"
@@ -637,7 +637,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_b",
+        "id": "s_mxhxbxeu_b",
         "layout": "device-bottom",
         "label": {
           "en": "FEATURE 01"
@@ -648,7 +648,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_c",
+        "id": "s_mxhxbxeu_c",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 02"
@@ -662,7 +662,7 @@
     ],
     "tvos": [
       {
-        "id": "s_mvewhazl_d",
+        "id": "s_mxhxbxeu_d",
         "layout": "hero",
         "label": {
           "en": "MEET YOUR APP"
@@ -673,7 +673,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_e",
+        "id": "s_mxhxbxeu_e",
         "layout": "split-landscape",
         "label": {
           "en": "FEATURE 01"
@@ -684,7 +684,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_f",
+        "id": "s_mxhxbxeu_f",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 02"
@@ -696,7 +696,7 @@
         "inverted": true
       },
       {
-        "id": "s_mvewhazl_g",
+        "id": "s_mxhxbxeu_g",
         "layout": "no-device",
         "label": {
           "en": "MORE"
@@ -709,7 +709,7 @@
     ],
     "watchos": [
       {
-        "id": "s_mvewhazl_h",
+        "id": "s_mxhxbxeu_h",
         "layout": "hero",
         "label": {
           "en": "MEET YOUR APP"
@@ -720,7 +720,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_i",
+        "id": "s_mxhxbxeu_i",
         "layout": "device-bottom",
         "label": {
           "en": "FEATURE 01"
@@ -731,7 +731,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_j",
+        "id": "s_mxhxbxeu_j",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 02"
@@ -745,7 +745,7 @@
     ],
     "carplay": [
       {
-        "id": "s_mvewhazl_k",
+        "id": "s_mxhxbxeu_k",
         "layout": "split-landscape",
         "label": {
           "en": "CARPLAY"
@@ -756,7 +756,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_l",
+        "id": "s_mxhxbxeu_l",
         "layout": "device-bottom",
         "label": {
           "en": "FEATURE 01"
@@ -767,7 +767,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_m",
+        "id": "s_mxhxbxeu_m",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 02"
@@ -781,7 +781,7 @@
     ],
     "mac": [
       {
-        "id": "s_mvewhazl_n",
+        "id": "s_mxhxbxeu_n",
         "layout": "hero",
         "label": {
           "en": "MEET YOUR APP"
@@ -792,7 +792,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_o",
+        "id": "s_mxhxbxeu_o",
         "layout": "split-landscape",
         "label": {
           "en": "FEATURE 01"
@@ -803,7 +803,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_p",
+        "id": "s_mxhxbxeu_p",
         "layout": "device-top",
         "label": {
           "en": "FEATURE 02"
@@ -815,7 +815,7 @@
         "inverted": true
       },
       {
-        "id": "s_mvewhazl_q",
+        "id": "s_mxhxbxeu_q",
         "layout": "two-devices",
         "label": {
           "en": "FEATURE 03"
@@ -827,7 +827,7 @@
         "screenshotSecondary": ""
       },
       {
-        "id": "s_mvewhazl_r",
+        "id": "s_mxhxbxeu_r",
         "layout": "no-device",
         "label": {
           "en": "MORE"
@@ -840,7 +840,7 @@
     ],
     "android-7": [
       {
-        "id": "s_mvewhazl_s",
+        "id": "s_mxhxbxeu_s",
         "layout": "hero",
         "label": {
           "en": "MEET YOUR APP"
@@ -851,7 +851,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_t",
+        "id": "s_mxhxbxeu_t",
         "layout": "split-landscape",
         "label": {
           "en": "FEATURE 01"
@@ -864,7 +864,7 @@
     ],
     "android-10": [
       {
-        "id": "s_mvewhazl_u",
+        "id": "s_mxhxbxeu_u",
         "layout": "hero",
         "label": {
           "en": "MEET YOUR APP"
@@ -875,7 +875,7 @@
         "screenshot": ""
       },
       {
-        "id": "s_mvewhazl_v",
+        "id": "s_mxhxbxeu_v",
         "layout": "split-landscape",
         "label": {
           "en": "FEATURE 01"
@@ -888,7 +888,7 @@
     ],
     "feature-graphic": [
       {
-        "id": "s_mvewhazl_w",
+        "id": "s_mxhxbxeu_w",
         "layout": "feature-graphic",
         "label": {},
         "headline": {

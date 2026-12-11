@@ -8,12 +8,15 @@
 // Premium). Use the app's own words (app/src/i18n/locales/<lang>/*.json). The first three slides show in App Store
 // search, so their labels carry the search words of each language's name and keywords.
 // `asc`: the App Store Connect locales that get this language's screenshots.
+// `scanChip`: slide 3's chip, the scan's on-device line. It was the first sentence of scan.json `intro.private` until
+// 1.0.1 made that one long sentence (it now also names the AI rating), so the chip's words are kept here (art.js).
 
 const POSTURE = { type: 'create', kind: 'posture', title: '', times: ['15:00'], days: [1, 2, 3, 4, 5] };
 
 export const COPY = {
   en: {
-    asc: ['en-US'],
+    asc: ['en-US', 'en-GB', 'en-AU', 'en-CA'],
+    scanChip: 'The scan runs on this iPhone',
     slides: [
       ['FACE YOGA & JAWLINE', 'Train your\n*face* like\nyour body'],
       ['FACE EXERCISES', 'See the\n*muscle*\nyou train'],
@@ -35,6 +38,7 @@ export const COPY = {
   },
   es: {
     asc: ['es-MX', 'es-ES'],
+    scanChip: 'El escaneo se hace en este iPhone',
     slides: [
       ['YOGA FACIAL Y MANDÍBULA', 'Entrena tu\n*cara* como\ntu cuerpo'],
       ['EJERCICIOS FACIALES', 'Mira el\n*músculo*\nque entrenas'],
@@ -56,6 +60,7 @@ export const COPY = {
   },
   'pt-BR': {
     asc: ['pt-BR'],
+    scanChip: 'O escaneamento acontece neste iPhone',
     slides: [
       ['YOGA FACIAL E MAXILAR', 'Treine seu\n*rosto* como\no corpo'],
       ['EXERCÍCIOS FACIAIS', 'Veja o\n*músculo* que\nvocê treina'],
@@ -77,6 +82,7 @@ export const COPY = {
   },
   de: {
     asc: ['de-DE'],
+    scanChip: 'Der Scan läuft auf diesem iPhone',
     slides: [
       ['GESICHTSYOGA & JAWLINE', 'Trainiere\ndein *Gesicht*'],
       ['GESICHTSÜBUNGEN', 'Sieh deinen\n*Muskel*\narbeiten'],
@@ -97,7 +103,8 @@ export const COPY = {
     },
   },
   fr: {
-    asc: ['fr-FR'],
+    asc: ['fr-FR', 'fr-CA'],
+    scanChip: 'Le scan se fait sur cet iPhone',
     slides: [
       ['YOGA DU VISAGE & MÂCHOIRE', 'Entraîne\nton *visage*'],
       ['EXERCICES DU VISAGE', 'Vois ton\n*muscle*\ntravailler'],
@@ -119,6 +126,7 @@ export const COPY = {
   },
   it: {
     asc: ['it'],
+    scanChip: 'La scansione avviene su questo iPhone',
     slides: [
       ['YOGA FACCIALE & MASCELLA', 'Allena il\n*viso* come\nil corpo'],
       ['ESERCIZI PER IL VISO', 'Vedi il\n*muscolo*\nche alleni'],
@@ -136,6 +144,47 @@ export const COPY = {
       reply1: 'Stringi piano i molari e tieni per tutto il conteggio. Labbra morbide e spalle basse. Devi sentire il muscolo davanti alle orecchie che si contrae, mai dolore. Se la mascella scrocchia o fa male, salta l’esercizio e fai il Rilascio della mascella.',
       ask2: 'Ricordami di controllare la postura alle 15 nei giorni feriali',
       reply2: 'Buona idea. Ecco un promemoria per la postura dal lunedì al venerdì alle 15.',
+    },
+  },
+  // Japanese and Korean: Simulator capture only (no web-capture chat). Anton has no letters for them, so the editor
+  // sets their words in the system's heavy Japanese or Korean font (slide-canvas.tsx). A CJK letter is as wide as it
+  // is tall: keep headline lines to about 6 letters. Their `scanChip` is the first part of `intro.private`, the same words.
+  ja: {
+    asc: ['ja'],
+    scanChip: '動きはこのiPhoneの中で読み取ります',
+    slides: [
+      ['顔ヨガ・フェイスライン', '体のように\n*顔*も鍛えよう'],
+      ['表情筋トレーニング', '鍛える\n*筋肉*が\n見える'],
+      ['顔スキャン・3回無料', 'スキャン。\n測る。\n*比べる。*'],
+      ['連続日数・スキャンのグラフ', '*記録*を\nたどる'],
+      ['毎日のワークアウト・1〜3日目は無料', '*毎日*の\nワークアウト'],
+      ['音声ガイド', '*聞く*だけで\nついていける'],
+      ['ミラー・録画はしません', '*ミラー*で\nフォームを\nチェック'],
+      ['男性にも女性にも', '*彼*にも。\n*彼女*にも。'],
+      ['AIコーチ・無料回答は月3回', '質問は\n*コーチ*に'],
+    ],
+    chat: {
+      routine: 'すぐできる顔のルーティンを組んで',
+      ask2: '平日の15時に姿勢のリマインダーを設定して',
+    },
+  },
+  ko: {
+    asc: ['ko'],
+    scanChip: '동작은 이 iPhone에서 읽어요',
+    slides: [
+      ['얼굴 요가 · 턱선 운동', '몸처럼\n*얼굴*도\n운동해요'],
+      ['표정근 운동', '운동하는\n*근육*이\n보여요'],
+      ['얼굴 스캔 · 3회 무료', '스캔.\n측정.\n*비교.*'],
+      ['연속 일수 · 스캔 그래프', '*기록*을\n확인해요'],
+      ['매일 운동 · 1~3일 차 무료', '*매일*\n운동해요'],
+      ['음성 안내', '*듣고*\n따라 해요'],
+      ['거울 · 녹화하지 않아요', '*거울*로\n동작을\n확인해요'],
+      ['남성과 여성 모두', '*남성*에게도.\n*여성*에게도.'],
+      ['AI 코치 · 매달 무료 답변 3개', '궁금하면\n*코치*에게\n물어봐요'],
+    ],
+    chat: {
+      routine: '빠르게 할 수 있는 얼굴 루틴을 짜 줘',
+      ask2: '평일 오후 3시에 자세 점검 알림을 설정해 줘',
     },
   },
 };

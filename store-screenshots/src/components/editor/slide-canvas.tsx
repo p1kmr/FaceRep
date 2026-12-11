@@ -287,6 +287,14 @@ function EditableText({
 
 // ---------- Caption (label + headline) ----------
 
+// FaceRep: the imported font (Anton) has no Japanese or Korean letters, and Chrome's fallback would be thin (or a
+// Chinese font for kanji). Those captions use the Mac's heavy font for the language, 80% as big (these letters fill
+// the whole line, Anton's capitals about 80% of it) and with room between the lines.
+const CJK_FONT: Record<string, string> = {
+  ja: '"Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif',
+  ko: '"Apple SD Gothic Neo", sans-serif',
+};
+
 function Caption({
   cW,
   cH,
@@ -317,9 +325,10 @@ function Caption({
   // Scale typography off the *shorter* dimension so landscape layouts don't
   // produce headlines so tall they overlap the device frame.
   const unit = Math.min(cW, cH);
+  const cjk = CJK_FONT[locale];
   return (
     // "start" rather than "left" so a left-set caption hugs the right edge in RTL.
-    <div style={{ textAlign: align === "left" ? "start" : align, position: "relative", width: "100%" }}>
+    <div lang={cjk ? locale : undefined} style={{ textAlign: align === "left" ? "start" : align, position: "relative", width: "100%" }}>
       <EditableText
         value={pickText(slide.label, locale)}
         editable={editable}
@@ -330,7 +339,8 @@ function Caption({
           // Floor keeps the label legible on the 422×514 Apple Watch canvas;
           // the per-slide scale is applied on top of the floored base.
           fontSize: Math.max(unit * 0.028, 16) * labelScale,
-          fontWeight: 600,
+          fontWeight: cjk ? 800 : 600,
+          ...(cjk ? { fontFamily: cjk } : {}),
           letterSpacing: Math.max(unit * 0.0015, 0.8) * labelScale,
           color: accent,
           textTransform: "uppercase",
@@ -347,9 +357,10 @@ function Caption({
         onFocus={onFocus}
         placeholder="Headline goes here"
         style={{
-          fontSize: unit * 0.092 * headlineScale * scene.headlineScale,
-          fontWeight: scene.headlineWeight,
-          lineHeight: 0.96,
+          fontSize: unit * 0.092 * headlineScale * scene.headlineScale * (cjk ? 0.8 : 1),
+          fontWeight: cjk ? 900 : scene.headlineWeight,
+          ...(cjk ? { fontFamily: cjk } : {}),
+          lineHeight: cjk ? 1.12 : 0.96,
           letterSpacing: (scene.headlineCase === "upper" ? unit * 0.0015 : -unit * 0.001) * headlineScale,
           textTransform: scene.headlineCase === "upper" ? "uppercase" : undefined,
           color: fg,
