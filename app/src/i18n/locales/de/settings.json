@@ -43,6 +43,8 @@
   },
   "aiConsent": "KI-Coach erlauben",
   "aiConsentHint": "Sendet deine Coach-Fragen an die KI. Aus = Coach nicht verfügbar.",
+  "ratingConsent": "Fotos für die KI-Bewertung",
+  "ratingConsentHint": "Sendet für jede Bewertung ein Foto an Google Gemini. Aus = du wirst vorher erneut gefragt.",
   "askButton": "Coach-Button",
   "askButtonHint": "Der schwebende Button auf jedem Bildschirm. Zieh ihn, um ihn zu verschieben.",
   "safety": "Sicherheitshinweise",

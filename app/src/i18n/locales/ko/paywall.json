@@ -1,0 +1,49 @@
+{
+  "headline": "모든 동작 잠금 해제",
+  "subhead": "매주 운동의 1~{{free}}일 차는 일부 동작으로 무료예요. 프리미엄은 그 이후의 모든 날, 모든 동작, 무제한 AI 코치 답변, 무제한 얼굴 스캔을 열어 줘요.",
+  "benefits": {
+    "exercises": "얼굴의 모든 부위를 위한 전체 동작 라이브러리",
+    "weeks": "매주 운동의 모든 날, 매일 새로운 조합",
+    "coach": "동작 요령과 루틴에 대한 AI 코치 답변 무제한",
+    "scans": "얼굴 스캔 무제한: 시간에 따라 얼굴이 어떻게 움직이는지 확인",
+    "rating": "하루 한 번 전체 AI 평가: 모든 항목, 집중할 부위, 팁"
+  },
+  "aiNote": "코치 질문에는 AI(Google Gemini, 예비로 Cloudflare Workers AI)가 답해요. 첫 질문 전에 허락을 구해요.",
+  "plans": {
+    "weekly": "주간",
+    "monthly": "월간",
+    "yearly": "연간"
+  },
+  "perWeek": "매주",
+  "perMonth": "매월",
+  "perYear": "매년",
+  "perMonthPrice": "월 {{price}}",
+  "bestValue": "가장 알뜰해요",
+  "bestValueSave": "{{percent}}% 절약",
+  "startTrial": "무료 체험 시작",
+  "continue": "계속",
+  "trialThen_one": "{{count}}일 무료, 이후 {{price}}/{{period}}. 언제든지 해지할 수 있어요.",
+  "trialThen_other": "{{count}}일 무료, 이후 {{price}}/{{period}}. 언제든지 해지할 수 있어요.",
+  "week": "주",
+  "month": "월",
+  "year": "년",
+  "cancelAnytime": "자동으로 갱신돼요. 설정에서 언제든지 해지할 수 있어요.",
+  "renewal": "결제 금액은 Apple 계정으로 청구돼요. 기간이 끝나기 최소 24시간 전에 해지하지 않으면 구독이 자동으로 갱신돼요. App Store 계정 설정에서 구독을 관리하거나 해지할 수 있어요.",
+  "restoreButton": "복원",
+  "terms": "이용 약관",
+  "privacy": "개인정보 처리방침",
+  "close": "닫기",
+  "errors": {
+    "unavailableTitle": "사용할 수 없어요",
+    "unavailable": "요금제를 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
+    "failedTitle": "구매하지 못했어요"
+  },
+  "restore": {
+    "doneTitle": "복원됐어요",
+    "done": "프리미엄 구독이 다시 활성화됐어요.",
+    "noneTitle": "복원할 구매가 없어요",
+    "none": "이 Apple 계정에서 활성 구독을 찾지 못했어요.",
+    "failedTitle": "복원하지 못했어요",
+    "failed": "연결을 확인하고 다시 시도해 주세요."
+  }
+}

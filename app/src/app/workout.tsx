@@ -1,5 +1,4 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import type { SymbolViewProps } from 'expo-symbols';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Alert, StyleSheet, View, type LayoutRectangle } from 'react-native';
@@ -15,7 +14,7 @@ import { AppText } from '@/components/ui/AppText';
 import { IconButton } from '@/components/ui/IconButton';
 import { ProgressRing } from '@/components/ui/ProgressRing';
 import { isExerciseId } from '@/constants/exercises';
-import { SOUND_CUES, type SoundCues } from '@/constants/sounds';
+import { SOUND_CUES, SOUND_ICONS, type SoundCues } from '@/constants/sounds';
 import { useExerciseAccess } from '@/hooks/useContent';
 import { useMirror } from '@/hooks/useMirror';
 import { usePremium } from '@/hooks/usePremium';
@@ -32,8 +31,6 @@ import { countsAsDay } from '@/services/workout/weeks';
 import { setSoundCues } from '@/state/settings/actions';
 import { makeStyles } from '@/theme/makeStyles';
 
-/** The speaker button's icon for each choice of sound cues. */
-const SOUND_ICONS: Record<SoundCues, SymbolViewProps['name']> = { voice: 'speaker.wave.2.fill', beeps: 'metronome.fill', off: 'speaker.slash.fill' };
 const SOUND_NOTE_MS = 1500;
 
 /**

@@ -1,0 +1,49 @@
+{
+  "headline": "すべてのエクササイズを解放",
+  "subhead": "毎週のワークアウトの1〜{{free}}日目は、一部のエクササイズで無料です。プレミアムなら、それ以降の毎日、すべてのエクササイズ、AIコーチへの無制限の質問、無制限の顔スキャンが使えます。",
+  "benefits": {
+    "exercises": "顔のすべての部位に対応した、すべてのエクササイズ",
+    "weeks": "毎週のワークアウトを毎日。日ごとにちがう組み合わせ",
+    "coach": "フォームやルーティンについて、AIコーチに無制限に質問",
+    "scans": "顔スキャンが無制限：顔の動きの変化をたどれます",
+    "rating": "1日1回、すべての項目のAI評価：各パーツ、重点ポイント、ヒント"
+  },
+  "aiNote": "コーチへの質問にはAI（Google Gemini、予備としてCloudflare Workers AI）が答えます。最初の質問の前に許可をお願いします。",
+  "plans": {
+    "weekly": "週額",
+    "monthly": "月額",
+    "yearly": "年額"
+  },
+  "perWeek": "週ごと",
+  "perMonth": "月ごと",
+  "perYear": "年ごと",
+  "perMonthPrice": "月あたり{{price}}",
+  "bestValue": "いちばんお得",
+  "bestValueSave": "{{percent}}%お得",
+  "startTrial": "無料体験を始める",
+  "continue": "続ける",
+  "trialThen_one": "{{count}}日間無料、その後は{{price}}/{{period}}。いつでも解約できます。",
+  "trialThen_other": "{{count}}日間無料、その後は{{price}}/{{period}}。いつでも解約できます。",
+  "week": "週",
+  "month": "月",
+  "year": "年",
+  "cancelAnytime": "自動更新されます。設定からいつでも解約できます。",
+  "renewal": "お支払いはAppleアカウントに請求されます。期間終了の24時間前までに解約しない限り、サブスクリプションは自動で更新されます。管理や解約はApp Storeのアカウント設定から行えます。",
+  "restoreButton": "復元",
+  "terms": "利用規約",
+  "privacy": "プライバシー",
+  "close": "閉じる",
+  "errors": {
+    "unavailableTitle": "利用できません",
+    "unavailable": "プランを読み込めませんでした。接続を確認して、もう一度お試しください。",
+    "failedTitle": "購入できませんでした"
+  },
+  "restore": {
+    "doneTitle": "復元しました",
+    "done": "プレミアムのサブスクリプションがふたたび有効になりました。",
+    "noneTitle": "復元するものがありません",
+    "none": "このAppleアカウントで有効なサブスクリプションが見つかりませんでした。",
+    "failedTitle": "復元できませんでした",
+    "failed": "接続を確認して、もう一度お試しください。"
+  }
+}

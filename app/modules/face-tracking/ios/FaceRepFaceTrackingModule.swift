@@ -3,7 +3,8 @@ import ExpoModulesCore
 
 /// Apple's face tracking (ARKit) for the workout mirror and the face scan: whether this iPhone has it, the camera view
 /// that reports the face's movements to JavaScript (docs/face-tracking.md), and the face scan's progress photos, which
-/// stay in the app on the iPhone (docs/face-scan.md). Nothing is sent anywhere.
+/// stay in the app on the iPhone (docs/face-scan.md). Nothing is sent from here; only the app sends the AI rating's
+/// photo, after the user agreed (docs/face-rating.md).
 public class FaceRepFaceTrackingModule: Module {
   public func definition() -> ModuleDefinition {
     Name("FaceRepFaceTracking")

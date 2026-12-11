@@ -1,5 +1,5 @@
 {
   "CFBundleDisplayName": "FaceRep",
-  "NSCameraUsageDescription": "FaceRep nutzt die Frontkamera beim Training als Spiegel und für den Gesichtsscan. Es liest deine Gesichtsbewegungen auf dem iPhone, um zu zeigen, wann es eine Bewegung erkennt und wie weit sie geht. Es wird nichts aufgenommen oder gesendet. Ein Scan-Foto wird nur auf dem iPhone gespeichert, wenn du es einschaltest.",
+  "NSCameraUsageDescription": "FaceRep nutzt die Frontkamera beim Training als Spiegel, für den Gesichtsscan und für die KI-Bewertung. Es liest deine Gesichtsbewegungen auf dem iPhone, um zu zeigen, wann es eine Bewegung erkennt und wie weit sie geht. Es wird nichts aufgenommen oder gesendet, außer bei einer KI-Bewertung, die du startest, nachdem du zugestimmt hast: ein Foto und, wenn du mit den Bewegungen weitermachst, die Zahlen des Scans. Ein Scan-Foto wird nur auf dem iPhone gespeichert, wenn du es einschaltest.",
   "NSMicrophoneUsageDescription": "FaceRep nutzt das Mikrofon nicht. Der Trainingsspiegel zeigt nur das Kamerabild und nimmt nie Ton auf."
 }

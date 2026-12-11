@@ -1,0 +1,113 @@
+{
+  "title": "AI rating",
+  "intro": {
+    "body": "One photo of your face, and an AI gives its estimate: a score out of 10 with a short summary.",
+    "free": "You get one rating with the overall score and a summary. Premium adds every part, your focus and a tip, with a new rating each day.",
+    "premium": "Premium: every part, your focus and a tip. One new rating a day."
+  },
+  "consent": {
+    "title": "Before your AI rating",
+    "what": "To rate it, {{app}} sends one photo of your face to our server, and Google Gemini, an AI, looks at it. If you go on to the scan's moves, its numbers (how far and how evenly your face moved) go with it. The photo is taken only after you agree, when the camera sees your face.",
+    "storage": "The photo is deleted from this iPhone right after it's sent, and our server never stores the photo or the numbers. Google keeps them only for a limited time to prevent abuse and doesn't use them to improve its products. Your rating stays on this iPhone.",
+    "estimate": "The score is an AI's estimate from one photo: light, angle and expression change it. It's not a medical test, and it says nothing about your worth.",
+    "own": "Only your own face: the photo comes from the front camera, never from your photo library.",
+    "withdraw": "You can withdraw this any time in Settings.",
+    "allow": "Agree and continue",
+    "notNow": "Not now"
+  },
+  "camera": {
+    "find": "Looking for your face…",
+    "turn": "Look straight at the screen",
+    "closer": "Move a little closer",
+    "farther": "Hold the iPhone a bit farther away",
+    "hold": "Hold still…",
+    "sending": "Rating your photo…",
+    "note": "One photo, sent once, then deleted from this iPhone.",
+    "taken": "Photo for your AI rating",
+    "simulator": "Simulator: a drawn face stands in for the camera"
+  },
+  "error": {
+    "close": "Close",
+    "retry": "Try again",
+    "noFace": {
+      "title": "No face found",
+      "body": "The AI couldn't find a face in the photo. Try again with your whole face in the oval. This try didn't count."
+    },
+    "manyFaces": {
+      "title": "More than one face",
+      "body": "Only you should be in the photo. Try again with no one else in view. This try didn't count."
+    },
+    "unclear": {
+      "title": "The photo wasn't clear",
+      "body": "Try again with more light on your face, looking straight at the screen. This try didn't count."
+    },
+    "offline": {
+      "title": "You seem to be offline",
+      "body": "Check your connection and try again. This try didn't count."
+    },
+    "server": {
+      "title": "The AI couldn't rate it",
+      "body": "Something went wrong on our side. Try again in a moment. This try didn't count."
+    },
+    "freeUsed": {
+      "title": "Your free AI rating is used",
+      "body": "Premium gives a new AI rating each day, with every part, your focus and a tip."
+    },
+    "today": {
+      "title": "Today's rating is done",
+      "body": "Premium gives one new rating a day. Come back tomorrow."
+    },
+    "rateLimited": {
+      "title": "Too many tries today",
+      "body": "Try again tomorrow."
+    },
+    "device": {
+      "title": "We couldn't verify this iPhone",
+      "body": "Please update the app and try again."
+    },
+    "timeout": {
+      "title": "No clear view of your face yet",
+      "body": "Face a light, hold your iPhone at eye level and look straight at it."
+    }
+  },
+  "parts": {
+    "jawline": "Jawline",
+    "cheekbones": "Cheekbones",
+    "eyes": "Eyes",
+    "skin": "Skin",
+    "symmetry": "Symmetry"
+  },
+  "result": {
+    "estimate": "AI estimate",
+    "outOf": "out of 10",
+    "score": "{{score}} out of 10",
+    "parts": "Every part",
+    "focus": "Focus",
+    "practice": "Exercises for this area",
+    "scan": "Face scan: how evenly both sides move",
+    "lockedPart": "Premium",
+    "locked": "Every part, your focus and a tip are part of Premium.",
+    "unlock": "See every part with Premium",
+    "older": "This rating was made before Premium. Your next one shows every part.",
+    "tip": "Tip",
+    "scanNote": "Your face scan",
+    "how": "How it works",
+    "howBody": "Your photo (after a full scan, with its numbers) was sent to our server, rated by Google Gemini (an AI) and never stored by {{app}}. Each score is the AI's estimate from that one photo, from 3 to 10: light, angle, distance and expression change it, so the same face can get a different score. It's not a medical test, and it says nothing about your worth. The focus points to exercises for those muscles; they don't change bone or face shape, and a higher score isn't promised. The note on your face scan reads its numbers, which show how your face moves, not how it looks.",
+    "delete": "Delete rating",
+    "deleteTitle": "Delete this rating?",
+    "deleteBody": "It's deleted from this iPhone. Deleting it doesn't give you another rating.",
+    "deleteConfirm": "Delete",
+    "notFound": "This rating was deleted."
+  },
+  "card": {
+    "emptyBody": "One photo of your face, and an AI gives its estimate: a score out of 10 with a short summary.",
+    "start": "Get your AI rating",
+    "tomorrow": "Next one tomorrow"
+  },
+  "scan": {
+    "hint": "One photo, and after the moves your scan's numbers, go to Google Gemini (an AI) for a score out of 10.",
+    "premium": "A new AI rating each day with Premium",
+    "details": "Every part, your focus and a tip",
+    "seePremium": "See Premium"
+  }
+}

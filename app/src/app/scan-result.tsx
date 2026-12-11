@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ScanRatingSection } from '@/components/rating/ScanRatingSection';
 import { MoveList } from '@/components/scan/MoveList';
 import { ScoreRings } from '@/components/scan/ScoreRings';
 import { AppText } from '@/components/ui/AppText';
@@ -14,6 +15,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SheetHeader } from '@/components/ui/SheetHeader';
 import type { FaceArea } from '@/constants/faceMap';
+import { useFaceRatingActions, useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScanActions, useFaceScans } from '@/hooks/useFaceScans';
 import { useTheme } from '@/hooks/useTheme';
 import { change, smallestMove } from '@/services/faceScan/score';
@@ -22,17 +24,19 @@ import { makeStyles } from '@/theme/makeStyles';
 import { formatDay, formatDayMonth, formatTimeOf } from '@/utils/format';
 
 /**
- * One face scan's numbers (docs/face-scan.md): Movement and Balance with the change since the scan before, every
- * move, the photo if one was saved, and how it's measured. ?id=<scan id>; &fresh=1 right after the scan (a Done
- * button).
+ * One face scan's numbers (docs/face-scan.md): Movement and Balance with the change since the scan before, its AI
+ * rating (docs/face-rating.md), every move, the photo if one was saved, and how it's measured. ?id=<scan id>; &fresh=1
+ * right after the scan (a Done button); &rating=<why> when the scan's AI rating didn't come.
  */
 export default function ScanResultScreen() {
-  const { id, fresh } = useLocalSearchParams<{ id?: string; fresh?: string }>();
+  const { id, fresh, rating: ratingError } = useLocalSearchParams<{ id?: string; fresh?: string; rating?: string }>();
   const { t, i18n } = useTranslation(['scan', 'common']);
   const styles = useStyles();
   const { colors } = useTheme();
   const { scans } = useFaceScans();
   const actions = useFaceScanActions();
+  const ratings = useFaceRatings();
+  const ratingActions = useFaceRatingActions();
   const index = scans.findIndex((s) => s.id === id);
   const scan = index >= 0 ? scans[index] : null;
   const previous = index >= 0 ? (scans[index + 1] ?? null) : null;
@@ -66,6 +70,9 @@ export default function ScanResultScreen() {
         text: t('scan:result.deleteConfirm'),
         style: 'destructive',
         onPress: async () => {
+          // Its AI rating goes with it (it's only shown with its scan).
+          const rating = ratings.ratingOf(scan.id);
+          if (rating) await ratingActions.remove(rating);
           await actions.remove(scan);
           close();
         },
@@ -103,6 +110,8 @@ export default function ScanResultScreen() {
             </Card>
           </Pressable>
         ) : null}
+
+        <ScanRatingSection scanId={scan.id} fresh={!!fresh} error={ratingError} />
 
         <SectionHeader title={t('scan:result.moves')} />
         <MoveList moves={score.moves} smallest={smallest?.id ?? null} onPractice={practice} />

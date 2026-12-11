@@ -20,13 +20,14 @@ import { useProgressDispatch } from '@/hooks/useProgress';
 import { useSettings, useSettingsDispatch } from '@/hooks/useSettings';
 import { useToast } from '@/hooks/useToast';
 import { useChat } from '@/hooks/useChat';
+import { useFaceRatingActions } from '@/hooks/useFaceRatings';
 import { useFaceScanActions } from '@/hooks/useFaceScans';
 import { wipeDatabase } from '@/services/db/database';
 import { openSystemSettings } from '@/services/notifications/reminder';
 import { hasPurchasesKey, restorePurchases } from '@/services/purchases/purchases';
 import { setPremium } from '@/state/premium/actions';
 import { resetProgress } from '@/state/progress/actions';
-import { resetSettings, setAiConsent, setAskButton, setThemeMode } from '@/state/settings/actions';
+import { resetSettings, setAiConsent, setAskButton, setRatingConsent, setThemeMode } from '@/state/settings/actions';
 import { makeStyles } from '@/theme/makeStyles';
 
 const THEME_MODES: ThemeMode[] = ['system', 'light', 'dark'];
@@ -41,6 +42,7 @@ export default function SettingsScreen() {
   const premiumDispatch = usePremiumDispatch();
   const chat = useChat();
   const faceScans = useFaceScanActions();
+  const faceRatings = useFaceRatingActions();
   const toast = useToast();
   const open = (url: string) => () => WebBrowser.openBrowserAsync(url).catch(() => {});
 
@@ -67,6 +69,7 @@ export default function SettingsScreen() {
           await wipeDatabase().catch(() => {});
           chat.deleteAll();
           await faceScans.reset();
+          faceRatings.reset();
           progressDispatch(resetProgress());
           dispatch(resetSettings()); // onboarding starts again
           toast({ message: t('settings:deleted') });
@@ -127,6 +130,16 @@ export default function SettingsScreen() {
           onValueChange={(on) => dispatch(setAiConsent(on))}
           divider
         />
+        {/* Only after the AI rating's consent, which only the face scan asks for: here it's withdrawn. */}
+        {settings.ratingConsent === true ? (
+          <ToggleRow
+            title={t('settings:ratingConsent')}
+            subtitle={t('settings:ratingConsentHint')}
+            value
+            onValueChange={(on) => dispatch(setRatingConsent(on))}
+            divider
+          />
+        ) : null}
         <ToggleRow
           title={t('settings:askButton')}
           subtitle={t('settings:askButtonHint')}

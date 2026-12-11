@@ -4,11 +4,11 @@
     "body": "Environ 30 secondes, 6 mouvements. Vois jusqu’où ton visage bouge et si les deux côtés bougent autant.",
     "light": "Mets-toi face à une fenêtre ou une lampe, les cheveux dégagés du front.",
     "hold": "Tiens ton iPhone à hauteur des yeux, à environ un avant-bras.",
-    "private": "Le scan se fait sur cet iPhone. Rien n’est envoyé.",
+    "private": "Tes mouvements sont lus sur cet iPhone et envoyés seulement pour l’évaluation IA, si elle est activée.",
     "start": "Lancer le scan",
     "freeLeft_one": "{{count}} scan gratuit restant",
     "freeLeft_other": "{{count}} scans gratuits restants",
-    "note": "Il lit le mouvement, pas la forme du visage ni l’apparence. Ce n’est pas un test médical."
+    "note": "Le scan lit le mouvement, pas la forme du visage ni l’apparence. Ce n’est pas un test médical."
   },
   "photo": {
     "askTitle": "Enregistrer une photo de progrès ?",
@@ -70,7 +70,15 @@
     "saving": "Enregistrement…"
   },
   "stepOf": "Étape {{step}} sur {{count}}",
+  "choice": {
+    "title": "Photo prise",
+    "hint": "Reçois ton évaluation IA maintenant, ou fais d’abord les {{n}} mouvements : tu obtiens aussi ton Mouvement et ton Équilibre, et l’IA les regarde aussi.",
+    "now": "Évaluation IA maintenant",
+    "moves": "Faire les {{n}} mouvements"
+  },
   "cancel": "Arrêter le scan",
+  "skip": "Passer",
+  "skipA11y": "Passer ce mouvement",
   "simulator": "Simulateur : un visage de test fait les mouvements",
   "noCamera": {
     "title": "Caméra nécessaire",
@@ -94,6 +102,10 @@
     "retry": "Réessayer",
     "close": "Fermer"
   },
+  "still": {
+    "title": "On n’a pas vu ton visage bouger",
+    "body": "Fais chaque mouvement avec ton visage quand il s’affiche, puis réessaie."
+  },
   "result": {
     "movement": "Mouvement",
     "balance": "Équilibre",
@@ -113,13 +125,13 @@
     "done": "Terminé",
     "delete": "Supprimer le scan",
     "deleteTitle": "Supprimer ce scan ?",
-    "deleteBody": "Ses chiffres et sa photo sont supprimés de cet iPhone. Il compte toujours comme un de tes scans gratuits.",
+    "deleteBody": "Ses chiffres, sa photo et son évaluation IA sont supprimés de cet iPhone. Il compte toujours comme un de tes scans gratuits.",
     "deleteConfirm": "Supprimer",
     "notFound": "Ce scan a été supprimé."
   },
   "card": {
     "emptyTitle": "Scan du visage",
-    "emptyBody": "30 secondes, 6 mouvements : vois jusqu’où ton visage bouge et si les deux côtés bougent autant. Tout reste sur cet iPhone.",
+    "emptyBody": "30 secondes, 6 mouvements : vois jusqu’où ton visage bouge et si les deux côtés bougent autant. Ajoute une évaluation IA si tu veux.",
     "start": "Lancer ton premier scan",
     "new": "Nouveau scan",
     "unlock": "Scans illimités avec Premium",
@@ -136,6 +148,7 @@
   "today": {
     "title": "Scan du visage",
     "first": "30 secondes pour voir comment ton visage bouge",
+    "firstRating": "30 secondes : tes mouvements, plus une évaluation IA",
     "due": "Une semaine déjà : c’est l’heure de ton scan du visage",
     "start": "Scanner"
   },

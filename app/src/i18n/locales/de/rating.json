@@ -1,0 +1,113 @@
+{
+  "title": "KI-Bewertung",
+  "intro": {
+    "body": "Ein Foto deines Gesichts, und eine KI gibt ihre Einschätzung: eine Wertung bis 10 mit einer kurzen Zusammenfassung.",
+    "free": "Du bekommst eine Bewertung mit der Gesamtwertung und einer Zusammenfassung. Premium zeigt zusätzlich jeden Bereich, deinen Fokus und einen Tipp, mit einer neuen Bewertung pro Tag.",
+    "premium": "Premium: jeder Bereich, dein Fokus und ein Tipp. Eine neue Bewertung pro Tag."
+  },
+  "consent": {
+    "title": "Vor deiner KI-Bewertung",
+    "what": "Für die Bewertung sendet {{app}} ein Foto deines Gesichts an unseren Server, und Google Gemini, eine KI, schaut es sich an. Wenn du mit den Bewegungen des Scans weitermachst, gehen seine Zahlen (wie weit und wie gleichmäßig sich dein Gesicht bewegt hat) mit. Das Foto wird erst aufgenommen, nachdem du zugestimmt hast und die Kamera dein Gesicht sieht.",
+    "storage": "Das Foto wird direkt nach dem Senden von diesem iPhone gelöscht, und unser Server speichert weder das Foto noch die Zahlen. Google bewahrt sie nur für begrenzte Zeit auf, um Missbrauch zu verhindern, und nutzt sie nicht, um seine Produkte zu verbessern. Deine Bewertung bleibt auf diesem iPhone.",
+    "estimate": "Die Wertung ist die Einschätzung einer KI anhand eines Fotos: Licht, Winkel und Gesichtsausdruck verändern sie. Sie ist kein medizinischer Test und sagt nichts über deinen Wert als Mensch.",
+    "own": "Nur dein eigenes Gesicht: Das Foto kommt von der Frontkamera, nie aus deiner Mediathek.",
+    "withdraw": "Du kannst das jederzeit in den Einstellungen widerrufen.",
+    "allow": "Zustimmen und weiter",
+    "notNow": "Nicht jetzt"
+  },
+  "camera": {
+    "find": "Suche dein Gesicht…",
+    "turn": "Schau direkt auf den Bildschirm",
+    "closer": "Komm etwas näher",
+    "farther": "Halte das iPhone etwas weiter weg",
+    "hold": "Halt still…",
+    "sending": "Dein Foto wird bewertet…",
+    "note": "Ein Foto, einmal gesendet, dann von diesem iPhone gelöscht.",
+    "taken": "Foto für deine KI-Bewertung",
+    "simulator": "Simulator: Ein gezeichnetes Gesicht ersetzt die Kamera"
+  },
+  "error": {
+    "close": "Schließen",
+    "retry": "Noch einmal",
+    "noFace": {
+      "title": "Kein Gesicht gefunden",
+      "body": "Die KI hat auf dem Foto kein Gesicht gefunden. Versuch es noch einmal mit dem ganzen Gesicht im Oval. Dieser Versuch zählt nicht."
+    },
+    "manyFaces": {
+      "title": "Mehr als ein Gesicht",
+      "body": "Nur du solltest auf dem Foto sein. Versuch es noch einmal ohne andere Personen im Bild. Dieser Versuch zählt nicht."
+    },
+    "unclear": {
+      "title": "Das Foto war nicht klar",
+      "body": "Versuch es noch einmal mit mehr Licht im Gesicht und schau direkt auf den Bildschirm. Dieser Versuch zählt nicht."
+    },
+    "offline": {
+      "title": "Du scheinst offline zu sein",
+      "body": "Prüfe deine Verbindung und versuch es noch einmal. Dieser Versuch zählt nicht."
+    },
+    "server": {
+      "title": "Die KI konnte es nicht bewerten",
+      "body": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch einmal. Dieser Versuch zählt nicht."
+    },
+    "freeUsed": {
+      "title": "Deine kostenlose KI-Bewertung ist verbraucht",
+      "body": "Premium gibt dir jeden Tag eine neue KI-Bewertung, mit jedem Bereich, deinem Fokus und einem Tipp."
+    },
+    "today": {
+      "title": "Die heutige Bewertung ist gemacht",
+      "body": "Premium gibt dir eine neue Bewertung pro Tag. Komm morgen wieder."
+    },
+    "rateLimited": {
+      "title": "Zu viele Versuche heute",
+      "body": "Versuch es morgen noch einmal."
+    },
+    "device": {
+      "title": "Wir konnten dieses iPhone nicht prüfen",
+      "body": "Bitte aktualisiere die App und versuch es noch einmal."
+    },
+    "timeout": {
+      "title": "Dein Gesicht ist noch nicht gut zu erkennen",
+      "body": "Schau zum Licht, halte dein iPhone auf Augenhöhe und schau direkt darauf."
+    }
+  },
+  "parts": {
+    "jawline": "Kieferlinie",
+    "cheekbones": "Wangenknochen",
+    "eyes": "Augen",
+    "skin": "Haut",
+    "symmetry": "Symmetrie"
+  },
+  "result": {
+    "estimate": "Einschätzung der KI",
+    "outOf": "von 10",
+    "score": "{{score}} von 10",
+    "parts": "Jeder Bereich",
+    "focus": "Fokus",
+    "practice": "Übungen für diesen Bereich",
+    "scan": "Gesichtsscan: wie gleichmäßig sich beide Seiten bewegen",
+    "lockedPart": "Premium",
+    "locked": "Jeder Bereich, dein Fokus und ein Tipp gehören zu Premium.",
+    "unlock": "Jeden Bereich mit Premium sehen",
+    "older": "Diese Bewertung ist von vor Premium. Die nächste zeigt jeden Bereich.",
+    "tip": "Tipp",
+    "scanNote": "Dein Gesichtsscan",
+    "how": "So funktioniert es",
+    "howBody": "Dein Foto (nach einem vollständigen Scan mit seinen Zahlen) wurde an unseren Server gesendet, von Google Gemini (einer KI) bewertet und von {{app}} nie gespeichert. Jede Wertung ist die Einschätzung der KI anhand dieses einen Fotos, von 3 bis 10: Licht, Winkel, Abstand und Gesichtsausdruck verändern sie, deshalb kann dasselbe Gesicht eine andere Wertung bekommen. Sie ist kein medizinischer Test und sagt nichts über deinen Wert als Mensch. Der Fokus zeigt Übungen für diese Muskeln; sie verändern weder Knochen noch Gesichtsform, und eine höhere Wertung wird nicht versprochen. Die Notiz zu deinem Gesichtsscan liest seine Zahlen: Sie zeigen, wie sich dein Gesicht bewegt, nicht wie es aussieht.",
+    "delete": "Bewertung löschen",
+    "deleteTitle": "Diese Bewertung löschen?",
+    "deleteBody": "Sie wird von diesem iPhone gelöscht. Durch das Löschen bekommst du keine weitere Bewertung.",
+    "deleteConfirm": "Löschen",
+    "notFound": "Diese Bewertung wurde gelöscht."
+  },
+  "card": {
+    "emptyBody": "Ein Foto deines Gesichts, und eine KI gibt ihre Einschätzung: eine Wertung bis 10 mit einer kurzen Zusammenfassung.",
+    "start": "Deine KI-Bewertung holen",
+    "tomorrow": "Die nächste morgen"
+  },
+  "scan": {
+    "hint": "Ein Foto und nach den Bewegungen die Zahlen deines Scans gehen an Google Gemini (eine KI) für eine Wertung bis 10.",
+    "premium": "Jeden Tag eine neue KI-Bewertung mit Premium",
+    "details": "Jeder Bereich, dein Fokus und ein Tipp",
+    "seePremium": "Premium ansehen"
+  }
+}

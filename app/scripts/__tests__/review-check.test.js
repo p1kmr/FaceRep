@@ -1,4 +1,4 @@
-const { check, findClaims, trackingPackages, CLAIMS } = require('../review-check');
+const { check, findClaims, trackingPackages, CLAIMS, RATING_CLAIMS } = require('../review-check');
 const { SUPPORTED_LANGUAGES } = require('../../src/constants/i18n');
 const { FREE_LIMITS } = require('../../src/constants/limits');
 
@@ -9,6 +9,41 @@ describe('App Review check (docs/app-review.md)', () => {
 
   it('has claim words for every app language', () => {
     expect(Object.keys(CLAIMS).sort()).toEqual([...SUPPORTED_LANGUAGES].sort());
+    expect(Object.keys(RATING_CLAIMS).sort()).toEqual([...SUPPORTED_LANGUAGES].sort());
+  });
+
+  it.each([
+    ['en', 'An accurate score of your face'],
+    ['en', 'Your potential: 8.5'],
+    ['en', "You're in the top 10% of faces"],
+    ['en', 'Your face, measured by AI'],
+    ['es', 'Una puntuación precisa'],
+    ['pt-BR', 'Seu potencial'],
+    ['de', 'Wie ein Promi'],
+    ['fr', 'Une note exacte'],
+    ['it', 'Il tuo potenziale'],
+    ['ja', 'AIが正確に評価します'],
+    ['ja', 'あなたは上位10%の顔です'],
+    ['ko', '얼굴을 정확하게 측정해요'],
+    ['ko', '연예인처럼 잘생긴 얼굴'],
+  ])('catches in an AI rating text %s: %s', (lang, text) => {
+    expect(findClaims(lang, text, true)).not.toEqual([]);
+  });
+
+  it.each([
+    ['en', "The score is an AI's estimate from one photo: light, angle and expression change it."],
+    ['es', 'Estimación de la IA'],
+    ['de', 'Einschätzung der KI'],
+    ['fr', 'Estimation de l’IA'],
+    ['it', 'Stima dell’IA'],
+    ['ja', 'スコアは写真1枚からのAIによる推定で、光、角度、表情で変わります。'],
+    ['ko', '점수는 사진 한 장으로 AI가 추정한 값이에요.'],
+  ])('leaves an honest AI rating text alone (%s): %s', (lang, text) => {
+    expect(findClaims(lang, text, true)).toEqual([]);
+  });
+
+  it('the AI rating words apply only to the AI rating texts', () => {
+    expect(findClaims('en', 'Hot towels and a precise routine')).toEqual([]);
   });
 
   it('the free allowance it checks is the app constant', () => {
@@ -38,6 +73,14 @@ describe('App Review check (docs/app-review.md)', () => {
     ['de', 'Wie attraktiv bist du?'],
     ['fr', 'Ton visage et le nombre d’or'],
     ['it', 'Quanto sei attraente?'],
+    ['ja', '2週間で二重あごを解消'],
+    ['ja', 'アンチエイジングに効く顔ヨガ'],
+    ['ja', '小顔になれる'],
+    ['ja', 'あなたの顔面偏差値は？'],
+    ['ko', '이중턱을 없애는 운동'],
+    ['ko', '2주 만에 효과를 확인하세요'],
+    ['ko', '임상적으로 입증된 얼굴 요가'],
+    ['ko', 'AI 얼굴 평가'],
   ])('catches %s: %s', (lang, text) => {
     expect(findClaims(lang, text)).not.toEqual([]);
   });
@@ -54,6 +97,10 @@ describe('App Review check (docs/app-review.md)', () => {
     ['de', 'Können Übungen bei einem Doppelkinn helfen?'],
     ['fr', 'Les exercices peuvent-ils aider pour le double menton ?'],
     ['it', 'Non perdere la serie'],
+    ['ja', 'エクササイズで筋肉を鍛え、姿勢をよくすることはできます。骨格を変えることはできず、結果には個人差があります。'],
+    ['ja', '頭をまっすぐ後ろへ引き、小さな二重あごをつくります。'],
+    ['ko', '운동은 근육을 단련하고 자세를 개선할 수 있어요. 뼈 구조는 바꿀 수 없으며, 결과는 사람마다 달라요.'],
+    ['ko', '30초 동안 유지해요.'],
     ['en', 'Balance compares your left and right side in the brow raise, eye squint and smile.'],
     ['en', 'It reads movement only, not face shape, looks or age. Not a medical test.'],
   ])('leaves honest text alone (%s): %s', (lang, text) => {

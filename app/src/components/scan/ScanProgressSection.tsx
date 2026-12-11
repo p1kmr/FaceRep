@@ -12,8 +12,11 @@ import { Gradient } from '@/components/ui/Gradient';
 import { ListRow } from '@/components/ui/ListRow';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SCAN } from '@/constants/faceScan';
+import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScans } from '@/hooks/useFaceScans';
 import { useTheme } from '@/hooks/useTheme';
+import { formatScore } from '@/services/faceRating/parse';
+import { scanHistory } from '@/services/faceScan/history';
 import { change } from '@/services/faceScan/score';
 import { scanPhotoUri } from '@/services/faceTracking';
 import { makeStyles } from '@/theme/makeStyles';
@@ -48,14 +51,15 @@ function Score({ label, value, delta, tint }: { label: string; value: number | n
 
 /**
  * Progress → Face scan: the latest Movement and Balance with their change, the chart of the scans, a New scan button
- * (the paywall when no free scan is left), the progress photos and the scans so far. Hidden on iPhones that can't scan
- * and have no scans.
+ * (the paywall when no free scan is left), the progress photos and the history: the scans (with each one's AI rating,
+ * never in the chart) and the AI ratings asked for before the moves. Hidden on iPhones that can't scan and have no scans.
  */
 export function ScanProgressSection() {
-  const { t, i18n } = useTranslation('scan');
+  const { t, i18n } = useTranslation(['scan', 'rating']);
   const styles = useStyles();
   const { colors } = useTheme();
   const scans = useFaceScans();
+  const { ratingOf, ratings } = useFaceRatings();
   const [all, setAll] = useState(false);
   if (!scans.available && !scans.scans.length) return null;
 
@@ -67,7 +71,16 @@ export function ScanProgressSection() {
     .slice(0, SCAN.chartScans)
     .reverse()
     .map((s) => ({ day: s.day, movement: s.score.movement, balance: s.score.balance }));
-  const rows = all ? scans.scans : scans.scans.slice(0, HISTORY_ROWS);
+  const history = scanHistory(scans.scans, ratings);
+  const rows = all ? history : history.slice(0, HISTORY_ROWS);
+  const rowSubtitle = (movement: number | null, balance: number | null, rating: number | undefined) =>
+    [
+      `${t('result.movement')} ${movement ?? '–'}`,
+      `${t('result.balance')} ${balance ?? '–'}`,
+      rating === undefined ? null : `${t('rating:title')} ${formatScore(rating, lang)}`,
+    ]
+      .filter(Boolean)
+      .join(' · ');
   const firstPhoto = scans.photos[0]?.photo;
 
   return (
@@ -113,7 +126,7 @@ export function ScanProgressSection() {
         </Card>
       )}
 
-      {scans.scans.length ? (
+      {history.length ? (
         <Card>
           {scans.photos.length ? (
             <ListRow
@@ -125,18 +138,35 @@ export function ScanProgressSection() {
               divider
             />
           ) : null}
-          {rows.map((s, i) => (
-            <ListRow
-              key={s.id}
-              title={formatDay(s.day, lang)}
-              subtitle={`${t('result.movement')} ${s.score.movement ?? '–'} · ${t('result.balance')} ${s.score.balance ?? '–'}`}
-              onPress={() => router.push({ pathname: '/scan-result', params: { id: s.id } })}
-              chevron
-              divider={i < rows.length - 1 || scans.scans.length > HISTORY_ROWS}
-            />
-          ))}
-          {scans.scans.length > HISTORY_ROWS ? (
-            <ListRow title={all ? t('card.fewer') : t('card.history', { count: scans.scans.length })} onPress={() => setAll(!all)} />
+          {rows.map((row, i) => {
+            const divider = i < rows.length - 1 || history.length > HISTORY_ROWS;
+            if (row.kind === 'rating') {
+              const r = row.item;
+              return (
+                <ListRow
+                  key={r.id}
+                  title={formatDay(r.day, lang)}
+                  subtitle={`${t('rating:title')} ${formatScore(r.overall, lang)}`}
+                  onPress={() => router.push({ pathname: '/rate-result', params: { id: r.id } })}
+                  chevron
+                  divider={divider}
+                />
+              );
+            }
+            const s = row.item;
+            return (
+              <ListRow
+                key={s.id}
+                title={formatDay(s.day, lang)}
+                subtitle={rowSubtitle(s.score.movement, s.score.balance, ratingOf(s.id)?.overall)}
+                onPress={() => router.push({ pathname: '/scan-result', params: { id: s.id } })}
+                chevron
+                divider={divider}
+              />
+            );
+          })}
+          {history.length > HISTORY_ROWS ? (
+            <ListRow title={all ? t('card.fewer') : t('card.history', { count: history.length })} onPress={() => setAll(!all)} />
           ) : null}
         </Card>
       ) : null}

@@ -5,7 +5,8 @@
     "exercises": "Toute la bibliothèque d’exercices, pour chaque zone du visage",
     "weeks": "Toutes tes séances hebdomadaires, un nouveau mélange chaque jour",
     "coach": "Réponses illimitées du Coach IA sur la technique et ta routine",
-    "scans": "Scans du visage illimités : suis comment ton visage bouge au fil du temps"
+    "scans": "Scans du visage illimités : suis comment ton visage bouge au fil du temps",
+    "rating": "Une évaluation IA complète par jour : chaque partie, tes priorités et un conseil"
   },
   "aiNote": "Le Coach répond grâce à une IA (Google Gemini, ou Cloudflare Workers AI en secours). On te demandera ton accord avant ta première question.",
   "plans": {

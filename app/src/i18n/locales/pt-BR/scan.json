@@ -4,11 +4,11 @@
     "body": "Cerca de 30 segundos, 6 movimentos. Veja o quanto seu rosto se move e se os dois lados se movem por igual.",
     "light": "Fique de frente para uma janela ou uma luminária, sem cabelo na testa.",
     "hold": "Segure o iPhone na altura dos olhos, a um antebraço de distância.",
-    "private": "O escaneamento acontece neste iPhone. Nada é enviado.",
+    "private": "Seus movimentos são lidos neste iPhone e só são enviados para a avaliação com IA, se ela estiver ativada.",
     "start": "Começar escaneamento",
     "freeLeft_one": "Resta {{count}} escaneamento grátis",
     "freeLeft_other": "Restam {{count}} escaneamentos grátis",
-    "note": "Ele lê o movimento, não o formato do rosto nem a aparência. Não é um exame médico."
+    "note": "O escaneamento lê o movimento, não o formato do rosto nem a aparência. Não é um exame médico."
   },
   "photo": {
     "askTitle": "Salvar uma foto de progresso?",
@@ -70,7 +70,15 @@
     "saving": "Salvando…"
   },
   "stepOf": "Etapa {{step}} de {{count}}",
+  "choice": {
+    "title": "Foto tirada",
+    "hint": "Receba sua avaliação com IA agora ou faça antes os {{n}} movimentos: você também recebe seu Movimento e Equilíbrio, e a IA olha para eles também.",
+    "now": "Avaliação com IA agora",
+    "moves": "Fazer os {{n}} movimentos"
+  },
   "cancel": "Parar o escaneamento",
+  "skip": "Pular",
+  "skipA11y": "Pular este movimento",
   "simulator": "Simulador: um rosto de teste faz os movimentos",
   "noCamera": {
     "title": "Câmera necessária",
@@ -94,6 +102,10 @@
     "retry": "Tentar de novo",
     "close": "Fechar"
   },
+  "still": {
+    "title": "Não vimos seu rosto se mexer",
+    "body": "Faça cada movimento com o rosto quando ele aparecer e tente de novo."
+  },
   "result": {
     "movement": "Movimento",
     "balance": "Equilíbrio",
@@ -113,13 +125,13 @@
     "done": "Concluir",
     "delete": "Apagar escaneamento",
     "deleteTitle": "Apagar este escaneamento?",
-    "deleteBody": "Os números e a foto dele são apagados deste iPhone. Ele continua contando como um dos seus escaneamentos grátis.",
+    "deleteBody": "Os números, a foto e a avaliação com IA dele são apagados deste iPhone. Ele continua contando como um dos seus escaneamentos grátis.",
     "deleteConfirm": "Apagar",
     "notFound": "Este escaneamento foi apagado."
   },
   "card": {
     "emptyTitle": "Escaneamento facial",
-    "emptyBody": "30 segundos, 6 movimentos: veja o quanto seu rosto se move e se os dois lados se movem por igual. Tudo fica neste iPhone.",
+    "emptyBody": "30 segundos, 6 movimentos: veja o quanto seu rosto se move e se os dois lados se movem por igual. Adicione uma avaliação com IA, se quiser.",
     "start": "Comece seu primeiro escaneamento",
     "new": "Novo escaneamento",
     "unlock": "Escaneamentos ilimitados com o Premium",
@@ -136,6 +148,7 @@
   "today": {
     "title": "Escaneamento facial",
     "first": "30 segundos para ver como seu rosto se move",
+    "firstRating": "30 segundos: seus movimentos e uma avaliação com IA",
     "due": "Já faz uma semana: hora do seu escaneamento facial",
     "start": "Escanear"
   },

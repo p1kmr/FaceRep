@@ -24,7 +24,7 @@ const isTurn = (t) =>
 /** Returns the clean request or null. */
 export function validateChatRequest(body) {
   if (!isObj(body)) return null;
-  const { appUserId, locale, question, history, context, deviceToken, reminders, ...rest } = body;
+  const { appUserId, locale, question, history, context, deviceToken, reminders, aiRating, ...rest } = body;
   if (Object.keys(rest).length) return null;
   if (!isUserId(appUserId) || !isLocale(locale) || !isDeviceToken(deviceToken)) return null;
   if (!isText(question, CHAT_LIMITS.questionChars)) return null;
@@ -32,5 +32,7 @@ export function validateChatRequest(body) {
   if (!isContext(context)) return null;
   // Optional: the user's reminders (names, times, days), so the Coach can propose changes to them.
   if (reminders !== undefined && !(Array.isArray(reminders) && reminders.length <= REMINDER_LIMITS.max && reminders.every(isReminderContext))) return null;
-  return { appUserId, locale, question: question.trim(), history, context, deviceToken, reminders: reminders ?? [] };
+  // Optional (sent from 1.0.1): whether the AI rating works on this iPhone, so the Coach points to it only there.
+  if (aiRating !== undefined && typeof aiRating !== 'boolean') return null;
+  return { appUserId, locale, question: question.trim(), history, context, deviceToken, reminders: reminders ?? [], aiRating: aiRating === true };
 }

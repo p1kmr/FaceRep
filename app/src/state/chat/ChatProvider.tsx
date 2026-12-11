@@ -3,6 +3,7 @@ import { createContext, useCallback, useEffect, useReducer, useRef, type ReactNo
 import { useTranslation } from 'react-i18next';
 
 import { CHAT_LIMITS } from '@/constants/limits';
+import { ratingAvailable } from '@/hooks/useFaceRatings';
 import { usePremium, usePremiumDispatch } from '@/hooks/usePremium';
 import { useReminders } from '@/hooks/useReminders';
 import { useProgressSummary } from '@/hooks/useProgress';
@@ -38,8 +39,8 @@ export const ChatContext = createContext<ChatContextValue | null>(null);
 
 /**
  * The AI Coach. Its chats are saved in SQLite on this iPhone only; it opens the most recent one. Each question sends
- * the open chat's last few turns plus an anonymous training context (goal, streak) and the reminder list (names, times,
- * days) after AI consent. Only answered questions count toward the free monthly allowance. What the Coach
+ * the open chat's last few turns plus an anonymous training context (goal, streak), the reminder list (names, times,
+ * days) and whether the AI rating works here, after AI consent. Only answered questions count toward the free monthly allowance. What the Coach
  * proposes (reminder changes, a routine to start) happens only when the user confirms it.
  */
 export function ChatProvider({ children }: { children: ReactNode }) {
@@ -78,6 +79,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           history,
           context: { goal, streak, workoutsLast7Days },
           reminders: reminderList.reminders.map(({ id, title, kind, enabled, times, days }) => ({ id, title, kind, enabled, times, days })),
+          aiRating: ratingAvailable,
         });
         // An answer that is only a proposal still gets a line of text in the history.
         const answerText = reply.answer || t('actions.prepared');

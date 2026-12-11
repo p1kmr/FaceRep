@@ -5,6 +5,8 @@
 const AI_URL = process.env.EXPO_PUBLIC_AI_URL ?? '';
 /** The same Worker serves the Premium exercises: https://…/chat → https://…/content. */
 const CONTENT_URL = AI_URL.endsWith('/chat') ? `${AI_URL.slice(0, -'/chat'.length)}/content` : '';
+/** And the AI rating: https://…/chat → https://…/rate (docs/face-rating.md). */
+const RATE_URL = AI_URL.endsWith('/chat') ? `${AI_URL.slice(0, -'/chat'.length)}/rate` : '';
 
 export const CONFIG = {
   appName: 'FaceRep',
@@ -20,6 +22,8 @@ export const CONFIG = {
    * is then GET <contentUrl>/files/<path> with the token.
    */
   contentUrl: CONTENT_URL,
+  /** POST: one selfie in, the AI rating out (the Worker checks Premium and the free rating itself). */
+  rateUrl: RATE_URL,
   /** For the pack request. */
   contentTimeoutMs: 20_000,
   /** With every Premium exercise on the iPhone, the Worker is asked again for updates at most this often. */

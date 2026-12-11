@@ -44,7 +44,8 @@ export const describeCalls = (toolCalls) =>
     })
     .join(', ');
 
-async function withTimeout(promise, ms) {
+/** Rejects with "timeout" when the call takes longer than `ms` (also used by the AI rating, rating.js). */
+export async function withTimeout(promise, ms) {
   let timer;
   try {
     return await Promise.race([promise, new Promise((_, reject) => (timer = setTimeout(() => reject(new Error('timeout')), ms)))]);

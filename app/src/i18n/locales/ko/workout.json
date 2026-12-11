@@ -1,0 +1,71 @@
+{
+  "phase": {
+    "ready": "준비",
+    "hold": "힘주기",
+    "hold_massage": "마사지",
+    "relax": "힘 빼기",
+    "rest": "다음",
+    "done": "완료"
+  },
+  "rep": "{{reps}}회 중 {{rep}}회",
+  "exerciseOf": "{{total}}개 중 {{index}}",
+  "pause": "일시 정지",
+  "resume": "계속",
+  "skip": "건너뛰기",
+  "end": "운동 끝내기",
+  "paused": "일시 정지됨",
+  "sound": {
+    "label": "소리 안내",
+    "voice": "음성 안내",
+    "beeps": "신호음",
+    "off": "소리 끔"
+  },
+  "mirror": "거울",
+  "mirrorA11y": "거울: 전면 카메라예요. 아무것도 녹화하지 않아요.",
+  "mirrorDenied": {
+    "title": "카메라 접근이 꺼져 있어요",
+    "body": "거울을 쓰려면 설정에서 {{app}}의 카메라를 허용해 주세요. 카메라는 거울로만 쓰이며, 아무것도 녹화하거나 저장하지 않아요.",
+    "open": "설정 열기",
+    "cancel": "나중에"
+  },
+  "mirrorBigger": "거울 크게 보기",
+  "figureBigger": "그림 크게 보기",
+  "mirrorClose": "거울 닫기",
+  "moveCheck": {
+    "starting": "얼굴을 찾는 중…",
+    "noFace": "얼굴이 보이지 않아요",
+    "seen": "{{reps}}회 중 {{seen}}회 확인",
+    "hint": {
+      "browsStill": "눈썹은 움직이지 마세요"
+    }
+  },
+  "endConfirm": {
+    "title": "운동을 끝낼까요?",
+    "body": "마친 동작은 그대로 기록돼요.",
+    "end": "끝내기",
+    "keep": "계속하기"
+  },
+  "dayWaits": "{{day}}일 차는 절반 이상 하면 완료로 인정돼요. 마친 부분은 어느 경우든 저장돼요.",
+  "complete": {
+    "title": "운동 완료",
+    "body": "{{time}} 동안 {{reps}}회.",
+    "streak_one": "{{count}}일 연속",
+    "streak_other": "{{count}}일 연속",
+    "nothing": "이번에는 완료한 횟수가 없어요. 다시 해 봐요.",
+    "done": "완료",
+    "worked": "운동한 부위"
+  },
+  "a11y": {
+    "timer": "{{phase}}, {{seconds}}초 남음"
+  },
+  "voice": {
+    "start": "준비하세요. {{name}}.",
+    "next": "다음은 {{name}}.",
+    "hold": "힘주세요",
+    "hold_massage": "마사지하세요",
+    "holdLast": "마지막이에요. 힘주세요.",
+    "holdLast_massage": "마지막이에요. 마사지하세요.",
+    "relax": "힘 빼세요",
+    "done": "운동 완료. 잘했어요."
+  }
+}

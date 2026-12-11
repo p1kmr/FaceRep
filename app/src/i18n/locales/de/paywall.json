@@ -5,7 +5,8 @@
     "exercises": "Die ganze Übungsbibliothek, für jeden Bereich des Gesichts",
     "weeks": "Jeder Tag deines Wochentrainings, jeden Tag neu gemischt",
     "coach": "Unbegrenzte Antworten vom KI-Coach zu Technik und Routine",
-    "scans": "Unbegrenzte Gesichtsscans: Verfolge, wie sich dein Gesicht mit der Zeit bewegt"
+    "scans": "Unbegrenzte Gesichtsscans: Verfolge, wie sich dein Gesicht mit der Zeit bewegt",
+    "rating": "Eine vollständige KI-Bewertung pro Tag: jeder Bereich, dein Fokus und ein Tipp"
   },
   "aiNote": "Coach-Fragen beantwortet eine KI (Google Gemini, als Reserve Cloudflare Workers AI). Vor deiner ersten Frage wirst du um Erlaubnis gebeten.",
   "plans": {

@@ -1,0 +1,33 @@
+{
+  "tabs": {
+    "today": "오늘",
+    "exercises": "동작",
+    "progress": "기록",
+    "settings": "설정"
+  },
+  "premium": "프리미엄",
+  "close": "닫기",
+  "cancel": "취소",
+  "done": "완료",
+  "continue": "계속",
+  "start": "시작",
+  "minutes_one": "{{count}}분",
+  "minutes_other": "{{count}}분",
+  "exercises_one": "동작 {{count}}개",
+  "exercises_other": "동작 {{count}}개",
+  "reps": "{{reps}}회 × {{hold}}초",
+  "programs": {
+    "jawline": "턱선",
+    "cheekbones": "광대",
+    "lips": "입술",
+    "eyes": "눈가",
+    "massage": "마사지",
+    "full": "얼굴 전체"
+  },
+  "guides": {
+    "man": "남성",
+    "woman": "여성"
+  },
+  "aiImages": "{{app}}의 동작 그림과 사진은 AI로 만들었으며 실존하지 않는 인물이에요. 동작 영상은 이 그림으로 만들었어요.",
+  "disclaimer": "{{app}}은 웰니스·피트니스 앱이며 의학적 조언이 아니에요. 결과는 사람마다 달라요."
+}

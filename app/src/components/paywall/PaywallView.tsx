@@ -31,6 +31,7 @@ const BENEFITS: { key: string; icon: SymbolViewProps['name'] }[] = [
   { key: 'weeks', icon: 'calendar' },
   { key: 'coach', icon: 'sparkles' },
   { key: 'scans', icon: 'faceid' },
+  { key: 'rating', icon: 'star.fill' },
 ];
 
 /**

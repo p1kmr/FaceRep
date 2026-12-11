@@ -1,0 +1,67 @@
+{
+  "greeting": "오늘의 운동, 시작할까요?",
+  "doneGreeting": "오늘의 운동을 마쳤어요. 잘했어요.",
+  "streak_one": "{{count}}일 연속",
+  "streak_other": "{{count}}일 연속",
+  "noStreak": "오늘부터 연속 기록을 시작해요",
+  "openProgress": "기록 탭을 열어요.",
+  "today": {
+    "week": "{{week}}주 차 · {{day}}일 차",
+    "weekEasy": "{{week}}주 차 · 가벼운 날",
+    "notes": {
+      "learn": "동작 익히기: 횟수 적게",
+      "build": "횟수를 조금 더",
+      "full": "전체 횟수",
+      "hold1": "1초 더 길게 유지",
+      "hold2": "2초 더 길게 유지"
+    },
+    "easy": "짧고 가벼운 운동",
+    "meta": "{{exercises}} · {{minutes}}",
+    "start": "오늘의 운동 시작",
+    "again": "다시 하기",
+    "doneDay": "{{day}}일 차 완료. {{next}}일 차는 내일 준비돼요.",
+    "doneWeek": "{{week}}주 차 완료. {{next}}주 차는 내일 준비돼요.",
+    "doneMilestone": "{{weeks}}주 동안 꾸준히 했어요. {{next}}주 차는 내일 준비돼요.",
+    "unlock": "모든 동작 잠금 해제",
+    "lockedDay": "1~{{free}}일 차는 무료예요. 프리미엄은 {{day}}일 차와 그 이후의 모든 날을 열어 줘요.",
+    "unlockDay": "{{day}}일 차 잠금 해제",
+    "doneFree": "{{day}}일 차 완료. {{next}}일 차는 프리미엄으로 이용할 수 있어요.",
+    "downloading": "프리미엄 동작을 받는 중… {{percent}}%",
+    "downloadFailed": "프리미엄 동작을 다운로드하지 못했어요."
+  },
+  "thisWeek": {
+    "title": "{{week}}주 차",
+    "day": "{{day}}일 차",
+    "easyDay": "{{day}}일 차 · 가벼운 날",
+    "today": "오늘",
+    "done": "완료",
+    "next": "{{week}}주 차: {{note}}",
+    "how": "운동한 다음 날에 새로운 날이 열려요. 하루를 놓쳐도 그대로 기다려요.",
+    "open": "이번 주 운동 보기",
+    "locked": "프리미엄",
+    "free": "1~{{free}}일 차는 무료예요. 프리미엄은 그 이후의 모든 날을 열어 줘요."
+  },
+  "hello": {
+    "morning": "좋은 아침이에요",
+    "afternoon": "좋은 오후예요",
+    "evening": "좋은 저녁이에요"
+  },
+  "week": {
+    "done": "{{date}}, 운동 완료",
+    "today": "오늘, {{date}}"
+  },
+  "stats": {
+    "streak": "연속 일수",
+    "minutes": "이번 주 분",
+    "workouts": "운동",
+    "streakA11y_one": "{{count}}일 연속",
+    "streakA11y_other": "{{count}}일 연속",
+    "minutesA11y_one": "이번 주 {{count}}분",
+    "minutesA11y_other": "이번 주 {{count}}분",
+    "workoutsA11y_one": "총 {{count}}회 운동",
+    "workoutsA11y_other": "총 {{count}}회 운동"
+  },
+  "focus": {
+    "a11y": "오늘의 부위: {{areas}}. 얼굴 부위를 탭하면 설명을 볼 수 있어요."
+  }
+}

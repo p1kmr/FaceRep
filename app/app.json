@@ -2,7 +2,7 @@
   "expo": {
     "name": "FaceRep",
     "slug": "facerep",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/brand/icon.png",
     "scheme": "facerep",
@@ -132,7 +132,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "FaceRep uses the front camera as a mirror during workouts and for the face scan. It reads your face movements on the iPhone to show when it sees a move and how far it goes. Nothing is recorded or sent. A scan photo is saved, only on the iPhone, if you turn it on.",
+          "cameraPermission": "FaceRep uses the front camera as a mirror during workouts, for the face scan and for the AI rating. It reads your face movements on the iPhone to show when it sees a move and how far it goes. Nothing is recorded or sent, except for an AI rating you ask for, after you agree: one photo and, if you go on to the moves, the scan's numbers. A scan photo is saved, only on the iPhone, if you turn it on.",
           "microphonePermission": "FaceRep doesn't use the microphone. The workout mirror shows the camera picture only and never records sound.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": false
@@ -160,7 +160,9 @@
       "pt-BR": "./locales-native/pt-BR.json",
       "de": "./locales-native/de.json",
       "fr": "./locales-native/fr.json",
-      "it": "./locales-native/it.json"
+      "it": "./locales-native/it.json",
+      "ja": "./locales-native/ja.json",
+      "ko": "./locales-native/ko.json"
     },
     "experiments": {
       "typedRoutes": true,

@@ -65,21 +65,24 @@ updated by Apple on **October 16, 2026**, checked against FaceRep on 2026-10-18.
   real Health app integration, its own purpose strings and new labels (2.5.1).
 
 **Permissions: camera, microphone, photos, location, contacts, Health, notifications** (5.1.1(ii)/(iv), 2.5.14, 4.5.4, 5.1.2(i))
-- Ask when the person starts the feature, never at launch. The purpose string says exactly why, in all six
-  languages (`app/locales-native/*.json` and the plugin text in `app.json`).
+- Ask when the person starts the feature, never at launch. The purpose string says exactly why, in every app
+  language (`app/locales-native/*.json` and the plugin text in `app.json`).
 - "Don't Allow" leaves the app usable. After that, offer the Settings app once. Never nag, never block the app.
 - Never require notifications, location or tracking to use the app or to get something (5.1.2(i)).
 - Recording anything (camera, microphone, screen) needs consent and a visible sign that it is on (2.5.14). The mirror
   is a live preview only.
 - Face tracking (ARKit: the mirror's move check, docs/face-tracking.md, and the face scan, docs/face-scan.md) (5.1.1,
   5.1.2(vi)): face data stays on the iPhone and is never sent, used to identify anyone, or used for marketing or data
-  mining. The move check stores nothing. The face scan stores only its readings (how far each move went, per side) and,
+  mining. The one exception is an AI rating the person asks for (below): its photo and, after the moves, the scan's numbers. The move check stores nothing. The face scan stores only its readings (how far each move went, per side) and,
   after a yes, a progress photo, both on the iPhone. The privacy policy's two "Face data" paragraphs, the camera purpose
   string and the review notes say so; keep all of them true when a feature changes.
 - Face tracking reads movement only (1.4.1, 2.3.1): how far each part moves and how evenly the two sides move. Never
   face shape, looks, attractiveness, age, a "symmetry score" or a promise that the numbers rise (`review:check` has
-  the looks words in all six languages). "Not a medical test", and the method is explained in the app ("How it's
+  the looks words in every app language). "Not a medical test", and the method is explained in the app ("How it's
   measured"). No jaw-caution exercise is followed, and the scan's mouth move never asks for more than comfortable.
+  The AI rating (below) is an optional step of the scan with its own consent and rules: its separate photo leaves the
+  iPhone, with the scan's numbers after the moves (only for a note on them, never for the scores), and the result shows
+  it apart from the scan's numbers, labelled an AI estimate.
 - Prefer Apple's pickers to full access (the photo picker instead of the whole library, 5.1.1(iii)).
 
 **Notifications** (4.5.3, 4.5.4, 2.5.16)
@@ -101,6 +104,31 @@ updated by Apple on **October 16, 2026**, checked against FaceRep on 2026-10-18.
   Coach writes text answers only, so it keeps what both ask for: the prompt's topic filter, long-press → report (a mail
   to support) and the support page's email. AI pictures, video or voice of people would need more first: nothing that
   makes intimate or sexual images of real people, and a way to report and remove them.
+
+**AI rating** (docs/face-rating.md; 5.1.1, 5.1.2(i), 5.1.2(vi), 1.1.6, 2.3.1, 1.4.1, 3.1.2)
+- No photo leaves the iPhone before the rating's own consent. It names Google Gemini and the scan's numbers that go with
+  the photo after the moves (face data: Apple's license allows it only with clear consent, only for that feature), says
+  FaceRep never keeps them and Google keeps requests only for a limited time against abuse. No age question: no App Review rule needs one
+  (Google's own age terms: docs/face-rating.md §4).
+  Settings → AI rating photos withdraws it. Only Gemini rates: never the Workers AI backup, which the consent doesn't
+  name.
+- One live photo from the front camera, never the photo library, so it's the person's own face (an upload could rate
+  someone else's photo: 1.1.1). The app deletes it right after sending, the Worker never stores or logs it or the
+  numbers, and the rating is kept only on the iPhone.
+- The scan note reads movement only: never looks, a cause or a diagnosis (the answer check drops paralysis, stroke,
+  nerve and diagnosis words in every app language), and the numbers never change a score (1.4.1).
+- Always "AI estimate", with "How it works" in the app: never accurate, measured, scientific, a potential, a percentile,
+  PSL, a rank, a celebrity comparison, or a promise that exercises raise the score (1.1.6, 2.3.1). No chart and no
+  change since the last rating. The prompt and the answer check (`ratingPrompt.js`, `ratingAnswer.js`) keep out
+  insults, race, skin color, gender, age, weight, surgery, fillers and diets (1.1.1, 1.4.1).
+- In the app it's the "AI rating": the LOOKS words ("face rating", "rate your face", attractiveness…) stay banned in the
+  app texts, and the rating's own texts have stricter words (`RATING_CLAIMS`). The store lines that say "face rating"
+  are exact sentences in `ALLOWED`.
+- Free: one rating with the overall score and summary. Premium: one a day with every part, the focus and a tip, sent
+  only by the Worker. The paywall, the Terms and the store text (WHAT'S FREE, PREMIUM) say exactly that (3.1.2, 2.3.2).
+- App Privacy lists Photos or Videos (App Functionality, not linked to the user, no tracking) and a type for the scan's
+  numbers (docs/publish-todo.md §7); the privacy policy has the "AI rating photo" paragraph and table row; the camera
+  purpose string names the AI rating's photo and, after the moves, the scan's numbers.
 
 **Accounts and sign-in** (5.1.1(v), 4.8)
 - FaceRep has no account. If one is added:
@@ -149,11 +177,12 @@ updated by Apple on **October 16, 2026**, checked against FaceRep on 2026-10-18.
 
 ## 2. Automatic check (`npm test`, or `npm run review:check` in `app/`)
 `app/scripts/review-check.js` reads every user-visible text and fails when it finds:
-- claim words in all six languages (results, medical, proof, "unlimited", "for kids", other platforms). It reads the
-  app strings, the iOS permission texts, docs/store-listing.md, the screenshot words and the web pages;
+- claim words in every app language (results, medical, proof, "unlimited", "for kids", other platforms, looks). It reads
+  the app strings, the iOS permission texts, docs/store-listing.md, the screenshot words and the web pages. The AI
+  rating's texts (`rating.json`) also fail on accuracy, measuring, potential, rank, celebrity and looks words;
 - prices in the screenshot words;
 - a paywall that lost the price, renewal text, Restore, Terms, Privacy or close button;
-- a free limit in the text that differs from the Worker (3 answers a month), a Worker ceiling below 100 a day while
+- a free limit in the text that differs from the Worker (3 answers a month, 1 AI rating), a Worker ceiling below 100 a day while
   the Coach is sold as unlimited, or any text that names that ceiling;
 - ad, analytics or tracking packages, or a privacy manifest that allows tracking.
 
@@ -175,8 +204,8 @@ read with `./.tools/asc` in read-only mode. What the owner still has to do, in o
 **Status by rule**
 | Rule | What it needs | FaceRep |
 |---|---|---|
-| 1.2, 4.7 AI content | topic filter, report path, contact | The Coach keeps to the topic and never rates looks; long-press → report; the support page has the email ✅ |
-| 1.4.1, 2.3.1 health and claims | no medical or result claims; "check with a doctor" | Safety line on the welcome screen, Settings → Exercise safety, jaw caution; the word check passes in all six languages ✅. The face scan reads movement only, says "Not a medical test" and explains its method ✅ |
+| 1.2, 4.7 AI content | topic filter, report path, contact | The Coach keeps to the topic and never rates looks itself (it points to the AI rating, 1.0.1); long-press → report; the support page has the email ✅ |
+| 1.4.1, 2.3.1 health and claims | no medical or result claims; "check with a doctor" | Safety line on the welcome screen, Settings → Exercise safety, jaw caution; the word check passes in every app language ✅. The face scan reads movement only, says "Not a medical test" and explains its method ✅ |
 | 2.1 completeness | final build, backend live, IAP reachable | ❌ Version 1.0 still has build 7, which has the 28-day plan. Build 13 (`a838531`) predates the face scan and the beeps that the store page shows: build 14 from `main` is needed. The live Worker has no `/content` yet, so a reviewer's Premium download would fail |
 | 2.3.1(a), 2.3.2, 3.1.2(c) metadata | store text, review notes and subscription texts match the app | Rewritten on 2026-10-19 in all seven locales (docs/store-listing.md): days 1 to 3 free, Premium named exactly as the paywall (mewing named, since the subtitle features it), the face scan, the beeps; review notes with the way to a locked day; the subscriptions' descriptions and review notes ✅. They describe build 14, not 13 |
 | 2.3.3, 2.3.7 screenshots | the current app, no prices | New set of 9 from the Simulator (2026-10-19): a free user, free exercises only, limits labelled, uploaded to all 7 locales ✅ |

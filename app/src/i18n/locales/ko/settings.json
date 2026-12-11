@@ -1,0 +1,62 @@
+{
+  "title": "설정",
+  "sections": {
+    "training": "트레이닝",
+    "appearance": "화면",
+    "premium": "프리미엄",
+    "privacy": "개인정보와 안전",
+    "about": "정보"
+  },
+  "goal": "집중 부위",
+  "guide": "동작 그림",
+  "reminders": "알림",
+  "remindersOn_one": "{{count}}개 켜짐",
+  "remindersOn_other": "{{count}}개 켜짐",
+  "haptics": "햅틱",
+  "soundCues": "소리 안내",
+  "soundCuesOption": {
+    "voice": "음성",
+    "beeps": "신호음",
+    "off": "끄기"
+  },
+  "soundCuesHint": {
+    "voice": "힘주기, 힘 빼기와 다음 동작을 말로 알려 줘서 눈을 감고도 따라 할 수 있어요.",
+    "beeps": "힘줄 때 삐 소리, 유지하는 동안 1초마다 똑딱 소리, 힘 뺄 때 낮은 삐 소리가 나요."
+  },
+  "moveCheck": "거울에서 동작 확인",
+  "moveCheckHint": "카메라가 동작을 인식하면 표시해요. iPhone 안에서만 작동하며, 아무것도 녹화, 저장, 전송하지 않아요.",
+  "scanPhotos": "얼굴 스캔 사진",
+  "scanPhotosHint": "스캔할 때마다 사진 한 장, 이 iPhone에만",
+  "theme": {
+    "title": "테마",
+    "system": "시스템",
+    "light": "라이트",
+    "dark": "다크"
+  },
+  "language": "언어",
+  "languageHint": "설정 앱에서 바꿀 수 있어요.",
+  "premium": {
+    "active": "프리미엄 이용 중",
+    "upgrade": "프리미엄 시작하기",
+    "restore": "구매 복원",
+    "manage": "구독 관리"
+  },
+  "aiConsent": "AI 코치 허용",
+  "aiConsentHint": "코치 질문을 AI에 보내요. 끄면 코치를 쓸 수 없어요.",
+  "ratingConsent": "AI 평가 사진",
+  "ratingConsentHint": "평가할 때마다 사진 한 장을 Google Gemini에 보내요. 끄면 다음 평가 전에 다시 물어봐요.",
+  "askButton": "코치 버튼",
+  "askButtonHint": "모든 화면에 떠 있는 버튼이에요. 끌어서 옮길 수 있어요.",
+  "safety": "운동 안전",
+  "privacyPolicy": "개인정보 처리방침",
+  "terms": "이용 약관",
+  "support": "지원",
+  "delete": {
+    "row": "모든 데이터 삭제",
+    "title": "모든 데이터를 삭제할까요?",
+    "body": "운동, 채팅, 얼굴 스캔과 사진, 설정이 이 iPhone에서 삭제돼요. 구독에는 영향이 없어요.",
+    "confirm": "삭제"
+  },
+  "deleted": "모든 데이터를 삭제했어요",
+  "version": "버전 {{version}}"
+}

@@ -24,21 +24,31 @@ Research done 2026-10-06 (App Store lookup/search APIs, USPTO, Apple guidelines 
 - Worker: `facerep-api`; RevenueCat project: "FaceRep" (separate from Elowa).
 
 ## 3. App Store metadata draft (FaceRep)
-- **Name (28):** `FaceRep: Face Yoga & Jawline` (chosen by the owner, 2026-10-08). Was `FaceRep: Jawline Exercises`, which reads
-  as men-only while women now see Lips first. The name is the strongest search field, so it now carries one term for each
-  audience: "face yoga" (large, mostly women, crowded: Luvly, FaceYogi) and "jawline" (mostly men, where FaceRep started).
-  Keeping the old name is also fine: then use the women-focused custom product page below for ads and search.
-  The name can only change with a new app version, so decide before the first submission.
-- **Subtitle (30):** `Lips, Cheeks & Mewing Workouts` (no word repeated from the name: Apple counts each word once
-  across name, subtitle and keywords)
-- **Keywords (100):** `double,chin,cheekbone,jaw,tongue,posture,facial,fitness,men,women,exercise,eye,massage,skincare,glow`
-  (`looksmax` was dropped for `men,women`; it also kept distance from rating apps. `face`, `yoga`, `jawline`, `lips`,
-  `cheeks`, `mewing`, `workouts` are already in the name and subtitle.)
-- **Promotional text (166):** See the muscle you train. Guided face workouts for jawline, cheekbones, lips and eyes, with voice or beep cues, a camera mirror and a face scan. Days 1 to 3 are free.
+- **Name (30):** `FaceRep: Looksmax Face Workout` (the owner's choice for version 1.0.1, 2026-12-10; 1.0 shipped as
+  `FaceRep: Face Yoga & Jawline`). The reels and TikTok posts reach US young people who search "looksmax", and the
+  name is the strongest search field: in the US search on 2026-12-10, an exact name match lifted even new apps ("Jawline
+  AI: Face Rating Test", 1 rating, #1 for "jawline ai"; "Face Workout", 32 ratings, #3 for "face workout"). "Face
+  workout" is also a weak field (4 of the top 10 under 100 ratings). The name, subtitle and keywords only change with a
+  new app version (a new build).
+- **Subtitle (28):** `AI Face Rating, Scan & Coach` (1.0.1, with the AI rating, docs/face-rating.md): each one is in the
+  app (the AI rates one photo and answers in the Coach; the scan uses face tracking, so never "AI face scan"). Apple
+  combines the words of the name, subtitle and keywords, so FaceRep also matches "looksmax ai", "face rating ai", "face
+  scan ai", "jawline workout" and "face yoga" without naming another app. Before the AI rating it was `Jawline, Face Scan
+  & AI Coach`.
+- **Keywords (98):** `mewing,looksmaxxing,yoga,exercise,lips,cheekbone,jawline,double,chin,facial,rate,men,women,massage`
+  (no word from the name or subtitle; Apple counts each word once. "jawline" moved here from the subtitle, `rate` is for
+  "rate my face", and `fitness` made room. "lookmax" is left out: Apple's search already returns the looksmax apps for
+  it.)
+- **Promotional text (159):** New: an AI rating out of 10 from one photo. Guided face workouts for jawline, cheekbones, lips and eyes, with voice cues and a face scan. Days 1 to 3 are free.
 - **Custom product page (women):** in App Store Connect → Custom Product Pages, same app, her screenshots (Woman pictures,
   Lips program first) and promotional text that leads with lips and eyes. Use its link for ads aimed at women.
+  Since July 2025 a custom product page can also show in normal search for keywords assigned to it (from the keyword
+  field): a men's looksmax page for `looksmaxxing` and `mewing`, the women's page for `lips` and `yoga`.
 - **Other languages:** name, subtitle, keywords, promotional text and description for Spanish, Portuguese (Brazil),
-  German, French and Italian are in [store-listing.md](store-listing.md).
+  German, French, Italian, Japanese and Korean (from 1.0.1, with keywords from Japan's and Korea's App Store search
+  suggestions) are in [store-listing.md](store-listing.md). English (U.K.), English (Australia) and
+  English (Canada) copy the US page and French (Canada) the French one (from 1.0.1), so English searches can find the
+  app in more stores.
 - **Category:** Health & Fitness (secondary: Lifestyle). **Age rating:** 13+.
 - **Subscriptions:** group "FaceRep Premium": "Premium Weekly" $1.99 (no trial), "Premium Monthly" $3.99,
   "Premium Yearly" $29.99 with a 7-day free trial (pre-selected). Reasons and paywall rules in docs/premium.md §6.
@@ -48,9 +58,9 @@ Research done 2026-10-06 (App Store lookup/search APIs, USPTO, Apple guidelines 
 Alternative (Facewerk): `Facewerk: Face Workout for Men` / `Jawline, Mewing & Cheekbones`.
 
 ### Keyword map
-- Strong, crowded: face yoga, face exercise(s), jawline exercises, mewing, looksmax, double chin (dominated by photo editors).
-- **Gaps to own:** face yoga for men, cheekbone exercises, tongue posture, facial fitness, skincare for men, jawline workout, lip exercises, face massage.
-- **Never use:** competitor names (Luvly, FaceYogi, Umax…), "#1/best", "lose double chin in 7 days", "reshape bone", "anti-aging", "guaranteed", TMJ/therapy/treat, "rate my face", "PSL", "attractiveness score".
+- Strong, crowded: face yoga, face exercise(s), jawline exercises, mewing, double chin (dominated by photo editors); looksmax, looksmax ai and face scan (face-rating apps with 13k–52k ratings).
+- **Gaps to own:** face workout, jawline workout, looksmax exercises, looksmax jawline, face yoga for men, cheekbone exercises, facial fitness, lip exercises, face massage.
+- **Never use:** competitor names (Luvly, FaceYogi, Umax, "Looksmax AI"…), "AI face scan", "#1/best", "lose double chin in 7 days", "reshape bone", "anti-aging", "guaranteed", TMJ/therapy/treat, "PSL", "attractiveness score", "potential", "accurate", "top X%". Since 1.0.1 "face rating" and `rate` are fine in the store text: FaceRep has the AI rating (an AI's estimate from one photo, docs/face-rating.md).
 
 ## 4. Screenshots and preview
 - **Done and uploaded to all 7 App Store locales (2026-10-19):** 9 iPhone 6.9" screenshots (1320×2868) in all six languages, from the real
@@ -73,51 +83,57 @@ Done since: voice cues, keep-screen-on, camera mirror, five languages. Next idea
 ## 6. App Store rules: status
 The rule-by-rule status, the checklist for every new feature and the automatic check are in [app-review.md](app-review.md) (audit of 2026-10-09 against the guidelines of June 8, 2026).
 
-**App Privacy labels:** User ID (not linked to identity), Purchases (App Functionality), Other User Content (Coach questions and the reminder names/times sent with them, processed but not stored; declare to be safe), Fitness (the streak and workouts in the last 7 days sent with each Coach question; same reason). All Not linked, App Functionality. Workout history and reminders stay on device → not "collected". The mirror's camera picture is shown live and never stored or sent → not "collected". No tracking.
+**App Privacy labels:** User ID (not linked to identity), Purchases (App Functionality), Other User Content (Coach questions and the reminder names/times sent with them, processed but not stored; declare to be safe), Fitness (the streak and workouts in the last 7 days sent with each Coach question; same reason), Photos or Videos (from 1.0.1: the AI rating's photo, passed to Google Gemini, which keeps API requests for a limited time against abuse). All Not linked, App Functionality. Workout history and reminders stay on device → not "collected". The mirror's camera picture is shown live and never stored or sent → not "collected". No tracking.
 
-**Review notes** (App Store Connect → the version → App Review Information → Notes; ready to paste, 3,825
-characters of the 4,000 allowed; in App Store Connect as written since 2026-11-07, with build 15: docs/publish-todo.md §6):
+**Review notes** (App Store Connect → the version → App Review Information → Notes; ready to paste, 3,983
+characters of the 4,000 allowed). This is the version 1.0.1 text with the AI rating (2026-12-10); version 1.0 went out
+with the earlier text (build 15, docs/publish-todo.md §6):
 
 > FaceRep is a facial exercise app with no account. It follows the iPhone's language (English, Spanish, Portuguese
 > (Brazil), German, French, Italian); Settings > Language opens the per-app language page.
 >
-> FREE AND PREMIUM: a set of exercises, days 1 to 3 of the weekly workouts, 3 AI Coach answers a month and 3 face scans
-> are free. Premium (weekly, monthly or yearly; only yearly has a 1-week free trial) unlocks every exercise, every day of
-> the weekly workouts, unlimited Coach answers and unlimited face scans. The paywall opens from Settings > Get Premium,
-> from a locked day (on Today tap "Week 1 · Day 1": Days 4 to 7 show locked, with "Unlock Day 4"), from a locked
-> exercise (Exercises tab), from the Coach after its free answers, and from Progress > Face scan after 3 scans. After a
-> purchase the Premium exercises download from our server (progress on the Today card); then every exercise opens and
-> the week page shows every day's exercises. A new day starts the day after a workout, so Day 4's workout itself starts
-> only after three days of workouts. Restore is on the paywall and in Settings. The paywall shows the free trial only
-> to accounts that haven't had it (Apple gives it once per subscription group); others see the regular price.
+> FREE AND PREMIUM: a set of exercises, days 1 to 3 of the weekly workouts, 3 AI Coach answers a month, 3 face scans
+> and 1 AI rating are free. Premium (weekly, monthly or yearly; only yearly has a 1-week free trial) unlocks every
+> exercise, every day of the weekly workouts, unlimited Coach answers, unlimited face scans and a full AI rating once
+> a day. The paywall opens from Settings > Get Premium, from a locked day (on Today tap "Week 1 · Day 1": Days 4 to 7
+> show locked, with "Unlock Day 4"), from a locked exercise (Exercises tab), from the Coach after its free answers,
+> and from the face scan after the free scans or rating. After a purchase the Premium exercises download from our server
+> (progress on the Today card). Day 4 starts only after workouts on three different days. Restore is on the paywall and
+> in Settings. The free trial shows only to accounts that haven't had it.
 >
-> AI COACH: answers come from the Google Gemini API, with Cloudflare Workers AI as a backup. A consent screen names both
-> before the first question; Settings > Allow AI Coach turns it off. No account, name or IP address goes to the AI.
+> AI COACH: answers come from the Google Gemini API, with Cloudflare Workers AI as a backup. A consent screen names
+> both before the first question; Settings > Allow AI Coach turns it off. No account, name or IP address goes to the
+> AI.
 >
-> CAMERA (front camera; iOS asks only when the user first opens the workout mirror or starts a face scan):
-> - Workout mirror: the person button in the workout player shows the camera next to the exercise drawing. Live preview.
+> AI RATING (new in 1.0.1, part of the face scan; iPhone X or later): turn on "AI rating" in the face scan's intro.
+> One photo of the relaxed face is taken with the front camera (never the photo library). Then the user picks "AI
+> rating now" (the photo alone; no scan saved) or "Do the 6 moves" (then the photo goes with the scan's numbers and the
+> AI adds a note on them). Our server passes them to the Google Gemini API, which returns a score out of 10 and a
+> summary; Premium adds five parts, focus areas and a tip. A scan's result offers "Get your AI rating" if it had none. Before the first photo a consent screen names Google and the scan's numbers; Settings > AI
+> rating photos withdraws it. The app deletes the photo after sending, our server stores neither, and the rating stays
+> on the iPhone. It is shown as an AI estimate, not a measurement.
+>
+> CAMERA (front camera; iOS asks when the user first opens the workout mirror or a face scan):
+> - Workout mirror: the person button in the workout player shows the camera next to the exercise drawing. Live
+>   preview.
 > - Move check: on iPhones with face tracking, the mirror uses ARKit on the device to show whether it sees the
 >   exercise's movement (try Brow Lift). Face data is processed in real time and discarded.
-> - Face scan (Progress > Face scan, or the card on Today; iPhone X or later): a guided scan of about 30 seconds with
->   ARKit face tracking on the device. It measures how far six facial movements go (raise eyebrows, squint, smile, pucker, open mouth, puff cheeks)
->   and how evenly the left and right side move, compared with the user's own relaxed face. It does not measure face
->   shape, looks or age and is not a medical test; "How it's measured" explains the method. Only these numbers are
->   saved, on the iPhone. Optional progress photo: asked once with its own buttons; if allowed, one photo of the relaxed
->   face is saved in the app's storage on the iPhone (not the photo library, excluded from backups) and the screen
->   shows "Photo saved on this iPhone". Scans and photos can be deleted in the app; Settings > Delete all data deletes
->   everything.
-> Face data (ARKit blend shapes, head angle and distance) is never sent to our server or anyone else, never used to
-> identify anyone, and never used for advertising, marketing or data mining. FaceRep is not an AR app: ARKit only reads
-> movement. In the Simulator the scan plays a pretend face; on an iPhone it uses the camera.
+> - Face scan (Progress > Face scan, or the card on Today): about 30 seconds of ARKit face tracking on the device. It
+>   measures how far six facial movements go and how evenly both sides move, compared with the user's own relaxed
+>   face; not face shape, looks or age, and not a medical test ("How it's measured"). Only these numbers are saved, on
+>   the iPhone. An optional progress photo (asked once) is saved in the app's storage on the iPhone, not in backups.
+>   Scans and photos can be deleted; Settings > Delete all data deletes everything.
+> Raw face data (ARKit blend shapes, head angle and distance) is never sent anywhere, never used to identify anyone,
+> and never used for advertising, marketing or data mining. Only the AI rating sends anything, after its consent: its
+> photo and, after the moves, the scan's scores, only for that rating. FaceRep is not an AR app: ARKit only reads
+> movement.
 >
-> SOUND: Settings > Sound cues (or the speaker button in the workout player) switches between voice, beeps and off.
-> Sounds play only while the app is open (no background audio). FaceRep never asks for the microphone: its purpose
-> string is there only because the camera and audio libraries can record sound.
+> SOUND: Settings > Sound cues switches between voice, beeps and off, only while the app is open. FaceRep never asks
+> for the microphone: its purpose string is there only because the camera and audio libraries can record sound.
 >
-> OTHER: the face map (Exercises tab) is the app's own drawing; no photo of the user is used. Exercise videos are made
-> from the drawings. Reminders are local notifications (Settings > Reminders; permission is asked when one is turned
-> on). The Coach can propose a reminder change or a short routine; nothing changes or starts until the user taps
-> Confirm or Start. The exercise pictures can show a man or a woman (display only, Settings > Exercise pictures).
+> OTHER: the face map is the app's own drawing. Exercise videos are made from the drawings. Reminders are local
+> notifications (permission is asked when one is turned on). The Coach can propose a reminder change or a short
+> routine; nothing changes or starts until the user taps Confirm or Start.
 
 **Subscription review note** (the same on Weekly, Monthly and Yearly: App Store Connect → Subscriptions → each plan →
 Review Information; in App Store Connect since 2026-10-19 without "shown only to accounts that haven't had it (others
@@ -125,11 +141,11 @@ see the regular price)", and submitted that way on 2026-11-07; true without it: 
 subscriptions' public description is in
 docs/store-listing.md.
 
-> Premium unlocks every exercise, every day of the weekly workouts, unlimited AI Coach answers and unlimited face
-> scans. Free users get a set of exercises, days 1 to 3 of the weekly workouts, 3 Coach answers a month and 3 face
-> scans. The paywall opens from Settings > Get Premium, from a locked day (on Today tap "Week 1 · Day 1", then "Unlock
-> Day 4"), from a locked exercise in the Exercises tab, from the Coach after its free answers, and from Progress > Face
-> scan after 3 scans. After the purchase the Premium exercises download (progress on the Today card). Restore is on the
+> Premium unlocks every exercise, every day of the weekly workouts, unlimited AI Coach answers, unlimited face scans
+> and a full AI rating once a day. Free users get a set of exercises, days 1 to 3 of the weekly workouts, 3 Coach
+> answers a month, 3 face scans and 1 AI rating (the overall score and a summary). The paywall opens from Settings > Get
+> Premium, from a locked day (on Today tap "Week 1 · Day 1", then "Unlock Day 4"), from a locked exercise in the
+> Exercises tab, from the Coach after its free answers, and from Progress after the free scans or rating. After the purchase the Premium exercises download (progress on the Today card). Restore is on the
 > paywall and in Settings. No account or sign-in is needed. Weekly, Monthly and Yearly are in one group; only Yearly
 > has a 1-week free trial, shown only to accounts that haven't had it (others see the regular price).
 

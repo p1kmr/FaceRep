@@ -6,4 +6,6 @@ export const STORAGE_KEYS = {
   aiUsage: 'facerep.aiUsage',
   /** Face scans finished on this iPhone: { used } only (the scans themselves are in the face_scans table). */
   faceScans: 'facerep.faceScans',
+  /** AI ratings made on this iPhone (docs/face-rating.md). */
+  faceRatings: 'facerep.faceRatings',
 } as const;

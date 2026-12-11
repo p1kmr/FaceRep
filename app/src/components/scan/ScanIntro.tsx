@@ -8,14 +8,26 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Gradient } from '@/components/ui/Gradient';
+import { ListRow } from '@/components/ui/ListRow';
 import { SheetHeader } from '@/components/ui/SheetHeader';
 import { useTheme } from '@/hooks/useTheme';
 import { makeStyles } from '@/theme/makeStyles';
+
+/**
+ * The AI rating in this scan (docs/face-rating.md): 'on' / 'off' (a switch: turning it on the first time opens its
+ * consent), 'tomorrow' (Premium's rating for today is done) or 'premium' (the free rating is used).
+ */
+export interface ScanRatingOption {
+  state: 'on' | 'off' | 'tomorrow' | 'premium';
+  onChange: (on: boolean) => void;
+  onPremium: () => void;
+}
 
 interface ScanIntroProps {
   /** Settings → scan photos: null until the user answers the question here. */
   photos: boolean | null;
   onPhotos: (on: boolean) => void;
+  rating: ScanRatingOption;
   /** Free scans left (Infinity with Premium). */
   freeLeft: number;
   onStart: () => void;
@@ -29,11 +41,12 @@ const TIPS: { key: 'light' | 'hold' | 'private'; icon: SymbolViewProps['name'] }
 ];
 
 /**
- * Before the scan: what it does, three tips for a reading that compares well week to week, and the progress photo.
- * The photo is asked once with its own buttons (nothing is taken until the user says yes); after that it's a switch.
+ * Before the scan: what it does, three tips for a reading that compares well week to week, the progress photo and the
+ * AI rating. The photo is asked once with its own buttons (nothing is taken until the user says yes); after that it's
+ * a switch. The AI rating is a switch too, off until its consent is given.
  */
-export function ScanIntro({ photos, onPhotos, freeLeft, onStart, onClose }: ScanIntroProps) {
-  const { t } = useTranslation('scan');
+export function ScanIntro({ photos, onPhotos, rating, freeLeft, onStart, onClose }: ScanIntroProps) {
+  const { t } = useTranslation(['scan', 'rating']);
   const styles = useStyles();
   const { colors } = useTheme();
   // Insets from the app root: inside a full-screen modal SafeAreaView gave no top inset on notch iPhones (as in workout).
@@ -82,6 +95,16 @@ export function ScanIntro({ photos, onPhotos, freeLeft, onStart, onClose }: Scan
             <ToggleRow title={t('photo.toggle')} subtitle={t('photo.toggleHint')} value={photos} onValueChange={onPhotos} />
           </Card>
         )}
+
+        <Card>
+          {rating.state === 'on' || rating.state === 'off' ? (
+            <ToggleRow title={t('rating:title')} subtitle={t('rating:scan.hint')} value={rating.state === 'on'} onValueChange={rating.onChange} />
+          ) : rating.state === 'tomorrow' ? (
+            <ListRow title={t('rating:title')} subtitle={t('rating:card.tomorrow')} />
+          ) : (
+            <ListRow title={t('rating:title')} subtitle={t('rating:scan.premium')} onPress={rating.onPremium} chevron />
+          )}
+        </Card>
 
         <AppText variant="footnote" muted center>
           {t('intro.note')}

@@ -18,6 +18,7 @@ import {
   REMINDER_SAVED,
   REVIEW_PROMPTED,
   SCAN_PHOTOS_SET,
+  RATING_CONSENT_SET,
   SETTINGS_HYDRATE,
   SETTINGS_RESET,
   SOUND_CUES_SET,
@@ -42,6 +43,7 @@ export const DEFAULT_SETTINGS: Settings = {
   tileSpot: null,
   aiConsent: null,
   scanPhotos: null,
+  ratingConsent: null,
   lastReviewPromptOn: null,
   askButton: { visible: true, side: 'right', y: 1, hintShows: 0 },
 };
@@ -106,6 +108,7 @@ export function sanitizeSettings(saved: SavedSettings | null): Settings {
     tileSpot: sanitizeTileSpot(s.tileSpot),
     aiConsent: typeof s.aiConsent === 'boolean' ? s.aiConsent : null,
     scanPhotos: typeof s.scanPhotos === 'boolean' ? s.scanPhotos : null,
+    ratingConsent: typeof s.ratingConsent === 'boolean' ? s.ratingConsent : null,
     lastReviewPromptOn: typeof s.lastReviewPromptOn === 'string' ? s.lastReviewPromptOn : null,
     askButton: sanitizeAskButton(s.askButton, d.askButton),
   };
@@ -150,6 +153,8 @@ export function settingsReducer(state: SettingsState, action: SettingsAction): S
       return update(state, { aiConsent: action.payload });
     case SCAN_PHOTOS_SET:
       return update(state, { scanPhotos: action.payload === true });
+    case RATING_CONSENT_SET:
+      return update(state, { ratingConsent: action.payload === true });
     case REVIEW_PROMPTED:
       return update(state, { lastReviewPromptOn: action.payload });
     case ASK_BUTTON_SET:

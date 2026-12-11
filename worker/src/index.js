@@ -3,6 +3,8 @@ import { CONTENT_LIMITS, createContentTokens, handleContentFile, handleContentRe
 import { createDeviceCheck } from './lib/devicecheck.js';
 import { chooseModels, createGemini, createModels } from './lib/gemini.js';
 import { handleChat } from './lib/handler.js';
+import { handleRating, RATING_LIMITS } from './lib/rating.js';
+import { createRatingAccess, createRatingUsage, pruneRatingUsage } from './lib/ratingAccess.js';
 import { createD1RateLimiter, pruneRateLimits } from './lib/ratelimit.js';
 import { renderPage } from './pages.js';
 
@@ -12,6 +14,8 @@ import { renderPage } from './pages.js';
  *   Google's Gemini API answers (GEMINI_API_KEY), Workers AI (env.AI) when it fails. With REVENUECAT_SECRET_KEY set, only Premium users and
  *   free users with answers left this month get through; the DEVICECHECK_* secrets add the iPhone check.
  * POST /content, GET /content/files/… → the Premium exercises, only after RevenueCat confirms Premium (lib/content.js).
+ * POST /rate → the AI rating: one selfie in (after the rating's consent), the rating out (lib/rating.js). The photo
+ *   goes only to Gemini and is never stored; the ratings are counted per app ID (lib/ratingAccess.js).
  * GET /privacy, /terms, /support → the public pages the App Store asks for.
  * Every request runs this code first (wrangler.jsonc assets.run_worker_first), so the Premium files are never public.
  */
@@ -19,6 +23,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/content' || url.pathname.startsWith('/content/files/')) return content(request, url, env);
+    if (url.pathname === '/rate') return rate(request, env);
     if (url.pathname !== '/chat') {
       const page = request.method === 'GET' ? renderPage(url.pathname, env) : null;
       return page ?? Response.json({ error: 'notFound' }, { status: 404 });
@@ -49,8 +54,29 @@ export default {
   async scheduled(_event, env) {
     await pruneRateLimits(env.DB);
     await pruneFreeUsage(env.DB);
+    // Before `npm run db:migrate` has created its table this fails; the other counters are pruned anyway.
+    await pruneRatingUsage(env.DB).catch(() => console.error('rating usage: prune failed'));
   },
 };
+
+/** POST /rate (lib/rating.js). */
+async function rate(request, env) {
+  const result = await handleRating(
+    { method: request.method, rawBody: request.method === 'POST' ? await request.text() : '', ip: request.headers.get('CF-Connecting-IP') ?? '' },
+    {
+      gemini: env.GEMINI_API_KEY ? createGemini({ apiKey: env.GEMINI_API_KEY }) : null,
+      model: env.RATING_MODEL,
+      appName: env.APP_NAME,
+      checkRateLimit: createD1RateLimiter(env.DB, { ipSecret: env.IP_HASH_SECRET, prefix: 'rate:', limits: RATING_LIMITS }),
+      checkAccess: createRatingAccess({
+        isPremium: createPremiumCheck({ secretKey: env.REVENUECAT_SECRET_KEY }),
+        usage: env.DB ? createRatingUsage(env.DB) : null,
+        deviceCheck: createDeviceCheck({ keyP8: env.DEVICECHECK_KEY, keyId: env.DEVICECHECK_KEY_ID, teamId: env.APPLE_TEAM_ID }),
+      }),
+    },
+  );
+  return Response.json(result.body, { status: result.status, headers: { 'Cache-Control': 'no-store' } });
+}
 
 const asset = (env, path) => env.CONTENT.fetch(`https://assets.local/${path}`);
 

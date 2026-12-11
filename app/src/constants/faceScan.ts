@@ -69,6 +69,11 @@ export const SCAN = {
   /** A scan is saved only with at least this many moves read, and shows Balance with at least this many balances. */
   minMoves: 4,
   minBalances: 2,
+  /**
+   * A scan where no move scored at least this (0–100) isn't saved: the face never moved (held still, or a picture held
+   * up to the camera). Far below any real move.
+   */
+  minMoveScore: 10,
   /** The progress photo is taken this far into the relaxed face's hold (the face is still and looking at the screen). */
   photoAt: 0.5,
   /** Today suggests a new scan this many days after the last one. */

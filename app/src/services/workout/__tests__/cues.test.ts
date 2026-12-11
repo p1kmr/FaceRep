@@ -72,6 +72,8 @@ describe('voice cues', () => {
     expect(speechLanguage('en', ['de-DE'])).toBe('en-US');
     expect(speechLanguage('pt-BR', ['pt-PT'])).toBe('pt-BR');
     expect(speechLanguage('de', [])).toBe('de-DE');
+    expect(speechLanguage('ja', ['en-US'])).toBe('ja-JP');
+    expect(speechLanguage('ko', [])).toBe('ko-KR');
     expect(speechLanguage('xx', [])).toBe('xx');
   });
 });

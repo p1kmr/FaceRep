@@ -1,0 +1,33 @@
+{
+  "tabs": {
+    "today": "今日",
+    "exercises": "エクササイズ",
+    "progress": "記録",
+    "settings": "設定"
+  },
+  "premium": "プレミアム",
+  "close": "閉じる",
+  "cancel": "キャンセル",
+  "done": "完了",
+  "continue": "続ける",
+  "start": "スタート",
+  "minutes_one": "{{count}}分",
+  "minutes_other": "{{count}}分",
+  "exercises_one": "{{count}}種目",
+  "exercises_other": "{{count}}種目",
+  "reps": "{{reps}}回 × {{hold}}秒",
+  "programs": {
+    "jawline": "あごのライン",
+    "cheekbones": "頬骨",
+    "lips": "唇",
+    "eyes": "目もと",
+    "massage": "マッサージ",
+    "full": "顔全体"
+  },
+  "guides": {
+    "man": "男性",
+    "woman": "女性"
+  },
+  "aiImages": "{{app}}のエクササイズのイラストと写真はAIで作成したもので、実在しない人物です。エクササイズの動画は、これらのイラストから作っています。",
+  "disclaimer": "{{app}}はウェルネス・フィットネスアプリであり、医療上のアドバイスではありません。結果には個人差があります。"
+}

@@ -102,6 +102,23 @@ test('prompt: safety and honesty rules are always in the system prompt', () => {
   assert.match(system.content, /No attractiveness ratings/);
 });
 
+test('prompt: the Coach points to the AI rating only when the app says it works on this iPhone', () => {
+  assert.equal(validateChatRequest(body).aiRating, false, 'older apps send no aiRating');
+  assert.equal(validateChatRequest({ ...body, aiRating: true }).aiRating, true);
+  assert.equal(validateChatRequest({ ...body, aiRating: 'yes' }), null);
+  const without = buildMessages({ ...validateChatRequest(body), appName: 'FaceRep' })[0].content;
+  const withRating = buildMessages({ ...validateChatRequest({ ...body, aiRating: true }), appName: 'FaceRep' })[0].content;
+  assert.match(withRating, /the app's face scan can add an AI rating/);
+  assert.doesNotMatch(without, /AI rating/);
+  assert.match(without, /you don't rate looks/);
+});
+
+test('chat: aiRating from the app reaches the Coach prompt', async () => {
+  const ai = fakeAi();
+  await handleChat(request({ ...body, aiRating: true }), deps({ ai }));
+  assert.match(ai.calls[0].input.messages[0].content, /face scan can add an AI rating/);
+});
+
 /** Fake D1 for the rate limiter's batch of two upserts. */
 function fakeD1() {
   const rows = new Map();
@@ -149,7 +166,12 @@ test('pages: privacy, terms and support render with the app name; unknown paths 
   // The face scan keeps numbers and, if turned on, photos on the iPhone: the policy says what, where and how to delete.
   assert.match(privacy, /Face data \(face scan\)/);
   assert.match(privacy, /excluded from iCloud and computer backups/);
-  assert.match(privacy, /Nothing from the face scan \(numbers or photos\) is ever sent/);
+  assert.match(privacy, /Progress photos are never sent to us or anyone else/);
+  // The AI rating is part of the face scan: its separate photo, and after the moves the scan's numbers, are sent only
+  // with the rating turned on (docs/face-rating.md).
+  assert.match(privacy, /The scan's numbers stay on your iPhone too,\s+except with the AI rating turned on/);
+  assert.match(privacy, /after a full face scan its\s+numbers/);
+  assert.match(privacy, /Only for a face scan with the AI rating turned on/);
   const terms = await renderPage('/terms', env).text();
   assert.match(terms, /unlimited\s+AI Coach answers for personal use/);
   assert.match(terms, /3 face scans are free/);

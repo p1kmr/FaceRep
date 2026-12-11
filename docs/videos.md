@@ -75,7 +75,7 @@ screen is covered, the app goes to the background or the user taps pause. No pic
   exercise, during "Get ready" and "Next up" (the move once), and the two drawings take over in time with the counter
   when the reps start (`PlayerFigure.tsx`). The jaw caution still replaces the cue before jaw exercises.
 - **Reduce Motion** (or no clip, 02 Chin Lift): the drawings, as before.
-- Settings' note on the pictures says the videos are made from the AI-generated drawings (all six languages).
+- Settings' note on the pictures says the videos are made from the AI-generated drawings (every app language).
 - The store text and screenshots must not show clips as results.
 
 The web build (store screenshot capture) can't decode H.264 in the bundled Chromium; it shows the drawing (the cover),

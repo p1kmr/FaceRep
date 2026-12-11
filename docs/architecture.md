@@ -13,13 +13,16 @@ app/src/
 │   ├── exercise/[id].tsx    exercise detail
 │   ├── week.tsx             this week: day 1 to 7 and their exercises (opened from the Today card's "Week · Day")
 │   ├── workout.tsx          the guided player (full-screen modal): today's workout or single exercises
+│   ├── scan.tsx, scan-result.tsx   the face scan and one scan's numbers (docs/face-scan.md)
+│   ├── rate.tsx, rate-result.tsx   the AI rating's own camera (from a scan's result) and one rating (docs/face-rating.md)
 │   └── paywall, ai-consent, safety (modals)
 ├── components/     ui/ (AppText, Button, Card, Chip, Badge, Gradient, IconButton, ProgressRing, Screen, Segmented…),
-│                   exercise/, faceMap/, today/, progress/, coach/, paywall/, onboarding/, settings/
+│                   exercise/, faceMap/, today/, progress/, coach/, paywall/, onboarding/, settings/, scan/, rating/
 ├── constants/      config.ts, theme/, exercises.ts, weeks.ts, faceMap.ts, guides.ts, exerciseImages.ts (+ guideImages.generated.ts), limits.ts…
-├── state/          settings/, premium/, progress/, faceScan/, content/, chat/  (+ AppProviders.tsx)
+├── state/          settings/, premium/, progress/, faceScan/, faceRating/, content/, chat/  (+ AppProviders.tsx)
 ├── hooks/          useSettings, usePremium, usePaywall, useProgress*, useTodayWorkout, useThisWeek, useWorkout, useChat, useTheme…
 ├── services/       db/ (SQLite), storage/kv.ts, progress/, chat/, purchases/, ai/, notifications/, workout/ and faceMap/ (pure),
+│                   faceScan/, faceRating/ (POST /rate client, answer check, capture rules, ratings repo),
 │                   faceTracking.ts (the only import of modules/face-tracking)
 ├── theme/          ThemeProvider + makeStyles
 ├── i18n/           i18next + locales/en/*.json
@@ -55,6 +58,8 @@ state/progress/
 | `kv` | small JSON values: settings, app ID copy, AI usage (versioned envelope) | `services/storage/kv.ts` |
 | `sessions` + `session_exercises` | finished workouts; the weeks are counted from them (`plan_level`, `plan_day` are left from the old 28-day plan, unread) | `services/progress/sessionsRepo.ts` |
 | `chat_messages` | Coach chats by `chat_id` (History: last 100 chats, 200 messages each) | `services/chat/chatRepo.ts` |
+| `face_scans` | face scans: raw readings per move, the optional photo's file name (migration 4) | `services/faceScan/scansRepo.ts` |
+| `face_ratings` | AI ratings: overall score, summary, the Premium parts (JSON) and tip; never the photo (migration 5) | `services/faceRating/ratingsRepo.ts` |
 
 Schema changes: append to `services/db/migrations.ts` (tracked with `PRAGMA user_version`); never edit a shipped entry.
 
@@ -293,7 +298,7 @@ answer whose chat was deleted meanwhile is neither shown nor saved. Settings →
 
 
 ## Languages
-Six languages, bundled in the app (no network loading): see [i18n.md](i18n.md). iOS's per-app language (Settings app →
+Eight languages, bundled in the app (no network loading): see [i18n.md](i18n.md). iOS's per-app language (Settings app →
 FaceRep → Language) picks it; Settings → Language in the app opens that page. Voice cues, reminder notifications,
 dates and Coach replies follow the same language. `npm run i18n:check` (also in `npm test`) keeps every language's keys
 and `{{placeholders}}` in line with English.

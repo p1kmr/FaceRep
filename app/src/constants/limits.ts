@@ -10,6 +10,11 @@ export const FREE_LIMITS = {
    * app itself keeps (docs/face-scan.md). Must match FREE_SCANS in worker/src/pages.js (the Terms).
    */
   scans: 3,
+  /**
+   * AI ratings in all on the free plan: the overall score and its summary (docs/face-rating.md). The Worker decides
+   * (FREE_RATINGS in worker/src/lib/ratingAccess.js, also in the Terms); npm run review:check keeps them equal.
+   */
+  ratings: 1,
 } as const;
 
 // Premium Coach answers are unlimited. The Worker's daily ceiling (LIMITS in worker/src/lib/ratelimit.js) only stops

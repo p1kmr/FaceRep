@@ -2,7 +2,7 @@ Pod::Spec.new do |s|
   s.name           = 'FaceRepFaceTracking'
   s.version        = '1.0.0'
   s.summary        = 'Apple face tracking (ARKit) for the FaceRep workout mirror and face scan'
-  s.description    = 'Shows the front camera and reads face movements on the iPhone. Only the face scan progress photos the user turns on are saved, on the iPhone. Nothing is sent.'
+  s.description    = 'Shows the front camera and reads face movements on the iPhone. It saves the face scan progress photos the user turns on and the AI rating photo the app sends after consent and then deletes.'
   s.author         = ''
   s.homepage       = 'https://docs.expo.dev/modules/'
   s.platforms      = { :ios => '16.4' }

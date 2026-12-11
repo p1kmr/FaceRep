@@ -1,6 +1,7 @@
 import { SCAN, SCAN_MOVE_IDS } from '@/constants/faceScan';
 
-import { createScanRun, scanReadings, scanRunReducer, scanSample } from '../engine';
+import { createScanRun, scanRunReducer, scanSample } from '../engine';
+import { scanReadings } from '../readings';
 import { scoreScan } from '../score';
 import { createSimulatedFace } from '../simulatedFace';
 

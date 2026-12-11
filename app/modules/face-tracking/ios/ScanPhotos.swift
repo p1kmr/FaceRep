@@ -2,7 +2,8 @@ import UIKit
 
 /// The face scan's progress photos (docs/face-scan.md): JPEG files in Application Support/FaceScanPhotos, saved only
 /// when the user turned photos on. Excluded from iCloud and computer backups, readable only while the iPhone is
-/// unlocked (complete file protection), deleted with the app. Never sent anywhere.
+/// unlocked (complete file protection), deleted with the app. Never sent anywhere. The AI rating (docs/face-rating.md)
+/// uses the same folder for its one photo, which the app sends after the user agreed and then deletes.
 enum ScanPhotos {
   enum Failure: Error {
     case badName

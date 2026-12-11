@@ -78,6 +78,9 @@ export function scoreScan(raw: RawScan): ScanScore {
   };
 }
 
+/** No move went far enough to count (minMoveScore): a still face or a picture, not a scan to save. */
+export const tooStill = (raw: RawScan): boolean => scoreScan(raw).moves.every((m) => m.score < SCAN.minMoveScore);
+
 /** The move with the lowest score (the one to work on), or null with fewer than two moves. */
 export function smallestMove(score: ScanScore): MoveScore | null {
   if (score.moves.length < 2) return null;

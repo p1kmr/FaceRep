@@ -68,7 +68,16 @@ export function beepFor(prev: WorkoutState | null, next: WorkoutState): Beep | n
 }
 
 /** A regional voice for each app language when the device has none of its own ("de" → "de-DE"). */
-const FALLBACK_REGION: Record<string, string> = { en: 'en-US', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', fr: 'fr-FR', it: 'it-IT' };
+const FALLBACK_REGION: Record<string, string> = {
+  en: 'en-US',
+  es: 'es-ES',
+  pt: 'pt-BR',
+  de: 'de-DE',
+  fr: 'fr-FR',
+  it: 'it-IT',
+  ja: 'ja-JP',
+  ko: 'ko-KR',
+};
 
 /**
  * The voice to use (same rule as Elowa): the app language when it has a region (pt-BR), else the device's own

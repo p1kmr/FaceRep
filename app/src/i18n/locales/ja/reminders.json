@@ -1,0 +1,46 @@
+{
+  "title": "リマインダー",
+  "intro": "ワークアウト、ミューイング、姿勢のリマインダーを、選んだ曜日と時間にお知らせします。通知はiPhoneの中だけで動きます。",
+  "add": "リマインダーを追加",
+  "count": "リマインダー {{count}}/{{max}}件",
+  "empty": "リマインダーはまだありません。",
+  "kinds": {
+    "workout": "ワークアウト",
+    "mewing": "ミューイングチェック",
+    "posture": "姿勢リセット",
+    "custom": "自分で設定"
+  },
+  "days": {
+    "everyDay": "毎日",
+    "weekdays": "平日",
+    "weekends": "週末"
+  },
+  "summary": "{{days}}・{{times}}",
+  "toggle": "{{title}}のオン／オフ",
+  "edit": {
+    "newTitle": "新しいリマインダー",
+    "editTitle": "リマインダーを編集",
+    "type": "種類",
+    "name": "名前",
+    "namePlaceholder": "{{name}}",
+    "times": "時刻",
+    "addTime": "時刻を追加",
+    "removeTime": "{{time}}を削除",
+    "days": "曜日",
+    "save": "保存",
+    "delete": "リマインダーを削除",
+    "deleteConfirm": "このリマインダーを削除しますか？",
+    "time": "時刻{{n}}"
+  },
+  "errors": {
+    "noDays": "曜日を1つ以上選んでください。",
+    "tooMany": "リマインダーは{{max}}件まで設定できます。追加するには1件削除してください。",
+    "tooManyTimes": "1つのアプリでiPhoneが保持できる通知の数を超えています。時刻か曜日を減らしてください。"
+  },
+  "permission": {
+    "off": "{{app}}の通知がオフのため、リマインダーが表示されません。",
+    "open": "設定を開く",
+    "deniedTitle": "通知がオフです",
+    "denied": "リマインダーを受け取るには、iPhoneの「設定」アプリで{{app}}の通知をオンにしてください。"
+  }
+}

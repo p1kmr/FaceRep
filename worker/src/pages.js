@@ -4,6 +4,7 @@
  * Contact details come from Worker vars (`LEGAL_NAME`, `SUPPORT_EMAIL` in wrangler.jsonc).
  */
 import { FREE_PER_MONTH } from './lib/access.js';
+import { FREE_RATINGS, PREMIUM_PER_DAY } from './lib/ratingAccess.js';
 
 /** Days of the weekly workouts that are free: the same as WEEKS.freeDays in the app (npm run review:check compares them). */
 export const FREE_DAYS = 3;
@@ -11,7 +12,7 @@ export const FREE_DAYS = 3;
 /** Face scans free in all: the same as FREE_LIMITS.scans in the app (npm run review:check compares them). */
 export const FREE_SCANS = 3;
 
-const UPDATED = { privacy: 'October 19, 2026', terms: 'October 19, 2026' };
+const UPDATED = { privacy: 'December 10, 2026', terms: 'December 10, 2026' };
 
 const escape = (text) =>
   String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -62,10 +63,11 @@ function privacy(env) {
 
 <div class="card">
 <strong>In short:</strong> ${c.app} has no account, no ads and no trackers. Your workouts, face scans, Coach chat and
-settings are stored only on your iPhone. Only three things ever leave it: the questions you send to the AI Coach (after you agree),
-a random app ID when Premium exercises download (so our server can check your subscription), and the purchase details
-Apple and RevenueCat need to process a subscription. Camera pictures and face data never leave your iPhone. We never sell
-or share your data for advertising.
+settings are stored only on your iPhone. Only four things ever leave it: the questions you send to the AI Coach (after you agree),
+what you send for an AI rating (one photo and, after a full face scan, the scan's numbers; after you agree), a random app
+ID when Premium exercises download (so our server can check your subscription), and the purchase details Apple and
+RevenueCat need to process a subscription. Apart from what you choose to send for an AI rating, camera pictures and face
+data never leave your iPhone. We never sell or share your data for advertising.
 </div>
 
 <h2>Who we are</h2>
@@ -94,8 +96,22 @@ shape of your face, never rates looks, and is not used to identify you. If you t
 one photo of your relaxed face at the start of each scan and saves it in its own storage on your iPhone: not in your photo
 library, excluded from iCloud and computer backups (so it does not move to a new iPhone), and readable only while your
 iPhone is unlocked. You can delete one photo, all photos or a scan in the app at any time; Delete all data and deleting the
-app delete them too. Nothing from the face scan (numbers or photos) is ever sent to us or anyone else, or used for
-advertising, marketing or data mining.</p>
+app delete them too. Progress photos are never sent to us or anyone else. The scan's numbers stay on your iPhone too,
+except with the AI rating turned on: then a scan sends its separate photo and, if you go on to the moves, its numbers for
+the rating (below). None of this is ever used for advertising, marketing or data mining.</p>
+<p><strong>AI rating photo.</strong> The optional AI rating is part of the face scan.
+Before the first one, the app asks for your permission and tells you what is sent and where it goes. With the AI rating
+turned on, it takes one photo of your relaxed face with the front camera during the scan (or, from a scan's result, right
+then), separate from any progress photo. After the relaxed face you choose: the rating now, from the photo alone (no
+scan is saved), or after the moves, when the scan's numbers (how far and how evenly each move went) go with the photo
+so the AI can comment on them. The app then sends them to our server, which passes them to Google's AI model (Google
+Gemini API) to write the rating: a score out of 10 from the photo, a short note on the scan's numbers when they were sent,
+and with Premium a score and a short note for your jawline, cheekbones, eyes, skin and symmetry, plus a tip. The photo and
+the numbers are never given to any other AI model, and the app deletes the photo from your iPhone as soon as it has been
+sent. Our server never stores the photo, the numbers or the rating. The rating (numbers and short texts) is saved only on
+your iPhone, where you can delete it at any time. The photo and the numbers are used only to make your rating: never to
+identify you, and never for advertising, marketing or data mining. You can withdraw your permission in Settings (AI
+rating photos).</p>
 
 <h2>Data that leaves your iPhone</h2>
 <table>
@@ -103,13 +119,23 @@ advertising, marketing or data mining.</p>
 <tr>
   <td><strong>Your Coach question</strong>: the text you type, the last few messages of the chat, an anonymous training
   context (your focus area, your current streak and how many workouts you did in the last 7 days), the names, times and
-  days of your reminders (so the Coach can suggest changes to them, which you confirm in the app), the app language and a
-  random app ID.<br><em>Please don't include your name or other details that identify you in questions.</em></td>
+  days of your reminders (so the Coach can suggest changes to them, which you confirm in the app), whether the AI rating
+  works on your iPhone (so the Coach mentions it only then), the app language and a random app ID.<br><em>Please don't
+  include your name or other details that identify you in questions.</em></td>
   <td>Only when you send a question, after you allowed the AI Coach on the consent screen</td>
   <td>Our server on Cloudflare, which has the answer written by Google's AI model (Google Gemini API) or, when it is
   unavailable, by an AI model that runs on Cloudflare (Cloudflare Workers AI). The app ID and your IP address are not
   given to either model.</td>
   <td>To answer your question</td>
+</tr>
+<tr>
+  <td><strong>Your AI rating photo</strong>: one photo of your face from the front camera, after a full face scan its
+  numbers, the app language and a random app ID</td>
+  <td>Only for a face scan with the AI rating turned on, after you allowed it on its consent screen</td>
+  <td>Our server on Cloudflare, which passes the photo and the numbers (never the app ID or your IP address) to Google's AI
+  model (Google Gemini API)</td>
+  <td>To make your rating. Our server doesn't store the photo or the numbers, and the app deletes the photo right after
+  sending</td>
 </tr>
 <tr>
   <td><strong>Premium download</strong>: the random app ID</td>
@@ -129,19 +155,22 @@ advertising, marketing or data mining.</p>
 <h2>What our server keeps</h2>
 <p>Our server does not store your questions or the AI answers, and it never logs request contents. We use Google's paid
 Gemini API service: Google states that it does not use prompts or answers sent to it to improve its products, and that it
-keeps them for a limited time only to detect abuse and for required legal disclosures. Cloudflare states that it does not
+keeps them (including a photo and scan numbers sent for an AI rating) for a limited time only to detect abuse and for required legal
+disclosures. Cloudflare states that it does not
 use customer content sent to Workers AI to train models. To prevent abuse our server keeps two daily counters:
 one keyed by the random app ID and one keyed by a one-way, secret-keyed hash of your IP address (the IP itself is never
 stored). They are deleted automatically after about two days. Premium downloads have their own counters of the same kind.
 For the free monthly allowance it also keeps a count of free answers per random app ID, deleted after about two months.
+For AI ratings it keeps a count of ratings per random app ID (in all, and per day for about two days): never the photo
+or the rating.
 Cloudflare processes your IP address to deliver the request.</p>
 <p>To check that a request really comes from ${c.app} on an iPhone, the app sends a one-time Apple DeviceCheck token with
-free Coach questions, which our server passes to Apple to check that it is valid and never stores. To check Premium for the
-Coach and for the Premium downloads, our server asks RevenueCat whether the random app ID has an active subscription.</p>
+free Coach questions and the free AI rating, which our server passes to Apple to check that it is valid and never stores. To check Premium for the
+Coach, the AI rating and the Premium downloads, our server asks RevenueCat whether the random app ID has an active subscription.</p>
 
 <h2>Service providers</h2>
 <ul>
-  <li><strong>Google LLC</strong>: writes the AI Coach's answers (Gemini API).</li>
+  <li><strong>Google LLC</strong>: writes the AI Coach's answers and the AI ratings (Gemini API).</li>
   <li><strong>Cloudflare, Inc.</strong>: hosts our server and runs the backup AI model (Workers AI).</li>
   <li><strong>RevenueCat, Inc.</strong>: manages subscriptions and purchases.</li>
   <li><strong>Apple Inc.</strong>: App Store payments, DeviceCheck (the token check above), and optional crash reports
@@ -161,8 +190,9 @@ Where required, transfers rely on the providers' Standard Contractual Clauses or
 <h2>Your choices and rights</h2>
 <ul>
   <li><strong>Delete your data:</strong> Settings → Delete all data, or delete the app. This erases your workouts, face
-  scans with their photos, chat and settings from your iPhone. A random app ID stays in the iPhone's Keychain so your subscription keeps working.</li>
-  <li><strong>Stop AI processing:</strong> turn off Settings → Allow AI Coach. ${c.app} then sends no Coach questions to our server.</li>
+  scans with their photos, AI ratings, chat and settings from your iPhone. A random app ID stays in the iPhone's Keychain so your subscription keeps working.</li>
+  <li><strong>Stop AI processing:</strong> turn off Settings → Allow AI Coach. ${c.app} then sends no Coach questions to our server.
+  For the AI rating, turn off Settings → AI rating photos: no photo or scan numbers are sent until you agree again.</li>
   <li><strong>Subscriptions:</strong> manage or cancel in your Apple Account settings.</li>
   <li>Depending on where you live, you may have rights to access, correct, delete or port your data, to object or restrict
   processing, and to complain to your data protection authority. Because we don't keep an account or your workout data,
@@ -207,9 +237,13 @@ AI Coach answers are generated automatically and may be wrong.</p>
 <ul>
   <li>Premium is offered as auto-renewing weekly, monthly and yearly subscriptions. Prices are shown in the app before you buy.</li>
   <li>A set of exercises, the first ${FREE_DAYS} days of the weekly workouts (made from those exercises), ${FREE_PER_MONTH}
-  AI Coach answers a month and ${FREE_SCANS} face scans are free. Premium unlocks every day of the weekly workouts, every
-  exercise, unlimited AI Coach answers for personal use (see fair use below) and unlimited face scans. The Premium exercises are downloaded to your iPhone
-  once you subscribe, so the first time needs an internet connection.</li>
+  AI Coach answers a month and ${FREE_SCANS} face scans are free, and so is ${FREE_RATINGS} AI rating (the overall score
+  and a short summary). Premium unlocks every day of the weekly workouts, every exercise,
+  unlimited AI Coach answers for personal use (see fair use below), unlimited face scans, and a full AI rating (every
+  part and a tip) ${PREMIUM_PER_DAY === 1 ? 'once' : `${PREMIUM_PER_DAY} times`} a day.
+  The Premium exercises are downloaded to your iPhone once you subscribe, so the first time needs an internet connection.</li>
+  <li>The AI rating is an AI's estimate of one photo, for your own self-improvement. Light, angle and expression change
+  it. It is not a measurement, not medical advice and not a judgment of your worth. Rate only your own face.</li>
   <li>Payment is charged to your Apple Account at confirmation of purchase.</li>
   <li>Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the period.</li>
   <li>You can manage and cancel subscriptions in your Apple Account settings after purchase.</li>

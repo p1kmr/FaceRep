@@ -1,0 +1,39 @@
+{
+  "title": "記録",
+  "streak": "現在の連続日数",
+  "best": "最長の連続日数",
+  "days_one": "{{count}}日",
+  "days_other": "{{count}}日",
+  "workouts": "ワークアウト",
+  "minutes": "分",
+  "reps": "回数",
+  "repsCount_one": "{{count}}回",
+  "repsCount_other": "{{count}}回",
+  "calendar": "カレンダー",
+  "views": {
+    "week": "週",
+    "month": "月",
+    "year": "年"
+  },
+  "previous": "前へ",
+  "next": "次へ",
+  "summaryWeek": "7日中{{days}}日・{{minutes}}",
+  "summaryPeriod": "{{workouts}}・{{days}}・{{minutes}}",
+  "workoutCount_one": "ワークアウト{{count}}回",
+  "workoutCount_other": "ワークアウト{{count}}回",
+  "dayCount_one": "{{count}}日",
+  "dayCount_other": "{{count}}日",
+  "noWorkoutDay": "この日のワークアウトはありません。",
+  "tapDay": "日付をタップすると、その日のワークアウトが表示されます。",
+  "dayA11y_one": "{{date}}、ワークアウト{{count}}回",
+  "dayA11y_other": "{{date}}、ワークアウト{{count}}回",
+  "monthDaysA11y_one": "{{month}}、{{count}}日トレーニング。月を開きます。",
+  "monthDaysA11y_other": "{{month}}、{{count}}日トレーニング。月を開きます。",
+  "history": "履歴",
+  "empty": {
+    "title": "ワークアウトはまだありません",
+    "body": "最初のワークアウトを終えると、ここに表示されます。"
+  },
+  "session": "{{exercises}}・{{minutes}}",
+  "logged": "記録済み"
+}

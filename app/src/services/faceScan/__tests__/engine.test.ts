@@ -2,16 +2,18 @@ import { SCAN, SCAN_MOVE_IDS, SCAN_MOVES, SCAN_STEPS, type ScanMoveId } from '@/
 import type { BlendShape } from '@/constants/moves';
 
 import {
+  continueScan,
   createScanRun,
   issueOf,
-  scanReadings,
   scanRunReducer,
   scanRunView,
   scanSample,
   shapesOfMove,
+  skipMove,
   type ScanRunState,
   type ScanSample,
 } from '../engine';
+import { scanReadings } from '../readings';
 
 const DT = 1 / SCAN.sampleHz;
 const RELAXED = 0.05;
@@ -110,6 +112,45 @@ describe('face scan engine', () => {
     const one = feed(createScanRun(), 0, (now, st) => face(now, doing(st), st.step === 6 ? { tracked: false } : {})).s;
     expect(one.missed).toEqual([6]);
     expect(Object.keys(scanReadings(one) ?? {})).toEqual(['browRaise', 'eyeSquint', 'smile', 'lipPucker', 'mouthOpen']);
+  });
+
+  it('with the AI rating, waits after the relaxed face until the person picks the moves', () => {
+    const sample = (now: number, st: ScanRunState) => face(now, doing(st));
+    let r = feed(createScanRun({ askAfterRest: true }), 0, sample, (x) => x.stage === 'choice');
+    expect(r.s.step).toBe(0);
+    expect(scanRunView(r.s)).toMatchObject({ stage: 'choice', progress: 1, canSkip: false });
+    // Samples go on (the photo can still be taken) but nothing moves on by itself.
+    r = feed(r.s, r.t, sample, () => false, 20);
+    expect(r.s.stage).toBe('choice');
+    const next = continueScan(r.s);
+    expect(next).toMatchObject({ stage: 'prepare', step: 1 });
+    expect(continueScan(next)).toBe(next);
+    r = feed(next, r.t, sample);
+    expect(r.s.stage).toBe('done');
+    expect(Object.keys(scanReadings(r.s) ?? {})).toEqual([...SCAN_MOVE_IDS]);
+    // Without the rating it goes straight on to the first move.
+    expect(feed(createScanRun(), 0, sample, (x) => x.step === 1).s.stage).toBe('prepare');
+  });
+
+  it('skips a move when asked, while enough moves are left to save the scan', () => {
+    const sample = (now: number, st: ScanRunState) => face(now, doing(st));
+    let r = feed(createScanRun(), 0, sample, (x) => x.stage === 'prepare' && x.step === 0);
+    // The relaxed face can't be skipped: it's what every move is measured against.
+    expect(scanRunView(r.s).canSkip).toBe(false);
+    expect(skipMove(r.s)).toBe(r.s);
+    r = feed(r.s, r.t, sample, (x) => x.stage === 'hold' && x.step === 1);
+    expect(scanRunView(r.s).canSkip).toBe(true);
+    let s = skipMove(r.s);
+    expect(s).toMatchObject({ stage: 'release', step: 1, missed: [1] });
+    r = feed(s, r.t, sample, (x) => x.stage === 'prepare' && x.step === 2);
+    s = skipMove(r.s);
+    expect(s.missed).toEqual([1, 2]);
+    r = feed(s, r.t, sample, (x) => x.stage === 'prepare' && x.step === 3);
+    // Two moves unread: a third skip would leave too few to save.
+    expect(scanRunView(r.s).canSkip).toBe(false);
+    expect(skipMove(r.s)).toBe(r.s);
+    r = feed(r.s, r.t, sample);
+    expect(Object.keys(scanReadings(r.s) ?? {})).toEqual(['smile', 'lipPucker', 'mouthOpen', 'cheekPuff']);
   });
 
   it('reads the camera sample safely', () => {

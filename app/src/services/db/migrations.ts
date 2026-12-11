@@ -55,4 +55,22 @@ export const MIGRATIONS: string[] = [
   );
   CREATE INDEX IF NOT EXISTS face_scans_taken ON face_scans (taken_at);
   `,
+  // 5: AI ratings (docs/face-rating.md): the scores and short texts the Worker sent (parts and tip with Premium, else
+  // NULL and ''). Only on this iPhone; the photo is never kept.
+  `
+  CREATE TABLE IF NOT EXISTS face_ratings (
+    id TEXT PRIMARY KEY NOT NULL,
+    taken_at TEXT NOT NULL,
+    day TEXT NOT NULL,
+    overall REAL NOT NULL,
+    summary TEXT NOT NULL,
+    parts TEXT,
+    tip TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS face_ratings_taken ON face_ratings (taken_at);
+  `,
+  // 6: the AI's note on the face scan's numbers, for a rating made after a full scan ('' without one).
+  `
+  ALTER TABLE face_ratings ADD COLUMN scan_note TEXT NOT NULL DEFAULT '';
+  `,
 ];

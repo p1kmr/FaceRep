@@ -108,11 +108,11 @@ test('/chat: an answer pointing at a card without a proposal is not shown; the f
 test('prompt: propose by calling the tool and writing nothing about it; the app\'s card line is explained in every language', async () => {
   const { buildMessages } = await import('../src/lib/prompt.js');
   const { preparedIn } = await import('../src/lib/names.js');
-  for (const locale of ['en', 'es', 'pt-BR', 'de', 'fr', 'it']) {
+  for (const locale of ['en', 'es', 'pt-BR', 'de', 'fr', 'it', 'ja', 'ko']) {
     const system = buildMessages({ ...body, locale, canPropose: true })[0].content;
     assert.ok(system.includes(`"${preparedIn(locale)}" is the app's own line under a card`), locale);
     assert.doesNotMatch(system, /say briefly what you prepared/);
   }
-  assert.equal(preparedIn('ja'), preparedIn('en'));
+  assert.equal(preparedIn('zh'), preparedIn('en'));
   assert.doesNotMatch(buildMessages({ ...body, canPropose: false })[0].content, /Cards:/);
 });

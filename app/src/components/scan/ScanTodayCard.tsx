@@ -6,6 +6,7 @@ import { Pressable, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { Card } from '@/components/ui/Card';
 import { Gradient } from '@/components/ui/Gradient';
+import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScans } from '@/hooks/useFaceScans';
 import { useTheme } from '@/hooks/useTheme';
 import { haptics } from '@/services/haptics';
@@ -13,15 +14,17 @@ import { makeStyles } from '@/theme/makeStyles';
 
 /**
  * Today's nudge for the face scan: shown when this iPhone can scan, a scan is left (free or Premium) and there's none
- * from the last week. Never shown to lead to the paywall.
+ * from the last week. Before the first scan it names the AI rating (part of the scan) while one can be made. Never
+ * shown to lead to the paywall.
  */
 export function ScanTodayCard() {
   const { t } = useTranslation('scan');
   const styles = useStyles();
   const { colors } = useTheme();
   const { hydrated, canScan, due, latest } = useFaceScans();
+  const { canRate } = useFaceRatings();
   if (!hydrated || !canScan || !due) return null;
-  const subtitle = latest ? t('today.due') : t('today.first');
+  const subtitle = latest ? t('today.due') : canRate ? t('today.firstRating') : t('today.first');
   return (
     <Pressable
       onPress={() => {

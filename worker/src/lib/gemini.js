@@ -20,7 +20,7 @@ const errorOf = (body) => (Array.isArray(body) ? body[0] : body)?.error?.message
 
 export function createGemini({ apiKey, fetchImpl = fetch }) {
   return {
-    async run(model, { messages, max_completion_tokens, tools }) {
+    async run(model, { messages, max_completion_tokens, tools, response_format }) {
       if (!apiKey) throw new Error('no GEMINI_API_KEY');
       const res = await fetchImpl(GEMINI_URL, {
         method: 'POST',
@@ -31,6 +31,8 @@ export function createGemini({ apiKey, fetchImpl = fetch }) {
           max_tokens: max_completion_tokens + THINKING_TOKENS,
           reasoning_effort: 'low',
           ...(tools?.length ? { tools, tool_choice: 'auto' } : {}),
+          // The AI rating asks for JSON in a fixed shape (ratingPrompt.js).
+          ...(response_format ? { response_format } : {}),
         }),
       });
       if (!res.ok) {

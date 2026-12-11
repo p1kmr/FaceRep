@@ -1,6 +1,6 @@
 import { SCAN_MOVES } from '@/constants/faceScan';
 
-import { change, cleanRawScan, percentile, scoreMove, scoreScan, smallestMove } from '../score';
+import { change, cleanRawScan, percentile, scoreMove, scoreScan, smallestMove, tooStill } from '../score';
 
 describe('face scan scores', () => {
   it('takes percentiles between neighbours', () => {
@@ -45,6 +45,13 @@ describe('face scan scores', () => {
     expect(four.movement).toBe(Math.round((50 + 75 + 50 + 100) / 4));
     expect(four.balance).toBe(75);
     expect(smallestMove(four)?.id).toBe('eyeSquint');
+  });
+
+  it('calls a scan too still when no move went far enough (a still face or a picture)', () => {
+    const still = { browRaise: { l: 0.02, r: 0.03, c: 0.01 }, smile: { l: 0.04, r: 0.03 }, lipPucker: { c: 0.05 }, cheekPuff: { c: 0.02 } };
+    expect(tooStill(still)).toBe(true);
+    // One real move is enough.
+    expect(tooStill({ ...still, smile: { l: 0.4, r: 0.35 } })).toBe(false);
   });
 
   it('gives the change between two numbers only when both exist', () => {

@@ -1,5 +1,5 @@
 {
   "CFBundleDisplayName": "FaceRep",
-  "NSCameraUsageDescription": "FaceRep utilise la caméra avant comme miroir pendant les séances et pour le scan du visage. Il lit les mouvements de ton visage sur l'iPhone pour indiquer quand il voit un mouvement et jusqu'où il va. Rien n'est enregistré en vidéo ni envoyé. Une photo du scan est sauvegardée, seulement sur l'iPhone, si tu l'actives.",
+  "NSCameraUsageDescription": "FaceRep utilise la caméra avant comme miroir pendant les séances, pour le scan du visage et pour l'évaluation IA. Il lit les mouvements de ton visage sur l'iPhone pour indiquer quand il voit un mouvement et jusqu'où il va. Rien n'est enregistré en vidéo ni envoyé, sauf pour une évaluation IA que tu demandes, après ton accord : une photo et, si tu continues avec les mouvements, les chiffres du scan. Une photo du scan est sauvegardée, seulement sur l'iPhone, si tu l'actives.",
   "NSMicrophoneUsageDescription": "FaceRep n'utilise pas le micro. Le miroir des séances affiche seulement l'image de la caméra et n'enregistre jamais le son."
 }

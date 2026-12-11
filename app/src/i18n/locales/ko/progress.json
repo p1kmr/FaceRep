@@ -1,0 +1,39 @@
+{
+  "title": "기록",
+  "streak": "현재 연속",
+  "best": "최고 연속",
+  "days_one": "{{count}}일",
+  "days_other": "{{count}}일",
+  "workouts": "운동",
+  "minutes": "분",
+  "reps": "횟수",
+  "repsCount_one": "{{count}}회",
+  "repsCount_other": "{{count}}회",
+  "calendar": "캘린더",
+  "views": {
+    "week": "주",
+    "month": "월",
+    "year": "년"
+  },
+  "previous": "이전",
+  "next": "다음",
+  "summaryWeek": "7일 중 {{days}}일 · {{minutes}}",
+  "summaryPeriod": "{{workouts}} · {{days}} · {{minutes}}",
+  "workoutCount_one": "운동 {{count}}회",
+  "workoutCount_other": "운동 {{count}}회",
+  "dayCount_one": "{{count}}일",
+  "dayCount_other": "{{count}}일",
+  "noWorkoutDay": "이날은 운동하지 않았어요.",
+  "tapDay": "날짜를 탭하면 그날의 운동을 볼 수 있어요.",
+  "dayA11y_one": "{{date}}, 운동 {{count}}회",
+  "dayA11y_other": "{{date}}, 운동 {{count}}회",
+  "monthDaysA11y_one": "{{month}}, {{count}}일 운동함. 월 보기를 열어요.",
+  "monthDaysA11y_other": "{{month}}, {{count}}일 운동함. 월 보기를 열어요.",
+  "history": "지난 운동",
+  "empty": {
+    "title": "아직 운동 기록이 없어요",
+    "body": "첫 운동을 마치면 여기에 표시돼요."
+  },
+  "session": "{{exercises}} · {{minutes}}",
+  "logged": "기록됨"
+}

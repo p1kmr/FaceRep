@@ -19,6 +19,8 @@
     // Workers AI, tried once when Gemini fails or times out ($0.10 / $0.30). It must support function calling.
     "AI_FALLBACK_MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "AI_MAX_OUTPUT_TOKENS": "700",
+    // The AI rating (docs/face-rating.md): always a Gemini model, since the consent names Google.
+    "RATING_MODEL": "gemini-3.5-flash-lite",
     // Shown on the public /privacy, /terms and /support pages. LEGAL_NAME is optional.
     "APP_NAME": "FaceRep",
     "LEGAL_NAME": "",

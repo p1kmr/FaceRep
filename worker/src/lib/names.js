@@ -10,18 +10,24 @@ import coachEn from '../../../app/src/i18n/locales/en/coach.json' with { type: '
 import coachEs from '../../../app/src/i18n/locales/es/coach.json' with { type: 'json' };
 import coachFr from '../../../app/src/i18n/locales/fr/coach.json' with { type: 'json' };
 import coachIt from '../../../app/src/i18n/locales/it/coach.json' with { type: 'json' };
+import coachJa from '../../../app/src/i18n/locales/ja/coach.json' with { type: 'json' };
+import coachKo from '../../../app/src/i18n/locales/ko/coach.json' with { type: 'json' };
 import coachPt from '../../../app/src/i18n/locales/pt-BR/coach.json' with { type: 'json' };
 import appDe from '../../../app/src/i18n/locales/de/exercises.json' with { type: 'json' };
 import appEn from '../../../app/src/i18n/locales/en/exercises.json' with { type: 'json' };
 import appEs from '../../../app/src/i18n/locales/es/exercises.json' with { type: 'json' };
 import appFr from '../../../app/src/i18n/locales/fr/exercises.json' with { type: 'json' };
 import appIt from '../../../app/src/i18n/locales/it/exercises.json' with { type: 'json' };
+import appJa from '../../../app/src/i18n/locales/ja/exercises.json' with { type: 'json' };
+import appKo from '../../../app/src/i18n/locales/ko/exercises.json' with { type: 'json' };
 import appPt from '../../../app/src/i18n/locales/pt-BR/exercises.json' with { type: 'json' };
 import premiumDe from '../../content/locales/de/exercises.json' with { type: 'json' };
 import premiumEn from '../../content/locales/en/exercises.json' with { type: 'json' };
 import premiumEs from '../../content/locales/es/exercises.json' with { type: 'json' };
 import premiumFr from '../../content/locales/fr/exercises.json' with { type: 'json' };
 import premiumIt from '../../content/locales/it/exercises.json' with { type: 'json' };
+import premiumJa from '../../content/locales/ja/exercises.json' with { type: 'json' };
+import premiumKo from '../../content/locales/ko/exercises.json' with { type: 'json' };
 import premiumPt from '../../content/locales/pt-BR/exercises.json' with { type: 'json' };
 import { CATALOG } from './catalog.js';
 
@@ -31,6 +37,8 @@ const FILES = {
   es: [appEs, premiumEs],
   fr: [appFr, premiumFr],
   it: [appIt, premiumIt],
+  ja: [appJa, premiumJa],
+  ko: [appKo, premiumKo],
   'pt-BR': [appPt, premiumPt],
 };
 
@@ -44,7 +52,7 @@ export function namesIn(locale) {
 /** The app's jaw caution in one of its languages, or null for a language it doesn't have. */
 export const jawCautionIn = (locale) => FILES[locale]?.[0]?.detail?.jawCaution ?? null;
 
-const COACH = { de: coachDe, en: coachEn, es: coachEs, fr: coachFr, it: coachIt, 'pt-BR': coachPt };
+const COACH = { de: coachDe, en: coachEn, es: coachEs, fr: coachFr, it: coachIt, ja: coachJa, ko: coachKo, 'pt-BR': coachPt };
 
 /** The line the app writes under a card the Coach proposed ("I prepared this for you…"), English for other languages. */
 export const preparedIn = (locale) => (COACH[locale] ?? coachEn).actions.prepared;

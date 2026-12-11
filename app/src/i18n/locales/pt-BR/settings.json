@@ -44,6 +44,8 @@
   },
   "aiConsent": "Permitir Coach de IA",
   "aiConsentHint": "Envia suas perguntas ao Coach para a IA. Desativado = o Coach fica indisponível.",
+  "ratingConsent": "Fotos para a avaliação com IA",
+  "ratingConsentHint": "Envia uma foto ao Google Gemini a cada avaliação. Desativado = perguntamos de novo antes.",
   "askButton": "Botão do Coach",
   "askButtonHint": "O botão flutuante em todas as telas. Arraste para movê-lo.",
   "safety": "Segurança nos exercícios",

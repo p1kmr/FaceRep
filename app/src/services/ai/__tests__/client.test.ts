@@ -69,6 +69,13 @@ describe('AI client', () => {
     expect(body).toMatchObject({ ...input, deviceToken: 'dGVzdHRva2VuMTIzNDU2Nzg=' });
   });
 
+  it('tells the server whether the AI rating works on this iPhone', async () => {
+    const fetchImpl = respond(200, { answer: 'Keep your tongue flat on the palate.' });
+    await requestChat({ ...input, aiRating: true }, fetchImpl);
+    const body = JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body.aiRating).toBe(true);
+  });
+
   it.each([
     [429, 'rateLimited'],
     [402, 'freeUsed'],

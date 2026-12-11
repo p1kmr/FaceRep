@@ -192,7 +192,8 @@ Progress; 3 free scans, then Premium; an optional progress photo that stays on t
       the scan chart (2026-10-19, Step 3 below).
 - [x] **Review notes:** the text in docs/launch.md §6 (the face scan and Apple's face-data questions), in App Store
       Connect since 2026-10-19.
-- [ ] App Privacy: no change (scan numbers and photos never leave the iPhone, so they aren't "collected").
+- [ ] App Privacy: no change for the scan itself (its numbers and photos stay on the iPhone). From 1.0.1 the AI rating
+      sends the scan's numbers with its photo: see §7.
 
 ## 1d. Before submitting: App Review audit of 2026-10-18 (docs/app-review.md §3)
 Read from App Store Connect with `./.tools/asc` (read-only) on 2026-10-18. `asc validate` shows 0 blocking issues, but
@@ -392,6 +393,87 @@ the regular price. It also loads the plans again each time it opens, and Buy tri
       only if Apple asks about the trial.
 - The 1.0 review videos are in `~/personal/facerep-review-videos`, outside the repo: EAS uploads untracked files with
   the build.
+
+## 7. Version 1.0.1: the AI rating (docs/face-rating.md)
+Added 2026-12-10 with the new English name (docs/launch.md §3). One photo, rated by Google Gemini out of 10; free: one
+rating with the overall score and summary; Premium: every part, the focus and a tip once a day.
+- [x] App: part of the face scan (the intro's switch, the photo during the relaxed face, the result's AI rating section;
+      no Today card or Progress section of its own), its own consent, Settings → AI rating photos,
+      paywall line, six languages, camera purpose string (`locales-native`, `app.json`), tests, `review:check` words.
+- [x] App, at the owner's request (2026-12-10): after the relaxed face a choice, **AI rating now** (the photo alone, no
+      scan saved) or **Do the 6 moves** (the scan's numbers go with the photo and the AI adds a scan note); Skip on a
+      move (at most 2); a speaker button on the scan (Voice → Beeps → Off); a scan whose face never moved isn't saved.
+      Migration 6 (`scan_note`). The consent, the privacy page, the store descriptions and the review notes name the
+      scan's numbers. Not built: rating a photo from the library (docs/face-rating.md §4).
+- [x] Worker: `POST /rate` (Gemini only), D1 `rating_usage` (migration 0003), privacy page ("AI rating photo"), Terms,
+      the Coach's rule, tests, `scripts/rate-test.mjs`; the scan's numbers (`ratingScan.js`) and the scan note.
+- [x] Store text for 1.0.1 in all six languages, review notes and the subscriptions' review note (docs/store-listing.md,
+      docs/launch.md §6).
+- [x] Search, at the owner's request (2026-12-10): the promotional text of the five other languages starts with the AI
+      rating, and English (U.K.), English (Australia), English (Canada) and French (Canada) were added to 1.0.1 as
+      copies of the US and French pages (docs/store-listing.md). Read back from App Store Connect.
+- [x] Japanese and Korean, at the owner's request (2026-12-10): every app text, voice cues (ja-JP, ko-KR), the iOS
+      permission texts (`locales-native/ja.json`, `ko.json`, `app.json`), the Premium exercises' texts
+      (`worker/content/locales/`), the Worker (names, the Coach's tone, the AI rating's language and banned words, the
+      Confirm word), `review:check` words, tests, docs/i18n.md. Simulator: Today and the paywall in both.
+- [x] Their store pages on 1.0.1 (name, subtitle, keywords, promotional text, description, What's New;
+      docs/store-listing.md), keywords from Japan's and Korea's App Store search suggestions. Read back from App Store
+      Connect: 13 locales. They reach users with the Worker deploy below and the next build (the iOS permission texts
+      and the store's Languages line come only with a build).
+- [ ] The subscriptions' names in Japanese and Korean (and the English and French (Canada) copies): App Store Connect
+      refuses new languages on the approved subscriptions ("Version is not in modifiable state"); it needs a new version
+      of each, reviewed with the app (the owner decides). Until then Apple's purchase sheet shows the English names.
+      Proposed: プレミアム（週額／月額／年額）, 프리미엄 주간／월간／연간; the description in docs/store-listing.md.
+- [ ] Owner, from `worker/`: `npm run db:migrate` (adds `rating_usage`), then `node scripts/rate-test.mjs photo.jpg` with
+      two or three of your own photos (the key only in your terminal), then `npm run deploy`. Before the deploy the app's
+      AI rating answers "The AI couldn't rate it".
+- [ ] App Store Connect, version 1.0.1: subtitle, keywords, promotional text, description and What's New in every
+      locale; the review notes and the subscriptions' review note.
+- [ ] App Privacy: add **Photos or Videos** (App Functionality, not linked to the user, no tracking): Google keeps API
+      requests for a limited time against abuse. Needs the web session (the owner logs in with two-factor). The scan's
+      numbers that go with a rating are exercise data, so they fall under **Fitness**, already declared (App
+      Functionality, not linked, no tracking): no new label needed for them (the owner decides; Other Data if in doubt).
+- [ ] Simulator check after the deploy (the scan's AI rating switch and consent, the photo during the relaxed face, the
+      choice, AI rating now, the scan result's AI rating and scan note, Get your AI rating, free and Premium; the
+      Simulator's drawn photo should come back as "no face"), then the build (owner), then a TestFlight test on an
+      iPhone: a scan with a real photo, AI rating now, a refused one (two faces), Skip, the speaker button, a held-up
+      photo ("We couldn't see your face move"), deleting the scan deletes its rating.
+- [ ] A native speaker checks `rating.json`, the scan's new lines in `scan.json` (intro, Today card, delete), the new
+      Settings and paywall lines and the camera purpose string.
+- [ ] A native speaker of Japanese and one of Korean read all their texts (app, permission texts, Premium exercises,
+      store pages): made with AI, never checked by a person (docs/i18n.md).
+- [x] Legal check for Japan and Korea (2026-12-10, from the official guides, not a lawyer). Verdict: low risk. The
+      three open items below wait until Japan or Korea bring downloads (App Store Connect shows them by country). This
+      is the owner's decision of 2026-12-10: reach people first. They are not needed for 1.0.1.
+  - Korea, free trial turning paid (E-Commerce Act, since 2025-02-14): Apple asks Korean subscribers for consent itself
+    (email, push, in-app sheet; developer.apple.com/news/?id=bo1b122z). Nothing to build; the app doesn't block StoreKit
+    messages.
+  - Korea's AI Basic Act (since 2026-01-22): tell users when AI is used. Already met (AI Coach, AI rating, AI estimate).
+- [ ] Japan, 特定商取引法: a Japanese seller page (name, email, prices, Apple billing, auto-renewal and how to cancel,
+      refunds through Apple, the free trial, iPhone and iOS needed), linked from the paywall and the support page.
+      Address and phone may be "sent by email without delay on request" (Consumer Affairs Agency's omission rule),
+      and then really sent to anyone who asks.
+- [ ] Japan, APPI Art. 28 (also for a processor abroad): before consent, the person learns the country (USA), the
+      US system (the PPC's US report) and Google's safeguards. The consent texts (`consent.what` in `rating.json` and
+      `coach.json`, all 8 languages) name the country and link a Japanese section of the privacy page. That part needs
+      an app build; the privacy page is on the Worker (deploy only).
+- [ ] Korea, PIPA Art. 28-8: a Korean section of the privacy page lists what goes abroad, the country, when and how,
+      the recipient with contact, purpose and retention, how to refuse, and names the privacy officer (the PIPC asked
+      DeepSeek for exactly this in 2025). Children: "under 14 in Korea" in the privacy page's Children line.
+- [x] Screenshots for the new store languages (2026-12-10): the English set went to en-GB, en-AU and en-CA, and the
+      French set to fr-CA, in App Store Connect 1.0.1. They are the same files as en-US and fr-FR (checksums compared).
+- [ ] Japanese and Korean screenshots, slides 1–8 (`store-screenshots/export/ja`, `ko`, made 2026-12-10 from the 1.0.1
+      Release build): upload to ja and ko after the owner's OK. Their status bar shows the green charging battery
+      (the other languages a plain one); the owner said that's fine (2026-12-11).
+- [ ] Japanese and Korean slide 9 (the Coach): needs the 1.0.1 Worker deployed and DeviceCheck off during the capture
+      (docs/screenshots.md §4), then `LANGS=ja,ko` again.
+- [x] Slide 7 of the six older sets showed her picture in his phone as well (the app's image cache, fixed in
+      `sim-capture.js`). On the owner's request (2026-12-11), his screen was captured again and only 07 was replaced in
+      the 11 locales of 1.0.1, then read back: 9 slides each, in order, the other 8 unchanged.
+- [ ] Optional, waits for the owner's go-ahead: an AI rating slide in the screenshots (docs/screenshots.md rules; the
+      current slides stay true).
+- [ ] 5 January 2027: re-read Google's Gemini API terms (the updated Prohibited Use Policy takes effect) for the photo
+      and their 18+ rule (the app asks no age: the owner's choice for now).
 
 ## Not needed for 1.0
 - Product Page Optimization tests, Custom Product Pages (the women-focused page in docs/launch.md §3 can come later),

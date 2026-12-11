@@ -1,16 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { NativeSyntheticEvent } from 'react-native';
 
+import { ratingPhotoName } from '@/constants/faceRating';
 import { SCAN } from '@/constants/faceScan';
+import { scanRatingMoment } from '@/services/faceRating/capture';
 import {
+  continueScan,
   createScanRun,
-  scanReadings,
   scanRunReducer,
   scanRunView,
   scanSample,
+  skipMove,
   type ScanRunState,
   type ScanRunView,
 } from '@/services/faceScan/engine';
+import { scanReadings } from '@/services/faceScan/readings';
 import type { RawScan } from '@/services/faceScan/score';
 import { createSimulatedFace } from '@/services/faceScan/simulatedFace';
 import { deleteScanPhoto, faceScanMode, takeScanPhoto, type NativeFaceEvent } from '@/services/faceTracking';
@@ -22,8 +26,16 @@ interface ScanRunOptions {
   id: string;
   /** Save a progress photo during the relaxed face (the user said yes to scan photos). */
   photo: boolean;
-  /** Once, at the end: the readings (null when too few moves could be read) and the photo's file name. */
-  onDone: (readings: RawScan | null, photo: string | null) => void;
+  /**
+   * Take the AI rating's photo during the relaxed face (the rating is on for this scan, after its consent), then wait
+   * for the choice: the rating now (ratingOnly) or the moves first (proceed).
+   */
+  rating: boolean;
+  /**
+   * Once, at the end: the readings (null when too few moves could be read), the progress photo's file name and the AI
+   * rating photo's (null when none was taken).
+   */
+  onDone: (readings: RawScan | null, photo: string | null, ratingPhoto: string | null) => void;
 }
 
 const sameView = (a: ScanRunView, b: ScanRunView) =>
@@ -31,25 +43,33 @@ const sameView = (a: ScanRunView, b: ScanRunView) =>
   a.step === b.step &&
   a.issue === b.issue &&
   a.countdown === b.countdown &&
+  a.canSkip === b.canSkip &&
   Math.abs(a.progress - b.progress) < 0.02;
 
 /**
  * Runs a face scan (services/faceScan/engine.ts): the camera's samples, or the Simulator's pretend face, go into the
  * engine; the screen gets what to show. The engine lives in a ref (15 samples a second) and the screen re-renders
  * only when something it shows changes. The progress photo is taken halfway through the relaxed face, while the face
- * is still and looking at the screen.
+ * is still and looking at the screen; the AI rating's photo earlier in it, once the face also passes the rating's
+ * checks (scanRatingMoment). Both are files on the iPhone until the scan ends: a scan that's left deletes them.
+ * The person can skip a move (skip) and, with the AI rating, pick after the relaxed face: the moves (proceed) or the
+ * rating now (ratingOnly: the run ends, nothing is saved).
  */
-export function useScanRun({ running, id, photo, onDone }: ScanRunOptions) {
+export function useScanRun({ running, id, photo, rating, onDone }: ScanRunOptions) {
   const engine = useRef<ScanRunState>(createScanRun());
   const [view, setView] = useState<ScanRunView>(() => scanRunView(createScanRun()));
   const [photoSaved, setPhotoSaved] = useState(false);
+  const [ratingTaken, setRatingTaken] = useState(false);
   /** ARKit's error code when the camera stopped for good (no permission, camera taken). */
   const [failed, setFailed] = useState<number | null>(null);
   const photoTask = useRef<Promise<string | null> | null>(null);
+  const ratingTask = useRef<Promise<string | null> | null>(null);
   const finished = useRef(false);
   const onDoneRef = useRef(onDone);
+  const ratingFor = useRef({ id, rating });
   useEffect(() => {
     onDoneRef.current = onDone;
+    ratingFor.current = { id, rating };
   });
 
   const feed = useCallback((raw: NativeFaceEvent) => {
@@ -57,6 +77,42 @@ export function useScanRun({ running, id, photo, onDone }: ScanRunOptions) {
     engine.current = scanRunReducer(engine.current, scanSample(raw));
     const next = scanRunView(engine.current);
     setView((prev) => (sameView(prev, next) ? prev : next));
+    if (!ratingFor.current.rating || ratingTask.current || !scanRatingMoment(next, raw)) return;
+    const task: Promise<string | null> = takeScanPhoto(ratingPhotoName(ratingFor.current.id)).then(
+      (name) => {
+        setRatingTaken(true);
+        return name;
+      },
+      () => {
+        // No picture: the next good sample of the relaxed face tries again.
+        if (ratingTask.current === task) ratingTask.current = null;
+        return null;
+      },
+    );
+    ratingTask.current = task;
+  }, []);
+
+  /** A change the person made (continue, skip), applied like a sample. */
+  const act = useCallback((change: (s: ScanRunState) => ScanRunState) => {
+    if (finished.current) return;
+    engine.current = change(engine.current);
+    const next = scanRunView(engine.current);
+    setView((prev) => (sameView(prev, next) ? prev : next));
+  }, []);
+  const proceed = useCallback(() => act(continueScan), [act]);
+  const skip = useCallback(() => act(skipMove), [act]);
+
+  /**
+   * The AI rating now, without the moves: the run ends (no scan is saved, its progress photo is deleted) and this gives
+   * the rating photo's file name once it's written (null if none was taken).
+   */
+  const ratingOnly = useCallback(async (): Promise<string | null> => {
+    finished.current = true;
+    photoTask.current?.then((name) => (name ? deleteScanPhoto(name) : undefined)).catch(() => {});
+    photoTask.current = null;
+    const task = ratingTask.current;
+    ratingTask.current = null;
+    return task ?? null;
   }, []);
 
   const onFace = useCallback(
@@ -70,11 +126,13 @@ export function useScanRun({ running, id, photo, onDone }: ScanRunOptions) {
   // A new run each time the camera turns on.
   useEffect(() => {
     if (!running) return;
-    engine.current = createScanRun();
+    engine.current = createScanRun({ askAfterRest: ratingFor.current.rating });
     photoTask.current = null;
+    ratingTask.current = null;
     finished.current = false;
     setView(scanRunView(engine.current));
     setPhotoSaved(false);
+    setRatingTaken(false);
     setFailed(null);
   }, [running, id]);
 
@@ -101,15 +159,18 @@ export function useScanRun({ running, id, photo, onDone }: ScanRunOptions) {
     if (view.stage !== 'done' || finished.current) return;
     finished.current = true;
     const readings = scanReadings(engine.current);
-    (photoTask.current ?? Promise.resolve(null)).then((name) => onDoneRef.current(readings, name));
+    Promise.all([photoTask.current ?? Promise.resolve(null), ratingTask.current ?? Promise.resolve(null)]).then(([name, ratingName]) =>
+      onDoneRef.current(readings, name, ratingName),
+    );
   }, [view.stage]);
 
-  /** The scan was left before the end: its photo, if one was taken, is deleted. */
+  /** The scan was left before the end: its photos, if any were taken, are deleted (the rating's is never sent). */
   const discard = useCallback(() => {
     finished.current = true;
-    photoTask.current?.then((name) => (name ? deleteScanPhoto(name) : undefined)).catch(() => {});
+    for (const task of [photoTask.current, ratingTask.current]) task?.then((name) => (name ? deleteScanPhoto(name) : undefined)).catch(() => {});
     photoTask.current = null;
+    ratingTask.current = null;
   }, []);
 
-  return { view, onFace, photoSaved, failed, discard };
+  return { view, onFace, photoSaved, ratingTaken, failed, discard, proceed, skip, ratingOnly };
 }

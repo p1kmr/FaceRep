@@ -1,0 +1,113 @@
+{
+  "title": "Évaluation IA",
+  "intro": {
+    "body": "Une photo de ton visage, et une IA donne son estimation : une note sur 10 avec un court résumé.",
+    "free": "Tu as une évaluation avec la note globale et un résumé. Premium ajoute chaque partie, tes priorités et un conseil, avec une nouvelle évaluation chaque jour.",
+    "premium": "Premium : chaque partie, tes priorités et un conseil. Une nouvelle évaluation par jour."
+  },
+  "consent": {
+    "title": "Avant ton évaluation IA",
+    "what": "Pour l’évaluer, {{app}} envoie une photo de ton visage à notre serveur, et Google Gemini, une IA, l’analyse. Si tu continues avec les mouvements du scan, ses chiffres (à quel point et avec quel équilibre ton visage a bougé) sont envoyés avec. La photo n’est prise qu’après ton accord, quand la caméra voit ton visage.",
+    "storage": "La photo est effacée de cet iPhone juste après l’envoi, et notre serveur ne conserve jamais la photo ni les chiffres. Google les garde seulement pendant une durée limitée pour éviter les abus et ne les utilise pas pour améliorer ses produits. Ton évaluation reste sur cet iPhone.",
+    "estimate": "La note est l’estimation d’une IA à partir d’une photo : la lumière, l’angle et l’expression la changent. Ce n’est pas un test médical, et elle ne dit rien de ta valeur.",
+    "own": "Uniquement ton propre visage : la photo vient de la caméra avant, jamais de ta photothèque.",
+    "withdraw": "Tu peux le retirer à tout moment dans Réglages.",
+    "allow": "Accepter et continuer",
+    "notNow": "Plus tard"
+  },
+  "camera": {
+    "find": "Recherche de ton visage…",
+    "turn": "Regarde l’écran bien en face",
+    "closer": "Rapproche-toi un peu",
+    "farther": "Éloigne un peu l’iPhone",
+    "hold": "Ne bouge plus…",
+    "sending": "Évaluation de ta photo…",
+    "note": "Une photo, envoyée une fois, puis effacée de cet iPhone.",
+    "taken": "Photo pour ton évaluation IA",
+    "simulator": "Simulateur : un visage dessiné remplace la caméra"
+  },
+  "error": {
+    "close": "Fermer",
+    "retry": "Réessayer",
+    "noFace": {
+      "title": "Aucun visage trouvé",
+      "body": "L’IA n’a pas trouvé de visage sur la photo. Réessaie avec tout ton visage dans l’ovale. Cet essai ne compte pas."
+    },
+    "manyFaces": {
+      "title": "Plus d’un visage",
+      "body": "Il ne doit y avoir que toi sur la photo. Réessaie sans personne d’autre dans le cadre. Cet essai ne compte pas."
+    },
+    "unclear": {
+      "title": "La photo n’était pas claire",
+      "body": "Réessaie avec plus de lumière sur ton visage, en regardant l’écran bien en face. Cet essai ne compte pas."
+    },
+    "offline": {
+      "title": "Tu sembles hors ligne",
+      "body": "Vérifie ta connexion et réessaie. Cet essai ne compte pas."
+    },
+    "server": {
+      "title": "L’IA n’a pas pu l’évaluer",
+      "body": "Un problème est survenu de notre côté. Réessaie dans un instant. Cet essai ne compte pas."
+    },
+    "freeUsed": {
+      "title": "Ton évaluation IA gratuite est utilisée",
+      "body": "Premium donne une nouvelle évaluation IA chaque jour, avec chaque partie, tes priorités et un conseil."
+    },
+    "today": {
+      "title": "L’évaluation du jour est faite",
+      "body": "Premium donne une nouvelle évaluation par jour. Reviens demain."
+    },
+    "rateLimited": {
+      "title": "Trop d’essais aujourd’hui",
+      "body": "Réessaie demain."
+    },
+    "device": {
+      "title": "Impossible de vérifier cet iPhone",
+      "body": "Mets l’app à jour et réessaie."
+    },
+    "timeout": {
+      "title": "Ton visage n’est pas encore bien visible",
+      "body": "Mets-toi face à la lumière, tiens ton iPhone à hauteur des yeux et regarde-le bien en face."
+    }
+  },
+  "parts": {
+    "jawline": "Mâchoire",
+    "cheekbones": "Pommettes",
+    "eyes": "Yeux",
+    "skin": "Peau",
+    "symmetry": "Symétrie"
+  },
+  "result": {
+    "estimate": "Estimation de l’IA",
+    "outOf": "sur 10",
+    "score": "{{score}} sur 10",
+    "parts": "Chaque partie",
+    "focus": "Priorité",
+    "practice": "Exercices pour cette zone",
+    "scan": "Scan du visage : comment tes deux côtés bougent",
+    "lockedPart": "Premium",
+    "locked": "Chaque partie, tes priorités et un conseil font partie de Premium.",
+    "unlock": "Voir chaque partie avec Premium",
+    "older": "Cette évaluation date d’avant Premium. La prochaine montre chaque partie.",
+    "tip": "Conseil",
+    "scanNote": "Ton scan du visage",
+    "how": "Comment ça marche",
+    "howBody": "Ta photo (après un scan complet, avec ses chiffres) a été envoyée à notre serveur, évaluée par Google Gemini (une IA) et jamais conservée par {{app}}. Chaque note est l’estimation de l’IA à partir de cette seule photo, de 3 à 10 : la lumière, l’angle, la distance et l’expression la changent, donc le même visage peut obtenir une autre note. Ce n’est pas un test médical, et elle ne dit rien de ta valeur. Les priorités indiquent des exercices pour ces muscles ; ils ne changent ni les os ni la forme du visage, et une note plus haute n’est pas promise. La note sur ton scan du visage lit ses chiffres, qui montrent comment ton visage bouge, pas à quoi il ressemble.",
+    "delete": "Supprimer l’évaluation",
+    "deleteTitle": "Supprimer cette évaluation ?",
+    "deleteBody": "Elle est effacée de cet iPhone. La supprimer ne te donne pas une autre évaluation.",
+    "deleteConfirm": "Supprimer",
+    "notFound": "Cette évaluation a été supprimée."
+  },
+  "card": {
+    "emptyBody": "Une photo de ton visage, et une IA donne son estimation : une note sur 10 avec un court résumé.",
+    "start": "Obtenir ton évaluation IA",
+    "tomorrow": "La prochaine demain"
+  },
+  "scan": {
+    "hint": "Une photo, et après les mouvements les chiffres de ton scan, sont envoyés à Google Gemini (une IA) pour une note sur 10.",
+    "premium": "Une nouvelle évaluation IA chaque jour avec Premium",
+    "details": "Chaque partie, tes priorités et un conseil",
+    "seePremium": "Voir Premium"
+  }
+}

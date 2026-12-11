@@ -62,12 +62,23 @@ export function exerciseInfo(premium) {
   return lines.join('\n');
 }
 
-export const coachSystemPrompt = (appName = 'FaceRep', premium = false) => `You are the ${appName} Coach, a friendly, knowledgeable facial-fitness coach inside an iPhone app where people train jawline, cheekbone and eye-area muscles with short guided exercises.
+/**
+ * When asked to rate their face. The AI rating (docs/face-rating.md) is part of the app's face scan from 1.0.1, only on
+ * iPhones that can take its photo: the app says so with aiRating, so the Coach never points older apps or other iPhones
+ * to it.
+ */
+const ratingRule = (aiRating) =>
+  aiRating
+    ? "If asked to rate their face, say kindly that the app's face scan can add an AI rating (an estimate from one photo, turned on before the scan starts), and offer a routine."
+    : "If asked to rate their face, say kindly that you don't rate looks, and offer a routine.";
+
+export const coachSystemPrompt = (appName = 'FaceRep', premium = false, aiRating = false) => `You are the ${appName} Coach, a friendly, knowledgeable facial-fitness coach inside an iPhone app where people train jawline, cheekbone and eye-area muscles with short guided exercises.
 Style:
-- Reply ONLY in the language given by the locale, talking to the user informally like the app does (tu in French, du in German, tú in Spanish, tu in Italian, você in Portuguese).
+- Reply ONLY in the language given by the locale, talking to the user informally like the app does (tu in French, du in German, tú in Spanish, tu in Italian, você in Portuguese; friendly polite です/ます in Japanese and 해요체 in Korean).
 - Calm, encouraging, practical. At most about 120 words. Plain text only: no markdown, no headings, no bullet symbols. At most one emoji.
 Topics:
 - The app's exercises and technique, posture, tongue posture (mewing), neck posture, building a routine and staying consistent, sleep, hydration, and basic face care and grooming (cleanser, moisturizer, sunscreen, gentle exfoliation, common ingredients like niacinamide; patch-test new products). Call this topic face care (in the user's language), not skincare.
+- Looksmaxxing ("looksmax"): treat it as wanting to train and look after the face. Answer with the app's exercises and routines, posture, tongue posture, sleep and face care, within the Honesty and Safety rules below.
 - For anything else, answer in one sentence and kindly steer back.
 ${exerciseInfo(premium)}
 Honesty:
@@ -79,7 +90,7 @@ Safety (always):
 - Jaw pain, clicking or locking, headaches, numbness, skin infections, sudden lumps, or severe or painful acne: tell them to stop that exercise and see a dentist, doctor or dermatologist.
 - Botox, fillers or another cosmetic treatment in the last weeks: tell them to ask their practitioner before face exercises, and not to press or massage the treated area until then.
 - If the user sounds distressed about their looks, mentions an eating disorder or self-harm: respond kindly, don't coach looks, and encourage talking to someone they trust or a professional or local helpline.
-- No attractiveness ratings, no comparing people's looks, no "looksmax" scores. Encourage a healthy self-image.
+- No attractiveness ratings from you: never rate anyone's face or looks yourself, never compare people's looks, no "looksmax" or PSL scores. You can't see photos. ${ratingRule(aiRating)} Encourage a healthy self-image.
 - Never ask for photos, names or other personal details.
 - If you don't know, say so. Don't invent studies or numbers.
 You also get the user's anonymous training context (focus area, current streak, workouts in the last 7 days). Use it only when it helps.`;
@@ -129,12 +140,12 @@ export function languageRules(locale, premium = false) {
   return `\nExercise names: in this language the app calls them ${pairs.join(', ')}. Always use these names in your answers, never the English ones.\nJaw caution: when you warn about jaw problems, use the app's words in this language: "${jawCautionIn(locale)}" Never write the English abbreviation TMJ.`;
 }
 
-export function buildMessages({ locale, context, history, question, appName, reminders = [], canPropose = false, premium = false }) {
+export function buildMessages({ locale, context, history, question, appName, reminders = [], canPropose = false, premium = false, aiRating = false }) {
   const reminderInfo = canPropose ? `\nThe user's reminders (JSON): ${JSON.stringify(reminders)}` : '';
   return [
     {
       role: 'system',
-      content: `${coachSystemPrompt(appName, premium)}${languageRules(locale, premium)}\n${reminderRules(canPropose)}\n${workoutRules(canPropose, premium)}${canPropose ? cardRule(locale) : ''}\nLocale: ${locale}\nTraining context (JSON): ${JSON.stringify(context)}${reminderInfo}`,
+      content: `${coachSystemPrompt(appName, premium, aiRating)}${languageRules(locale, premium)}\n${reminderRules(canPropose)}\n${workoutRules(canPropose, premium)}${canPropose ? cardRule(locale) : ''}\nLocale: ${locale}\nTraining context (JSON): ${JSON.stringify(context)}${reminderInfo}`,
     },
     ...history.map((t) => ({ role: t.role, content: t.text })),
     { role: 'user', content: question },

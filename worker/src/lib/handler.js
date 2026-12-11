@@ -9,10 +9,10 @@ const MAX_BODY_BYTES = 30_000;
 
 /**
  * An answer that sends the user to a card's Confirm button ("confirm", "confirma", "confirme", "bestätige",
- * "conferma" in the app's languages). Without a proposal there is no card: the model wrote it without calling the
+ * "conferma", "確定", "확정" in the app's languages). Without a proposal there is no card: the model wrote it without calling the
  * tool (Gemini did, 1 time in 4, in a longer chat on 2026-10-18), so that answer isn't shown and the fallback answers.
  */
-const POINTS_TO_CARD = /confirm|conferm|bestätig/i;
+const POINTS_TO_CARD = /confirm|conferm|bestätig|確定|확정/i;
 
 /**
  * POST /chat, framework-neutral so it can be tested without Cloudflare.

@@ -2,11 +2,9 @@ import { SCAN, SCAN_MOVE_IDS, SCAN_MOVES, SCAN_STEPS, type ScanMoveId, type Scan
 import type { BlendShape } from '@/constants/moves';
 import { normalizeShapes } from '@/services/workout/moveCheck';
 
-import { percentile, type RawScan } from './score';
-
 /**
  * The face scan as a pure state machine (docs/face-scan.md). Camera samples (~15 a second) go in; the stage, the
- * step and its progress come out, and at the end the readings: how far each move rose above the relaxed face.
+ * step and its progress come out; at the end readings.ts turns the samples into how far each move rose.
  * Time is the camera's own (the samples' `t`), so a stalled camera stops the scan instead of rushing it. Only good
  * samples are measured: a face in view, pointing at the screen, at a normal distance.
  */
@@ -25,8 +23,11 @@ export interface ScanSample {
 /** What the scan waits for when a sample can't be measured. */
 export type ScanIssue = 'noFace' | 'turned' | 'tooFar' | 'tooClose';
 
-/** find: waiting for a face. prepare: the move is shown. hold: it's measured. release: relax before the next one. */
-export type ScanStage = 'find' | 'countdown' | 'prepare' | 'hold' | 'release' | 'done';
+/**
+ * find: waiting for a face. prepare: the move is shown. hold: it's measured. release: relax before the next one.
+ * choice: after the relaxed face, with the AI rating on, the scan waits: the AI rating now, or the moves first.
+ */
+export type ScanStage = 'find' | 'countdown' | 'prepare' | 'hold' | 'release' | 'choice' | 'done';
 
 export interface ScanRunState {
   stage: ScanStage;
@@ -40,8 +41,10 @@ export interface ScanRunState {
   issue: ScanIssue | null;
   /** Each step's good samples during its hold, for the blend shapes that step reads. */
   readings: Partial<Record<BlendShape, number[]>>[];
-  /** Steps whose hold ran out of time (SCAN.stepTimeoutSec). */
+  /** Steps not read: their hold ran out of time (SCAN.stepTimeoutSec), or the person skipped them. */
   missed: number[];
+  /** Wait in 'choice' after the relaxed face until continueScan (the AI rating's "now, or after the moves"). */
+  askAfterRest: boolean;
 }
 
 export interface ScanRunView {
@@ -53,6 +56,8 @@ export interface ScanRunView {
   /** 3, 2, 1 during the countdown. */
   countdown: number | null;
   issue: ScanIssue | null;
+  /** The move on screen can be skipped: skipping it still leaves enough moves to save the scan. */
+  canSkip: boolean;
 }
 
 const finite = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
@@ -84,8 +89,18 @@ const REST_SHAPES = [...new Set(SCAN_MOVE_IDS.flatMap(shapesOfMove))];
 /** The relaxed face reads every shape the moves use (their baseline); a move reads its own. */
 export const shapesOfStep = (step: number): BlendShape[] => (step === 0 ? REST_SHAPES : shapesOfMove(SCAN_STEPS[step] as ScanMoveId));
 
-export function createScanRun(): ScanRunState {
-  return { stage: 'find', step: 0, since: null, lastT: null, good: 0, issue: null, readings: SCAN_STEPS.map(() => ({})), missed: [] };
+export function createScanRun({ askAfterRest = false }: { askAfterRest?: boolean } = {}): ScanRunState {
+  return {
+    stage: 'find',
+    step: 0,
+    since: null,
+    lastT: null,
+    good: 0,
+    issue: null,
+    readings: SCAN_STEPS.map(() => ({})),
+    missed: [],
+    askAfterRest,
+  };
 }
 
 const enter = (s: ScanRunState, stage: ScanStage, step: number, t: number): ScanRunState => ({ ...s, stage, step, since: t, good: 0 });
@@ -97,10 +112,29 @@ function addReading(readings: ScanRunState['readings'], step: number, sample: Sc
   return readings.map((r, i) => (i === step ? next : r));
 }
 
-/** After the relaxed face the first move follows straight away; after a move, a short release; after the last, done. */
+/**
+ * After the relaxed face the first move follows straight away (or the scan waits in 'choice'); after a move, a short
+ * release; after the last, done.
+ */
 function finishStep(s: ScanRunState, t: number): ScanRunState {
   if (s.step >= SCAN_STEPS.length - 1) return enter(s, 'done', s.step, t);
-  return s.step === 0 ? enter(s, 'prepare', 1, t) : enter(s, 'release', s.step, t);
+  if (s.step === 0) return s.askAfterRest ? enter(s, 'choice', 0, t) : enter(s, 'prepare', 1, t);
+  return enter(s, 'release', s.step, t);
+}
+
+/** Moves that may go unread (skipped or out of time) with the scan still saved. */
+const MAX_UNREAD = SCAN_MOVE_IDS.length - SCAN.minMoves;
+
+const skippable = (s: ScanRunState) => (s.stage === 'prepare' || s.stage === 'hold') && s.step > 0 && s.missed.length < MAX_UNREAD;
+
+/** The person chose the moves in 'choice': on to the first one. */
+export function continueScan(s: ScanRunState): ScanRunState {
+  return s.stage === 'choice' ? enter(s, 'prepare', 1, s.lastT ?? 0) : s;
+}
+
+/** The person skips the move on screen: it isn't read, like a move that ran out of time. */
+export function skipMove(s: ScanRunState): ScanRunState {
+  return skippable(s) ? finishStep({ ...s, missed: [...s.missed, s.step] }, s.lastT ?? 0) : s;
 }
 
 export function scanRunReducer(state: ScanRunState, sample: ScanSample): ScanRunState {
@@ -141,38 +175,9 @@ export function scanRunView(s: ScanRunState): ScanRunView {
     stage: s.stage,
     step: s.step,
     stepId: SCAN_STEPS[s.step],
-    progress: s.stage === 'hold' ? Math.min(1, s.good / SCAN.holdSec) : s.stage === 'release' || s.stage === 'done' ? 1 : 0,
+    progress: s.stage === 'hold' ? Math.min(1, s.good / SCAN.holdSec) : ['release', 'choice', 'done'].includes(s.stage) ? 1 : 0,
     countdown,
     issue: s.issue,
+    canSkip: skippable(s),
   };
-}
-
-const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
-const round3 = (v: number) => Math.round(v * 1000) / 1000;
-
-/**
- * The scan's readings once it's done: for each move read, how far each side (and the middle) rose above the relaxed
- * face, 0–1. Null when fewer than SCAN.minMoves moves could be read (the scan isn't saved).
- */
-export function scanReadings(s: ScanRunState): RawScan | null {
-  if (s.stage !== 'done') return null;
-  const rest = s.readings[0];
-  const base = (shape: BlendShape) => (rest[shape]?.length ? percentile(rest[shape], 0.5) : 0);
-  const out: RawScan = {};
-  SCAN_MOVE_IDS.forEach((id, i) => {
-    const step = i + 1;
-    const values = s.readings[step];
-    const count = values[shapesOfMove(id)[0]]?.length ?? 0;
-    if (s.missed.includes(step) || count < SCAN.minSamples) return;
-    // Per sample, the side's shapes averaged; the hold's value is a high percentile of those, minus the relaxed face.
-    const rise = (shapes?: readonly BlendShape[]) => {
-      if (!shapes?.length) return undefined;
-      const perSample = Array.from({ length: count }, (_, k) => mean(shapes.map((sh) => values[sh]?.[k] ?? 0)));
-      return round3(Math.max(0, percentile(perSample, SCAN.peak) - mean(shapes.map(base))));
-    };
-    const m = SCAN_MOVES[id];
-    const reading = { l: rise(m.left), r: rise(m.right), c: rise(m.center) };
-    out[id] = Object.fromEntries(Object.entries(reading).filter(([, v]) => v !== undefined));
-  });
-  return Object.keys(out).length >= SCAN.minMoves ? out : null;
 }

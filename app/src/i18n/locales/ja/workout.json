@@ -1,0 +1,71 @@
+{
+  "phase": {
+    "ready": "準備",
+    "hold": "キープ",
+    "hold_massage": "マッサージ",
+    "relax": "ゆるめる",
+    "rest": "次へ",
+    "done": "完了"
+  },
+  "rep": "{{rep}}/{{reps}}回目",
+  "exerciseOf": "{{index}}/{{total}}",
+  "pause": "一時停止",
+  "resume": "再開",
+  "skip": "スキップ",
+  "end": "ワークアウトを終了",
+  "paused": "一時停止中",
+  "sound": {
+    "label": "ガイド音",
+    "voice": "音声ガイド",
+    "beeps": "ビープ音",
+    "off": "サウンドオフ"
+  },
+  "mirror": "ミラー",
+  "mirrorA11y": "ミラー：フロントカメラの映像です。録画はしません。",
+  "mirrorDenied": {
+    "title": "カメラへのアクセスがオフです",
+    "body": "ミラーを使うには、設定で{{app}}のカメラを許可してください。カメラはミラーとしてだけ使い、録画も保存もしません。",
+    "open": "設定を開く",
+    "cancel": "今はしない"
+  },
+  "mirrorBigger": "ミラーを大きく表示",
+  "figureBigger": "イラストを大きく表示",
+  "mirrorClose": "ミラーを閉じる",
+  "moveCheck": {
+    "starting": "顔を探しています…",
+    "noFace": "顔が映っていません",
+    "seen": "{{reps}}回中{{seen}}回を確認",
+    "hint": {
+      "browsStill": "眉は動かさないで"
+    }
+  },
+  "endConfirm": {
+    "title": "このワークアウトを終了しますか？",
+    "body": "終えたエクササイズは記録に残ります。",
+    "end": "終了",
+    "keep": "続ける"
+  },
+  "dayWaits": "{{day}}日目は、半分以上終えると完了になります。終えた分はどちらの場合も保存されます。",
+  "complete": {
+    "title": "ワークアウト完了",
+    "body": "{{time}}で{{reps}}回。",
+    "streak_one": "{{count}}日連続",
+    "streak_other": "{{count}}日連続",
+    "nothing": "今回は完了した回数がありません。もう一度やってみましょう。",
+    "done": "完了",
+    "worked": "鍛えた部位"
+  },
+  "a11y": {
+    "timer": "{{phase}}、残り{{seconds}}秒"
+  },
+  "voice": {
+    "start": "準備してください。{{name}}。",
+    "next": "次は、{{name}}。",
+    "hold": "キープ",
+    "hold_massage": "マッサージ",
+    "holdLast": "ラスト1回。キープ。",
+    "holdLast_massage": "ラスト1回。マッサージ。",
+    "relax": "ゆるめて",
+    "done": "ワークアウト完了。おつかれさまでした。"
+  }
+}

@@ -140,12 +140,12 @@ test('workouts: a proposal that is dropped, with no text, goes to the fallback, 
 
 test('names: every language has every exercise, English matches the prompt, and a free user gets no Premium name', async () => {
   const { namesIn } = await import('../src/lib/names.js');
-  for (const locale of ['en', 'es', 'pt-BR', 'de', 'fr', 'it']) {
+  for (const locale of ['en', 'es', 'pt-BR', 'de', 'fr', 'it', 'ja', 'ko']) {
     const names = namesIn(locale);
     for (const e of CATALOG) assert.ok(names[e.id], `${locale} ${e.id}`);
   }
   for (const e of CATALOG) assert.equal(namesIn('en')[e.id], EXERCISE_NAMES[e.id], e.id);
-  assert.equal(namesIn('ja'), null);
+  assert.equal(namesIn('zh'), null);
   const es = namesIn('es');
   const premium = buildMessages({ ...body, locale: 'es', canPropose: true, premium: true })[0].content;
   assert.match(premium, new RegExp(`Jaw Clench = ${es['01-jaw-clench']}`));
@@ -159,8 +159,8 @@ test('names: every language has every exercise, English matches the prompt, and 
 
 test('jaw caution: every language has the app\'s own, and the prompt gives it outside English', async () => {
   const { jawCautionIn } = await import('../src/lib/names.js');
-  for (const locale of ['en', 'es', 'pt-BR', 'de', 'fr', 'it']) assert.ok(jawCautionIn(locale), locale);
-  assert.equal(jawCautionIn('ja'), null);
+  for (const locale of ['en', 'es', 'pt-BR', 'de', 'fr', 'it', 'ja', 'ko']) assert.ok(jawCautionIn(locale), locale);
+  assert.equal(jawCautionIn('zh'), null);
   const fr = buildMessages({ ...body, locale: 'fr', canPropose: true })[0].content;
   assert.ok(fr.includes(jawCautionIn('fr')));
   assert.match(fr, /Never write the English abbreviation TMJ/);

@@ -1,0 +1,62 @@
+{
+  "title": "設定",
+  "sections": {
+    "training": "トレーニング",
+    "appearance": "表示",
+    "premium": "プレミアム",
+    "privacy": "プライバシーと安全",
+    "about": "このアプリについて"
+  },
+  "goal": "重点エリア",
+  "guide": "エクササイズの画像",
+  "reminders": "リマインダー",
+  "remindersOn_one": "{{count}}件オン",
+  "remindersOn_other": "{{count}}件オン",
+  "haptics": "触覚フィードバック",
+  "soundCues": "ガイド音",
+  "soundCuesOption": {
+    "voice": "音声",
+    "beeps": "ビープ音",
+    "off": "オフ"
+  },
+  "soundCuesHint": {
+    "voice": "「キープ」「ゆるめて」と次の内容を声で伝えるので、目を閉じたままでも続けられます。",
+    "beeps": "キープの合図にビープ音、キープ中は1秒ごとにカチッと鳴り、ゆるめる合図に低いビープ音が鳴ります。"
+  },
+  "moveCheck": "ミラーで動きをチェック",
+  "moveCheckHint": "カメラがエクササイズの動きをとらえると表示します。iPhoneの中だけで動き、録画・保存・送信はしません。",
+  "scanPhotos": "顔スキャンの写真",
+  "scanPhotosHint": "スキャンごとに写真を1枚、このiPhoneにだけ保存",
+  "theme": {
+    "title": "テーマ",
+    "system": "システム",
+    "light": "ライト",
+    "dark": "ダーク"
+  },
+  "language": "言語",
+  "languageHint": "「設定」アプリで変更できます。",
+  "premium": {
+    "active": "プレミアムは有効です",
+    "upgrade": "プレミアムに登録",
+    "restore": "購入を復元",
+    "manage": "サブスクリプションを管理"
+  },
+  "aiConsent": "AIコーチを許可",
+  "aiConsentHint": "コーチへの質問をAIに送ります。オフにするとコーチは使えません。",
+  "ratingConsent": "AI評価の写真",
+  "ratingConsentHint": "評価のたびに写真を1枚Google Geminiに送ります。オフにすると、次の評価の前にもう一度確認します。",
+  "askButton": "コーチボタン",
+  "askButtonHint": "すべての画面に浮かぶボタンです。ドラッグして動かせます。",
+  "safety": "エクササイズの安全について",
+  "privacyPolicy": "プライバシーポリシー",
+  "terms": "利用規約",
+  "support": "サポート",
+  "delete": {
+    "row": "すべてのデータを削除",
+    "title": "すべてのデータを削除しますか？",
+    "body": "ワークアウト、チャット、顔スキャンとその写真、設定をこのiPhoneから削除します。サブスクリプションには影響しません。",
+    "confirm": "削除"
+  },
+  "deleted": "すべてのデータを削除しました",
+  "version": "バージョン {{version}}"
+}

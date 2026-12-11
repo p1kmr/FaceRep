@@ -1,0 +1,90 @@
+{
+  "title": "코치",
+  "intro": "저는 {{app}} 코치예요. 얼굴 운동, 동작 요령, 자세, 간단한 얼굴 관리 루틴에 대해 물어보세요. 빠른 루틴을 짜 주고, 알림을 설정하거나 바꾸거나 삭제할 수도 있어요.",
+  "placeholder": "질문하거나 알림 설정하기",
+  "send": "보내기",
+  "newChat": "새 채팅",
+  "history": {
+    "title": "채팅 기록",
+    "yesterday": "어제",
+    "empty": "아직 채팅이 없어요. 코치와의 채팅은 이 iPhone에만 보관돼요.",
+    "note": "채팅은 이 iPhone에만 보관돼요. 채팅을 왼쪽으로 밀면 삭제할 수 있어요.",
+    "delete": "삭제",
+    "deleteTitle": "이 채팅을 삭제할까요?",
+    "deleteAll": "모든 채팅 삭제",
+    "deleteAllTitle": "모든 채팅을 삭제할까요?",
+    "deleteBody": "되돌릴 수 없어요."
+  },
+  "thinking": "코치가 입력 중",
+  "freeLeft_one": "이번 달 무료 답변 {{count}}개 남음",
+  "freeLeft_other": "이번 달 무료 답변 {{count}}개 남음",
+  "freeRefill": "무료 답변은 {{date}}에 다시 채워져요",
+  "unlock": "프리미엄으로 답변 무제한",
+  "aiNote": "AI 답변은 틀릴 수 있어요. 의학적 조언이 아니에요. 답변을 길게 누르면 신고할 수 있어요.",
+  "reportHint": "길게 눌러 이 답변 신고",
+  "reportSubject": "AI 코치 답변 신고",
+  "actions": {
+    "prepared": "준비했어요. 내용을 보고 아래에서 확정해 주세요.",
+    "create": "새 알림",
+    "update": "알림 변경",
+    "pause": "알림 일시 중지",
+    "resume": "알림 다시 켜기",
+    "delete": "알림 삭제",
+    "confirm": "확정",
+    "decline": "괜찮아요",
+    "done": "저장됨",
+    "declined": "저장 안 함",
+    "open": "알림 보기",
+    "missing": "이 알림은 더 이상 없어요.",
+    "routine": "맞춤 운동",
+    "routineTitle": "나의 루틴",
+    "more_one": "+{{count}}개 더",
+    "more_other": "+{{count}}개 더",
+    "start": "시작",
+    "started": "시작함",
+    "notStarted": "시작 안 함"
+  },
+  "bubble": {
+    "open": "코치에게 묻기",
+    "openHint": "AI 코치를 열어요. 끌어서 버튼을 옮길 수 있어요."
+  },
+  "hint": {
+    "title": "코치에게 묻기",
+    "body": "동작 요령, 뮤잉, 자세, 얼굴 관리 등 무엇이든 물어보세요. 루틴을 짜 주고 알림을 설정하거나 바꿀 수도 있어요.",
+    "technique": "동작 요령 확인",
+    "remind": "알림 설정",
+    "ask": "질문하기",
+    "techniquePrompt": "동작을 제대로 하고 있는지 어떻게 알 수 있나요?",
+    "remindPrompt": "알려 줘: ",
+    "close": "팁 닫기"
+  },
+  "suggestions": {
+    "jawline": "턱 운동으로 무엇이 달라질 수 있나요?",
+    "mewing": "뮤잉은 어떻게 해야 제대로 하는 건가요?",
+    "reminder": "평일에는 2시간마다 뮤잉 확인하라고 알려 줘",
+    "skincare": "간단한 얼굴 관리 루틴은?",
+    "skincare_man": "남성을 위한 간단한 얼굴 관리 루틴은?",
+    "skincare_woman": "여성을 위한 간단한 얼굴 관리 루틴은?",
+    "routine": "5분짜리 빠른 턱 루틴 알려 줘"
+  },
+  "errors": {
+    "notConfigured": "이 빌드에는 아직 코치가 설정되지 않았어요.",
+    "offline": "오프라인 상태인 것 같아요. 연결을 확인하고 다시 시도해 주세요.",
+    "rateLimited": "오늘은 질문이 너무 많아요. 내일 다시 시도해 주세요.",
+    "freeUsed": "이번 달 무료 답변을 모두 사용했어요.",
+    "device": "이 iPhone을 확인하지 못했어요. 앱을 업데이트하고 다시 시도해 주세요.",
+    "server": "코치가 지금 답할 수 없어요. 잠시 후 다시 시도해 주세요.",
+    "retry": "다시 시도"
+  },
+  "consent": {
+    "title": "코치에게 묻기 전에",
+    "what": "코치는 AI예요. 답하기 위해 질문이 저희 서버로 전송되고, AI 모델(Google Gemini, Gemini를 쓸 수 없을 때는 Cloudflare Workers AI)이 처리해요.",
+    "sent": "전송되는 정보: 질문, 이 채팅의 최근 메시지 몇 개, 집중 부위, 연속 일수, 이번 주 운동 횟수, 알림의 이름과 시간(코치가 변경을 제안하고 직접 확정할 수 있도록).",
+    "notSent": "전송되지 않는 정보: 이름, 사진, 연락처, 위치. 계정도 없어요.",
+    "storage": "저희 서버는 질문을 보관하지 않아요. Google은 악용 방지를 위해 제한된 기간 동안만 보관하며, 제품 개선에 사용하지 않아요. 채팅 기록은 이 iPhone에 남고, 언제든지 삭제할 수 있어요.",
+    "medical": "코치는 일반적인 피트니스와 얼굴 관리 팁을 알려 줄 뿐, 의학적 조언이 아니에요.",
+    "allow": "동의하고 계속",
+    "notNow": "나중에",
+    "withdraw": "설정에서 끌 수 있어요."
+  }
+}

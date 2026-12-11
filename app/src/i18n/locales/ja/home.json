@@ -1,0 +1,67 @@
+{
+  "greeting": "今日のワークアウト、始めますか？",
+  "doneGreeting": "今日のワークアウトは完了です。おつかれさまでした。",
+  "streak_one": "{{count}}日連続",
+  "streak_other": "{{count}}日連続",
+  "noStreak": "今日から連続記録を始めましょう",
+  "openProgress": "記録タブを開きます。",
+  "today": {
+    "week": "{{week}}週目・{{day}}日目",
+    "weekEasy": "{{week}}週目・軽めの日",
+    "notes": {
+      "learn": "動きを覚える：回数少なめ",
+      "build": "回数を少し増やします",
+      "full": "通常の回数",
+      "hold1": "キープを1秒長く",
+      "hold2": "キープを2秒長く"
+    },
+    "easy": "短めのやさしいワークアウト",
+    "meta": "{{exercises}}・{{minutes}}",
+    "start": "今日のワークアウトを始める",
+    "again": "もう一度やる",
+    "doneDay": "{{day}}日目が完了。{{next}}日目は明日から始められます。",
+    "doneWeek": "{{week}}週目が完了。{{next}}週目は明日から始められます。",
+    "doneMilestone": "{{weeks}}週間続けました。{{next}}週目は明日から始められます。",
+    "unlock": "すべてのエクササイズを解放",
+    "lockedDay": "1〜{{free}}日目は無料です。{{day}}日目以降は、プレミアムで毎日続けられます。",
+    "unlockDay": "{{day}}日目を解放",
+    "doneFree": "{{day}}日目が完了。{{next}}日目はプレミアムで利用できます。",
+    "downloading": "プレミアムのエクササイズを準備中… {{percent}}%",
+    "downloadFailed": "プレミアムのエクササイズをダウンロードできませんでした。"
+  },
+  "thisWeek": {
+    "title": "{{week}}週目",
+    "day": "{{day}}日目",
+    "easyDay": "{{day}}日目・軽めの日",
+    "today": "今日",
+    "done": "完了",
+    "next": "{{week}}週目：{{note}}",
+    "how": "ワークアウトをした翌日に、次の日のメニューが届きます。1日休んでも、メニューはそのまま待っています。",
+    "open": "今週のワークアウトを表示します",
+    "locked": "プレミアム",
+    "free": "1〜{{free}}日目は無料です。それ以降の毎日はプレミアムで利用できます。"
+  },
+  "hello": {
+    "morning": "おはようございます",
+    "afternoon": "こんにちは",
+    "evening": "こんばんは"
+  },
+  "week": {
+    "done": "{{date}}、ワークアウト完了",
+    "today": "今日、{{date}}"
+  },
+  "stats": {
+    "streak": "連続日数",
+    "minutes": "今週の分数",
+    "workouts": "ワークアウト",
+    "streakA11y_one": "{{count}}日連続",
+    "streakA11y_other": "{{count}}日連続",
+    "minutesA11y_one": "今週{{count}}分",
+    "minutesA11y_other": "今週{{count}}分",
+    "workoutsA11y_one": "合計{{count}}回のワークアウト",
+    "workoutsA11y_other": "合計{{count}}回のワークアウト"
+  },
+  "focus": {
+    "a11y": "今日の部位：{{areas}}。顔の部位をタップすると説明が表示されます。"
+  }
+}

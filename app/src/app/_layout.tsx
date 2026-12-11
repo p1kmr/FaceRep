@@ -55,6 +55,8 @@ function RootNavigator() {
           <Stack.Screen name="scan" options={{ presentation: 'fullScreenModal', headerShown: false, gestureEnabled: false }} />
           <Stack.Screen name="scan-result" options={{ presentation: 'modal', headerShown: false }} />
           <Stack.Screen name="scan-photos" options={{ presentation: 'modal', headerShown: false }} />
+          <Stack.Screen name="rate" options={{ presentation: 'fullScreenModal', headerShown: false, gestureEnabled: false }} />
+          <Stack.Screen name="rate-result" options={{ presentation: 'modal', headerShown: false }} />
           <Stack.Screen name="paywall" options={{ presentation: 'modal', headerShown: false }} />
           <Stack.Screen name="ai-consent" options={{ presentation: 'modal', title: '' }} />
           <Stack.Screen name="coach" options={{ presentation: 'modal', headerShown: false }} />

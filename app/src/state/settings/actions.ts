@@ -22,6 +22,7 @@ export const MOVE_CHECK_SET = 'settings/moveCheckSet';
 export const TILE_SPOT_SET = 'settings/tileSpotSet';
 export const AI_CONSENT_SET = 'settings/aiConsentSet';
 export const SCAN_PHOTOS_SET = 'settings/scanPhotosSet';
+export const RATING_CONSENT_SET = 'settings/ratingConsentSet';
 export const REVIEW_PROMPTED = 'settings/reviewPrompted';
 export const ASK_BUTTON_SET = 'settings/askButtonSet';
 export const SETTINGS_RESET = 'settings/reset';
@@ -41,6 +42,7 @@ export type SettingsAction =
   | { type: typeof TILE_SPOT_SET; payload: TileSpot | null }
   | { type: typeof AI_CONSENT_SET; payload: boolean }
   | { type: typeof SCAN_PHOTOS_SET; payload: boolean }
+  | { type: typeof RATING_CONSENT_SET; payload: boolean }
   | { type: typeof REVIEW_PROMPTED; payload: ISODate }
   | { type: typeof ASK_BUTTON_SET; payload: Partial<AskButtonSettings> }
   | { type: typeof SETTINGS_RESET };
@@ -64,6 +66,8 @@ export const setTileSpot = (spot: TileSpot | null): SettingsAction => ({ type: T
 export const setAiConsent = (consent: boolean): SettingsAction => ({ type: AI_CONSENT_SET, payload: consent });
 /** The user's answer to saving a progress photo with each face scan (on this iPhone only). */
 export const setScanPhotos = (on: boolean): SettingsAction => ({ type: SCAN_PHOTOS_SET, payload: on });
+/** The AI rating's consent; false withdraws it (Settings). */
+export const setRatingConsent = (consent: boolean): SettingsAction => ({ type: RATING_CONSENT_SET, payload: consent });
 export const reviewPrompted = (today: ISODate): SettingsAction => ({ type: REVIEW_PROMPTED, payload: today });
 /** Show/hide, move (side + height) or count a hint of the floating Coach button. */
 export const setAskButton = (patch: Partial<AskButtonSettings>): SettingsAction => ({ type: ASK_BUTTON_SET, payload: patch });

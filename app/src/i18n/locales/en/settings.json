@@ -43,6 +43,8 @@
   },
   "aiConsent": "Allow AI Coach",
   "aiConsentHint": "Sends your Coach questions to the AI. Off = the Coach is unavailable.",
+  "ratingConsent": "AI rating photos",
+  "ratingConsentHint": "Sends one photo to Google Gemini for each rating. Off = you're asked again first.",
   "askButton": "Coach button",
   "askButtonHint": "The floating button on every screen. Drag it to move it.",
   "safety": "Exercise safety",

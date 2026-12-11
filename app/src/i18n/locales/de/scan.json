@@ -4,11 +4,11 @@
     "body": "Etwa 30 Sekunden, 6 Bewegungen. Sieh, wie weit sich dein Gesicht bewegt und wie gleichmäßig beide Seiten mitgehen.",
     "light": "Schau zu einem Fenster oder einer Lampe, Haare aus der Stirn.",
     "hold": "Halte dein iPhone auf Augenhöhe, etwa eine Unterarmlänge entfernt.",
-    "private": "Der Scan läuft auf diesem iPhone. Es wird nichts gesendet.",
+    "private": "Deine Bewegungen werden auf diesem iPhone gelesen und nur für die KI-Bewertung gesendet, wenn sie an ist.",
     "start": "Scan starten",
     "freeLeft_one": "Noch {{count}} kostenloser Scan",
     "freeLeft_other": "Noch {{count}} kostenlose Scans",
-    "note": "Er misst Bewegung, nicht Gesichtsform oder Aussehen. Kein medizinischer Test."
+    "note": "Der Scan misst Bewegung, nicht Gesichtsform oder Aussehen. Kein medizinischer Test."
   },
   "photo": {
     "askTitle": "Ein Fortschrittsfoto speichern?",
@@ -70,7 +70,15 @@
     "saving": "Wird gespeichert…"
   },
   "stepOf": "Schritt {{step}} von {{count}}",
+  "choice": {
+    "title": "Foto gemacht",
+    "hint": "Hol dir jetzt deine KI-Bewertung oder mach zuerst die {{n}} Bewegungen: Dann bekommst du auch Bewegung und Balance, und die KI schaut sie sich mit an.",
+    "now": "KI-Bewertung jetzt",
+    "moves": "Die {{n}} Bewegungen machen"
+  },
   "cancel": "Scan beenden",
+  "skip": "Überspringen",
+  "skipA11y": "Diese Bewegung überspringen",
   "simulator": "Simulator: Ein Testgesicht macht die Bewegungen",
   "noCamera": {
     "title": "Kamera nötig",
@@ -94,6 +102,10 @@
     "retry": "Noch einmal",
     "close": "Schließen"
   },
+  "still": {
+    "title": "Wir haben keine Bewegung gesehen",
+    "body": "Mach jede Bewegung mit deinem Gesicht, sobald sie angezeigt wird, und versuch es noch mal."
+  },
   "result": {
     "movement": "Bewegung",
     "balance": "Balance",
@@ -113,13 +125,13 @@
     "done": "Fertig",
     "delete": "Scan löschen",
     "deleteTitle": "Diesen Scan löschen?",
-    "deleteBody": "Seine Zahlen und sein Foto werden von diesem iPhone gelöscht. Er zählt weiter als einer deiner kostenlosen Scans.",
+    "deleteBody": "Seine Zahlen, sein Foto und seine KI-Bewertung werden von diesem iPhone gelöscht. Er zählt weiter als einer deiner kostenlosen Scans.",
     "deleteConfirm": "Löschen",
     "notFound": "Dieser Scan wurde gelöscht."
   },
   "card": {
     "emptyTitle": "Gesichtsscan",
-    "emptyBody": "30 Sekunden, 6 Bewegungen: Sieh, wie weit sich dein Gesicht bewegt und wie gleichmäßig beide Seiten mitgehen. Alles bleibt auf diesem iPhone.",
+    "emptyBody": "30 Sekunden, 6 Bewegungen: Sieh, wie weit sich dein Gesicht bewegt und wie gleichmäßig beide Seiten mitgehen. Füge auf Wunsch eine KI-Bewertung hinzu.",
     "start": "Ersten Scan starten",
     "new": "Neuer Scan",
     "unlock": "Unbegrenzte Scans mit Premium",
@@ -136,6 +148,7 @@
   "today": {
     "title": "Gesichtsscan",
     "first": "30 Sekunden: Sieh, wie sich dein Gesicht bewegt",
+    "firstRating": "30 Sekunden: deine Bewegungen und eine KI-Bewertung",
     "due": "Eine Woche ist um: Zeit für deinen Gesichtsscan",
     "start": "Scannen"
   },

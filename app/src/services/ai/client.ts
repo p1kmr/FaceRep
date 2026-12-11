@@ -67,7 +67,16 @@ export function parseChatReply(value: unknown): ChatReply | null {
  * there. Status codes: 429 too many today, 402 free answers used up, 403 not a verified iPhone.
  */
 export async function requestChat(
-  input: { appUserId: string; locale: string; question: string; history: ChatTurn[]; context: CoachContext; reminders: ReminderContext[] },
+  input: {
+    appUserId: string;
+    locale: string;
+    question: string;
+    history: ChatTurn[];
+    context: CoachContext;
+    reminders: ReminderContext[];
+    /** The AI rating works on this iPhone, so the Coach may point to it (the Worker accepts it from 1.0.1). */
+    aiRating?: boolean;
+  },
   fetchImpl: typeof fetch = fetch,
 ): Promise<ChatReply> {
   if (!CONFIG.aiUrl) throw new AiRequestError('notConfigured');

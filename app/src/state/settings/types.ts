@@ -51,6 +51,11 @@ export interface Settings {
    * docs/face-scan.md.
    */
   scanPhotos: boolean | null;
+  /**
+   * Consent to send one selfie to the AI for an AI rating (null = not asked yet).
+   * docs/face-rating.md.
+   */
+  ratingConsent: boolean | null;
   lastReviewPromptOn: ISODate | null;
   askButton: AskButtonSettings;
 }

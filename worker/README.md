@@ -8,6 +8,12 @@ Three jobs:
   `assets/guides/` and `content/locales/<lang>/exercises.json` (`src/lib/content.js`, `scripts/content.js`,
   docs/premium.md §2b). Free users' Coach names only the free exercises.
 - `POST /chat`: the AI Coach. With the user's reminder list it can also propose reminder changes (function calling, `src/lib/reminders.js`), and it can propose a short routine to start (`src/lib/workouts.js`); the app shows each for the user to confirm. It never saves a workout. Receives a question (+ the last few turns and an anonymous training context), checks it, applies daily limits and the Premium / free-allowance check, asks **Google's Gemini API** (Workers AI when Gemini fails) and returns a cleaned-up answer.
+- `POST /rate`: the AI rating (docs/face-rating.md). One selfie from the app's camera (sent only after the rating's
+  consent) goes to **Google's Gemini API** only (never Workers AI: the consent names Google) with the prompt in
+  `src/lib/ratingPrompt.js`; the answer is checked and cleaned in `src/lib/ratingAnswer.js`. Without Premium the app gets
+  the overall score and its summary, `FREE_RATINGS` (1) in all on a verified iPhone; Premium gets every part and a tip,
+  `PREMIUM_PER_DAY` (1) a day (`src/lib/ratingAccess.js`, table `rating_usage`, counts only). The photo is never stored or
+  logged. Needs RevenueCat (`REVENUECAT_SECRET_KEY`): without it the route stays closed.
 - `GET /privacy`, `/terms`, `/support`: the public pages App Store Connect asks for (`src/pages.js`), so no separate website is needed.
 
 ```
@@ -96,12 +102,19 @@ Turn on step 2 only once the app build that sends DeviceCheck tokens is the one 
 | `AI_MODEL` | `gemini-3.5-flash-lite` | Main model (Gemini API; without `GEMINI_API_KEY` the fallback answers alone) |
 | `AI_FALLBACK_MODEL` | `@cf/google/gemma-4-26b-a4b-it` | Workers AI, tried once when the main model fails or is slower than 10 s; must support function calling |
 | `AI_MAX_OUTPUT_TOKENS` | `700` | Answer length cap |
+| `RATING_MODEL` | `gemini-3.5-flash-lite` | The AI rating's model; always a `gemini-…` model (any other closes `/rate`). Try another with `scripts/rate-test.mjs --model` first |
 | `APP_NAME` | `FaceRep` | Shown in the Coach's persona and on the legal pages |
 | `SUPPORT_EMAIL` | `kindcodelabs@gmail.com` | Support address, shown on the legal pages |
 | `LEGAL_NAME` | empty (optional) | Your name or business; empty shows "the developer of FaceRep" |
 
 The free allowance is `FREE_PER_MONTH` in `src/lib/access.js` and must match `FREE_LIMITS.aiPerMonth` in the app.
 The free days are `FREE_DAYS` in `src/pages.js` (the Terms) and must match `WEEKS.freeDays` in the app.
+The free AI rating is `FREE_RATINGS` in `src/lib/ratingAccess.js` and must match `FREE_LIMITS.ratings` in the app.
+
+**AI rating:** the table `rating_usage` comes with migration 0003, so after pulling this run `npm run db:migrate` once
+before `npm run deploy` (until then `/rate` answers 503 and nothing else changes). To try the prompt on your own photos
+with your key (it stays in your terminal and is never printed), from `worker/`:
+`node scripts/rate-test.mjs photo.jpg` (each photo is rated 3 times; `--model`, `--locale`, `--runs`).
 
 **Premium exercises:** a new or changed Premium exercise (texts in `content/locales/<lang>/exercises.json`, pictures
 and clip in `app/assets/guides/`) reaches the apps with the next `npm run deploy`; the apps pick it up within a day

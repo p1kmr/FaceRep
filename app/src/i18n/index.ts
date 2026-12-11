@@ -13,6 +13,7 @@ import en_notifications from './locales/en/notifications.json';
 import en_onboarding from './locales/en/onboarding.json';
 import en_paywall from './locales/en/paywall.json';
 import en_progress from './locales/en/progress.json';
+import en_rating from './locales/en/rating.json';
 import en_reminders from './locales/en/reminders.json';
 import en_scan from './locales/en/scan.json';
 import en_settings from './locales/en/settings.json';
@@ -25,6 +26,7 @@ import es_notifications from './locales/es/notifications.json';
 import es_onboarding from './locales/es/onboarding.json';
 import es_paywall from './locales/es/paywall.json';
 import es_progress from './locales/es/progress.json';
+import es_rating from './locales/es/rating.json';
 import es_reminders from './locales/es/reminders.json';
 import es_scan from './locales/es/scan.json';
 import es_settings from './locales/es/settings.json';
@@ -37,6 +39,7 @@ import ptBR_notifications from './locales/pt-BR/notifications.json';
 import ptBR_onboarding from './locales/pt-BR/onboarding.json';
 import ptBR_paywall from './locales/pt-BR/paywall.json';
 import ptBR_progress from './locales/pt-BR/progress.json';
+import ptBR_rating from './locales/pt-BR/rating.json';
 import ptBR_reminders from './locales/pt-BR/reminders.json';
 import ptBR_scan from './locales/pt-BR/scan.json';
 import ptBR_settings from './locales/pt-BR/settings.json';
@@ -49,6 +52,7 @@ import de_notifications from './locales/de/notifications.json';
 import de_onboarding from './locales/de/onboarding.json';
 import de_paywall from './locales/de/paywall.json';
 import de_progress from './locales/de/progress.json';
+import de_rating from './locales/de/rating.json';
 import de_reminders from './locales/de/reminders.json';
 import de_scan from './locales/de/scan.json';
 import de_settings from './locales/de/settings.json';
@@ -61,6 +65,7 @@ import fr_notifications from './locales/fr/notifications.json';
 import fr_onboarding from './locales/fr/onboarding.json';
 import fr_paywall from './locales/fr/paywall.json';
 import fr_progress from './locales/fr/progress.json';
+import fr_rating from './locales/fr/rating.json';
 import fr_reminders from './locales/fr/reminders.json';
 import fr_scan from './locales/fr/scan.json';
 import fr_settings from './locales/fr/settings.json';
@@ -73,10 +78,37 @@ import it_notifications from './locales/it/notifications.json';
 import it_onboarding from './locales/it/onboarding.json';
 import it_paywall from './locales/it/paywall.json';
 import it_progress from './locales/it/progress.json';
+import it_rating from './locales/it/rating.json';
 import it_reminders from './locales/it/reminders.json';
 import it_scan from './locales/it/scan.json';
 import it_settings from './locales/it/settings.json';
 import it_workout from './locales/it/workout.json';
+import ja_coach from './locales/ja/coach.json';
+import ja_common from './locales/ja/common.json';
+import ja_exercises from './locales/ja/exercises.json';
+import ja_home from './locales/ja/home.json';
+import ja_notifications from './locales/ja/notifications.json';
+import ja_onboarding from './locales/ja/onboarding.json';
+import ja_paywall from './locales/ja/paywall.json';
+import ja_progress from './locales/ja/progress.json';
+import ja_rating from './locales/ja/rating.json';
+import ja_reminders from './locales/ja/reminders.json';
+import ja_scan from './locales/ja/scan.json';
+import ja_settings from './locales/ja/settings.json';
+import ja_workout from './locales/ja/workout.json';
+import ko_coach from './locales/ko/coach.json';
+import ko_common from './locales/ko/common.json';
+import ko_exercises from './locales/ko/exercises.json';
+import ko_home from './locales/ko/home.json';
+import ko_notifications from './locales/ko/notifications.json';
+import ko_onboarding from './locales/ko/onboarding.json';
+import ko_paywall from './locales/ko/paywall.json';
+import ko_progress from './locales/ko/progress.json';
+import ko_rating from './locales/ko/rating.json';
+import ko_reminders from './locales/ko/reminders.json';
+import ko_scan from './locales/ko/scan.json';
+import ko_settings from './locales/ko/settings.json';
+import ko_workout from './locales/ko/workout.json';
 
 export const resources = {
   en: {
@@ -88,6 +120,7 @@ export const resources = {
     onboarding: en_onboarding,
     paywall: en_paywall,
     progress: en_progress,
+    rating: en_rating,
     reminders: en_reminders,
     scan: en_scan,
     settings: en_settings,
@@ -102,6 +135,7 @@ export const resources = {
     onboarding: es_onboarding,
     paywall: es_paywall,
     progress: es_progress,
+    rating: es_rating,
     reminders: es_reminders,
     scan: es_scan,
     settings: es_settings,
@@ -116,6 +150,7 @@ export const resources = {
     onboarding: ptBR_onboarding,
     paywall: ptBR_paywall,
     progress: ptBR_progress,
+    rating: ptBR_rating,
     reminders: ptBR_reminders,
     scan: ptBR_scan,
     settings: ptBR_settings,
@@ -130,6 +165,7 @@ export const resources = {
     onboarding: de_onboarding,
     paywall: de_paywall,
     progress: de_progress,
+    rating: de_rating,
     reminders: de_reminders,
     scan: de_scan,
     settings: de_settings,
@@ -144,6 +180,7 @@ export const resources = {
     onboarding: fr_onboarding,
     paywall: fr_paywall,
     progress: fr_progress,
+    rating: fr_rating,
     reminders: fr_reminders,
     scan: fr_scan,
     settings: fr_settings,
@@ -158,10 +195,41 @@ export const resources = {
     onboarding: it_onboarding,
     paywall: it_paywall,
     progress: it_progress,
+    rating: it_rating,
     reminders: it_reminders,
     scan: it_scan,
     settings: it_settings,
     workout: it_workout,
+  },
+  ja: {
+    coach: ja_coach,
+    common: ja_common,
+    exercises: ja_exercises,
+    home: ja_home,
+    notifications: ja_notifications,
+    onboarding: ja_onboarding,
+    paywall: ja_paywall,
+    progress: ja_progress,
+    rating: ja_rating,
+    reminders: ja_reminders,
+    scan: ja_scan,
+    settings: ja_settings,
+    workout: ja_workout,
+  },
+  ko: {
+    coach: ko_coach,
+    common: ko_common,
+    exercises: ko_exercises,
+    home: ko_home,
+    notifications: ko_notifications,
+    onboarding: ko_onboarding,
+    paywall: ko_paywall,
+    progress: ko_progress,
+    rating: ko_rating,
+    reminders: ko_reminders,
+    scan: ko_scan,
+    settings: ko_settings,
+    workout: ko_workout,
   },
 } as const;
 

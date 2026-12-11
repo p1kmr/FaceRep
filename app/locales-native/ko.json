@@ -1,0 +1,5 @@
+{
+  "CFBundleDisplayName": "FaceRep",
+  "NSCameraUsageDescription": "FaceRep은 운동 중 거울, 얼굴 스캔, AI 평가를 위해 전면 카메라를 사용해요. iPhone에서 얼굴 움직임을 읽어 동작을 인식했는지와 얼마나 움직였는지 보여 줘요. 아무것도 녹화하거나 전송하지 않아요. 단, 동의한 뒤 AI 평가를 요청하면 사진 한 장을 보내고, 이어서 스캔 동작을 하면 그 수치도 함께 보내요. 스캔 사진은 켜 둔 경우에만 iPhone에만 저장돼요.",
+  "NSMicrophoneUsageDescription": "FaceRep은 마이크를 사용하지 않아요. 운동 거울은 카메라 화면만 보여 주며 소리를 녹음하지 않아요."
+}

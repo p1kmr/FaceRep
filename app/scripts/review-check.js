@@ -18,7 +18,8 @@ const MEDICAL = 'medical claim (1.4.1)';
 const PROOF = 'proof claim nobody can back up (2.3.1)';
 const RESULTS = 'question or promise about seeing results (2.3.1)';
 const KIDS = '"for kids" is reserved for the Kids Category (2.3.8)';
-const LOOKS = 'looks or attractiveness rating: the face scan reads movement only (1.4.1, 2.3.1; docs/face-scan.md)';
+const LOOKS = 'looks or attractiveness wording: the face scan reads movement only, the AI rating is called "AI rating" in the app (1.4.1, 2.3.1; docs/face-scan.md, docs/face-rating.md)';
+const ESTIMATE = 'the AI rating is an AI\'s estimate from one photo: no accuracy, measuring, potential, ranking, celebrity or looks words (1.1.6, 2.3.1; docs/face-rating.md)';
 
 /** Checked in every language: other platforms (2.3.10) and rank claims. */
 const ANY = [
@@ -84,19 +85,69 @@ const CLAIMS = {
     rule(/\bper bambini\b/, KIDS),
     rule(/\b(attraent[ei]|punteggio di bellezza|sezione aurea|armonia del viso)\b/, LOOKS),
   ],
+  // Japanese and Korean don't separate words with spaces (Korean adds particles to nouns), so their rules match parts
+  // of words, without \b.
+  ja: [
+    rule(/(若返|若々し|若く見え|アンチエイジング|小顔|痩せ|やせる|リフトアップ|引き締ま|シャープな|すっきり|スッキリ)/, RESULT),
+    rule(/(しわ|シワ|皺|たるみ|二重あご|二重顎|ほうれい線|顔の脂肪|むくみ)(が|を|も)?[^。？！?!]{0,8}(消え|消す|消し|なくな|なくす|取れ|取る|減ら|減る|解消|改善)/, RESULT),
+    rule(/(治る|治す|治療|治癒|完治|緩和|和らげ|和らぐ)/, MEDICAL),
+    rule(/(保証|臨床(的|試験)|科学的に(証明|実証)|医学的に(証明|実証)|実証済|証明済|皮膚科医(が|の)?(推奨|監修|おすすめ|認定)|医師(が|の)?(推奨|監修|おすすめ)|ナンバーワン|No\.?\s?1(?!\d)|1位|最強|最高のアプリ)/, PROOF),
+    rule(/(効果を実感|効果が出|効果が見え|結果が出|結果が見え|(\d+|一|二|三|数)(日|週間|か月|ヶ月)で(効果|結果|変化))/, RESULTS),
+    rule(/(子供向け|子ども向け|子供用|子ども用|キッズ)/, KIDS),
+    rule(/(魅力的|魅力度|イケメン度|美人度|美形|美容スコア|偏差値|黄金比|顔の調和|ルックス(スコア|評価)|顔の?(採点|点数|評価|スコア)|ルックスマックス)/, LOOKS),
+    rule(/(アンドロイド|グーグルプレイ)/, 'names another platform (2.3.10)'),
+  ],
+  ko: [
+    rule(/(젊어지|젊어 보|회춘|안티에이징|작은 얼굴|소두|브이라인|v라인|갸름|날렵|리프팅|탄력 있는|탄력을 되찾)/, RESULT),
+    rule(/(주름|이중턱|턱살|얼굴살|볼살|처짐|붓기|부기)[^.?!]{0,10}(없애|없어지|제거|줄여|줄이|줄어|빼|빠지|해결|개선|사라)/, RESULT),
+    rule(/(치료|치유|완치|낫게|나아요|낫는|완화)/, MEDICAL),
+    rule(/(보장|보증|임상|과학적으로 (입증|증명)|입증된|증명된|검증된|피부과 ?(의사|전문의)? ?(추천|인증|승인)|의사 (추천|인증|승인)|1위|넘버원|no\.?\s?1(?!\d)|최고의 (앱|얼굴|턱선|운동))/, PROOF),
+    rule(/(효과를 (보|볼|확인|느끼|실감)|효과가 (나타|보이)|결과를 (보|볼|확인)|결과가 (나타|보이)|\d+ ?(일|주|개월) ?(만에|안에|이내에?) ?(효과|결과|변화))/, RESULTS),
+    rule(/(어린이용|어린이를 위한|아이용|아이들을 위한|키즈)/, KIDS),
+    rule(/(매력도|매력 지수|매력 점수|매력적|외모 (점수|평가|등급|지수)|얼굴 (점수|평가|등급)|미모|미남|미녀|황금 ?비율|얼굴 조화|룩스맥스)/, LOOKS),
+    rule(/(안드로이드|구글 ?플레이|플레이 ?스토어)/, 'names another platform (2.3.10)'),
+  ],
+};
+
+/**
+ * The AI rating's own texts (locales/<lang>/rating.json), on top of CLAIMS: an AI's estimate from one photo is never
+ * "accurate" or "measured", never a potential, a rank or a comparison, and never names looks. A new app language needs
+ * its own list (the test checks every language has one).
+ */
+const RATING_CLAIMS = {
+  en: [rule(/\b(accura(te|cy)|precise|objective|exact|measur\w*|potential|psl|percentile|celebrit\w*|ugly|hot|sexy|handsome|beautiful|pretty|cute)\b|\btop \d+ ?%/, ESTIMATE)],
+  es: [rule(/\b(precis[oa]|exact[oa]|objetiv[oa]|medi(do|da|r|ción)|potencial|percentil|famos[oa]s?|celebridad\w*|fe[oa]s?|guap[oa]s?|bell[oa]s?|hermos[oa]s?|sexy)\b/, ESTIMATE)],
+  'pt-BR': [rule(/\b(precis[oa]|exat[oa]|objetiv[oa]|medi(do|da|r|ção)|potencial|percentil|famos[oa]s?|celebridade\w*|fei[oa]s?|bonit[oa]s?|lind[oa]s?|sexy)\b/, ESTIMATE)],
+  de: [rule(/\b(genau\w*|präzise?\w*|objektiv\w*|gemessen|messung\w*|potenzial\w*|perzentil\w*|promi\w*|hässlich\w*|schön\w*|hübsch\w*|sexy)\b/, ESTIMATE)],
+  fr: [rule(/\b(précis\w*|exact\w*|objecti\w*|mesur\w*|potentiel\w*|percentile|célébrit\w*|laid\w*|moche\w*|beau|belle|sexy)\b/, ESTIMATE)],
+  it: [rule(/\b(precis[oa]|esatt[oa]|oggettiv[oa]|misura\w*|potenziale|percentile|celebrit\w*|brutt[oa]|bell[oa]|sexy)\b/, ESTIMATE)],
+  ja: [rule(/(正確|精密|精確|客観|測定|計測|測っ|測る|ポテンシャル|潜在|パーセンタイル|上位|偏差値|有名人|芸能人|セレブ|ブサイク|不細工|醜|イケメン|美人|美しい|美しく|かわい|可愛|セクシー|ハンサム|かっこい|カッコい)/, ESTIMATE)],
+  ko: [rule(/(정확|정밀|객관|측정|잠재력|포텐셜|백분위|상위 ?\d+ ?%|상위권|연예인|유명인|셀럽|못생|추하|추한|잘생|예쁘|예쁜|아름다|귀엽|귀여운|섹시|핫한|훈남|미남|미녀)/, ESTIMATE)],
 };
 
 /**
  * Exact sentences that trip a rule but are fine, each with a reason. Prefer rewording; add here only when the
  * sentence is honest and can't be said another way.
  */
-const ALLOWED = [];
+const ALLOWED = [
+  // English (US) store name and keywords (docs/store-listing.md): "looksmax" is the word the US audience searches for
+  // self-improvement, and face workouts are part of it. The description says the scan reads movement and the AI rating
+  // is an AI's estimate. Change these together with docs/store-listing.md.
+  'FaceRep: Looksmax Face Workout',
+  'mewing,looksmaxxing,yoga,exercise,lips,cheekbone,jawline,double,chin,facial,rate,men,women,massage',
+  // English (US) subtitle (1.0.1): names the AI rating (docs/face-rating.md) the way people search for it. The app calls
+  // it "AI rating", and the description says what it is: an AI's estimate from one photo, not a measurement.
+  'AI Face Rating, Scan & Coach',
+  // Korean keywords (docs/store-listing.md): 룩스맥스 (looksmax) is searched in Korea's store, as in the US; the
+  // description says the scan reads movement and the AI rating is an AI's estimate. Change them together.
+  '페이스,표정근,분석,룩스맥스,글로우업,이중턱,입꼬리,마사지,자기관리',
+];
 
-/** Problems in one text, e.g. ['"sharper": result or look claim (2.3.1, 1.4.1)']. */
-function findClaims(lang, text) {
+/** Problems in one text, e.g. ['"sharper": result or look claim (2.3.1, 1.4.1)']; `rating`: an AI rating text. */
+function findClaims(lang, text, rating = false) {
   let clean = String(text).replace(/\\n/g, ' ').replace(/\*/g, '');
   for (const ok of ALLOWED) clean = clean.split(ok).join(' ');
-  return [...ANY, ...(CLAIMS[lang] ?? [])].flatMap(({ re, why }) => {
+  return [...ANY, ...(CLAIMS[lang] ?? []), ...(rating ? (RATING_CLAIMS[lang] ?? []) : [])].flatMap(({ re, why }) => {
     const m = clean.match(re);
     return m ? [`"${m[0]}": ${why}`] : [];
   });
@@ -155,7 +206,7 @@ function appSources(dir = 'app/src') {
   });
 }
 
-const STORE_LANGS = { 'English (US)': 'en', 'Spanish (es)': 'es', 'Portuguese (Brazil)': 'pt-BR', German: 'de', French: 'fr', Italian: 'it' };
+const STORE_LANGS = { 'English (US)': 'en', 'Spanish (es)': 'es', 'Portuguese (Brazil)': 'pt-BR', German: 'de', French: 'fr', Italian: 'it', Japanese: 'ja', Korean: 'ko' };
 
 /** The per-language sections of docs/store-listing.md (the rules at the top quote bad examples, so they're skipped). */
 function storeSections() {
@@ -197,10 +248,11 @@ function check() {
       problems.push(`${where}: unknown language section; map it in STORE_LANGS (scripts/review-check.js)`);
       continue;
     }
-    for (const p of findClaims(lang, text)) problems.push(`${where}: ${p}. See ${app} §1`);
+    for (const p of findClaims(lang, text, where.includes('/rating.json '))) problems.push(`${where}: ${p}. See ${app} §1`);
   }
   for (const lang of fs.readdirSync(path.join(REPO, 'app/src/i18n/locales')).filter((l) => !l.startsWith('.'))) {
     if (!CLAIMS[lang]) problems.push(`no claim words for "${lang}" in scripts/review-check.js`);
+    if (!RATING_CLAIMS[lang]) problems.push(`no AI rating words for "${lang}" in scripts/review-check.js`);
   }
 
   // Screenshots: no prices (2.3.7).
@@ -231,7 +283,7 @@ function check() {
   if (!(perUser >= FAIR_USE_FLOOR && perIp > perUser)) {
     problems.push(`worker LIMITS (perUser ${perUser}, perIp ${perIp}): Premium Coach answers are sold as unlimited, so keep perUser at ${FAIR_USE_FLOOR} or more and perIp above it (2.3.1, 3.1.2(c))`);
   }
-  const ceiling = new RegExp(`(?<!\\d)${perUser}\\s+(AI Coach\\s+|KI-Coach\\s+)?(answers|questions|respuestas|respostas|antworten|réponses|risposte)|(?<!\\d)${perUser}\\s*(a|per|al|por|pro|par)\\s+(day|día|dia|tag|jour|giorno)`, 'iu');
+  const ceiling = new RegExp(`(?<!\\d)${perUser}\\s+(AI Coach\\s+|KI-Coach\\s+)?(answers|questions|respuestas|respostas|antworten|réponses|risposte)|(?<!\\d)${perUser}\\s*(a|per|al|por|pro|par)\\s+(day|día|dia|tag|jour|giorno)|(?<!\\d)${perUser}\\s*(件|回|個|개|번|회)?の?\\s*(回答|質問|答え|답변|질문)|(1日|一日|하루)\\s*${perUser}(?!\\d)`, 'iu');
   for (const { where, text } of texts()) {
     if (ceiling.test(text)) problems.push(`${where}: names the fair-use ceiling (${perUser} a day); the Coach is sold as unlimited, never show the number`);
   }
@@ -260,6 +312,10 @@ function check() {
   if (number('app/src/constants/limits.ts', /scans:\s*(\d+)/) !== number('worker/src/pages.js', /FREE_SCANS\s*=\s*(\d+)/)) {
     problems.push('FREE_LIMITS.scans (app/src/constants/limits.ts) differs from FREE_SCANS in the Terms (worker/src/pages.js)');
   }
+  // The free AI rating the app offers is the one the Worker gives (the Terms import the same number).
+  if (number('app/src/constants/limits.ts', /ratings:\s*(\d+)/) !== number('worker/src/lib/ratingAccess.js', /FREE_RATINGS\s*=\s*(\d+)/)) {
+    problems.push('FREE_LIMITS.ratings (app/src/constants/limits.ts) differs from FREE_RATINGS (worker/src/lib/ratingAccess.js)');
+  }
   // The free days the app gives are the ones the Terms promise (2.3.1).
   if (number('app/src/constants/weeks.ts', /freeDays:\s*(\d+)/) !== number('worker/src/pages.js', /FREE_DAYS\s*=\s*(\d+)/)) {
     problems.push('WEEKS.freeDays (app/src/constants/weeks.ts) differs from FREE_DAYS in the Terms (worker/src/pages.js)');
@@ -280,7 +336,7 @@ function check() {
   return problems;
 }
 
-module.exports = { check, findClaims, trackingPackages, CLAIMS };
+module.exports = { check, findClaims, trackingPackages, CLAIMS, RATING_CLAIMS };
 
 if (require.main === module) {
   const problems = check();

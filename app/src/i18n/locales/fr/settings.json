@@ -43,6 +43,8 @@
   },
   "aiConsent": "Autoriser le Coach IA",
   "aiConsentHint": "Tes questions au Coach sont envoyées à l'IA. Si c'est désactivé, le Coach est indisponible.",
+  "ratingConsent": "Photos pour l’évaluation IA",
+  "ratingConsentHint": "Envoie une photo à Google Gemini à chaque évaluation. Désactivé = on te redemande avant.",
   "askButton": "Bouton du Coach",
   "askButtonHint": "Le bouton flottant sur chaque écran. Fais-le glisser pour le déplacer.",
   "safety": "Sécurité des exercices",
