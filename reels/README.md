@@ -7,6 +7,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | File | What it does |
 |---|---|
 | `plan.md` | the research, the formats, the character idea and the next step: read it first |
+| `scripts-11-15.md` | the next five scripts (reels 025-029), after the owner's Doc "FaceRep reels: rulebook and hook scripts" (scripts 1-10) |
 | `NNN-name/script.md` | the shots, the words and the post text, for the owner's OK |
 | `NNN-name/reel.js` | the same reel as code: one function per shot, cut on the beat |
 | `page/draw.js` | the phone, the lifted-out circle and card, the words, the icon and the button |
