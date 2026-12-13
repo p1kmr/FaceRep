@@ -5,19 +5,17 @@ is level two (the app's first step for Smiling Fish is "Make a fish face", so "l
 the estimated voice (the hold runs 1.5 s past "Hold five." so the count of 5 has room), 1080 x 1920, the phonk beat
 (`page/sound.js`), narrator Puck (Gemini), the 021-024 look.
 
-- **The guy**: the explainer guy from 014-027. `art/02-fish.png` (023's fish face). No new pictures.
+- **The guy**: the explainer guy from 014-027. `art/02-fish.png` (023's fish face) for level one, and
+  `art/03-smiling-fish.png` (new, 13 Dec) from "smile" on.
 - **Code on the picture**, never a drawn face: the scan sweep and face points (`page/scanfx/`), X-ray lenses with the
   buccinator and zygomaticus (`page/scanfx/lens.js`, `muscle.js`), the hold dial (`page/kit.js`), yellow arrows. His
-  smile is his own pixels moved: `page/kit.js` `bumped()` (023's `lifted()` made general) with the `SMILE` bumps in
-  `reel.js` (mouth corners up about 30 px and a touch out, the cheeks up a little).
+  smile is the Smiling Fish picture, cut to on "smile".
 
-## The smile: warp first, picture if it doesn't read
+## The smile: a picture of its own
 
-The script says to try a mouth-corner bend on the fish picture first. A numpy preview in the cloud showed the corners
-of his puckered mouth curving up into a small pucker-smile; pushed harder, the lower lip turns boxy, so the bend is
-kept small and the yellow CORNERS UP arrows carry the rest. It reads as a smile in the preview, but it is subtle: the
-Mac stills at about 12.2 s and 12.9 s are the real check. If it doesn't read, make one new picture (Figma had no AI
-credits on 13 Dec; they come back 14 Dec 00:00 UTC):
+The first build bent his mouth corners on 02-fish (`bumped()`); the Mac stills showed it read as a wider pout with a
+boxy lower lip, not a smile. So 03-smiling-fish was made on 13 Dec in Figma (gemini-3.1-flash-image, 9:16, no
+reference picture; 768 x 1376, scaled to 864 wide and 6 px trimmed top and bottom to 864 x 1536) with this prompt:
 
 > Slightly cartoonish, soft-lit digital illustration of a young man in his early twenties with curly dark hair and a
 > short fade, wearing a plain black crew-neck tee, against a plain pale blue background. Head and shoulders, centred,
@@ -26,9 +24,15 @@ credits on 13 Dec; they come back 14 Dec 00:00 UTC):
 > up into a smile at the same time, so the pucker curves up at both ends; eyes open, looking at the camera, a little
 > amused.
 
-Save it as `art/03-smiling-fish.png`, add it to `art`, and in `level2`, `both` and `card` draw it in place of
-`smiling(img['02-fish'], k)` (cut to it on "smile", a beat, not a fade); the arrows' corner points (`CORNERS`) and
-`FISH_SPOTS` need reading off the new picture.
+Two tries; the first was kept. Both drifted from 02-fish (tighter curls, a rounder and smaller face, a lighter
+style); the second drifted further (younger, smaller still). The cut lands on "smile" with a white flash, so the change
+reads as a beat.
+
+Points read off a 25 px grid (`reel.js`): mouth corners (378, 796) and (504, 796); eyes (355, 630) and (530, 630);
+brows y 540-600; mouth x 368-515, y 765-860; chin (441, 965); face middle x 441 (its mirror is 882 - x); the cheek lens
+at (322, 775) and its mirror, radius 66 px; the buccinator (352, 800) to (270, 792) and the zygomaticus (288, 680) to
+(374, 792). His face is smaller than on 02-fish (eyes 175 px apart, not 232), so the camera on it is closer (zoom
+1.44-1.52 at focus y 745 against 1.2-1.3 at y 740); on screen his face is about the same size either side of the cut.
 
 ## Shots
 
@@ -36,9 +40,9 @@ Save it as `art/03-smiling-fish.png`, add it to `art`, and in `level2`, `both` a
 |---|---|---|---|
 | 0-2.9 | hook | Cover: his fish face with the scanner bar running down, the X-ray above it; FISH FACE, (yellow) and a tipped LEVEL 2 badge (white). On "level two" the badge slams again and LEVEL UP ▶ types in. | You know fish face. This is level two. |
 | 2.9-8.6 | level1 | An X-ray lens on each cheek, the buccinator pulling in; tags BUCCINATOR and LIPS PUCKERED. On "Hold" a dial beside the title counts 1 to 5 sped up (its speed, about 2.3X, shown under the number), the lens rings filling with it. LEVEL 1, HOLD 5. | Level one: suck your cheeks in, pucker your lips. Hold five. |
-| 8.6-12.4 | level2 | Same fish face; on "smile" his mouth corners lift (his own pixels) and yellow up arrows rise beside them, the face points riding up. LEVEL 2, SMILE; tags KEEP THE FISH FACE, then CORNERS UP. | Level two: keep the fish face, and smile. Corners up. |
-| 12.4-17.7 | both | The smiling fish face, a lens on each cheek with both muscles: the buccinator (red, inside the cheek) and the zygomaticus (cheekbone to the mouth corner) glowing together. 2 MUSCLES, AT ONCE; tags INSIDE YOUR CHEEKS, LIFTS YOUR SMILE. | That's two muscles at once: inside your cheeks, and the ones that lift your smile. |
-| 17.7-22.8 | card | 021's end card with his smiling fish face soft behind: ON THE APP STORE, the store card; SMILING FISH on "Smiling". The last 0.3 s fade into the cover. | Smiling Fish is in FaceRep. Did you laugh on the first try? |
+| 8.6-12.4 | level2 | Same fish face; on "smile" a cut (white flash) to the Smiling Fish picture, yellow up arrows rising beside his mouth corners, the face points on the new picture. LEVEL 2, SMILE; tags KEEP THE FISH FACE, then CORNERS UP. | Level two: keep the fish face, and smile. Corners up. |
+| 12.4-17.7 | both | The Smiling Fish picture, a lens on each cheek with both muscles: the buccinator (red, inside the cheek) and the zygomaticus (cheekbone to the mouth corner) glowing together. 2 MUSCLES, AT ONCE; tags INSIDE YOUR CHEEKS, LIFTS YOUR SMILE. | That's two muscles at once: inside your cheeks, and the ones that lift your smile. |
+| 17.7-22.8 | card | 021's end card with the Smiling Fish picture soft behind: ON THE APP STORE, the store card; SMILING FISH on "Smiling". The last 0.3 s fade into the cover. | Smiling Fish is in FaceRep. Did you laugh on the first try? |
 
 The times follow the estimated voice; the Mac measures the real take and the shots move with it.
 

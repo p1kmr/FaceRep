@@ -1,9 +1,8 @@
 // "Fish face, level 2" (script.md, scripts-11-15.md script 14), about 22.6 s with the estimated voice: fish face is
 // level one (suck your cheeks in, pucker, hold five); Smiling Fish is level two (keep the fish face and smile, corners
 // up); that's two muscles at once, the buccinator inside the cheeks and the zygomaticus that lifts the smile.
-// One picture: 02-fish (023's fish face). The smile is his own pixels moved (page/kit.js bumped(), 023's lift made
-// general, with mouth-corner bumps here); nothing is painted on his face. If the stills show it doesn't read as a smile,
-// script.md has the prompt for one new picture.
+// Two pictures: 02-fish (023's fish face) for level one, and 03-smiling-fish (Figma, 13 Dec; its prompt is in
+// script.md) from "smile" on: a cut on the word, not a fade. Nothing is painted on his face.
 // Render on the Mac: node reels/render.mjs reels/028-fish-level-2 --stills
 // Check here: node reels/check.mjs reels/028-fish-level-2
 // Voice: voice.json (Gemini Puck), made on the Mac. WORDS below are ESTIMATES (about 3 words a second); after the
@@ -18,8 +17,8 @@ import { muscle } from '/page/scanfx/muscle.js';
 import { sweep } from '/page/scanfx/sweep.js';
 import { rgba, xrayPicture } from '/page/scanfx/xray.js';
 import {
-  FISH_LM, INK, WHITE, YELLOW_RGB, bumped, dial, endCard, eo, faceBoxes, looped, mirror, mix, movedBy, picture, round2,
-  slamWords, smooth, timing, view, vignette,
+  FISH_LM, INK, WHITE, YELLOW_RGB, dial, endCard, eo, faceBoxes, looped, mirror, mix, picture, round2, slamWords,
+  smooth, timing, view, vignette,
 } from '/page/kit.js';
 
 await fontsReady();
@@ -36,27 +35,35 @@ const WORDS = {
 const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-2': 1.5 }, hold: 1.3 });
 const LOOP = 0.3;
 
-// ---- His smile on the fish face: his own pixels moved (page/kit.js bumped()) ---------------------------------------
-// 02-fish is 864 x 1536; his puckered lips sit at x 372-503, y 775-895, the mouth line at about y 812. Bumps: the mouth
-// corners up about 30 px and a touch out, the middle of the mouth line a few px, the cheeks up a little.
-const SMILE = [[372, 810, 30, 22, 8, 30], [503, 810, 30, 22, -8, 30], [437, 812, 40, 14, 0, 6],
-  [300, 760, 80, 60, 0, 16], [575, 760, 80, 60, 0, 16]];
-const smiling = (pic, k) => bumped(pic, SMILE, k);
-const CORNERS = [[372, 812], [503, 812]];
-// The buccinator (inside the cheek, from the mouth corner back; 023's) and the zygomaticus (cheekbone down to the
-// mouth corner) on his right side of 02-fish; mirror() for the other side.
+// ---- The Smiling Fish picture (03-smiling-fish, 864 x 1536; read off a 25 px grid) --------------------------------
+// His face sits smaller and a little lower than on 02-fish (eyes 175 px apart, not 232), and its middle is x 441, so
+// its own mirror is 882 - x. CORNERS: his mouth corners, curving up. LM_03: the scan dots in FISH_LM's order (eyes,
+// brows, forehead, nose bridge and tip, mouth corners, upper and lower lip, chin, cheek edges, cheek hollows, jaw).
+const mirror03 = (pts) => pts.map(([x, y]) => [882 - x, y]);
+const CORNERS = [[378, 796], [504, 796]];
+const LM_03 = [[355, 630], [530, 630], [330, 575], [545, 575], [441, 520], [441, 640], [441, 725], [378, 796], [504, 796],
+  [441, 783], [441, 840], [441, 965], [275, 780], [607, 780], [322, 775], [560, 775], [296, 880], [588, 880]];
+const BUCC_03 = [[[352, 800], [322, 794], [292, 790], [270, 792]], [20, 26, 27, 23]];
+const ZYGO_03 = [[[288, 680], [332, 736], [374, 792]], [18, 22, 18]];
+const LENS_03 = [322, 775];
+const SPOTS_03 = { eyes: [300, 600, 585, 655], brows: [270, 540, 612, 600], mouth: [368, 765, 515, 860] };
+
+// The buccinator (inside the cheek, from the mouth corner back; 023's) on his right side of 02-fish; mirror() for the
+// other side.
 const BUCC_FISH = [[[345, 812], [305, 806], [265, 802], [228, 804]], [26, 34, 36, 30]];
-const ZYGO_FISH = [[[240, 655], [300, 725], [362, 795]], [24, 30, 24]];
 // His eyes, brows and mouth on 02-fish (picture px, read off a 25 px grid), for the check.
 const FISH_SPOTS = { eyes: [255, 535, 615, 605], brows: [215, 480, 655, 548], mouth: [365, 770, 510, 900] };
 
-// ---- Cameras (02-fish: k = 1.25 x zoom) -----------------------------------------------------------------------------
+// ---- Cameras (both pictures 864 wide: k = 1.25 x zoom) ---------------------------------------------------------------
 const fish = (t0, t, z0, z1, y = 740, dur = 4) => view(864, 1536, 437, y, mix(z0, z1, eo((t - t0) / dur)));
+// 03-smiling-fish: closer in, so his face reads about the same size as on 02-fish; his brows land below y 575.
+const smiler = (t0, t, z0, z1, dur = 4) => view(864, 1536, 441, 745, mix(z0, z1, eo((t - t0) / dur)));
+const SMILE_AT = () => W('n-3', 7); // the cut to 03-smiling-fish, on the word smile
 const CAMS = {
   hook: (t) => fish(0, t, 1.0, 1.06, 768),
   level1: (t) => fish(V['n-2'], t, 1.2, 1.28, 740, 5),
-  level2: (t) => fish(V['n-3'], t, 1.22, 1.3),
-  both: (t) => fish(V['n-4'], t, 1.2, 1.28, 740, 5),
+  level2: (t) => (t < SMILE_AT() ? fish(V['n-3'], t, 1.22, 1.3) : smiler(SMILE_AT(), t, 1.46, 1.52, 3)),
+  both: (t) => smiler(V['n-4'], t, 1.44, 1.52, 5),
 };
 
 // ---- Shots ----------------------------------------------------------------------------------------------------------
@@ -104,17 +111,17 @@ function level1(c, img, t) {
   slamWords(c, 'HOLD 5', t, W('n-2', 9), { y: 450, size: 84, box: WHITE });
 }
 
-// 3. Level two: keep the fish face and smile. On "smile" his mouth corners lift (his own pixels), yellow up arrows
-// rise beside the corners, the face points ride up with them.
-function arrowsUp(c, cam, t, k, on) {
+// 3. Level two: keep the fish face and smile. On "smile" it cuts to the Smiling Fish picture (a white flash, no fade):
+// yellow up arrows rise beside his mouth corners and the face points sit on the new picture.
+function arrowsUp(c, cam, t, on) {
   if (on <= 0) return;
   c.save();
   c.strokeStyle = c.shadowColor = YELLOW;
   c.shadowBlur = 14;
   c.lineWidth = 7;
   c.lineCap = c.lineJoin = 'round';
-  CORNERS.forEach((q, i) => {
-    const [mx, my] = movedBy(SMILE, q, k), [x, y] = toScreen([mx + (i ? 40 : -40), my], cam);
+  CORNERS.forEach(([mx, my], i) => {
+    const [x, y] = toScreen([mx + (i ? 32 : -32), my], cam);
     for (let j = 0; j < 2; j++) {
       const ph = (((t * 1.4 + j / 2) % 1) + 1) % 1, yy = y - 20 - 50 * ph;
       c.globalAlpha = on * (1 - ph);
@@ -128,34 +135,35 @@ function arrowsUp(c, cam, t, k, on) {
   c.restore();
 }
 function level2(c, img, t) {
-  const t0 = V['n-3'], k = smooth(t, W('n-3', 7) - 0.05, W('n-3', 9));
-  const pic = smiling(img['02-fish'], k), cam = CAMS.level2(t), P = (q) => toScreen(q, cam);
-  picture(c, pic, cam);
-  landmarks(c, FISH_LM.map((p) => P(movedBy(SMILE, p, k))), t, FISH_LM.map((_, i) => t0 + i * 0.01), 0.55);
+  const t0 = V['n-3'], cut = SMILE_AT(), smiled = t >= cut, cam = CAMS.level2(t), P = (q) => toScreen(q, cam);
+  picture(c, smiled ? img['03-smiling-fish'] : img['02-fish'], cam);
+  if (smiled) landmarks(c, LM_03.map(P), t, LM_03.map((_, i) => cut + i * 0.01), 0.55);
+  else landmarks(c, FISH_LM.map(P), t, FISH_LM.map((_, i) => t0 + i * 0.01), 0.55);
   vignette(c);
-  arrowsUp(c, cam, t, k, clamp((t - W('n-3', 7)) / 0.2));
+  arrowsUp(c, cam, t, smiled ? clamp((t - cut - 0.1) / 0.2) : 0);
+  if (smiled) flash(c, t - cut);
   const tag = t >= W('n-3', 8) ? 'CORNERS UP' : t >= W('n-3', 2) ? 'KEEP THE FISH FACE' : null;
   if (tag) hudTag(c, [540, 1290], tag, t >= W('n-3', 8) ? YELLOW : CYAN, 32);
   slamWords(c, 'LEVEL 2', t, t0, { y: 300, size: 118 });
-  slamWords(c, 'SMILE', t, W('n-3', 7), { y: 450, size: 84, box: WHITE });
+  slamWords(c, 'SMILE', t, cut, { y: 450, size: 84, box: WHITE });
 }
 
 // 4. Two muscles at once: a lens on each cheek of the smiling fish face, the buccinator (red, inside the cheek) and the
 // zygomaticus (yellow, up to the cheekbone) glowing together.
 function both(c, img, t) {
-  const t0 = V['n-4'], lt = t - t0, pic = smiling(img['02-fish'], 1), cam = CAMS.both(t), s = cam.k;
-  const P = (q) => toScreen(movedBy(SMILE, q, 1), cam);
+  const t0 = V['n-4'], lt = t - t0, pic = img['03-smiling-fish'], cam = CAMS.both(t), s = cam.k;
+  const P = (q) => toScreen(q, cam);
   picture(c, pic, cam);
   const bk = eo((t - W('n-4', 5)) / 0.4) * (0.85 + 0.15 * Math.sin(lt * 18));
   const zk = eo((t - W('n-4', 12)) / 0.4) * (0.85 + 0.15 * Math.sin(lt * 18 + 1));
   const glow = 0.35 + 0.65 * clamp((lt - 0.3) / 0.4);
   [0, 1].forEach((i) => {
-    const side = (pts) => (i === 0 ? pts : mirror(pts));
-    lens(c, P(side([[290, 760]])[0]), 82 * s, clamp((lt - 0.15 - 0.1 * i) / 0.4), t + i, {
+    const side = (pts) => (i === 0 ? pts : mirror03(pts));
+    lens(c, P(side([LENS_03])[0]), 66 * s, clamp((lt - 0.15 - 0.1 * i) / 0.4), t + i, {
       show: (cc) => xrayPicture(cc, pic, cam),
       inside: (cc) => {
-        muscle(cc, side(BUCC_FISH[0]).map(P), BUCC_FISH[1].map((w) => w * s), Math.max(bk, glow * 0.5));
-        muscle(cc, side(ZYGO_FISH[0]).map(P), ZYGO_FISH[1].map((w) => w * s), Math.max(zk, glow * 0.5));
+        muscle(cc, side(BUCC_03[0]).map(P), BUCC_03[1].map((w) => w * s), Math.max(bk, glow * 0.5));
+        muscle(cc, side(ZYGO_03[0]).map(P), ZYGO_03[1].map((w) => w * s), Math.max(zk, glow * 0.5));
       },
       ring: i === 0 ? undefined : YELLOW_RGB,
     });
@@ -167,10 +175,10 @@ function both(c, img, t) {
   slamWords(c, 'AT ONCE', t, W('n-4', 3), { y: 450, size: 84, box: WHITE });
 }
 
-// 5. The App Store card (021's) with his smiling fish face soft behind; SMILING FISH on "Smiling". The last 0.3 s fade
+// 5. The App Store card (021's) with the Smiling Fish picture soft behind; SMILING FISH on "Smiling". The last 0.3 s fade
 // back into the cover (his fish face).
 function card(c, img, t) {
-  endCard(c, t, img.icon, smiling(img['02-fish'], 1), { cardAt: W('n-5', 4), wordsAt: V['n-5'] + 0.2 });
+  endCard(c, t, img.icon, img['03-smiling-fish'], { cardAt: W('n-5', 4), wordsAt: V['n-5'] + 0.2 });
   slamWords(c, 'SMILING FISH', t, W('n-5', 0), { y: 300, size: 104 });
 }
 
@@ -197,15 +205,16 @@ function frame(c, t, img) {
 function check(t) {
   const i = shotAt(t), [start, shot] = SHOTS[i], end = SHOTS[i + 1]?.[0] ?? REEL_SECONDS, name = shot.name;
   const cam = name === 'card' ? { fx: 0, fy: 0, sx: (1080 - 670) / 2, sy: 230, k: 670 / 864 } : CAMS[name](t);
-  return { shot: name, start, end, face: faceBoxes(cam, FISH_SPOTS) };
+  const smiled = name === 'both' || name === 'card' || (name === 'level2' && t >= SMILE_AT());
+  return { shot: name, start, end, face: faceBoxes(cam, smiled ? SPOTS_03 : FISH_SPOTS) };
 }
 
 export const REEL = {
   seconds: REEL_SECONDS,
   bpm: 120,
   screens: [],
-  art: ['02-fish'],
-  stills: [0, 0.5, W('n-1', 6) + 0.3, V['n-2'] + 0.5, HOLD_FROM() + 0.2, HOLD_TO() - 0.1, W('n-3', 2), W('n-3', 9) + 0.2,
+  art: ['02-fish', '03-smiling-fish'],
+  stills: [0, 0.5, W('n-1', 6) + 0.3, V['n-2'] + 0.5, HOLD_FROM() + 0.2, HOLD_TO() - 0.1, W('n-3', 2), SMILE_AT() + 0.15, W('n-3', 9) + 0.2,
     END('n-3'), V['n-4'] + 0.5, W('n-4', 12) + 0.3, V['n-5'] + 0.5, W('n-5', 5), REEL_SECONDS - 0.4, REEL_SECONDS - 0.05]
     .map(round2),
   // For page/sound.js: a hit on the cover and each cut with a whoosh into it; a tick on each count of the hold; a ding
