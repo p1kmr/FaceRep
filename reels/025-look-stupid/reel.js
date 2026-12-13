@@ -1,11 +1,11 @@
 // "3 face exercises that look stupid" (script.md, scripts-11-15.md script 11), about 25 s with the estimated voice: a
 // 3-2-1 countdown on number cards (020's), each a funny-looking FaceRep exercise and what it trains: cheek puff, O
 // stretch, lion face; Lion Face carries the app's jaw caution.
-// Pictures: 01-front (017/019) and THREE NEW ONES that don't exist yet (Figma had no AI credits on 13 Dec):
-// 03-cheek-puff, 04-o-stretch and 05-lion-face. script.md has the exact prompt for each. Every point on them in POSES
-// below is a guess from 01-front's framing: read them off the new pictures (a 25 px grid) before the first render.
+// Pictures: 01-front (017/019) and three made in Figma on 13 Dec (gemini-3.1-flash-image, 768 x 1376 scaled to
+// 864 x 1536): 03-cheek-puff, 04-o-stretch and 05-lion-face. script.md has the exact prompt for each. Every point in
+// POSES below was read off the picture on a 25 px grid.
 // Render on the Mac: node reels/render.mjs reels/025-look-stupid --stills
-// Check here: node reels/check.mjs reels/025-look-stupid (it treats the missing pictures as 864 x 1536)
+// Check here: node reels/check.mjs reels/025-look-stupid
 // Voice: voice.json (Gemini Puck), made on the Mac. WORDS below are ESTIMATES (about 3 words a second); after the
 // voice is made, node reels/words.mjs reels/025-look-stupid measures it: paste its lines over WORDS.
 
@@ -19,7 +19,7 @@ import { sweep } from '/page/scanfx/sweep.js';
 import { rgba, xrayPicture } from '/page/scanfx/xray.js';
 import { numberCard } from '/page/signs/marks.js';
 import {
-  FRONT_LM, FRONT_SPOTS, INK, RED_RGB, WHITE, YELLOW_RGB, ZYGO, endCard, eo, faceBoxes, looped, mirror, mix, picture,
+  FRONT_LM, FRONT_SPOTS, INK, RED_RGB, WHITE, YELLOW_RGB, endCard, eo, faceBoxes, looped, mirror, mix, picture,
   round2, slamWords, smooth, timing, view, vignette,
 } from '/page/kit.js';
 
@@ -37,23 +37,26 @@ const WORDS = {
 const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { hold: 1.3 });
 const LOOP = 0.3;
 
-// ---- The three new pictures: points in picture px as if 864 x 1536 with 01-front's framing (GUESSES; scaled to the
-// real picture's width at draw time). Read them off each picture when it exists. -------------------------------------
+// ---- The three new pictures: points in picture px on the 864 x 1536 pictures, read off a 25 px grid (scaled to the
+// real picture's width at draw time). His face is smaller on these than on 01-front (eyes about 270 px apart, not
+// 365), so the cameras below zoom in more. ----------------------------------------------------------------------------
 const POSES = {
   '03-cheek-puff': {
-    lenses: [[282, 790], [584, 790]], // the middle of each puffed cheek
-    bucc: [[[336, 840], [282, 830], [228, 822]], [30, 38, 34]], // the buccinator, his right side (mirror() the other)
-    spots: { eyes: [250, 535, 615, 605], brows: [205, 480, 670, 548], mouth: [360, 800, 510, 880] },
+    lenses: [[300, 812], [566, 812]], // the middle of each puffed cheek
+    bucc: [[[352, 824], [305, 818], [262, 815]], [26, 34, 30]], // the buccinator, his right side (mirror() the other)
+    spots: { eyes: [290, 605, 575, 668], brows: [265, 555, 600, 602], mouth: [355, 795, 510, 850] },
   },
   '04-o-stretch': {
-    ring: [435, 860, 120, 150], // an ellipse round his tall O: centre x, y, half width, half height
-    spots: { eyes: [250, 535, 615, 605], brows: [205, 480, 670, 548], mouth: [345, 760, 525, 960] },
+    ring: [435, 872, 56, 90], // an ellipse round his tall O: centre x, y, half width, half height
+    spots: { eyes: [295, 640, 565, 692], brows: [270, 588, 595, 637], mouth: [390, 795, 480, 950] },
   },
   '05-lion-face': {
-    lenses: [[262, 712], [604, 712]], // the zygomaticus, as on 01-front
-    neck: [435, 1160], // the platysma lens, under his chin and tongue
-    platysma: [[[372, 1095], [352, 1160], [330, 1230]], [30, 36, 30]],
-    spots: { eyes: [235, 520, 630, 615], brows: [200, 460, 675, 540], mouth: [320, 760, 550, 1080] },
+    lenses: [[290, 700], [576, 700]], // the zygomaticus, on his raised cheeks
+    zygo: [[[268, 655], [305, 705], [345, 755]], [20, 26, 20]], // cheekbone to mouth corner, his right side
+    neck: [432, 990], // the platysma lens, under his chin (his neck is short above the collar on this picture)
+    neckR: 60,
+    platysma: [[[370, 950], [360, 990], [350, 1030]], [24, 28, 24]],
+    spots: { eyes: [295, 545, 565, 612], brows: [270, 483, 600, 532], mouth: [350, 735, 512, 925] },
   },
 };
 
@@ -64,9 +67,9 @@ const frontView = (t0, t, z0, z1, fy, dur = 4, w = 864, h = 1536) =>
   view(w, h, w / 2, (fy * w) / 864, mix(z0, z1, eo((t - t0) / dur)));
 const CAMS = {
   hook: (t) => frontView(0, t, 1.0, 1.06, 800),
-  puff: (t, w, h) => frontView(W('n-2', 1), t, 1.16, 1.24, 780, 4, w, h),
-  stretch: (t, w, h) => frontView(W('n-3', 1), t, 1.16, 1.24, 770, 4, w, h),
-  lion: (t, w, h) => frontView(W('n-4', 1), t, 0.95, 1.0, 820, 5, w, h),
+  puff: (t, w, h) => frontView(W('n-2', 1), t, 1.44, 1.52, 755, 4, w, h),
+  stretch: (t, w, h) => frontView(W('n-3', 1), t, 1.44, 1.52, 785, 4, w, h),
+  lion: (t, w, h) => frontView(W('n-4', 1), t, 1.2, 1.26, 725, 5, w, h),
   caution: (t) => frontView(V['n-5'], t, 1.1, 1.2, 760, 2.5),
 };
 
@@ -126,14 +129,14 @@ function puff(c, img, t) {
   const t0 = W('n-2', 1), lt = t - t0, X = POSES['03-cheek-puff'];
   picture(c, pic, cam);
   const k = eo((t - W('n-2', 3)) / 0.4) * (0.85 + 0.15 * Math.sin(lt * 16));
-  [X.bucc[0], mirror(X.bucc[0])].forEach((line, i) => lens(c, P(X.lenses[i]), 76 * s * (w / 864), clamp((lt - 0.15 - 0.1 * i) / 0.4), t + i, {
+  [X.bucc[0], mirror(X.bucc[0])].forEach((line, i) => lens(c, P(X.lenses[i]), 70 * s * (w / 864), clamp((lt - 0.15 - 0.1 * i) / 0.4), t + i, {
     show: (cc) => xrayPicture(cc, pic, cam),
     inside: (cc) => muscle(cc, line.map(P), X.bucc[1].map((v) => v * s * (w / 864)), Math.max(k, 0.3)),
   }));
   vignette(c);
   const tag = t >= W('n-2', 7) ? ['CHEEKS + LIPS', YELLOW] : t >= W('n-2', 5) ? ['CHEEKS ROUND', CYAN] : t >= W('n-2', 3) ? ['AIR IN', CYAN] : null;
-  if (tag) hudTag(c, [540, 1290], tag[0], tag[1], 34);
-  if (lt > 0.5) hudTag(c, [290, 1215], 'BUCCINATOR', RED_LINE, 30);
+  if (tag) hudTag(c, [540, 1420], tag[0], tag[1], 34); // under the cheek lenses, over his shirt
+  if (lt > 0.5) hudTag(c, [290, 1320], 'BUCCINATOR', RED_LINE, 30);
   slamWords(c, '#3 CHEEK PUFF', t, t0, { y: 300, size: 110 });
 }
 
@@ -171,11 +174,11 @@ function lion(c, img, t) {
   picture(c, pic, cam);
   const pulse = (a) => eo((t - a) / 0.35) * (0.85 + 0.15 * Math.sin((t - a) * 18));
   const zk = pulse(W('n-4', 9)), pk = pulse(W('n-4', 11));
-  [ZYGO[0], mirror(ZYGO[0])].forEach((line, i) => lens(c, P(X.lenses[i]), 70 * s, clamp((t - W('n-4', 9) + 0.15 - 0.1 * i) / 0.4), t + i, {
+  [X.zygo[0], mirror(X.zygo[0])].forEach((line, i) => lens(c, P(X.lenses[i]), 62 * s, clamp((t - W('n-4', 9) + 0.15 - 0.1 * i) / 0.4), t + i, {
     show: (cc) => xrayPicture(cc, pic, cam),
-    inside: (cc) => muscle(cc, line.map(P), ZYGO[1].map((v) => v * s), zk),
+    inside: (cc) => muscle(cc, line.map(P), X.zygo[1].map((v) => v * s), zk),
   }));
-  lens(c, P(X.neck), 80 * s, clamp((t - W('n-4', 11) + 0.15) / 0.4), t + 2, {
+  lens(c, P(X.neck), X.neckR * s, clamp((t - W('n-4', 11) + 0.15) / 0.4), t + 2, {
     show: (cc) => xrayPicture(cc, pic, cam),
     inside: (cc) => [X.platysma[0], mirror(X.platysma[0])].forEach((line) => muscle(cc, line.map(P), X.platysma[1].map((v) => v * s), pk)),
     ring: YELLOW_RGB,

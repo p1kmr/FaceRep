@@ -5,10 +5,8 @@ exercises on 020's number cards, then what each one trains; Lion Face loads the 
 About 25.3 s with the estimated voice, 1080 x 1920, the phonk beat (`page/sound.js`), narrator Puck (Gemini), the
 021-024 look.
 
-**This reel can't render yet: it needs three new pictures.** Figma's image tool refused on 13 Dec (no AI credits until
-14 Dec 00:00 UTC), and none of the three poses can be made by moving his own pixels (a tongue sticking out, a tall O
-and puffed cheeks aren't in any picture). The code, voice, captions and timing are done; the pictures and their points
-are what's left.
+The three pose pictures were made in Figma on 13 Dec evening (none of the poses can be made by moving his own pixels:
+a tongue sticking out, a tall O and puffed cheeks aren't in any picture), and their points are read off them.
 
 - **The guy**: the explainer guy from 014-028. `art/01-front.png` (017/019's front picture) for the cover and the jaw
   caution. New: `art/03-cheek-puff.png`, `art/04-o-stretch.png`, `art/05-lion-face.png`.
@@ -44,11 +42,27 @@ Same description as every reel picture, from the front, his face only, no hands:
 > framing as a passport photo; mouth open wide, tongue stuck out down toward his chin, eyes opened wide; a playful,
 > comical look; his neck visible down to the collar of the tee.
 
-Then, for each, read its points off a 25 px grid and fix `POSES` at the top of `reel.js` (they're guesses from
-01-front's framing, scaled to the picture's width): the cheek-puff lens centres and buccinator line; the O-stretch
-ring (centre, half width, half height round his O); the lion-face cheek lenses, neck lens and platysma lines; and each
-picture's `spots` (eyes, brows, mouth) for `check.mjs`. If a picture's framing differs much from 01-front, also
-adjust the focus y in `CAMS` so his eyes land below y 560 and the neck lens stays above the captions (y 1500).
+Made 13 Dec in the Techian team's Figma file (generate_image, gemini-3.1-flash-image, 9:16; it returns 768 x 1376,
+scaled to 864 x 1548 and cropped to 864 x 1536). Cheek puff: two tries, the first kept (the second added freckles and
+an earring and drifted further from 01-front). O stretch and lion face: one try each. All three drift from 01-front
+the same way 028's and 026's new pictures do: tighter curls, a slightly rounder, smaller face. The stills are where
+to judge whether that's too far.
+
+Points read off a 25 px grid (picture px, 864 x 1536), now in `POSES`:
+
+- **Cheek puff**: cheek lenses (300, 812) and (566, 812), r 70; buccinator from his mouth corner (352, 824) out to
+  (262, 815), mirrored; eyes 290-575 x 605-668, brows 555-602, mouth 355-510 x 795-850.
+- **O stretch**: the ring round his O, centre (435, 872), half width 56, half height 90; eyes 640-692, brows 588-637,
+  mouth 390-480 x 795-950.
+- **Lion face**: cheek lenses (290, 700) and (576, 700), r 62, with their own zygomaticus line (268, 655) to
+  (345, 755), mirrored (01-front's line didn't fit his raised cheeks); neck lens (432, 990), r 60 (his neck is short
+  above the collar here); platysma (370, 950) to (350, 1030), mirrored; eyes 545-612, brows 483-532, mouth
+  350-512 x 735-925.
+
+His face is smaller on these than on 01-front, so the cameras zoom in more: puff and stretch 1.44 to 1.52 (focus y
+755 and 785), lion 1.2 to 1.26 (focus y 725). His brows land at y 580 or lower, under the titles, and the neck lens
+ends at about y 1472, above the captions. The tags moved to fit: puff's AIR IN / CHEEKS ROUND / CHEEKS + LIPS at
+y 1420 and BUCCINATOR at y 1320, under the cheek lenses.
 
 ## Shots
 
@@ -93,10 +107,9 @@ then paste the printed lines over `WORDS`, and render:
 
     node reels/render.mjs reels/025-look-stupid --stills
 
-Checked in the cloud with `node reels/check.mjs reels/025-look-stupid` (every frame on a mock canvas, the missing
-pictures taken as 864 x 1536: no errors, no NaN, no text box on the guessed eyes, brows or mouth, nothing below y 1600
-or in the right 140 px below y 1100, the cover's words inside y 280-1640). It can't see the pictures, and on the three
-new ones every point is a guess: the stills are the real check.
+Checked in the cloud with `node reels/check.mjs reels/025-look-stupid` (every frame on a mock canvas: no errors, no
+NaN, no text box on his eyes, brows or mouth, nothing below y 1600 or in the right 140 px below y 1100, the cover's
+words inside y 280-1640). It can't draw the pictures in Chrome: the stills are the real check.
 
 The finished video: `all-reels-for-gdrive/34 Look stupid.mp4`.
 
