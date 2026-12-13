@@ -1,7 +1,7 @@
 # 024 · My face routine, sped up
 
 Script 10 of the owner's reel scripts ("my face routine sped up", 22 s), 13 Dec 2026. Five FaceRep moves in fast
-cuts, one every 3.3 s, each with a rep counter (or a hold timer) that runs fast, then the App Store card. About 23 s,
+cuts, one every 3.3 s, each with a rep counter (or a hold timer) that runs fast, then the App Store card. 22 s,
 1080 x 1920, the phonk beat (`page/sound.js`), narrator Puck (Gemini). The look follows 016-tongue-quiz, the one the
 owner liked: a darker grade and vignette so the cyan pops, Anton words in yellow boxes, a white flash on each cut,
 one yellow burst when each counter finishes.
@@ -23,15 +23,15 @@ one yellow burst when each counter finishes.
 
 | Time | Shot | On screen | Narrator |
 |---|---|---|---|
-| 0–2.5 | hook | Cover: MY LOOKSMAX FACE ROUTINE (yellow), ▶▶ SPED UP (red); the scanner bar already at his nose with his face X-rayed above it. It runs down, the face points join into a mesh, the X-ray fades to the photo: SCANNING FACE → 5 MOVES FOUND. | My looksmax face routine, sped up. |
-| 2.5–5.8 | mewing | 1/5. His profile, the X-ray over his mouth: the tongue goes up to the roof and glows cyan. MEWING, JAWLINE · 4 HOLDS OF 20 S, TONGUE UP, LIPS CLOSED; a hold timer 20 S → 0. | Mewing: whole tongue on the roof, lips closed. |
-| 5.8–9.1 | chin tuck | 2/5. His profile; his head glides back ten times, a cyan line from his ear to his shoulder. CHIN TUCK, JAWLINE · 10 REPS, EARS OVER SHOULDERS; 0/10 → 10/10. | Ten chin tucks. Ears over your shoulders. |
-| 9.1–12.3 | chin lift | 3/5. The new head-back picture tips back with each rep; an X-ray lens (PLATYSMA) on the front of his neck, the muscle tightening on each rep, its yellow arc filling. CHIN LIFT, HEAD BACK, LIP OVER LIP; 0/10 → 10/10. | Chin lift: head back, lip over lip. |
-| 12.3–15.6 | jawline sweep | 4/5. The new knuckles picture; eight cyan streaks run along his jaw from his chin to his ears. JAWLINE SWEEP, MASSAGE · 8 REPS, CHIN TO EARS; 0/8 → 8/8. | Jawline sweep: knuckles from chin to ears. |
-| 15.6–18.8 | eye squeeze | 5/5. His front picture close; ten times his lids close fast and open slowly, cyan rings on his eyes. EYE SQUEEZE, EYES · 10 REPS; 0/10 → 10/10. | Eye squeeze, then let go slowly. |
-| 18.8–23 | outro | His front picture, the scan once more from the top (ROUTINE ▸ 5/5 DONE), FULL ROUTINE and the App Store card; the last 0.4 s fades into the cover, so the loop is seamless. | The full routine's in FaceRep, on the App Store. |
+| 0–2.1 | hook | Cover: MY LOOKSMAX FACE ROUTINE (yellow), ▶▶ SPED UP (red); the scanner bar already at his nose with his face X-rayed above it. It runs down, the face points join into a mesh, the X-ray fades to the photo: SCANNING FACE → 5 MOVES FOUND. | My looksmax face routine, sped up. |
+| 2.1–5.4 | mewing | 1/5. His profile, the X-ray over his mouth: the tongue goes up to the roof and glows cyan. MEWING, JAWLINE · 4 HOLDS OF 20 S, TONGUE UP, LIPS CLOSED; a hold timer 20 S → 0. | Mewing: whole tongue on the roof, lips closed. |
+| 5.4–8.6 | chin tuck | 2/5. His profile; his head glides back ten times, a cyan line from his ear to his shoulder. CHIN TUCK, JAWLINE · 10 REPS, EARS OVER SHOULDERS; 0/10 → 10/10. | Ten chin tucks. Ears over your shoulders. |
+| 8.6–11.9 | chin lift | 3/5. The new head-back picture tips back with each rep; an X-ray lens (PLATYSMA) on the front of his neck, the muscle tightening on each rep, its yellow arc filling. CHIN LIFT, HEAD BACK, LIP OVER LIP; 0/10 → 10/10. | Chin lift: head back, lip over lip. |
+| 11.9–15.1 | jawline sweep | 4/5. The new knuckles picture; eight cyan streaks run along his jaw from his chin to his ears. JAWLINE SWEEP, MASSAGE · 8 REPS, CHIN TO EARS; 0/8 → 8/8. | Jawline sweep: knuckles from chin to ears. |
+| 15.1–18.4 | eye squeeze | 5/5. His front picture close; ten times his lids close fast and open slowly, cyan rings on his eyes. EYE SQUEEZE, EYES · 10 REPS; 0/10 → 10/10. | Eye squeeze, then let go slowly. |
+| 18.4–22 | outro | His front picture, the scan once more from the top (ROUTINE ▸ 5/5 DONE), FULL ROUTINE and the App Store card; the last 0.4 s fades into the cover, so the loop is seamless. | The full routine's in FaceRep, on the App Store. |
 
-The times are from the estimated word timings in `reel.js`; they move a little once the voice is made (below).
+The times follow the voice clips (below).
 
 ## Facts (checked in the FaceRep repo)
 
@@ -54,14 +54,17 @@ The times are from the estimated word timings in `reel.js`; they move a little o
 
 ## Voice and rendering (on the Mac)
 
-```
-node --env-file=.env reels/voice.mjs reels/024-face-routine     # makes voice/ with Gemini (Puck)
-node reels/words.mjs reels/024-face-routine                       # paste its lines over WORDS in reel.js
-node reels/render.mjs reels/024-face-routine --stills             # check the stills
-node reels/render.mjs reels/024-face-routine                      # the MP4
-```
+The voice in `voice/` is one Gemini take (Puck, 13 Dec, made on the Mac), every clip checked with whisper.
+`WORDS` in the reel's code are measured from that take, so the shots and captions follow the real clips. A new take
+costs a Gemini request: only when the owner asks. From the repo root on the Mac:
 
-Until the voice exists, `WORDS` in `reel.js` are estimates and the render plays the beat alone.
+    node --env-file=../.env reels/voice.mjs reels/024-face-routine
+    node reels/words.mjs reels/024-face-routine
+
+then paste the printed lines over `WORDS`.
+
+Render with `node reels/render.mjs reels/024-face-routine` (add `--stills` for the stills). The finished video is
+`all-reels-for-gdrive/33 Face routine.mp4`.
 
 ## Post text
 

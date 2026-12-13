@@ -1,7 +1,6 @@
 # 022 · Real or cap
 
-Script 8 of the hook scripts doc ("FaceRep reels: rulebook and hook scripts"), a myth check. 23.6 s with the
-estimated word times, 1080 x 1920, 021's phonk-style beat made in code, narrator Puck (`voice.json`). Four looksmax
+Script 8 of the hook scripts doc ("FaceRep reels: rulebook and hook scripts"), a myth check. About 27 s with the voice, 1080 x 1920, 021's phonk-style beat made in code, narrator Puck (`voice.json`). Four looksmax
 trends get a stamp each: CAP in red, HALF in yellow, DON'T in red, REAL in cyan.
 
 - **The guy**: the explainer guy from 014–019, no new pictures: `019-jawline/art/01-front.png` straight on and
@@ -16,12 +15,12 @@ trends get a stamp each: CAP in red, HALF in yellow, DON'T in red, REAL in cyan.
 
 | Time | Shot | On screen | Narrator |
 |---|---|---|---|
-| 0–1.9 | hook | Cover: LOOKSMAX TRENDS, REAL OR CAP? over his face; the scanner bar runs down, the X-ray shows above it and face points join into a mesh. A cyan REAL stamp on "Real", a red CAP on "cap". CHECKING TRENDS, then 4 TRENDS FOUND. | Looksmax trends. Real or cap? |
-| 1.9–6.7 | mewing | MEWING, RESHAPES YOUR JAW? An X-ray lens on the corner of his jaw: the bone in white. On "reshapes" the promised bigger jaw flickers on outside it in cyan; on "Cap." the ring turns red, the red CAP stamp lands, the promised jaw falls away and the bone stays put (NO CHANGE). | Mewing reshapes your jaw? Cap. There's no proof it moves adult bone. It's tongue posture. |
-| 6.7–12.5 | gum | HARD GUM, FOR A JAWLINE? A lens on each jaw corner: the masseters bunch up like chewing, hotter on "jaw muscle". The yellow HALF stamp. On "cracked teeth" the rings turn red and a red X lands on his mouth. | Hard gum for a jawline? Half. It can grow your jaw muscle, but dentists warn about cracked teeth and jaw strain. |
-| 12.5–15.4 | bonesmash | BONESMASHING? in red. The picture drains to grey-red; a lens on each cheekbone shows the bone, then a red X over it. The red DON'T stamp with a record scratch, a red flash and the beat cut until "Doctors". | Bonesmashing? Don't. Doctors say it can break bones. |
-| 15.4–19.7 | tuck | CHIN TUCK, FOR YOUR PROFILE? His profile; a lens on his neck: the neck bones tipped forward in red glide back into a straight stack in cyan on "Real.", with the cyan REAL stamp and a ding. Then the ear-over-shoulder line and the jaw angle. | Chin tuck for your profile? Real. Ears over shoulders, and your jaw angle shows. |
-| 19.7–23.6 | outro | The four verdicts as a scoreboard over his blurred face, REAL REPS ONLY, the App Store card and ON THE APP STORE. | Real reps only. FaceRep, on the App Store. |
+| 0–2.1 | hook | Cover: LOOKSMAX TRENDS, REAL OR CAP? over his face; the scanner bar runs down, the X-ray shows above it and face points join into a mesh. A cyan REAL stamp on "Real", a red CAP on "cap". CHECKING TRENDS, then 4 TRENDS FOUND. | Looksmax trends. Real or cap? |
+| 2.1–8.1 | mewing | MEWING, RESHAPES YOUR JAW? An X-ray lens on the corner of his jaw: the bone in white. On "reshapes" the promised bigger jaw flickers on outside it in cyan; on "Cap." the ring turns red, the red CAP stamp lands, the promised jaw falls away and the bone stays put (NO CHANGE). | Mewing reshapes your jaw? Cap. There's no proof it moves adult bone. It's tongue posture. |
+| 8.1–14.8 | gum | HARD GUM, FOR A JAWLINE? A lens on each jaw corner: the masseters bunch up like chewing, hotter on "jaw muscle". The yellow HALF stamp. On "cracked teeth" the rings turn red and a red X lands on his mouth. | Hard gum for a jawline? Half. It can grow your jaw muscle, but dentists warn about cracked teeth and jaw strain. |
+| 14.8–18.6 | bonesmash | BONESMASHING? in red. The picture drains to grey-red; a lens on each cheekbone shows the bone, then a red X over it. The red DON'T stamp with a record scratch, a red flash and the beat cut until "Doctors". | Bonesmashing? Don't. Doctors say it can break bones. |
+| 18.6–23.1 | tuck | CHIN TUCK, FOR YOUR PROFILE? His profile; a lens on his neck: the neck bones tipped forward in red glide back into a straight stack in cyan on "Real.", with the cyan REAL stamp and a ding. Then the ear-over-shoulder line and the jaw angle. | Chin tuck for your profile? Real. Ears over shoulders, and your jaw angle shows. |
+| 23.1–27.3 | outro | The four verdicts as a scoreboard over his blurred face, REAL REPS ONLY, the App Store card and ON THE APP STORE. | Real reps only. FaceRep, on the App Store. |
 
 ## Facts and rules
 
@@ -36,13 +35,15 @@ trends get a stamp each: CAP in red, HALF in yellow, DON'T in red, REAL in cyan.
 
 ## The voice
 
-ElevenLabs couldn't be reached from the session that made this reel, so `voice.json` follows the repo's Gemini
-pipeline like 014–020. To make it on the Mac:
+The voice in `voice/` is one Gemini take (Puck, 13 Dec, made on the Mac), every clip checked with whisper (it hears "jaw strains" at the end of n-3: same meaning, kept).
+`WORDS` in the reel's code are measured from that take, so the shots and captions follow the real clips. A new take
+costs a Gemini request: only when the owner asks. From the repo root on the Mac:
 
-    node --env-file=.env reels/voice.mjs reels/022-real-or-cap
+    node --env-file=../.env reels/voice.mjs reels/022-real-or-cap
     node reels/words.mjs reels/022-real-or-cap
 
-and paste the printed lines over `WORDS` in `reel.py` (they are valid Python as printed), then run `reel.py`
-again: it mixes `voice/n-1.wav` to `voice/n-6.wav` over the beat and ducks the beat under them. To use ElevenLabs instead, save the six lines as
-`voice/n-1.wav` to `voice/n-6.wav` and run `words.mjs` the same way. Until then the times in `reel.py` are
-estimates and the render has the beat only. Tick the platform's AI label when posting a voiced reel.
+then paste the printed lines over `WORDS`.
+
+`reel.py` mixes `voice/n-1.wav` to `voice/n-6.wav` over the beat and ducks the beat under them. It renders only where
+Pillow, numpy and ffmpeg are (a cloud session; not on the Mac, which has no ffmpeg). Tick the platform's AI label
+when posting.

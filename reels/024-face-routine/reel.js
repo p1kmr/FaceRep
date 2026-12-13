@@ -7,8 +7,8 @@
 //   (13 Dec; the tool takes no reference picture).
 // Code draws the scan in the shared look of reels/lib/scanfx.py (ported below), the guide lines, the counters and the
 // card on top. The phonk beat (page/sound.js).
-// Voice: voice.json (Gemini Puck, one narrator). Until reels/voice.mjs has made voice/, WORDS below are estimates:
-// after making the voice, run  node reels/words.mjs reels/024-face-routine  and paste its lines over WORDS. The
+// Voice: voice.json (Gemini Puck, one narrator), made with reels/voice.mjs into voice/. WORDS below are measured by
+// node reels/words.mjs reels/024-face-routine on that take; a new take means pasting its lines over WORDS again. The
 // shots follow the clips, so nothing else changes.
 //   node reels/render.mjs reels/024-face-routine --stills
 
@@ -29,15 +29,15 @@ const BPM = 120, BEAT = 60 / BPM;
 const INK = '#0B0D10', RED = '#E5322D';
 const GRADE = 'contrast(1.14) saturate(1.1) brightness(0.86)'; // 016's darker look, so the cyan and the words pop
 
-// Each clip's words. ESTIMATES until the voice exists (see the top): node reels/words.mjs reels/024-face-routine.
+// Each clip's words, measured on the voice take (see the top): node reels/words.mjs reels/024-face-routine.
 const WORDS = {
-  'n-1': [["My",0.06,0.23],["looksmax",0.25,0.74],["face",0.76,1.04],["routine,",1.06,1.49],["sped",1.69,1.97],["up.",1.99,2.16]],
-  'n-2': [["Mewing:",0.06,0.44],["whole",0.64,0.97],["tongue",0.99,1.37],["on",1.39,1.57],["the",1.59,1.81],["roof,",1.83,2.11],["lips",2.31,2.59],["closed.",2.61,2.99]],
-  'n-3': [["Ten",0.06,0.29],["chin",0.31,0.58],["tucks.",0.6,0.93],["Ears",1.13,1.41],["over",1.43,1.71],["your",1.73,2.01],["shoulders.",2.03,2.57]],
-  'n-4': [["Chin",0.06,0.34],["lift:",0.36,0.64],["head",0.84,1.11],["back,",1.13,1.41],["lip",1.61,1.84],["over",1.86,2.14],["lip.",2.16,2.38]],
-  'n-5': [["Jawline",0.06,0.49],["sweep:",0.51,0.84],["knuckles",1.04,1.53],["from",1.55,1.83],["chin",1.85,2.13],["to",2.15,2.32],["ears.",2.34,2.62]],
-  'n-6': [["Eye",0.06,0.29],["squeeze,",0.31,0.74],["then",0.94,1.22],["let",1.24,1.46],["go",1.48,1.66],["slowly.",1.68,2.06]],
-  'n-7': [["The",0.06,0.29],["full",0.31,0.58],["routine's",0.6,1.14],["in",1.16,1.34],["FaceRep,",1.36,1.79],["on",1.99,2.16],["the",2.18,2.41],["App",2.43,2.66],["Store.",2.68,3.01]],
+  'n-1': [["My",0,0.16],["looksmax",0.16,0.59],["face",0.59,0.9],["routine,",0.9,1.4],["sped",1.4,1.62],["up.",1.62,1.77]],
+  'n-2': [["Mewing:",0.06,0.4],["whole",0.58,0.85],["tongue",0.85,1.14],["on",1.14,1.27],["the",1.27,1.41],["roof,",1.41,1.58],["lips",1.58,1.76],["closed.",1.76,2.05]],
+  'n-3': [["Ten",0.06,0.24],["chin",0.24,0.45],["tucks.",0.45,0.7],["Ears",0.7,0.91],["over",0.91,1.21],["your",1.21,1.43],["shoulders.",1.43,1.88]],
+  'n-4': [["Chin",0.06,0.29],["lift:",0.29,0.53],["head",0.53,0.76],["back,",0.76,1],["lip",1,1.2],["over",1.2,1.53],["lip.",1.53,1.73]],
+  'n-5': [["Jawline",0.06,0.55],["sweep:",0.55,0.8],["knuckles",0.8,1.22],["from",1.22,1.44],["chin",1.44,1.65],["to",1.65,1.81],["ears.",1.81,2.02]],
+  'n-6': [["Eye",0.06,0.26],["squeeze,",0.26,0.7],["then",0.7,0.93],["let",0.93,1.13],["go",1.13,1.3],["slowly.",1.3,1.7]],
+  'n-7': [["The",0.06,0.19],["full",0.19,0.34],["routine's",0.34,0.71],["in",0.71,0.82],["FaceRep,",0.82,1.17],["on",1.32,1.42],["the",1.42,1.53],["App",1.53,1.64],["Store.",1.64,1.85]],
 };
 // When each clip starts: the hook gets at least 1.85 s, each move at least 3.25 s (the fast cadence), and a clip
 // that runs longer pushes the next one back so no two lines overlap.
@@ -86,7 +86,7 @@ function vignette(c, dark = 0.6) {
   g.addColorStop(0, 'rgba(3, 5, 9, 0)');
   g.addColorStop(1, `rgba(3, 5, 9, ${dark})`);
   c.fillStyle = g;
-  c.fillRect(0, 0, 1080, 1920);
+  c.fillRect(-300, -300, 1680, 2520); // past the frame, so a tipped canvas (chin lift) never leaves an edge undarkened
 }
 
 // ---- The scan look: reels/lib/scanfx.py (the shared look, made for the Python-drawn reels after the owner asked
@@ -153,7 +153,12 @@ function xrayOf(pic) {
 }
 const xrayPicture = (c, pic, cam) => camera(c, cam, () => c.drawImage(xrayOf(pic), 0, 0));
 // A small seeded random, so the sparks are the same in every render.
-const seeded = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+// Park-Miller; the seed is folded into 1..2147483646 first (the outro's bar starts above the frame, so y + 7 can be
+// negative, and a negative seed gave negative spark sizes).
+const seeded = (seed) => {
+  seed = (Math.abs(Math.round(seed)) % 2147483646) + 1;
+  return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+};
 // scanfx.sweep: the bar at screen height y going down; the X-ray shows above it (show(c) draws it), a cyan trail
 // fades behind it, a wide glow, a white core and sparks riding it.
 function sweep(c, y, show, alpha = 1) {
@@ -640,7 +645,7 @@ function streak(c, pts, k, cam) { // a comet along pts: its head at k, a tail be
   c.restore();
 }
 function jawSweep(c, s, img, t) {
-  const cam = big864(450, 720, 1.4 + 0.05 * clamp(s / 3.3));
+  const cam = big864(450, 640, 1.4 + 0.05 * clamp(s / 3.3)); // his eyes below the header's cue chip
   picture(c, img['04-jawline-sweep'], cam);
   vignette(c, 0.42);
   const [a, b] = [W('n-5', 2), SLOT('n-5')[1] - 0.15];

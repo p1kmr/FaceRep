@@ -4,10 +4,9 @@
 # Drawn in Pillow and piped to ffmpeg like 021, with the shared scan look (reels/lib/scanfx.py): the scanner bar,
 # the face mesh, X-ray lenses and muscles. The guy is the explainer guy: 019's front picture and 014's profile.
 # Usage: python3 -I reels/022-real-or-cap/reel.py reels reels/022-real-or-cap/out [--stills]
-# Voice: voice.json (Gemini, like 014-020) or ElevenLabs, saved as voice/n-1.wav ... voice/n-6.wav. Then run
-#   node reels/words.mjs reels/022-real-or-cap
-# and paste its lines over WORDS below (its output is valid Python here too). Until then WORDS are estimates and
-# the video has the beat only.
+# Voice: voice.json (Gemini Puck, like 014-020), made with reels/voice.mjs as voice/n-1.wav ... voice/n-6.wav.
+# WORDS below are measured on that take by  node reels/words.mjs reels/022-real-or-cap  (its output is valid
+# Python here too); a new take means pasting its lines over WORDS again.
 import math, os, subprocess, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -40,14 +39,14 @@ def smooth(t, a, b):
     x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x)
 def mix(a, b, k): return a + (b - a) * k
 
-# ---------- timing: each voice clip's words (ESTIMATES until words.mjs, see the top) ----------
+# ---------- timing: each voice clip's words (measured by words.mjs, see the top) ----------
 WORDS = {
-  'n-1': [["Looksmax",0.06,0.46],["trends.",0.46,0.78],["Real",1,1.23],["or",1.23,1.38],["cap?",1.38,1.57]],
-  'n-2': [["Mewing",0.06,0.38],["reshapes",0.38,0.78],["your",0.78,1.01],["jaw?",1.01,1.2],["Cap.",1.42,1.61],["There's",1.83,2.15],["no",2.15,2.3],["proof",2.3,2.57],["it",2.57,2.72],["moves",2.72,2.99],["adult",2.99,3.27],["bone.",3.27,3.5],["It's",3.72,3.91],["tongue",3.91,4.23],["posture.",4.23,4.59]],
-  'n-3': [["Hard",0.06,0.29],["gum",0.29,0.48],["for",0.48,0.67],["a",0.67,0.77],["jawline?",0.77,1.13],["Half.",1.35,1.59],["It",1.81,1.95],["can",1.95,2.14],["grow",2.14,2.37],["your",2.37,2.6],["jaw",2.6,2.79],["muscle,",2.79,3.11],["but",3.21,3.4],["dentists",3.4,3.81],["warn",3.81,4.04],["about",4.04,4.31],["cracked",4.31,4.67],["teeth",4.67,4.95],["and",4.95,5.14],["jaw",5.14,5.33],["strain.",5.33,5.64]],
-  'n-4': [["Bonesmashing?",0.06,0.64],["Don't.",0.86,1.09],["Doctors",1.31,1.67],["say",1.67,1.86],["it",1.86,2],["can",2,2.19],["break",2.19,2.47],["bones.",2.47,2.74]],
-  'n-5': [["Chin",0.06,0.29],["tuck",0.29,0.52],["for",0.52,0.71],["your",0.71,0.95],["profile?",0.95,1.31],["Real.",1.53,1.76],["Ears",1.98,2.21],["over",2.21,2.44],["shoulders,",2.44,2.89],["and",2.99,3.18],["your",3.18,3.41],["jaw",3.41,3.6],["angle",3.6,3.87],["shows.",3.87,4.15]],
-  'n-6': [["Real",0.06,0.29],["reps",0.29,0.52],["only.",0.52,0.76],["FaceRep,",0.98,1.34],["on",1.44,1.58],["the",1.58,1.77],["App",1.77,1.96],["Store.",1.96,2.24]],
+  'n-1': [["Looksmax",0.03,0.62],["trends.",0.62,1],["Real",1.12,1.35],["or",1.35,1.52],["cap?",1.52,1.72]],
+  'n-2': [["Mewing",0.06,0.45],["reshapes",0.45,1.01],["your",1.01,1.24],["jaw?",1.24,1.44],["Cap.",1.89,2.27],["There's",2.59,2.98],["no",2.98,3.14],["proof",3.14,3.41],["it",3.41,3.57],["moves",3.57,3.93],["adult",3.93,4.28],["bone.",4.28,4.61],["It's",4.97,5.13],["tongue",5.13,5.46],["posture.",5.46,5.9]],
+  'n-3': [["Hard",0.06,0.3],["gum",0.3,0.51],["for",0.51,0.71],["a",0.71,0.85],["jawline?",0.85,1.4],["Half.",1.85,2.33],["It",2.68,2.84],["can",2.84,3.02],["grow",3.02,3.24],["your",3.24,3.45],["jaw",3.45,3.64],["muscle,",3.64,4.01],["but",4.01,4.2],["dentists",4.2,4.63],["warn",4.63,4.85],["about",4.85,5.19],["cracked",5.19,5.59],["teeth",5.59,5.84],["and",5.84,6.03],["jaw",6.03,6.21],["strain.",6.21,6.49]],
+  'n-4': [["Bonesmashing?",0.06,0.9],["Don't.",1.35,1.67],["Doctors",2.05,2.46],["say",2.46,2.64],["it",2.64,2.8],["can",2.8,2.99],["break",2.99,3.24],["bones.",3.24,3.58]],
+  'n-5': [["Chin",0.06,0.23],["tuck",0.23,0.4],["for",0.4,0.54],["your",0.54,0.71],["profile?",0.71,1.1],["Real.",1.55,1.83],["Ears",2.28,2.49],["over",2.49,2.79],["shoulders,",2.79,3.23],["and",3.23,3.41],["your",3.41,3.62],["jaw",3.62,3.8],["angle",3.8,4.12],["shows.",4.12,4.36]],
+  'n-6': [["Real",0.06,0.31],["reps",0.31,0.56],["only.",0.56,0.92],["FaceRep,",1.37,1.78],["on",1.99,2.09],["the",2.09,2.21],["App",2.21,2.34],["Store.",2.34,2.56]],
 }
 V, at = {}, 0.15  # when each clip starts: one after another, 0.18 s apart
 for k in WORDS:

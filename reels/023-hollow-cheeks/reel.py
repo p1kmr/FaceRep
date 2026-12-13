@@ -3,8 +3,8 @@
 # Script 9 of the owner's Doc: sucking your cheeks in isn't hollow cheeks; cheeks are muscle and fat; you can train
 # the muscle, you can't pick where fat goes; FaceRep's Fish Face and Cheek Lift.
 # Usage: python3 -I reels/023-hollow-cheeks/reel.py reels reels/023-hollow-cheeks/out [--stills]
-# Voice: if reels/023-hollow-cheeks/voice/n-1.wav ... n-6.wav exist (node --env-file=.env reels/voice.mjs
-# reels/023-hollow-cheeks), each clip is mixed in at its line's start and its captions are stretched to the clip.
+# Voice: voice/n-1.wav ... n-6.wav (Gemini Puck, made with reels/voice.mjs), each mixed in at its line's start.
+# WORDS are measured on that take by  node reels/words.mjs reels/023-hollow-cheeks  (paste again after a new take).
 import math, os, subprocess, sys, wave
 import numpy as np
 from PIL import ImageOps, Image, ImageDraw, ImageFilter, ImageFont
@@ -34,23 +34,17 @@ def smooth(t, a, b):
     x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x)
 
 # ---------- the voice lines and when each word is said ----------
-# ESTIMATES until the voice exists (Gemini via reels/voice.mjs); with voice/ present they are stretched per clip.
+# Measured on the voice take by reels/words.mjs (see the top).
 WORDS = {
-    "n-1": [["Sucking",0.06,0.54],["your",0.56,0.89],["cheeks",0.91,1.34],["in",1.36,1.57],["isn't",1.59,1.91],["hollow",1.93,2.36],["cheeks.",2.38,2.81]],
-    "n-2": [["Your",0.06,0.38],["cheeks",0.4,0.83],["are",0.85,1.12],["muscle",1.14,1.57],["and",1.59,1.85],["fat.",1.87,2.14]],
-    "n-3": [["You",0.06,0.33],["can",0.35,0.61],["train",0.63,1.01],["the",1.03,1.29],["muscle.",1.31,1.74],["You",2.04,2.31],["can't",2.33,2.65],["pick",2.67,2.99],["where",3.01,3.38],["fat",3.4,3.67],["goes.",3.69,4.01]],
-    "n-4": [["Fish",0.06,0.38],["face",0.4,0.72],["works",0.74,1.12],["the",1.14,1.4],["muscles",1.42,1.9],["inside",1.92,2.36],["your",2.38,2.7],["cheeks.",2.72,3.15]],
-    "n-5": [["Cheek",0.06,0.44],["lift",0.46,0.78],["works",0.8,1.17],["the",1.19,1.46],["ones",1.48,1.8],["that",1.82,2.14],["raise",2.16,2.53],["your",2.55,2.87],["smile.",2.89,3.27]],
-    "n-6": [["Train",0.06,0.44],["the",0.46,0.72],["muscle,",0.74,1.17],["skip",1.35,1.67],["the",1.69,1.96],["posing.",1.98,2.41],["FaceRep,",2.71,3.19],["on",3.37,3.58],["the",3.6,3.87],["App",3.89,4.15],["Store.",4.17,4.55]],
+    "n-1": [["Sucking",0.02,0.5],["your",0.5,0.77],["cheeks",0.77,1.1],["in",1.1,1.29],["isn't",1.29,1.55],["hollow",1.55,2],["cheeks.",2,2.33]],
+    "n-2": [["Your",0.06,0.23],["cheeks",0.23,0.44],["are",0.44,0.65],["muscle",0.65,0.94],["and",0.94,1.08],["fat.",1.08,1.22]],
+    "n-3": [["You",0.06,0.22],["can",0.22,0.38],["train",0.38,0.6],["the",0.6,0.76],["muscle.",0.76,1.08],["You",1.53,1.73],["can't",1.73,1.95],["pick",1.95,2.18],["where",2.18,2.54],["fat",2.54,2.73],["goes.",2.73,2.96]],
+    "n-4": [["Fish",0.08,0.28],["face",0.28,0.56],["works",0.56,0.79],["the",0.79,0.96],["muscles",0.96,1.33],["inside",1.33,1.76],["your",1.76,1.95],["cheeks.",1.95,2.21]],
+    "n-5": [["Cheek",0.06,0.27],["lift",0.27,0.45],["works",0.45,0.66],["the",0.66,0.82],["ones",0.82,1.08],["that",1.08,1.27],["raise",1.27,1.56],["your",1.56,1.74],["smile.",1.74,2.03]],
+    "n-6": [["Train",0.06,0.3],["the",0.3,0.48],["muscle,",0.48,0.85],["skip",0.85,1.06],["the",1.06,1.24],["posing.",1.24,1.6],["FaceRep,",1.88,2.28],["on",2.48,2.57],["the",2.57,2.68],["App",2.68,2.79],["Store.",2.79,2.99]],
 }
 VOICE = {k: f"{HERE}/voice/{k}.wav" for k in WORDS}
 HAS_VOICE = all(os.path.exists(p) for p in VOICE.values())
-def clip_len(path):
-    with wave.open(path) as w: return w.getnframes() / w.getframerate()
-if HAS_VOICE:  # stretch each line's estimated word times to its real clip
-    for k, ws in WORDS.items():
-        f = clip_len(VOICE[k]) / ws[-1][2]
-        WORDS[k] = [[w, a * f, b * f] for w, a, b in ws]
 HOLD = 0.6  # after the fish face line he keeps holding while the timer ticks
 V = {}
 at = 0.15

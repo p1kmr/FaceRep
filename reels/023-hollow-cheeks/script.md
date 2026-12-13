@@ -3,7 +3,7 @@
 Script 9 of the owner's Doc "FaceRep reels: rulebook and hook scripts" (pattern break). The explainer guy from
 014-019, the shared scan look of reel 021 (`reels/lib/scanfx.py`: the X-ray sweep, the face points, the X-ray lenses
 with muscles inside, the HUD readouts), Anton captions of 2 or 3 words with a yellow keyword, big boxed words, 021's
-phonk-style beat made in code with a record scratch on the freeze. 22.8 s, 1080 x 1920, 30 fps. The first frame is
+phonk-style beat made in code with a record scratch on the freeze. About 16.6 s with the voice, 1080 x 1920, 30 fps. The first frame is
 the cover and the last 0.35 s fade back into it, so the reel loops.
 
 Rendered with `reel.py` (Pillow + numpy + ffmpeg, like 021), so it renders in a session without Chrome:
@@ -48,14 +48,18 @@ Sans Mono Bold (scanfx's readouts).
 
 ## The voice
 
-Not made yet (no voice tool reached the session that made it). `voice.json` has the six lines for the usual Gemini
-narrator; on the Mac:
+The voice in `voice/` is one Gemini take (Puck, 13 Dec, made on the Mac), every clip checked with whisper.
+`WORDS` in the reel's code are measured from that take, so the shots and captions follow the real clips. A new take
+costs a Gemini request: only when the owner asks. From the repo root on the Mac:
 
-    node --env-file=.env reels/voice.mjs reels/023-hollow-cheeks
+    node --env-file=../.env reels/voice.mjs reels/023-hollow-cheeks
+    node reels/words.mjs reels/023-hollow-cheeks
 
-then run `reel.py` again: when `voice/n-1.wav` ... `voice/n-6.wav` exist it mixes each clip in at its line's start,
-ducks the beat under it and stretches that line's captions to the clip. The word times in `reel.py` are estimates
-until then. Without the clips the video has the beat alone and the captions carry the words.
+then paste the printed lines over `WORDS`.
+
+`reel.py` mixes each clip in at its line's start and ducks the beat under it. It renders only where Pillow, numpy
+and ffmpeg are (a cloud session; not on the Mac, which has no ffmpeg). With the real voice the fish face hold is
+about 2.5 s, so its 5-second timer is cut at about 3: check that in the stills.
 
 ## Post text
 
