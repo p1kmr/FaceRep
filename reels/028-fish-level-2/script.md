@@ -106,3 +106,18 @@ AI-generated content: On (AI pictures and AI voice).
 
 voice.mjs cut "Corners up." onto the start of n-4; it was moved back to the end of n-3 by hand, from the same take (no
 new Gemini request). Whisper heard every line right after that.
+
+
+## Pictures remade from 01-front (14 Dec)
+
+The owner: "we want our same old character everywhere". The Figma pictures (13 Dec) were made from words alone and came
+out as another man, so they were remade as EDITS of `art/01-front.png` itself with `reels/pose.sh` (Antigravity's
+image tool through agy on the Mac, 756 x 1344, scaled to 864 x 1536). The Figma ones are kept in `art/v1-from-words/`.
+Every prompt starts with pose.sh's keep-text (same man, face, hair, tee, style, light, background; framing kept),
+then "Change only this:"
+
+- `art/02-fish.png` (same): fish face: cheeks sucked in hard so they look hollow, lips puckered forward like a fish; eyes open, looking at the camera; eyebrows relaxed.
+
+- `art/03-smiling-fish.png` (same, made from the new 02-fish.png so only his mouth changes at the cut): keep the sucked-in hollow cheeks and the puckered fish lips, and at the same time pull the corners of his mouth up into a smile, so the pucker curves up at both ends and his cheeks lift; his eyes a little narrowed and amused, looking at the camera.
+
+The points in reel.js (POSES, lenses, lines, face spots) were read off the Figma pictures and must be read again.

@@ -95,3 +95,16 @@ TikTok:
 Jawline, cheekbones or eyes? One exercise for each. Which one's yours? FaceRep is on the App Store.
 #looksmax #jawline #facerep
 AI-generated content: On (AI pictures and AI voice).
+
+
+## Pictures remade from 01-front (14 Dec)
+
+The owner: "we want our same old character everywhere". The Figma pictures (13 Dec) were made from words alone and came
+out as another man, so they were remade as EDITS of `art/01-front.png` itself with `reels/pose.sh` (Antigravity's
+image tool through agy on the Mac, 756 x 1344, scaled to 864 x 1536). The Figma ones are kept in `art/v1-from-words/`.
+Every prompt starts with pose.sh's keep-text (same man, face, hair, tee, style, light, background; framing kept),
+then "Change only this:"
+
+- `art/03-jaw-jut.png` (profile): turn him into a strict side profile facing right; his chin tilted up a little and his lower jaw slid forward so the bottom lip sits just ahead of the top lip; lips closed and relaxed; eyes open looking ahead; the skin under his chin and down his neck gently stretched.
+
+The points in reel.js (POSES, lenses, lines, face spots) were read off the Figma pictures and must be read again.

@@ -136,3 +136,20 @@ AI-generated content: On (AI pictures and AI voice).
 
 voice.mjs cut "Three." onto the end of n-1; it was moved back to the start of n-2 by hand, from the same take (no new
 Gemini request). Whisper heard every line right after that.
+
+
+## Pictures remade from 01-front (14 Dec)
+
+The owner: "we want our same old character everywhere". The Figma pictures (13 Dec) were made from words alone and came
+out as another man, so they were remade as EDITS of `art/01-front.png` itself with `reels/pose.sh` (Antigravity's
+image tool through agy on the Mac, 756 x 1344, scaled to 864 x 1536). The Figma ones are kept in `art/v1-from-words/`.
+Every prompt starts with pose.sh's keep-text (same man, face, hair, tee, style, light, background; framing kept),
+then "Change only this:"
+
+- `art/03-cheek-puff.png` (same): he puffs both cheeks out round and full with air, lips pressed closed and sealed; eyes open, looking at the camera; eyebrows relaxed.
+
+- `art/04-o-stretch.png` (same): O stretch exercise: his jaw dropped low and his mouth stretched open into a tall, narrow vertical O, clearly taller than it is wide; both lips rolled inward over his teeth so no teeth show at all; his face long, cheeks drawn in; eyes open, looking at the camera; eyebrows relaxed. (Second try: the first came out as a small round "oh".)
+
+- `art/05-lion-face.png` (same): lion face: mouth open wide, tongue stuck far out and down toward his chin, eyes opened wide, eyebrows raised; the muscles of his neck tense. His neck stays visible down to the collar of the t-shirt.
+
+The points in reel.js (POSES, lenses, lines, face spots) were read off the Figma pictures and must be read again.

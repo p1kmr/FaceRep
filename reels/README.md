@@ -31,6 +31,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `page/eyes/`, `page/camera/` | code-drawn faces for 017 and 018, stopped half-made by the owner (11 Dec: people come from AI pictures, code only draws on top); not used |
 | `check.mjs` | checks a reel without Chrome: draws every frame on a mock canvas that throws where Chrome throws (and on NaN), then prints each shot's text boxes beside his face boxes, with OVERLAP, LOW, RIGHT and COVER warnings (`node reels/check.mjs reels/NNN-name`; needs `REEL.check`) |
 | `words.mjs` | prints when each word is said in each voice clip, for captions timed to the voice |
+| `pose.sh` | a new pose of the guy, made on the Mac as an edit of `art/01-front.png` with Antigravity's image tool (agy), never from words alone, so he stays the same man (14 Dec); 864 x 1536 png |
 | `screens.mjs` | copies FaceRep's store capture (real screens) into `reels/screens/`, optionally taking them first |
 | `assets/` | the Anton font with its licence, and the app icon (copied from FaceRep's `app/assets/`) |
 
