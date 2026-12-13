@@ -3,6 +3,7 @@
 //   brows: 0 rest, 1 raised (negative lowers them a little, for the squint)
 //   lids: 0 rest, 1 squinch (the lower lids up a little)
 //   squint: 0 rest, 1 a full squint (both lids close in)
+//   open: 0 rest, 1 eyes wide (the upper lids up about 8 px, the lower lids down about 3 px; brows stay still)
 // Returns a canvas the size of the picture; the same canvas again while the amounts don't change.
 
 import { BROW_BAND, EYES, LIDS, LOWER_BAND, SIZE, UPPER_BAND } from '/page/hunter/face.js';
@@ -34,9 +35,9 @@ function band(src, { x0, x1, y0, y1, feather, shift }) {
   out.getContext('2d').drawImage(layer, x0, y0);
 }
 
-export function warped(img, { brows = 0, lids = 0, squint = 0 } = {}) {
+export function warped(img, { brows = 0, lids = 0, squint = 0, open = 0 } = {}) {
   if (!out) [out, snap, layer] = [canvas(), canvas(), document.createElement('canvas')];
-  const now = [brows, lids, squint].map((v) => v.toFixed(3)).join(' ');
+  const now = [brows, lids, squint, open].map((v) => v.toFixed(3)).join(' ');
   if (now === key) return out;
   key = now;
   const o = out.getContext('2d');
@@ -47,13 +48,27 @@ export function warped(img, { brows = 0, lids = 0, squint = 0 } = {}) {
   if (brows) band(img, { ...B, shift: (y) => B.lift * brows * bump(y, B.y0, B.peak, B.y1) });
   // 2. The lids, moved from the picture as it is after step 1.
   const lower = 7 * lids + 13 * squint, upper = 10 * squint;
-  if (!lower && !upper) return out;
-  snap.getContext('2d').clearRect(0, 0, SIZE.w, SIZE.h);
-  snap.getContext('2d').drawImage(out, 0, 0);
-  for (const [ex] of EYES) {
-    const L = LOWER_BAND, U = UPPER_BAND;
-    if (lower) band(snap, { x0: ex - L.half, x1: ex + L.half, y0: L.y0, y1: L.y1, feather: L.feather, shift: (y) => lower * bump(y, L.y0, LIDS.lower - lower, L.y1) });
-    if (upper) band(snap, { x0: ex - U.half, x1: ex + U.half, y0: U.y0, y1: U.y1, feather: U.feather, shift: (y) => -upper * bump(y, U.y0, LIDS.upper + upper, U.y1) });
+  const snapshot = () => {
+    snap.getContext('2d').clearRect(0, 0, SIZE.w, SIZE.h);
+    snap.getContext('2d').drawImage(out, 0, 0);
+  };
+  if (lower || upper) {
+    snapshot();
+    for (const [ex] of EYES) {
+      const L = LOWER_BAND, U = UPPER_BAND;
+      if (lower) band(snap, { x0: ex - L.half, x1: ex + L.half, y0: L.y0, y1: L.y1, feather: L.feather, shift: (y) => lower * bump(y, L.y0, LIDS.lower - lower, L.y1) });
+      if (upper) band(snap, { x0: ex - U.half, x1: ex + U.half, y0: U.y0, y1: U.y1, feather: U.feather, shift: (y) => -upper * bump(y, U.y0, LIDS.upper + upper, U.y1) });
+    }
+  }
+  // 3. Eyes wide (027): each upper lid line shows the rows just under it, so the lid rises and the top of the eye
+  // stretches up a little; then each lower lid line shows the rows just above it, so the lower lid drops a touch.
+  // The bands start below the brows, so the brows don't move.
+  if (open) {
+    const half = UPPER_BAND.half, feather = UPPER_BAND.feather;
+    snapshot();
+    for (const [ex] of EYES) band(snap, { x0: ex - half, x1: ex + half, y0: 534, y1: 584, feather, shift: (y) => 8 * open * bump(y, 534, LIDS.upper, 584) });
+    snapshot();
+    for (const [ex] of EYES) band(snap, { x0: ex - half, x1: ex + half, y0: 572, y1: 616, feather, shift: (y) => -3 * open * bump(y, 572, LIDS.lower, 616) });
   }
   return out;
 }
