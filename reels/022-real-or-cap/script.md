@@ -1,15 +1,18 @@
 # 022 · Real or cap
 
-Script 8 of the hook scripts doc ("FaceRep reels: rulebook and hook scripts"), a myth check. About 27 s with the voice, 1080 x 1920, 021's phonk-style beat made in code, narrator Puck (`voice.json`). Four looksmax
+Script 8 of the hook scripts doc ("FaceRep reels: rulebook and hook scripts"), a myth check. About 27 s with the voice, 1080 x 1920, the phonk beat made in code (page/sound.js), narrator Puck (`voice.json`). Four looksmax
 trends get a stamp each: CAP in red, HALF in yellow, DON'T in red, REAL in cyan.
 
 - **The guy**: the explainer guy from 014–019, no new pictures: `019-jawline/art/01-front.png` straight on and
   `014-phone-neck/art/01-straight.png` in profile.
-- **The scan** is the shared look in `reels/lib/scanfx.py` (the same as 021): the scanner bar and face mesh on the
-  cover, then X-ray lenses with a radar beam over the jaw bone, the chewing muscles, the cheekbones and the neck.
-- **Rendered with `reel.py`** (Pillow + numpy + ffmpeg, like 021), from the repo root:
-  `python3 -I reels/022-real-or-cap/reel.py reels reels/022-real-or-cap/out` (add `--stills` for a contact sheet).
-  Needs Inter fonts at `/usr/share/fonts/opentype/inter/` for the App Store card.
+- **The scan** is the shared look in `reels/page/scanfx/` (024's, ported from `reels/lib/scanfx.py`): the scanner
+  bar and face mesh on the cover, then X-ray lenses with a radar beam over the jaw bone, the chewing muscles, the
+  cheekbones and the neck.
+- **Render `reel.js`**, the browser renderer like 024, from the repo root on the Mac:
+  `node reels/render.mjs reels/022-real-or-cap` (add `--stills` for the stills and a contact sheet). The pictures are
+  copied into `art/` (`01-front.png` from 019, `02-straight.png` from 014), because render.mjs serves only the reel's
+  own art. `reel.py` (Pillow + numpy + ffmpeg) is kept next to it as the first version; it is no longer the one to
+  render.
 
 ## Shots
 
@@ -44,6 +47,6 @@ costs a Gemini request: only when the owner asks. From the repo root on the Mac:
 
 then paste the printed lines over `WORDS`.
 
-`reel.py` mixes `voice/n-1.wav` to `voice/n-6.wav` over the beat and ducks the beat under them. It renders only where
-Pillow, numpy and ffmpeg are (a cloud session; not on the Mac, which has no ffmpeg). Tick the platform's AI label
-when posting.
+render.mjs mixes `voice/n-1.wav` to `voice/n-6.wav` over the beat (page/voice.js). The beat is page/sound.js, from
+the cues in `reel.js`: a hit on each verdict, a whoosh into each section, the beat cut from DON'T until "Doctors"
+with a record scratch, and a ding on REAL and on the App Store card. Tick the platform's AI label when posting.

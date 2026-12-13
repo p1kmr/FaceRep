@@ -1,18 +1,17 @@
 # 023 · Hollow cheeks
 
 Script 9 of the owner's Doc "FaceRep reels: rulebook and hook scripts" (pattern break). The explainer guy from
-014-019, the shared scan look of reel 021 (`reels/lib/scanfx.py`: the X-ray sweep, the face points, the X-ray lenses
-with muscles inside, the HUD readouts), Anton captions of 2 or 3 words with a yellow keyword, big boxed words, 021's
-phonk-style beat made in code with a record scratch on the freeze. About 16.6 s with the voice, 1080 x 1920, 30 fps. The first frame is
-the cover and the last 0.35 s fade back into it, so the reel loops.
+014-019, the shared scan look (`reels/page/scanfx/`, 024's, ported from `reels/lib/scanfx.py`: the X-ray sweep, the
+face points, the X-ray lenses with muscles inside, the HUD readouts), captions of 2 or 3 words with a yellow keyword,
+big boxed words, the phonk beat made in code (`page/sound.js`) with a record scratch on the freeze. About 16.6 s with
+the voice, 1080 x 1920, 30 fps. The first frame is the cover and the last 0.35 s fade back into it, so the reel loops.
 
-Rendered with `reel.py` (Pillow + numpy + ffmpeg, like 021), so it renders in a session without Chrome:
+**Render `reel.js`**, the browser renderer like 024, from the repo root on the Mac:
 
-    python3 -I reels/023-hollow-cheeks/reel.py reels reels/023-hollow-cheeks/out --stills
-    python3 -I reels/023-hollow-cheeks/reel.py reels reels/023-hollow-cheeks/out
+    node reels/render.mjs reels/023-hollow-cheeks --stills
+    node reels/render.mjs reels/023-hollow-cheeks
 
-Needs Pillow, numpy, ffmpeg and the Inter fonts at `/usr/share/fonts/opentype/inter/` (the App Store card) and DejaVu
-Sans Mono Bold (scanfx's readouts).
+`reel.py` (Pillow + numpy + ffmpeg) is kept next to it as the first version; it is no longer the one to render.
 
 ## Shots
 
@@ -20,7 +19,7 @@ Sans Mono Bold (scanfx's readouts).
 |---|---|---|---|
 | Cover + hook | 02-fish; the scanner bar runs down from a third of the way, X-ray above it, face points join up, FACEREP SCAN, SCANNING CHEEKS % | HOLLOW CHEEKS?; on "isn't" a freeze (colour drained, white flash, record scratch, no beat), red rings round his sucked-in cheeks, THAT'S NOT / HOLLOW CHEEKS | "Sucking your cheeks in isn't hollow cheeks." |
 | Scan | 01-front; the scanner bar sweeps down with the X-ray behind it, the face points join up; an X-ray lens on each cheek: MUSCLE (zygomaticus and buccinator, red) and FAT (the fat pad, warm, turns red on "can't pick") | MUSCLE + FAT, TRAIN THE MUSCLE, CAN'T PICK WHERE FAT GOES (red) | "Your cheeks are muscle and fat. You can train the muscle. You can't pick where fat goes." |
-| Fish face | 02-fish, close; an X-ray lens on each cheek, the buccinator pulls in and holds, yellow rings fill | FISH FACE, HOLD 5, a big timer counting down from 5 (a tick each second), HOLD n/5 | "Fish face works the muscles inside your cheeks." (then a short hold) |
+| Fish face | 02-fish, close; an X-ray lens on each cheek, the buccinator pulls in and holds, yellow rings fill | FISH FACE, HOLD 5, a big timer counting down from 5 at 2X (▶▶ 2X under it, a tick on each count), HOLD n/5 | "Fish face works the muscles inside your cheeks." (then a short hold) |
 | Cheek lift | 01-front, his cheeks lift into a closed-lip smile (drawn in code), small lenses on his cheekbones with the zygomaticus shortening, the face points ride up, yellow arrows | CHEEK LIFT, ZYGOMATICUS, CHEEKS ▸ LIFTING | "Cheek lift works the ones that raise your smile." |
 | Outro | his face blurred; the app's real workout screen (Cheek Lift with the camera mirror) in a phone | TRAIN THE MUSCLE, SKIP THE POSING, App Store card | "Train the muscle, skip the posing. FaceRep, on the App Store." |
 
@@ -43,8 +42,10 @@ Sans Mono Bold (scanfx's readouts).
 - `art/02-fish.png`: Figma's AI image tool (Gemini), 13 Dec, from his look in words (curly dark hair with a fade,
   black tee, pale blue background), doing fish face; resized and cropped to 864 x 1536. It is close to him, not
   identical, so the reel cuts between the pictures on the scan sweep and the beat.
-- The cheek lift is not a picture: `lifted_src()` in `reel.py` bends 01-front in a few soft spots (cheeks, mouth
+- The cheek lift is not a picture: `lifted()` in `reel.js` (`lifted_src()` in `reel.py`) bends 01-front in a few soft spots (cheeks, mouth
   corners, lower lids) and adds a faint crease and sheen.
+- The phone's camera mirror shows him doing the cheek lift, mirrored (cd962f1's fix, redone in `reel.js` on a canvas
+  copy of `workout-mirror-man.jpg`).
 
 ## The voice
 
@@ -57,9 +58,10 @@ costs a Gemini request: only when the owner asks. From the repo root on the Mac:
 
 then paste the printed lines over `WORDS`.
 
-`reel.py` mixes each clip in at its line's start and ducks the beat under it. It renders only where Pillow, numpy
-and ffmpeg are (a cloud session; not on the Mac, which has no ffmpeg). With the real voice the fish face hold is
-about 2.5 s, so its 5-second timer is cut at about 3: check that in the stills.
+render.mjs mixes each clip in at its line's start (page/voice.js). With the real voice the fish face hold is about
+2.5 s, so `reel.js` counts the 5-second timer down at twice real speed, says ▶▶ 2X under it, and ticks on each count;
+it reaches 1 just before the cut to the cheek lift. The app's own Fish Face hold is 5 s; the reel shows it sped up,
+like 024's routine.
 
 ## Post text
 

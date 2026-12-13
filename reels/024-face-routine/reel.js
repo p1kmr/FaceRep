@@ -5,8 +5,8 @@
 //   his existing pictures; nothing is painted on his face.
 //   03-chin-lift, 04-jawline-sweep: new poses, Figma's image tool (Gemini 3.1 Flash Image) from his look in words
 //   (13 Dec; the tool takes no reference picture).
-// Code draws the scan in the shared look of reels/lib/scanfx.py (ported below), the guide lines, the counters and the
-// card on top. The phonk beat (page/sound.js).
+// Code draws the scan (the shared look in page/scanfx/), the guide lines, the counters and the card on top. The
+// phonk beat (page/sound.js).
 // Voice: voice.json (Gemini Puck, one narrator), made with reels/voice.mjs into voice/. WORDS below are measured by
 // node reels/words.mjs reels/024-face-routine on that take; a new take means pasting its lines over WORDS again. The
 // shots follow the clips, so nothing else changes.
@@ -20,6 +20,12 @@ import {
 } from '/page/explain.js';
 import { warped } from '/page/hunter/warp.js';
 import { posture } from '/page/profile/posture.js';
+import { barTimes, landmarks } from '/page/scanfx/mesh.js';
+import { readout } from '/page/scanfx/hud.js';
+import { lens } from '/page/scanfx/lens.js';
+import { muscle } from '/page/scanfx/muscle.js';
+import { sweep } from '/page/scanfx/sweep.js';
+import { xrayPicture } from '/page/scanfx/xray.js';
 import { tongueTop, xray } from '/page/xray.js';
 
 await fontsReady();
@@ -89,311 +95,7 @@ function vignette(c, dark = 0.6) {
   c.fillRect(-300, -300, 1680, 2520); // past the frame, so a tipped canvas (chin lift) never leaves an edge undarkened
 }
 
-// ---- The scan look: reels/lib/scanfx.py (the shared look, made for the Python-drawn reels after the owner asked
-// for a more eye-catching scan, 13 Dec), ported here because this reel draws in the page. The same parts and numbers:
-// the picture as a neon X-ray, a scanner bar that wipes the X-ray on, face points that pop in as the bar passes them
-// and join into a mesh, a round X-ray lens with a grid, a radar beam, a turning tick ring and a yellow progress arc,
-// a fibered muscle that contracts, and HUD lines that type themselves.
-const NAVY = [6, 18, 38], CYAN_RGB = [62, 216, 228], WHITE_RGB = [240, 252, 255];
-const rgba = ([r, g, b], a) => `rgba(${r}, ${g}, ${b}, ${a})`;
-// A box blur of r px on a w x h float array, run twice (close to scanfx's Gaussian blur).
-function blurred(a, w, h, r) {
-  let src = a, dst = new Float32Array(a.length);
-  for (let pass = 0; pass < 2; pass++) {
-    for (let y = 0; y < h; y++) { // across
-      let sum = 0;
-      for (let x = -r; x <= r; x++) sum += src[y * w + clamp(x, 0, w - 1)];
-      for (let x = 0; x < w; x++) {
-        dst[y * w + x] = sum / (2 * r + 1);
-        sum += src[y * w + Math.min(w - 1, x + r + 1)] - src[y * w + Math.max(0, x - r)];
-      }
-    }
-    [src, dst] = [dst, src];
-    for (let x = 0; x < w; x++) { // down
-      let sum = 0;
-      for (let y = -r; y <= r; y++) sum += src[clamp(y, 0, h - 1) * w + x];
-      for (let y = 0; y < h; y++) {
-        dst[y * w + x] = sum / (2 * r + 1);
-        sum += src[Math.min(h - 1, y + r + 1) * w + x] - src[Math.max(0, y - r) * w + x];
-      }
-    }
-    [src, dst] = [dst, src];
-  }
-  return src;
-}
-// scanfx.xray_of: the picture as a scanner sees it, navy soft tissue, every edge lit cyan to white, a bloom round
-// the edges and fine scan lines. Made once per picture, the picture's own size, so it zooms with the same camera.
-const XRAYS = new Map();
-function xrayOf(pic) {
-  if (XRAYS.has(pic)) return XRAYS.get(pic);
-  const w = pic.naturalWidth, h = pic.naturalHeight;
-  const cv = Object.assign(document.createElement('canvas'), { width: w, height: h });
-  const x = cv.getContext('2d', { willReadFrequently: true });
-  x.drawImage(pic, 0, 0);
-  const im = x.getImageData(0, 0, w, h), px = im.data, gray = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) gray[i] = (0.299 * px[4 * i] + 0.587 * px[4 * i + 1] + 0.114 * px[4 * i + 2]) / 255;
-  const soft = blurred(gray, w, h, 1), sm = blurred(gray, w, h, 1), edges = new Float32Array(w * h);
-  for (let y = 1; y < h - 1; y++) for (let i = y * w + 1; i < y * w + w - 1; i++) { // PIL's FIND_EDGES, clipped at 0
-    const e = 8 * sm[i] - sm[i - 1] - sm[i + 1] - sm[i - w] - sm[i + w] - sm[i - w - 1] - sm[i - w + 1] - sm[i + w - 1] - sm[i + w + 1];
-    edges[i] = clamp(e * 5.5);
-  }
-  const bloom = blurred(edges, w, h, 4);
-  for (let i = 0; i < w * h; i++) {
-    const v = clamp(0.02 + 0.13 * soft[i] + 0.95 * edges[i] + 0.75 * bloom[i]);
-    const lo = clamp(v / 0.65) ** 1.4, hi = clamp((v - 0.6) / 0.4), dim = Math.floor(i / w) % 4 === 1 ? 0.78 : 1;
-    for (let k = 0; k < 3; k++) {
-      const base = NAVY[k] + (CYAN_RGB[k] - NAVY[k]) * lo;
-      px[4 * i + k] = (base + (WHITE_RGB[k] - base) * hi) * dim;
-    }
-    px[4 * i + 3] = 255;
-  }
-  x.putImageData(im, 0, 0);
-  XRAYS.set(pic, cv);
-  return cv;
-}
-const xrayPicture = (c, pic, cam) => camera(c, cam, () => c.drawImage(xrayOf(pic), 0, 0));
-// A small seeded random, so the sparks are the same in every render.
-// Park-Miller; the seed is folded into 1..2147483646 first (the outro's bar starts above the frame, so y + 7 can be
-// negative, and a negative seed gave negative spark sizes).
-const seeded = (seed) => {
-  seed = (Math.abs(Math.round(seed)) % 2147483646) + 1;
-  return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-};
-// scanfx.sweep: the bar at screen height y going down; the X-ray shows above it (show(c) draws it), a cyan trail
-// fades behind it, a wide glow, a white core and sparks riding it.
-function sweep(c, y, show, alpha = 1) {
-  if (y > 0) {
-    c.save();
-    c.beginPath();
-    c.rect(0, 0, 1080, Math.min(1920, y));
-    c.clip();
-    show(c);
-    c.restore();
-  }
-  if (alpha <= 0 || y > 1980) return;
-  c.save();
-  for (let i = 0; i < 220; i += 6) {
-    c.fillStyle = rgba(CYAN_RGB, (70 / 255) * (1 - i / 220) ** 2 * alpha);
-    c.fillRect(0, y - i - 6, 1080, 6);
-  }
-  for (const [w, a] of [[34, 50], [18, 90], [8, 170]]) {
-    c.fillStyle = rgba(CYAN_RGB, (a / 255) * alpha);
-    c.fillRect(0, y - w, 1080, 2 * w);
-  }
-  c.fillStyle = rgba(WHITE_RGB, alpha);
-  c.fillRect(0, y - 3, 1080, 6);
-  const rnd = seeded(Math.round(y) + 7);
-  for (let i = 0; i < 26; i++) {
-    const x = rnd() * 1080, off = (rnd() - 0.5) * 28, s = 2 + rnd() * 4;
-    c.fillStyle = rgba(WHITE_RGB, (0.47 + rnd() * 0.53) * alpha);
-    c.beginPath();
-    c.arc(x, y + off, s, 0, Math.PI * 2);
-    c.fill();
-  }
-  c.restore();
-}
-// scanfx.landmarks: each point pops in at its own time and joins its 3 nearest shown neighbours.
-function landmarks(c, pts, t, times, alpha = 0.9) {
-  const shown = pts.map((p, i) => i).filter((i) => t >= times[i]);
-  if (!shown.length || alpha <= 0) return;
-  c.save();
-  c.shadowColor = CYAN;
-  c.shadowBlur = 12;
-  c.strokeStyle = rgba(CYAN_RGB, (120 / 255) * alpha);
-  c.lineWidth = 2;
-  c.beginPath();
-  for (const i of shown) {
-    const near = shown.filter((j) => j !== i).map((j) => [Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]), j])
-      .sort((a, b) => a[0] - b[0]).slice(0, 3);
-    for (const [, j] of near) { c.moveTo(...pts[i]); c.lineTo(...pts[j]); }
-  }
-  c.stroke();
-  c.lineWidth = 3;
-  for (const i of shown) {
-    const r = 7 * easeBack(clamp((t - times[i]) / 0.15));
-    c.fillStyle = rgba(WHITE_RGB, alpha);
-    c.strokeStyle = rgba(CYAN_RGB, alpha);
-    c.beginPath();
-    c.arc(pts[i][0], pts[i][1], Math.max(0, r), 0, Math.PI * 2);
-    c.fill();
-    c.stroke();
-  }
-  c.restore();
-}
-// scanfx.readout: a HUD line that types itself from `at`, with a blinking block cursor.
-function readout(c, [x, y], text, t, at, { size = 34, cps = 28, color = CYAN, align = 'left' } = {}) {
-  if (t < at) return;
-  const n = Math.floor((t - at) * cps), s = [...text].slice(0, n).join('');
-  c.save();
-  c.font = `bold ${size}px Menlo, "SF Mono", monospace`;
-  c.textBaseline = 'top';
-  const w = c.measureText(s).width, x0 = align === 'center' ? x - c.measureText(text).width / 2 : x;
-  c.lineWidth = 6;
-  c.strokeStyle = 'rgb(2, 6, 14)';
-  c.lineJoin = 'round';
-  c.strokeText(s, x0, y);
-  c.fillStyle = color;
-  c.fillText(s, x0, y);
-  if (Math.floor(t * 4) % 2 === 0 || n < text.length) {
-    c.globalAlpha = 0.86;
-    c.fillRect(x0 + w + 4, y + 4, size * 0.55, size - 4);
-  }
-  c.restore();
-}
-// scanfx.lens: a round X-ray window at screen (cx, cy), radius r, opening with a spring over p (0 to 1). Inside: the
-// X-ray of that spot (show), a faint grid, a radar beam turning with t, and inside(c) for anatomy; round it a thick
-// glowing ring, a thin outer ring with ticks that turn, a yellow progress arc and a label.
-function lens(c, [cx, cy], r, p, t, { show, inside = null, progress = 0, ring = CYAN_RGB, label = null }) {
-  const k = easeBack(clamp(p));
-  if (k <= 0.02) return;
-  const R = r * k;
-  c.save();
-  c.globalAlpha = clamp(p * 2);
-  c.shadowColor = 'rgba(0, 4, 12, 0.6)'; // a dark halo so the window lifts off the picture
-  c.shadowBlur = 28;
-  c.fillStyle = 'rgba(0, 4, 12, 0.6)';
-  c.beginPath();
-  c.arc(cx, cy, R + 8, 0, Math.PI * 2);
-  c.fill();
-  c.shadowBlur = 0;
-  c.save();
-  c.beginPath();
-  c.arc(cx, cy, R, 0, Math.PI * 2);
-  c.clip();
-  show(c);
-  c.strokeStyle = rgba(CYAN_RGB, 28 / 255);
-  c.lineWidth = 1;
-  c.beginPath();
-  for (let g = -R; g <= R; g += 26) { c.moveTo(cx + g, cy - R); c.lineTo(cx + g, cy + R); c.moveTo(cx - R, cy + g); c.lineTo(cx + R, cy + g); }
-  c.stroke();
-  const ang = ((t * 200) % 360) * Math.PI / 180;
-  for (let i = 0; i < 14; i++) { // the radar wedge, brightest at its leading edge
-    c.fillStyle = rgba(CYAN_RGB, (60 / 255) * (1 - i / 14));
-    c.beginPath();
-    c.moveTo(cx, cy);
-    c.arc(cx, cy, R, ang - (i + 1) * 0.0524, ang - i * 0.0524);
-    c.closePath();
-    c.fill();
-  }
-  c.strokeStyle = rgba(WHITE_RGB, 150 / 255);
-  c.lineWidth = 2;
-  c.beginPath();
-  c.moveTo(cx, cy);
-  c.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
-  c.stroke();
-  if (inside) {
-    c.shadowColor = 'rgba(255, 90, 79, 0.8)';
-    c.shadowBlur = 18;
-    inside(c);
-    c.shadowBlur = 0;
-  }
-  c.restore();
-  c.shadowColor = rgba(ring, 1);
-  for (const blur of [20, 10]) { // the glow, twice, then the ring itself
-    c.shadowBlur = blur;
-    c.strokeStyle = rgba(ring, 1);
-    c.lineWidth = 7;
-    c.beginPath();
-    c.arc(cx, cy, R, 0, Math.PI * 2);
-    c.stroke();
-  }
-  c.shadowBlur = 0;
-  const R2 = R + 16;
-  c.strokeStyle = rgba(ring, 120 / 255);
-  c.lineWidth = 2;
-  c.beginPath();
-  c.arc(cx, cy, R2, 0, Math.PI * 2);
-  c.stroke();
-  c.strokeStyle = rgba(ring, 200 / 255);
-  c.beginPath();
-  for (let i = 0; i < 36; i++) {
-    const a = (i * 10 - t * 40) * Math.PI / 180, ln = i % 3 === 0 ? 14 : 7;
-    c.moveTo(cx + Math.cos(a) * R2, cy + Math.sin(a) * R2);
-    c.lineTo(cx + Math.cos(a) * (R2 + ln), cy + Math.sin(a) * (R2 + ln));
-  }
-  c.stroke();
-  if (progress > 0) {
-    c.strokeStyle = YELLOW;
-    c.shadowColor = YELLOW;
-    c.shadowBlur = 16;
-    c.lineWidth = 10;
-    c.lineCap = 'round';
-    c.beginPath();
-    c.arc(cx, cy, R + 34, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(progress));
-    c.stroke();
-    c.shadowBlur = 0;
-  }
-  if (label && p > 0.5) hudTag(c, [cx, cy - R - 58], label, rgba(ring, 1));
-  c.restore();
-}
-// scanfx.tag: a small dark pill with monospace text, centred on (x, y).
-function hudTag(c, [x, y], text, color = CYAN, size = 30) {
-  c.save();
-  c.font = `bold ${size}px Menlo, "SF Mono", monospace`;
-  const w = c.measureText(text).width;
-  c.fillStyle = 'rgba(4, 12, 24, 0.9)';
-  c.strokeStyle = color;
-  c.lineWidth = 3;
-  c.beginPath();
-  c.roundRect(x - w / 2 - 16, y - size * 0.75, w + 32, size * 1.5, 12);
-  c.fill();
-  c.stroke();
-  c.fillStyle = color;
-  c.textAlign = 'center';
-  c.textBaseline = 'middle';
-  c.fillText(text, x, y + 1);
-  c.restore();
-}
-// scanfx.smooth: a Catmull-Rom curve through pts, n points per span.
-function catmull(pts, n = 8) {
-  if (pts.length < 3) return pts.slice();
-  const P = [pts[0], ...pts, pts.at(-1)], out = [];
-  for (let i = 1; i < P.length - 2; i++) {
-    const [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
-    for (let j = 0; j < n; j++) {
-      const u = j / n;
-      out.push([0, 1].map((k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * u + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * u * u
-        + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * u ** 3)));
-    }
-  }
-  out.push(pts.at(-1));
-  return out;
-}
-// scanfx.muscle: a muscle along the centre line pts (screen px) with a width at each point, its ends tapered into a
-// spindle. k (0 to 1) contracts it: 10% shorter toward its middle, 35% thicker, hotter red. Fibers run along it.
-function muscle(c, pts, widths, k = 0, { fibers = 9, alpha = 1, taper = 0.45 } = {}) {
-  const c0 = catmull(pts), n = c0.length;
-  const ws0 = Array.from({ length: n }, (_, i) => {
-    const f = (i * (widths.length - 1)) / (n - 1), a = Math.floor(f), b = Math.min(widths.length - 1, a + 1);
-    return widths[a] + (widths[b] - widths[a]) * (f - a);
-  });
-  const mx = c0.reduce((s, p) => s + p[0], 0) / n, my = c0.reduce((s, p) => s + p[1], 0) / n;
-  const cl = c0.map(([x, y]) => [mx + (x - mx) * (1 - 0.1 * k), my + (y - my) * (1 - 0.1 * k)]);
-  const ws = ws0.map((w, i) => w * (taper + (1 - taper) * Math.sin((Math.PI * i) / (n - 1)) ** 0.7) * (1 + 0.35 * k));
-  const norms = cl.map((_, i) => {
-    const [ax, ay] = cl[Math.max(0, i - 1)], [bx, by] = cl[Math.min(n - 1, i + 1)], L = Math.hypot(bx - ax, by - ay) || 1;
-    return [-(by - ay) / L, (bx - ax) / L];
-  });
-  const side = (f) => cl.map(([x, y], i) => [x + (norms[i][0] * ws[i] * f) / 2, y + (norms[i][1] * ws[i] * f) / 2]);
-  const path = (list) => { c.beginPath(); list.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); };
-  const base = [Math.round(175 + 70 * k), Math.round(30 + 40 * k), Math.round(45 + 15 * k)];
-  c.save();
-  c.lineJoin = 'round';
-  path([...side(-1), ...side(1).reverse()]);
-  c.closePath();
-  c.fillStyle = rgba(base, (215 / 255) * alpha);
-  c.fill();
-  c.strokeStyle = rgba([255, 225, 215], alpha);
-  c.lineWidth = 3;
-  c.stroke();
-  path([...side(-0.45), ...side(0.45).reverse()]);
-  c.fillStyle = rgba([Math.min(255, base[0] + 40), base[1] + 35, base[2] + 30], (120 / 255) * alpha);
-  c.fill();
-  c.strokeStyle = rgba([255, Math.round(150 + 60 * k), Math.round(140 + 40 * k)], (200 / 255) * alpha);
-  c.lineWidth = 2;
-  for (let j = 0; j < fibers; j++) { path(side(-0.8 + (1.6 * j) / (fibers - 1))); c.stroke(); }
-  c.restore();
-}
+// The scan look: page/scanfx/ (reels/lib/scanfx.py's look, shared by 021-024).
 
 // Face points on his front picture (brows, eyes, nose, mouth, cheeks, jaw), read off a 50 px grid of 01-front.png.
 const MESH = [
@@ -421,8 +123,7 @@ function scanned(c, img, t, cam, at, { dur = 0.95, y0 = 820, y1 = 2000, done, re
   }
   vignette(c, 0.55);
   const pts = MESH.map((p) => toScreen(p, cam));
-  // When the bar reaches each point (easeOut's inverse); points above y0 are there from the start.
-  const times = pts.map(([, py]) => (py < y0 ? at - 1 : at + dur * (1 - (1 - clamp((py - y0) / (y1 - y0))) ** (1 / 3))));
+  const times = barTimes(pts, { at, dur, y0, y1 }); // when the bar reaches each point
   landmarks(c, pts, t, times, 0.9 - 0.35 * smooth(t, at + dur + 0.6, at + dur + 1.2));
   const pct = Math.round(100 * k);
   readout(c, readAt, t < at + dur + 0.1 ? `SCANNING FACE ${String(pct).padStart(3)}%` : done, t, at - 0.5, { size: 40, cps: 60 });

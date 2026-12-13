@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, counting down his top five face exercises for a friend on TikTok, sped up: punchy, confident, a little cocky and amused, a fast pace with almost no pauses inside a line. 'Five looksmax face exercises, ranked.' is a hooky opener with a grin. Each rank ('Number five', 'Number four' and so on) lands crisp, then the move's name, then its cue straight away, like counting reps. 'Posture only, it won't move bone.' and 'If your jaw clicks, skip it.' are matter-of-fact, a friend being straight with you. 'Train them with FaceRep, on the App Store.' is relaxed and friendly, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Five looksmax face exercises, ranked." },
+    { "id": "n-2", "who": "narrator", "text": "Number five, mewing: tongue up on the roof, lips closed. Posture only, it won't move bone." },
+    { "id": "n-3", "who": "narrator", "text": "Number four, fish face: suck your cheeks in, hold five." },
+    { "id": "n-4", "who": "narrator", "text": "Number three, chin lift: look up, lower lip over the top." },
+    { "id": "n-5", "who": "narrator", "text": "Number two, jaw clench at half strength. If your jaw clicks, skip it." },
+    { "id": "n-6", "who": "narrator", "text": "Number one, chin tuck: chin straight back, ears over your shoulders." },
+    { "id": "n-7", "who": "narrator", "text": "Train them with FaceRep, on the App Store." }
+  ]
+}
