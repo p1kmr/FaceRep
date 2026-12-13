@@ -120,4 +120,4 @@ then "Change only this:"
 
 - `art/03-smiling-fish.png` (same, made from the new 02-fish.png so only his mouth changes at the cut): keep the sucked-in hollow cheeks and the puckered fish lips, and at the same time pull the corners of his mouth up into a smile, so the pucker curves up at both ends and his cheeks lift; his eyes a little narrowed and amused, looking at the camera.
 
-The points in reel.js (POSES, lenses, lines, face spots) were read off the Figma pictures and must be read again.
+The points in reel.js (POSES, lenses, lines, face spots) were read again off a 25 px grid of these Mac pictures on 14 Dec 2026 (IST), and the cameras went back to 01-front-sized zooms. The Figma notes above describe the first pictures, now in `art/v1-from-words/`.

@@ -107,4 +107,4 @@ then "Change only this:"
 
 - `art/03-jaw-jut.png` (profile): turn him into a strict side profile facing right; his chin tilted up a little and his lower jaw slid forward so the bottom lip sits just ahead of the top lip; lips closed and relaxed; eyes open looking ahead; the skin under his chin and down his neck gently stretched.
 
-The points in reel.js (POSES, lenses, lines, face spots) were read off the Figma pictures and must be read again.
+The points in reel.js (POSES, lenses, lines, face spots) were read again off a 25 px grid of these Mac pictures on 14 Dec 2026 (IST), and the cameras went back to 01-front-sized zooms. The Figma notes above describe the first pictures, now in `art/v1-from-words/`.

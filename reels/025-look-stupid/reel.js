@@ -1,7 +1,7 @@
 // "3 face exercises that look stupid" (script.md, scripts-11-15.md script 11), about 25 s with the estimated voice: a
 // 3-2-1 countdown on number cards (020's), each a funny-looking FaceRep exercise and what it trains: cheek puff, O
 // stretch, lion face; Lion Face carries the app's jaw caution.
-// Pictures: 01-front (017/019) and three made in Figma on 13 Dec (gemini-3.1-flash-image, 768 x 1376 scaled to
+// Pictures: 01-front (017/019) and three poses made on the Mac on 14 Dec as edits of 01-front itself (reels/pose.sh,
 // 864 x 1536): 03-cheek-puff, 04-o-stretch and 05-lion-face. script.md has the exact prompt for each. Every point in
 // POSES below was read off the picture on a 25 px grid.
 // Render on the Mac: node reels/render.mjs reels/025-look-stupid --stills
@@ -40,26 +40,26 @@ const WORDS = {
 const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { hold: 1.3 });
 const LOOP = 0.3;
 
-// ---- The three new pictures: points in picture px on the 864 x 1536 pictures, read off a 25 px grid (scaled to the
-// real picture's width at draw time). His face is smaller on these than on 01-front (eyes about 270 px apart, not
-// 365), so the cameras below zoom in more. ----------------------------------------------------------------------------
+// ---- The three poses: points in picture px on the 864 x 1536 pictures, read off a 25 px grid on 14 Dec 2026 (scaled
+// to the real picture's width at draw time). The poses are edits of 01-front, so his head is the same size and in the
+// same place as there, and the cameras below zoom about as much as 01-front's own shots. -----------------------------
 const POSES = {
   '03-cheek-puff': {
-    lenses: [[300, 812], [566, 812]], // the middle of each puffed cheek
-    bucc: [[[352, 824], [305, 818], [262, 815]], [26, 34, 30]], // the buccinator, his right side (mirror() the other)
-    spots: { eyes: [290, 605, 575, 668], brows: [265, 555, 600, 602], mouth: [355, 795, 510, 850] },
+    lenses: [[285, 850], [581, 850]], // the middle of each puffed cheek, level with his lips
+    bucc: [[[345, 842], [305, 845], [265, 848]], [26, 34, 30]], // the buccinator, his right side (mirror() the other)
+    spots: { eyes: [250, 545, 605, 600], brows: [205, 485, 655, 535], mouth: [345, 798, 525, 880] },
   },
   '04-o-stretch': {
-    ring: [435, 872, 56, 90], // an ellipse round his tall O: centre x, y, half width, half height
-    spots: { eyes: [295, 640, 565, 692], brows: [270, 588, 595, 637], mouth: [390, 795, 480, 950] },
+    ring: [431, 890, 92, 104], // an ellipse just outside his lips (the tall O): centre x, y, half width, half height
+    spots: { eyes: [250, 545, 605, 600], brows: [205, 485, 655, 535], mouth: [350, 798, 512, 985] },
   },
   '05-lion-face': {
-    lenses: [[290, 700], [576, 700]], // the zygomaticus, on his raised cheeks
-    zygo: [[[268, 655], [305, 705], [345, 755]], [20, 26, 20]], // cheekbone to mouth corner, his right side
-    neck: [432, 990], // the platysma lens, under his chin (his neck is short above the collar on this picture)
-    neckR: 60,
-    platysma: [[[370, 950], [360, 990], [350, 1030]], [24, 28, 24]],
-    spots: { eyes: [295, 545, 565, 612], brows: [270, 483, 600, 532], mouth: [350, 735, 512, 925] },
+    lenses: [[290, 750], [576, 750]], // the zygomaticus, on his raised cheeks
+    zygo: [[[258, 672], [290, 752], [322, 832]], [20, 26, 20]], // cheekbone to mouth corner, his right side
+    neck: [433, 1160], // the platysma lens, on his throat between chin (y 1105) and collar (y 1235)
+    neckR: 52,
+    platysma: [[[407, 1115], [400, 1160], [393, 1205]], [20, 24, 20]],
+    spots: { eyes: [250, 530, 610, 598], brows: [205, 474, 662, 528], mouth: [320, 790, 548, 1055] },
   },
 };
 
@@ -70,9 +70,9 @@ const frontView = (t0, t, z0, z1, fy, dur = 4, w = 864, h = 1536) =>
   view(w, h, w / 2, (fy * w) / 864, mix(z0, z1, eo((t - t0) / dur)));
 const CAMS = {
   hook: (t) => frontView(0, t, 1.0, 1.06, 800),
-  puff: (t, w, h) => frontView(W('n-2', 1), t, 1.44, 1.52, 755, 4, w, h),
-  stretch: (t, w, h) => frontView(W('n-3', 1), t, 1.44, 1.52, 785, 4, w, h),
-  lion: (t, w, h) => frontView(W('n-4', 1), t, 1.2, 1.26, 725, 5, w, h),
+  puff: (t, w, h) => frontView(W('n-2', 1), t, 1.1, 1.18, 800, 4, w, h),
+  stretch: (t, w, h) => frontView(W('n-3', 1), t, 1.1, 1.18, 810, 4, w, h),
+  lion: (t, w, h) => frontView(W('n-4', 1), t, 1.02, 1.07, 830, 5, w, h),
   caution: (t) => frontView(V['n-5'], t, 1.1, 1.2, 760, 2.5),
 };
 

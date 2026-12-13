@@ -1,6 +1,7 @@
 // "Jawline, cheekbones or eyes?" (script.md, scripts-11-15.md script 12), about 25.3 s with the estimated voice: one
 // FaceRep exercise for each of three of the app's programs, then the App Store card with the five program names.
-// Jawline is Jaw Jut on its own profile picture (03-jaw-jut, Figma, 13 Dec; its prompt is in script.md). Jaw Jut is a
+// Jawline is Jaw Jut on its own profile picture (03-jaw-jut, made on the Mac on 14 Dec as an edit of 01-front; its
+// prompt is in script.md). Jaw Jut is a
 // jawCaution exercise, so "Clicks? Skip it." stays in the line and shows red.
 // Pictures: 01-front (017/019) and 03-jaw-jut, both his own. Code only moves his pixels (023's cheek lift,
 // page/kit/bumped.js lifted(); 017's lower lids, page/hunter/warp.js) or draws on top.
@@ -42,13 +43,14 @@ const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { hold: 1.3 });
 const LOOP = 0.3;
 
 // ---- Cameras --------------------------------------------------------------------------------------------------------
-// Both pictures are 864 x 1536 (k = 1.25 x zoom). On 03-jaw-jut his brows (y 445) land below y 575, and focus x 505
-// keeps the picture's right edge past the frame (it ends at x 864, just past his nose).
+// Both pictures are 864 x 1536 (k = 1.25 x zoom), his head the same size on both, so the profile zooms as 01-front's
+// shots do. On 03-jaw-jut his brows (y 480) land below y 565; focus x 490 is held at the picture's right edge by
+// view(), so the frame ends at x 864, past his nose.
 const front = (t0, t, z0, z1, x = 432, y = 768, dur = 4) => view(864, 1536, x, y, mix(z0, z1, eo((t - t0) / dur)));
-const profile = (t0, t, z0, z1) => view(864, 1536, 505, 675, mix(z0, z1, eo((t - t0) / 5)));
+const profile = (t0, t, z0, z1) => view(864, 1536, 490, 745, mix(z0, z1, eo((t - t0) / 5)));
 const CAMS = {
   hook: (t) => front(0, t, 1.0, 1.06),
-  jawline: (t) => profile(V['n-2'], t, 1.22, 1.32),
+  jawline: (t) => profile(V['n-2'], t, 1.1, 1.18),
   cheeks: (t) => front(V['n-3'], t, 1.12, 1.2),
   eyes: (t) => front(V['n-4'], t, 1.5, 1.62, 432, 640, 5),
 };
@@ -81,11 +83,15 @@ function hook(c, img, t) {
 // 2. Jawline: jaw jut. His profile with chin up and lower jaw forward (03-jaw-jut). Yellow chevrons: up at his chin on
 // "Chin up", forward at his lower lip on "forward"; on "Feel it under your chin" a cyan line runs under his chin and down
 // his neck; on "Clicks?" red rings pulse on his jaw corner and the title turns to CLICKS? SKIP IT in red.
-// Points on 03-jaw-jut, read off a 25 px grid: eye x 545-615, y 500-550; brow x 530-635, y 445-490; lips x 625-705,
-// y 645-710 (the lower lip just ahead of the upper); chin front (688, 745); the jaw corner below his ear (418, 688).
-const JAW_SPOTS = { eye: [545, 500, 615, 550], brow: [530, 445, 635, 490], mouth: [625, 645, 705, 710] };
-const UNDER_CHIN = [[665, 782], [628, 800], [590, 808], [560, 832], [543, 900], [528, 980]];
-const JAW_CORNER = [418, 688];
+// Points on 03-jaw-jut, read off a 25 px grid on 14 Dec 2026: eye x 520-625, y 540-595; brow x 460-700, y 480-530;
+// lips x 615-755, y 775-862 (the lower lip ahead of the upper, its front at (748, 828)); chin front (732, 950); the
+// underside of his chin back to his throat (578, 995), then down his neck to the collar; the jaw corner below his
+// ear (335, 860).
+const JAW_SPOTS = { eye: [520, 540, 625, 595], brow: [460, 480, 700, 530], mouth: [615, 775, 755, 862] };
+const UNDER_CHIN = [[732, 955], [712, 975], [684, 988], [640, 992], [598, 995], [582, 1015], [578, 1060]];
+const JAW_CORNER = [335, 860];
+const CHIN_UP = [715, 1010]; // the up chevrons, under his chin
+const JAW_FORWARD = [760, 822]; // the forward chevrons, just ahead of his lower lip
 function chevrons(c, [x, y], [dx, dy], t, on) {
   if (on <= 0) return;
   c.save();
@@ -128,8 +134,8 @@ function jawline(c, img, t) {
   const t0 = V['n-2'], cam = CAMS.jawline(t), P = (q) => toScreen(q, cam), clicks = W('n-2', 15);
   picture(c, img['03-jaw-jut'], cam);
   vignette(c);
-  chevrons(c, P([700, 805]), [0, -1], t, clamp((t - W('n-2', 3)) / 0.2) * (1 - smooth(t, W('n-2', 9), W('n-2', 10))));
-  chevrons(c, P([725, 700]), [1, 0], t, clamp((t - W('n-2', 7)) / 0.2) * (1 - smooth(t, W('n-2', 14), clicks)));
+  chevrons(c, P(CHIN_UP), [0, -1], t, clamp((t - W('n-2', 3)) / 0.2) * (1 - smooth(t, W('n-2', 9), W('n-2', 10))));
+  chevrons(c, P(JAW_FORWARD), [1, 0], t, clamp((t - W('n-2', 7)) / 0.2) * (1 - smooth(t, W('n-2', 14), clicks)));
   trace(c, UNDER_CHIN.map(P), smooth(t, W('n-2', 10), W('n-2', 14)), CYAN);
   const on = clamp((t - clicks) / 0.25);
   if (on > 0) {
@@ -153,7 +159,7 @@ function jawline(c, img, t) {
   }
   const tag = t >= clicks ? ['JAW CORNER', RED_LINE] : t >= W('n-2', 10) ? ['UNDER YOUR CHIN', CYAN]
     : t >= W('n-2', 7) ? ['LOWER JAW FORWARD', YELLOW] : t >= W('n-2', 3) ? ['CHIN UP A LITTLE', YELLOW] : null;
-  if (tag) hudTag(c, [330, 1215], tag[0], tag[1], 32);
+  if (tag) hudTag(c, [330, 1330], tag[0], tag[1], 32); // on his neck, under the jaw corner rings
   slamWords(c, 'JAWLINE', t, t0, { y: 300, size: 118 });
   if (t < clicks) slamWords(c, 'JAW JUT', t, W('n-2', 1), { y: 450, size: 84, box: WHITE });
   else slamWords(c, 'CLICKS? SKIP IT', t, clicks, { y: 450, size: 76, box: RED_LINE, color: WHITE });

@@ -152,4 +152,4 @@ then "Change only this:"
 
 - `art/05-lion-face.png` (same): lion face: mouth open wide, tongue stuck far out and down toward his chin, eyes opened wide, eyebrows raised; the muscles of his neck tense. His neck stays visible down to the collar of the t-shirt.
 
-The points in reel.js (POSES, lenses, lines, face spots) were read off the Figma pictures and must be read again.
+The points in reel.js (POSES, lenses, lines, face spots) were read again off a 25 px grid of these Mac pictures on 14 Dec 2026 (IST), and the cameras went back to 01-front-sized zooms. The Figma notes above describe the first pictures, now in `art/v1-from-words/`.
