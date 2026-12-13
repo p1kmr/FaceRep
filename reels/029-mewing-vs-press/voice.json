@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, setting a friend straight on TikTok about two tongue moves people mix up: punchy, confident, a little cocky and amused, a fast pace with almost no pauses inside a line. 'Mewing and tongue press are not the same thing.' is a hooky opener with a grin. 'Mewing is a resting spot.' and 'Tongue press is a rep.' each land crisp, followed straight away by the cue, like counting reps. 'Neither one moves bone.' is matter-of-fact, a friend being straight with you. 'Both are in FaceRep's jawline program. Which were you doing?' is relaxed and friendly, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Mewing and tongue press are not the same thing." },
+    { "id": "n-2", "who": "narrator", "text": "Mewing is a resting spot. Whole tongue on the roof, light and even, lips closed." },
+    { "id": "n-3", "who": "narrator", "text": "Tongue press is a rep. Push the front firmly up behind your top teeth, and hum." },
+    { "id": "n-4", "who": "narrator", "text": "That one you feel under your chin." },
+    { "id": "n-5", "who": "narrator", "text": "Neither one moves bone." },
+    { "id": "n-6", "who": "narrator", "text": "Both are in FaceRep's jawline program. Which were you doing?" }
+  ]
+}
