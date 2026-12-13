@@ -14,12 +14,11 @@
 import { flash } from '/page/draw.js';
 import { CYAN, RED_LINE, YELLOW, caption, captions, clamp, endAtCuts, fontsReady, toScreen } from '/page/explain.js';
 import { hudTag } from '/page/scanfx/hud.js';
-import { lens } from '/page/scanfx/lens.js';
 import { muscle } from '/page/scanfx/muscle.js';
-import { CYAN_RGB, rgba, xrayPicture } from '/page/scanfx/xray.js';
+import { CYAN_RGB, rgba } from '/page/scanfx/xray.js';
 import {
-  GREY_RGB, INK, MOUTH, PROFILE_SPOTS, WHITE, YELLOW_RGB, dial, endCard, eo, faceBoxes, looped, mix, mouthInside, picture,
-  reps, round2, slamWords, smooth, timing, view, vignette,
+  GREY_RGB, INK, MOUTH, PROFILE_SPOTS, WHITE, dial, endCard, eo, faceBoxes, humWaves, looped, mix, mouthLens, picture, reps,
+  round2, slamWords, smooth, timing, view, vignette,
 } from '/page/kit.js';
 
 await fontsReady();
@@ -45,7 +44,6 @@ const half = (side, z = 1.33) => view(PW, PH, 490, 600, z, { sx: side ? 810 : 27
 const pushCam = (t0, t, z0, z1, x = 467, y = 573, dur = 4) => view(PW, PH, x, y, mix(z0, z1, eo((t - t0) / dur)));
 
 // Points on 02-straight (picture px, read off a 25 px grid).
-const LARYNX = [446, 700]; // the front of his throat, where the hum starts
 const UNDER_CHIN = [[548, 655], [512, 663], [474, 666], [452, 676]]; // the muscles under his chin, front to back
 const BONE = [[560, 640], [518, 653], [458, 640], [404, 614], [393, 560]]; // his jaw bone's line, chin to ear
 
@@ -59,36 +57,7 @@ const REP_FROM = () => W('n-3', 9), REP_TO = () => V['n-4'] - 0.15, REPS_SHOWN =
 // The hum: from "hum." on through the chin shot.
 const HUM = () => W('n-3', 15);
 
-const lensR = (s) => 100 * s;
-// The mouth lens on a camera: tongue state { tip, body, front, back, edge, dim }.
-function mouthLens(c, pic, cam, t, p, state, ring = CYAN_RGB) {
-  const s = cam.k, P = (q) => toScreen(q, cam);
-  lens(c, P(MOUTH), lensR(s), p, t, {
-    show: (cc) => xrayPicture(cc, pic, cam),
-    inside: (cc) => mouthInside(cc, P, s, state),
-    ring,
-    beam: !state.dim,
-  });
-}
-
-// Sound waves from his throat, facing forward (right), for the hum: rings that grow and fade, `on` 0 to 1.
-function hum(c, cam, t, on) {
-  if (on <= 0) return;
-  const [x, y] = toScreen(LARYNX, cam), s = cam.k;
-  c.save();
-  c.lineCap = 'round';
-  c.shadowColor = YELLOW;
-  c.shadowBlur = 12;
-  for (let i = 0; i < 3; i++) {
-    const ph = ((t - HUM()) * 1.6 + i / 3) % 1, r = (24 + 70 * ph) * s;
-    c.strokeStyle = rgba(YELLOW_RGB, on * (1 - ph) * 0.95);
-    c.lineWidth = 5 * s * (1 - 0.5 * ph);
-    c.beginPath();
-    c.arc(x, y, r, -0.75, 0.75);
-    c.stroke();
-  }
-  c.restore();
-}
+const hum = (c, cam, t, on) => humWaves(c, cam, t, HUM(), on);
 
 // 1. The hook and cover: his profile twice, side by side, the mouth X-ray in each: left the whole tongue up (mewing),
 // right only the front up (tongue press). VS between them turns into "not equal" on "not".

@@ -7,7 +7,8 @@
 import { words as bigWords } from '/page/draw.js';
 import { CYAN, RED_LINE, YELLOW, camera, clamp, easeBack, easeOut, popIn, storeCard, toScreen } from '/page/explain.js';
 import { catmull } from '/page/scanfx/muscle.js';
-import { rgba } from '/page/scanfx/xray.js';
+import { lens } from '/page/scanfx/lens.js';
+import { CYAN_RGB, rgba, xrayPicture } from '/page/scanfx/xray.js';
 import { tongueTop } from '/page/xray.js';
 export { tongueTop };
 
@@ -179,6 +180,38 @@ export function mouthInside(cc, P, s, { tip, body, front = 0, back = 0, edge = n
   cc.restore();
 }
 
+// The mouth lens on a camera (021's look, radius 100 picture px): the X-ray of his mouth with the tongue state
+// { tip, body, front, back, edge, dim } inside; p opens it (0 to 1). A dim lens has no radar beam.
+export function mouthLens(c, pic, cam, t, p, state, ring = CYAN_RGB) {
+  const s = cam.k, P = (q) => toScreen(q, cam);
+  lens(c, P(MOUTH), 100 * s, p, t, {
+    show: (cc) => xrayPicture(cc, pic, cam),
+    inside: (cc) => mouthInside(cc, P, s, state),
+    ring,
+    beam: !state.dim,
+  });
+}
+// Sound waves from his throat (02-straight), facing forward, for a hum that starts at `from`: three rings that grow
+// and fade, on 0 to 1.
+export const LARYNX = [446, 700];
+export function humWaves(c, cam, t, from, on) {
+  if (on <= 0) return;
+  const [x, y] = toScreen(LARYNX, cam), s = cam.k;
+  c.save();
+  c.lineCap = 'round';
+  c.shadowColor = YELLOW;
+  c.shadowBlur = 12;
+  for (let i = 0; i < 3; i++) {
+    const ph = ((((t - from) * 1.6 + i / 3) % 1) + 1) % 1, r = (24 + 70 * ph) * s;
+    c.strokeStyle = rgba(YELLOW_RGB, on * (1 - ph) * 0.95);
+    c.lineWidth = 5 * s * (1 - 0.5 * ph);
+    c.beginPath();
+    c.arc(x, y, r, -0.75, 0.75);
+    c.stroke();
+  }
+  c.restore();
+}
+
 // ---- The end card (021's) -------------------------------------------------------------------------------------------
 // The pale blue studio gradient, his face from `pic` big and soft-edged behind, ON THE APP STORE (slams in at
 // wordsAt) and the store card (pops in at cardAt), a little left of the middle and 92% size, so its GET button stays
@@ -247,4 +280,93 @@ export function faceBoxes(cam, spots, suffix = '') {
 // His profile (02-straight): the eye, the brow and the lips (picture px, read off a 25 px grid).
 export const PROFILE_SPOTS = { eye: [478, 412, 540, 448], brow: [462, 388, 545, 412], mouth: [528, 543, 580, 590] };
 // His front picture (01-front, 864 x 1536): both eyes, both brows and the mouth.
-export const FRONT_SPOTS = { eyes: [250, 535, 615, 605], brows: [205, 480, 670, 548], mouth: [330, 790, 540, 870] };
+export const FRONT_SPOTS = { eyes: [250, 535, 615, 605], brows: [205, 480, 670, 548], mouth: [330, 790, 540, 885] };
+
+// ---- Moving his own pixels: 023's lifted(), made general ------------------------------------------------------------
+// Soft bumps (picture px): [cx, cy, rx, ry, ux, uy]; what sits at a bump's centre moves by (-ux, -uy) at full amount.
+// bumped(pic, bumps, k) is the picture at amount k (0 to 1, in `steps` steps, each made once): every pixel takes its
+// colour from where the bumps push it (bilinear). over(ctx, k) may draw on top (a crease, a sheen), blurred 4 px.
+// Nothing is painted from nothing: at 0 it is the picture itself.
+const canvasOf = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+export function shiftAt(bumps, x, y) {
+  let ux = 0, uy = 0;
+  for (const [cx, cy, rx, ry, dx, dy] of bumps) {
+    const g = Math.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2));
+    ux += dx * g;
+    uy += dy * g;
+  }
+  return [ux, uy];
+}
+// A point of the picture at amount k (where it ends up on the moved picture).
+export const movedBy = (bumps, p, k) => { const [ux, uy] = shiftAt(bumps, ...p); return [p[0] - ux * k, p[1] - uy * k]; };
+const BUMPED = new Map();
+export function bumped(pic, bumps, k, { steps = 12, over = null } = {}) {
+  const step = Math.round(clamp(k) * steps);
+  if (step === 0) return pic;
+  if (!BUMPED.has(bumps)) BUMPED.set(bumps, { field: null, cache: new Map() });
+  const entry = BUMPED.get(bumps);
+  if (entry.cache.has(step)) return entry.cache.get(step);
+  const w = pic.naturalWidth || pic.width, h = pic.naturalHeight || pic.height, kk = step / steps;
+  if (!entry.field) {
+    entry.field = { ux: new Float32Array(w * h), uy: new Float32Array(w * h) };
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) [entry.field.ux[y * w + x], entry.field.uy[y * w + x]] = shiftAt(bumps, x, y);
+  }
+  const F = entry.field;
+  const src = canvasOf(w, h).getContext('2d', { willReadFrequently: true });
+  src.drawImage(pic, 0, 0);
+  const a = src.getImageData(0, 0, w, h).data, out = src.createImageData(w, h), o = out.data;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const sx = clamp(x + F.ux[i] * kk, 0, w - 1.001), sy = clamp(y + F.uy[i] * kk, 0, h - 1.001);
+      const x0 = Math.floor(sx), y0 = Math.floor(sy), fx = sx - x0, fy = sy - y0;
+      const p00 = 4 * (y0 * w + x0), p10 = p00 + 4, p01 = p00 + 4 * w, p11 = p01 + 4;
+      for (let ch = 0; ch < 3; ch++) {
+        o[4 * i + ch] = a[p00 + ch] * (1 - fx) * (1 - fy) + a[p10 + ch] * fx * (1 - fy) + a[p01 + ch] * (1 - fx) * fy + a[p11 + ch] * fx * fy;
+      }
+      o[4 * i + 3] = 255;
+    }
+  }
+  const cv = canvasOf(w, h), d = cv.getContext('2d');
+  d.putImageData(out, 0, 0);
+  if (over) {
+    const layer = canvasOf(w, h), v = layer.getContext('2d');
+    v.lineJoin = 'round';
+    v.lineCap = 'round';
+    over(v, kk);
+    d.filter = 'blur(4px)';
+    d.drawImage(layer, 0, 0);
+    d.filter = 'none';
+  }
+  entry.cache.set(step, cv);
+  return cv;
+}
+
+// 023's cheek lift on 01-front (864 x 1536), as it was: cheeks up, mouth corners up and out, the lower lip a touch,
+// the lower lids squeeze a little: a closed-lip smile with the cheeks raised. Its crease and sheen drawn on top.
+export const CHEEK_LIFT = [[300, 710, 100, 85, 0, 30], [566, 710, 100, 85, 0, 30], [333, 842, 46, 36, 18, 26],
+  [532, 842, 46, 36, -18, 26], [433, 860, 70, 30, 0, 6], [310, 606, 58, 22, 0, 9], [556, 606, 58, 22, 0, 9]];
+export function cheekLiftOver(v, kk) {
+  for (const m of [1, -1]) {
+    const X = (x) => 433 + m * (x - 433);
+    v.strokeStyle = `rgba(95, 55, 45, ${(60 * kk) / 255})`;
+    v.lineWidth = 5;
+    v.beginPath();
+    [[392, 735], [382, 760], [366, 790], [348, 815], [330, 832]].forEach(([x, y], j) => (j ? v.lineTo(X(x), y) : v.moveTo(X(x), y)));
+    v.stroke();
+    v.fillStyle = `rgba(255, 236, 220, ${(34 * kk) / 255})`;
+    v.beginPath();
+    v.ellipse(X(305), 690, 60, 50, 0, 0, Math.PI * 2);
+    v.fill();
+  }
+}
+export const lifted = (pic, k) => bumped(pic, CHEEK_LIFT, k, { over: cheekLiftOver });
+// The zygomaticus (cheekbone down to the mouth corner, his right side on 01-front; mirror() for the other) and its widths.
+export const mirror = (pts) => pts.map(([x, y]) => [866 - x, y]);
+export const ZYGO = [[[228, 660], [262, 712], [298, 770]], [24, 30, 24]];
+// 023's face points on 01-front (the scan's dots), and on the fish picture (023's 02-fish, 768 x 1376).
+export const FRONT_LM = [[290, 565], [350, 568], [515, 568], [580, 565], [300, 515], [565, 515], [435, 470], [435, 640],
+  [435, 705], [392, 742], [480, 742], [335, 832], [530, 832], [435, 805], [435, 866], [435, 1015], [195, 830], [300, 950],
+  [565, 950], [670, 830], [215, 670], [655, 670], [370, 925], [500, 925], [290, 700], [576, 700], [250, 760], [616, 760]];
+export const FISH_LM = [[318, 570], [550, 570], [300, 520], [565, 520], [432, 470], [432, 640], [432, 720], [372, 820], [492, 820],
+  [432, 790], [432, 865], [432, 985], [210, 760], [655, 760], [300, 790], [566, 790], [245, 900], [620, 900]];
