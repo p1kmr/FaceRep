@@ -7,6 +7,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REELS, ART, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+sys.path.insert(0, f"{REELS}/lib")
+import scanfx as fx  # the shared scan and X-ray look
 STILLS = "--stills" in sys.argv
 W, H, FPS = 1080, 1920, 30
 CYAN, YELLOW, RED, INK = (62, 216, 228), (255, 210, 51), (255, 90, 79), (11, 13, 16)
@@ -209,133 +211,241 @@ def vignette():
     return dark
 VIG = vignette()
 
-# ---------- face marks, built once per section ----------
-def mesh_points(center, rx, ry, step=44, seed=7):
-    random.seed(seed)
-    cx, cy = center
-    pts = []
-    for gy in range(int(cy - ry), int(cy + ry), step):
-        for gx in range(int(cx - rx), int(cx + rx), step):
-            if ((gx - cx) / rx) ** 2 + ((gy - cy) / ry) ** 2 <= 1:
-                pts.append((gx + random.uniform(-7, 7), gy + random.uniform(-7, 7)))
-    return pts
-FRONT_MESH = mesh_points(PF(432, 690), 300 * 1.25, 380 * 1.25)
+# ---------- the scan look (reels/lib/scanfx.py): graded pictures and their X-rays, made once ----------
+def looks(img):
+    return fx.grade(img), fx.xray_of(img)
+FRONT_G, FRONT_X = looks(FRONT)
+FISH_G, FISH_X = looks(FISH)
+LIFT_G, LIFT_X = looks(LIFT)
+PRO_G, PRO_X = looks(PROFILE)
 
-def mesh_layer(pts, upto_y):
-    return glow(lambda d: [d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=CYAN + (200,)) for x, y in pts if y <= upto_y], 6)
+def cam(base, xr, pmap, t0, t, z0, z1, fx_, fy_):
+    # One camera for a picture and its X-ray, so the X-ray lines up under the lens; P maps picture px to frame px.
+    img, x = zoom(base, t0, t, z0, z1, fx_, fy_), zoom(xr, t0, t, z0, z1, fx_, fy_)
+    P = lambda a, b: map_zoom(pmap(a, b), t0, t, z0, z1, fx_, fy_)
+    return img, x, P
+
+def scale_of(t0, t, z0, z1, s):
+    # Picture px to frame px at time t (cover scale s times the zoom): for radii and widths.
+    return s * (z0 + (z1 - z0) * ease_out((t - t0) / 3.6))
+
+def glow_layer(draw_fn, blur=10):
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_fn(ImageDraw.Draw(layer, "RGBA"))
+    out = layer.filter(ImageFilter.GaussianBlur(blur))
+    out.alpha_composite(layer)
+    return out
+
+# Muscles on the front picture (019's 01-front.png, picture px): centre lines and widths, left then right.
+MASSETER = [([(226, 700), (214, 790), (206, 885)], [58, 74, 62]), ([(642, 700), (654, 790), (662, 885)], [58, 74, 62])]
+BUCC_FRONT = [([(336, 832), (282, 820), (230, 812)], [30, 38, 34]), ([(530, 832), (584, 820), (636, 812)], [30, 38, 34])]
+FRONT_LM = [(290, 565), (350, 568), (515, 568), (580, 565), (300, 515), (565, 515), (435, 470), (435, 640), (435, 705),
+            (392, 742), (480, 742), (335, 832), (530, 832), (435, 805), (435, 866), (435, 1015), (195, 830), (300, 950),
+            (565, 950), (670, 830), (215, 670), (655, 670), (370, 925), (500, 925)]
+# The fish face (03-fish-face.png): the buccinator, from the mouth corner back into the hollow of each cheek.
+BUCC_FISH = [([(352, 806), (300, 800), (250, 795), (205, 800)], [30, 40, 44, 36]),
+             ([(428, 806), (480, 800), (530, 795), (575, 800)], [30, 40, 44, 36])]
+# The chin lift (04-chin-lift.png): the platysma, two sheets from under the jaw down to the collarbone.
+PLATYSMA = [([(590, 758), (556, 860), (515, 960), (478, 1045)], [62, 74, 84, 92]),
+            ([(478, 748), (446, 852), (404, 952), (356, 1030)], [54, 64, 72, 80])]
+# The mouth X-ray on the profile (014's 01-straight.png), the same points as page/xray.js.
+ROOF = [(548, 553), (530, 542), (506, 534), (476, 531), (446, 535), (419, 543), (396, 555)]
+TOP_TEETH, LOW_TEETH = (546, 545), (544, 569)
+TONGUE_LOW = [(540, 581), (528, 575), (506, 572), (478, 571), (450, 574), (423, 580), (398, 588)]
+TONGUE_UP = [(545, 556), (531, 548), (507, 540), (477, 537), (447, 541), (420, 548), (397, 559)]
+UNDER = [(390, 630), (430, 612), (465, 608), (498, 605), (523, 597), (539, 588)]
+EAR, SHOULDER, C7 = (300, 478), (300, 873), (262, 782)
+
+def mix(a, b, k): return a + (b - a) * k
+def tongue_top(tip, body):
+    return [(mix(x, TONGUE_UP[i][0], mix(tip, body, min(1, i / 2))), mix(y, TONGUE_UP[i][1], mix(tip, body, min(1, i / 2))))
+            for i, (x, y) in enumerate(TONGUE_LOW)]
 
 # ---------- sections ----------
 def sec_hook(t):
-    img = zoom(FRONT, 0, t, 1.0, 1.05, 540, 950)
-    sy = -60 + 2200 * ease_out(t / 1.4)  # scan sweeps down the face
-    img.alpha_composite(fade(mesh_layer([map_zoom(p, 0, t, 1.0, 1.05, 540, 950) for p in FRONT_MESH], sy), 0.85))
-    img = scan_line(img, sy, 1 - clamp((t - 1.3) / 0.4))
-    d = ImageDraw.Draw(img, "RGBA")
-    k = ease_back(t / 0.3)
-    brackets(d, (90 + 60 * (1 - k), 520 + 60 * (1 - k), W - 90 - 60 * (1 - k), 1450 - 60 * (1 - k)), a=int(255 * clamp(k)))
+    # The cover: the scanner bar already halfway down his face, X-ray above it, then it runs to the bottom, the
+    # landmarks join up as it passes them, and the five worked muscles light up red one after another.
+    img, xr, P = cam(FRONT_G, FRONT_X, PF, 0, t, 1.0, 1.05, 540, 950)
+    y0, y1 = 820, 2000
+    pos = y0 + (y1 - y0) * ease_out(t / 0.95)
+    img = fx.sweep(img, xr, pos, alpha=1 - clamp((t - 0.9) / 0.2))
+    pts = [P(*p) for p in FRONT_LM]
+    # When the bar passes each point (the inverse of the bar's motion); points already above it start shown.
+    times = []
+    for _, y in pts:
+        f = clamp((y - y0) / (y1 - y0))
+        times.append(-1 if y < y0 else 0.95 * (1 - (1 - f) ** (1 / 3)))
+    fx.landmarks(img, pts, t, times=times, alpha=0.9)
+    s = scale_of(0, t, 1.0, 1.05, 1.25)
+    groups = [MASSETER, BUCC_FRONT]
+    def draw(d):
+        for gi, g in enumerate(groups):
+            for line, widths in g:
+                at = 0.75 + 0.18 * gi
+                a = clamp((t - at) / 0.12)
+                if a <= 0: continue
+                k = 0.5 + 0.5 * math.sin((t - at) * 14)
+                fx.muscle(d, [P(*p) for p in line], [w * s for w in widths], k=k, s=1, alpha=a)
+    img.alpha_composite(glow_layer(draw, 12))
     img.alpha_composite(VIG)
-    big_words(img, "5 LOOKSMAX", t, 0.05, y=300, size=130)
-    big_words(img, "FACE EXERCISES", t, 0.3, y=470, size=104, box=(255, 255, 255))
+    pct = int(100 * clamp(t / 0.95))
+    fx.readout(img, (70, 1450), f"SCANNING FACE {pct:3d}%" if t < 1.05 else "5 MOVES FOUND", t, -1.0, size=40, cps=60)
+    big_words(img, "5 LOOKSMAX", t, -0.3, y=300, size=130)  # already in place on the first frame (the cover)
+    big_words(img, "FACE EXERCISES", t, -0.3, y=470, size=104, box=(255, 255, 255))
     chip(img, (380, 1560), "RANKED", t, 0.75, color=YELLOW, size=80)
     return img
 
-def exercise(t, t0, base, pmap, fx, fy, marks, chips, scan=True):
-    # Common shape of one ranked exercise: push-in, scan sweep, glowing marks, chips, badge and title.
-    lt = t - t0
-    img = zoom(base, t0, t, 1.0, 1.07, fx, fy)
-    if scan and lt < 1.1:
-        img = scan_line(img, -60 + 2100 * ease_out(lt / 0.9), 1 - clamp((lt - 0.8) / 0.3))
-    layer = glow(lambda d: marks(d, lambda x, y: map_zoom(pmap(x, y), t0, t, 1.0, 1.07, fx, fy), lt))
-    img.alpha_composite(layer)
+def sec_mewing(t):
+    # The tongue-check X-ray (016's look): close on his profile, the window over his mouth, the tongue low and red,
+    # then the tip and the whole tongue rise flat to the roof of the mouth and turn cyan; the back part glows.
+    t0 = 2.0; lt = t - t0
+    img, xr, P = cam(PRO_G, PRO_X, PPRO, t0, t, 1.22, 1.34, 700, 860)
+    s = scale_of(t0, t, 1.22, 1.34, 1.5)
+    tip = ease_out((lt - 0.55) / 0.45)
+    body = ease_out((lt - 0.9) / 0.6)
+    back = clamp((lt - 1.7) / 0.3) * (0.6 + 0.4 * math.sin((lt - 1.7) * 9))
+    def inside(d, T, ss):
+        Q = lambda a, b: T(*P(a, b))
+        w = s * ss
+        top = fx.smooth([Q(*p) for p in tongue_top(tip, body)], 6)
+        under = fx.smooth([Q(*p) for p in UNDER], 6)
+        up = min(tip, body)
+        d.polygon(top + under, fill=(235, int(mix(95, 120, up)), int(mix(120, 140, up)), 225))
+        mid = [(x, y + 14 * w) for x, y in top]  # a lighter band under the edge: the tongue's upper surface
+        d.line(mid, fill=(255, 170, 185, 150), width=int(10 * w), joint="curve")
+        d.line(top, fill=(CYAN if up > 0.5 else RED) + (255,), width=int(7 * w), joint="curve")
+        if back > 0:
+            d.line(top[len(top) // 2:], fill=YELLOW + (int(255 * back),), width=int(12 * w), joint="curve")
+        for (x, y), h in [(TOP_TEETH, 18), (LOW_TEETH, 17)]:
+            a, b = Q(x, y), Q(x + 10, y + h)
+            d.rounded_rectangle([a, b], radius=int(4 * w), fill=(240, 246, 255, 240))
+        r = fx.smooth([Q(*p) for p in ROOF], 4)  # the roof of the mouth, dashed
+        for i in range(len(r) - 1):
+            if i % 3 != 2: d.line([r[i], r[i + 1]], fill=(255, 255, 255, 230), width=int(5 * w))
+    c = P(494, 566)
+    img = fx.lens(img, xr, c, 128 * s, clamp(lt / 0.4), t, inside=inside, label="X-RAY", ring=CYAN)
     img.alpha_composite(VIG)
-    for (x, y), text, at, col in chips:
-        px, py = map_zoom(pmap(x, y), t0, t, 1.0, 1.07, fx, fy)
-        chip(img, (px, py), text, t, t0 + at, color=col)
+    fx.readout(img, (70, 445), "TONGUE ▸ ROOF OF MOUTH" if lt > 1.0 else "TONGUE ▸ LOW", t, t0 + 0.4, size=36)
+    if lt < 1.0: chip(img, (70, 1340), "TONGUE LOW", t, t0 + 0.35, color=RED)
+    else: chip(img, (70, 1340), "TONGUE UP", t, t0 + 1.0, color=CYAN)
     return img
 
-def marks_mewing(d, P, lt):
-    a = int(255 * clamp((lt - 0.4) / 0.3))
-    # Tongue up: a cyan arc where the roof of the mouth is, just above the closed lips, and an up arrow.
-    m = P(432, 842)
-    d.arc([m[0] - 95, m[1] - 45, m[0] + 95, m[1] + 75], 200, 340, fill=CYAN + (a,), width=10)
-    up = clamp((lt - 0.6) / 0.5)
-    d.line([(m[0], m[1] + 10), (m[0], m[1] - 70 * up)], fill=(255, 255, 255, a), width=8)
-    d.polygon([(m[0], m[1] - 70 * up - 34), (m[0] - 22, m[1] - 70 * up), (m[0] + 22, m[1] - 70 * up)], fill=(255, 255, 255, a))
-    jaw = [P(140, 630), P(200, 860), P(432, 985), P(668, 860), P(728, 630)]
-    n = clamp((lt - 0.5) / 0.8)
-    d.line(jaw[: 2 + int(3 * n)], fill=CYAN + (a,), width=8, joint="curve")
-    for p in [P(300, 520), P(565, 520), P(316, 572), P(556, 572), P(432, 735), m, P(432, 985)]:
-        dot(d, p, a=a)
+def sec_fish(t):
+    # An X-ray lens on each cheek: the buccinator pulls in and stays in, a yellow ring counts the hold.
+    t0 = 5.6; lt = t - t0
+    img, xr, P = cam(FISH_G, FISH_X, PFISH, t0, t, 1.0, 1.07, 540, 1060)
+    s = scale_of(t0, t, 1.0, 1.07, W / 768)
+    hold = clamp((lt - 0.9) / 2.6)
+    k = ease_out((lt - 0.35) / 0.4) * (0.85 + 0.15 * math.sin(lt * 20))
+    for i, (line, widths) in enumerate(BUCC_FISH):
+        def inside(d, T, ss, line=line, widths=widths):
+            fx.muscle(d, [T(*P(*p)) for p in line], [w * s * ss for w in widths], k=k, s=ss)
+        c = P(*((268, 800) if i == 0 else (512, 800)))
+        img = fx.lens(img, xr, c, 88 * s, clamp((lt - 0.1 * i) / 0.4), t + i, inside=inside, progress=hold,
+                      label="CHEEK MUSCLE" if i == 0 else None)
+    img.alpha_composite(VIG)
+    fx.readout(img, (70, 445), f"HOLD {min(5, int(hold * 5) + (1 if hold > 0 else 0))}/5" if lt > 0.9 else "BUCCINATOR", t, t0 + 0.4, size=36)
+    return img
 
-def marks_fish(d, P, lt):
-    a = int(255 * clamp((lt - 0.35) / 0.3))
-    pulse = 1 + 0.12 * math.sin(lt * 9)
-    for c in [(262, 795), (510, 795)]:  # the hollows the fish face pulls in
-        x, y = P(*c)
-        r = 58 * pulse
-        d.ellipse([x - r, y - r * 1.3, x + r, y + r * 1.3], outline=CYAN + (a,), width=8)
-        for i in range(6):
-            ang = i * math.pi / 3 + lt * 1.5
-            d.ellipse([x + math.cos(ang) * r - 5, y + math.sin(ang) * r * 1.3 - 5, x + math.cos(ang) * r + 5, y + math.sin(ang) * r * 1.3 + 5], fill=CYAN + (a,))
-    dot(d, P(388, 815), 16, YELLOW, a)
-    # Hold timer: 5 ticks filling around the mouth from 2.5 s.
-    hold = clamp((lt - 2.5) / 1.0)
-    x, y = P(388, 815)
-    if hold > 0:
-        d.arc([x - 60, y - 60, x + 60, y + 60], -90, -90 + 360 * hold, fill=YELLOW + (255,), width=10)
-
-def marks_lift(d, P, lt):
-    a = int(255 * clamp((lt - 0.35) / 0.3))
-    n = clamp((lt - 0.5) / 1.2)
-    line = [P(688, 692), P(610, 735), P(560, 770), P(548, 860), P(545, 960), P(548, 1040)]
-    pts = line[: 2 + int((len(line) - 2) * n)]
-    d.line(pts, fill=CYAN + (a,), width=10, joint="curve")
-    for p in pts: dot(d, p, 10, CYAN, a, 4)
-    # Upward arrow by the face: "look up".
+def sec_lift(t):
+    # One big lens on the front of his neck: the platysma's two sheets tighten each time he pushes his lip over.
+    t0 = 9.2; lt = t - t0
+    img, xr, P = cam(LIFT_G, LIFT_X, PLIFT, t0, t, 1.0, 1.07, 640, 1150)
+    s = scale_of(t0, t, 1.0, 1.07, W / 768)
+    k = ease_out((lt - 0.9) / 0.3) * (0.55 + 0.45 * math.sin((lt - 0.9) * 7))
+    def inside(d, T, ss):
+        for line, widths in PLATYSMA:
+            fx.muscle(d, [T(*P(*p)) for p in line], [w * s * ss for w in widths], k=max(0, k), s=ss, fibers=9)
+    img = fx.lens(img, xr, P(512, 892), 158 * s, clamp(lt / 0.45), t, inside=inside, label="PLATYSMA")
+    # Look up: an arrow by his face.
+    a = int(255 * clamp((lt - 0.3) / 0.3))
     x, y = P(720, 470)
+    d = ImageDraw.Draw(img, "RGBA")
     d.line([(x, y + 90), (x, y - 20)], fill=(255, 255, 255, a), width=9)
     d.polygon([(x, y - 56), (x - 24, y - 16), (x + 24, y - 16)], fill=(255, 255, 255, a))
+    img.alpha_composite(VIG)
+    fx.readout(img, (70, 445), "NECK ▸ UNDER THE JAW", t, t0 + 0.5, size=36)
+    return img
 
-def marks_clench(d, P, lt):
-    a = int(255 * clamp((lt - 0.35) / 0.3))
-    # Masseter at each jaw corner: glowing ovals that pulse like a slow, half-strength clench.
-    beat = 0.5 + 0.5 * math.sin(lt * 4.5)
-    for c in [(238, 815), (626, 815)]:
-        x, y = P(*c)
-        r = 44 + 8 * beat
-        d.ellipse([x - r, y - r * 1.6, x + r, y + r * 1.6], fill=CYAN + (int(a * (0.18 + 0.22 * beat)),), outline=CYAN + (a,), width=7)
-    jaw = [P(140, 630), P(200, 860), P(432, 985), P(668, 860), P(728, 630)]
-    d.line(jaw, fill=CYAN + (a,), width=7, joint="curve")
-    # Strength meter, half full, top right.
-    if lt > 0.5:
-        x0, y0 = 760, 470
-        d.rounded_rectangle([x0, y0, x0 + 46, y0 + 260], radius=20, outline=(255, 255, 255, 255), width=5)
-        fill = clamp((lt - 0.5) / 0.6) * 0.5
-        d.rounded_rectangle([x0 + 8, y0 + 252 - 244 * fill, x0 + 38, y0 + 252], radius=14, fill=YELLOW + (255,))
+def sec_clench(t):
+    # A lens on each jaw corner: the masseters tighten at half strength, a meter that stops at 50%.
+    t0 = 12.8; lt = t - t0
+    img, xr, P = cam(FRONT_G, FRONT_X, PF, t0, t, 1.0, 1.07, 540, 1000)
+    s = scale_of(t0, t, 1.0, 1.07, 1.25)
+    k = 0.5 * ease_out((lt - 0.4) / 0.4) * (0.75 + 0.25 * math.sin((lt - 0.4) * 6))
+    for i, (line, widths) in enumerate(MASSETER):
+        def inside(d, T, ss, line=line, widths=widths):
+            fx.muscle(d, [T(*P(*p)) for p in line], [w * s * ss for w in widths], k=k, s=ss)
+        c = P(*((215, 792) if i == 0 else (653, 792)))
+        img = fx.lens(img, xr, c, 100 * s, clamp((lt - 0.1 * i) / 0.4), t + i, inside=inside,
+                      label="MASSETER" if i == 0 else None)
+    if lt > 0.5:  # the strength meter, half full
+        d = ImageDraw.Draw(img, "RGBA")
+        x0, y0 = 960, 430
+        d.rounded_rectangle([x0, y0, x0 + 50, y0 + 300], radius=22, fill=(4, 12, 24, 200), outline=(255, 255, 255, 255), width=5)
+        f = clamp((lt - 0.5) / 0.6) * 0.5
+        d.rounded_rectangle([x0 + 9, y0 + 291 - 282 * f, x0 + 41, y0 + 291], radius=15, fill=YELLOW + (255,))
+        d.text((x0 + 25, y0 + 340), "50%", font=font(56), fill=YELLOW, anchor="mm", stroke_width=6, stroke_fill=INK)
+    img.alpha_composite(VIG)
+    fx.readout(img, (70, 445), "JAW ▸ HALF STRENGTH", t, t0 + 0.5, size=36)
+    return img
 
-def marks_tuck(d, P, lt):
-    ear, shoulder = P(300, 478), P(300, 873)
-    ghost = (ear[0] + 100 * 1.5 / 1.5 * (1 - clamp((lt - 0.9) / 0.7)), ear[1])
-    a = int(255 * clamp((lt - 0.3) / 0.3))
-    # Red line: where the ear would sit with the head pushed forward, sliding back onto the cyan line.
-    if lt < 1.8:
-        ra = int(a * (1 - clamp((lt - 1.4) / 0.4)))
-        gx = ear[0] + 150 * (1 - clamp((lt - 0.9) / 0.7))
-        d.line([(gx, ear[1]), (gx, shoulder[1])], fill=RED + (ra,), width=8)
-        dot(d, (gx, ear[1]), 18, RED, ra, 7)
-    ca = int(255 * clamp((lt - 1.2) / 0.4))
-    d.line([ear, shoulder], fill=CYAN + (ca,), width=9)
-    dot(d, ear, 20, CYAN, ca, 8); dot(d, shoulder, 20, CYAN, ca, 8)
-    chin, angle, neck = P(565, 628), P(465, 670), P(427, 740)
-    ja = int(255 * clamp((lt - 1.9) / 0.4))
-    d.line([chin, angle, neck], fill=CYAN + (ja,), width=9, joint="curve")
-    d.arc([angle[0] - 70, angle[1] - 70, angle[0] + 70, angle[1] + 70], -10, 122, fill=YELLOW + (ja,), width=8)
-    # Arrow: glide the head straight back.
-    if 0.4 < lt < 1.8:
-        y = P(0, 560)[1]
-        x = P(700, 0)[0]
-        d.line([(x + 110, y), (x, y)], fill=(255, 255, 255, a), width=10)
-        d.polygon([(x - 30, y), (x + 10, y - 28), (x + 10, y + 28)], fill=(255, 255, 255, a))
+def spine(d, T, base, ang, seg, s, color):
+    # Seven neck vertebrae stacked up from C7 at base; ang (degrees) tips the stack forward, more toward the top.
+    x, y = base
+    heading = -90.0
+    pts = []
+    for i in range(7):
+        heading += ang / 7
+        h = math.radians(heading)
+        nx, ny = x + math.cos(h) * seg, y + math.sin(h) * seg
+        pts.append(((x + nx) / 2, (y + ny) / 2, heading))
+        x, y = nx, ny
+    for cx, cy, hd in pts:
+        h = math.radians(hd + 90)  # across the neck
+        u, v = (math.cos(h), math.sin(h)), (math.cos(math.radians(hd)), math.sin(math.radians(hd)))
+        bw, bh = 19, 11  # half width across, half height along
+        body = [(cx + u[0] * a * bw + v[0] * b * bh, cy + u[1] * a * bw + v[1] * b * bh) for a, b in [(-1, -1), (1, -1), (1, 1), (-1, 1)]]
+        d.polygon([T(*p) for p in body], fill=color + (210,), outline=(255, 255, 255, 255), width=int(2 * s))
+        sp = [(cx - u[0] * bw, cy - u[1] * bw), (cx - u[0] * (bw + 20) + v[0] * 6, cy - u[1] * (bw + 20) + v[1] * 6)]
+        d.line([T(*p) for p in sp], fill=color + (230,), width=int(6 * s))
+    return (x, y)
+
+def sec_tuck(t):
+    # A lens on his neck shows the neck bones tipped forward (red), then gliding back into a straight stack (cyan)
+    # as he tucks his chin; then the ear-over-shoulder line and the jaw's angle.
+    t0 = 16.4; lt = t - t0
+    img, xr, P = cam(PRO_G, PRO_X, PPRO, t0, t, 1.0, 1.07, 600, 1000)
+    s = scale_of(t0, t, 1.0, 1.07, 1.5)
+    back = ease_out((lt - 0.6) / 0.9)
+    ang = 34 * (1 - back)
+    col = tuple(int(mix(a, b, back)) for a, b in zip(RED, CYAN))
+    def inside(d, T, ss):
+        def Q(a, b):
+            fxp, fyp = P(a, b)
+            return T(fxp, fyp)
+        # Work in picture px: Q maps them; widths scale with s*ss.
+        top = spine(d, Q, C7, ang, 31, s * ss, col)
+        d.ellipse([Q(top[0] - 16, top[1] - 16), Q(top[0] + 16, top[1] + 16)], outline=(255, 255, 255, 230), width=int(4 * s * ss))
+    img = fx.lens(img, xr, P(292, 668), 150 * s, clamp(lt / 0.45), t, inside=inside, label="NECK", ring=col)
+    d = ImageDraw.Draw(img, "RGBA")
+    ca = int(255 * clamp((lt - 1.5) / 0.4))
+    if ca:
+        layer = glow_layer(lambda g: (g.line([P(*EAR), P(*SHOULDER)], fill=CYAN + (ca,), width=9),
+                                      [dot(g, P(*p), 20, CYAN, ca, 8) for p in (EAR, SHOULDER)]), 8)
+        img.alpha_composite(layer)
+    ja = int(255 * clamp((lt - 2.2) / 0.4))
+    if ja:
+        chin, angle, neck = P(565, 628), P(465, 670), P(427, 740)
+        layer = glow_layer(lambda g: (g.line([chin, angle, neck], fill=CYAN + (ja,), width=9, joint="curve"),
+                                      g.arc([angle[0] - 70, angle[1] - 70, angle[0] + 70, angle[1] + 70], -10, 122, fill=YELLOW + (ja,), width=8)), 8)
+        img.alpha_composite(layer)
+    img.alpha_composite(VIG)
+    fx.readout(img, (70, 445), "NECK ▸ STACKED" if lt > 1.5 else "NECK ▸ TIPPED FORWARD", t, t0 + 0.4, size=36,
+               color=CYAN if lt > 1.5 else RED)
+    if lt < 1.5: chip(img, *[(560, 330 + 140)], "HEAD FORWARD", t, t0 + 0.3, color=RED)
+    else: chip(img, (560, 470), "EARS OVER SHOULDERS", t, t0 + 1.5, color=CYAN, size=40)
+    return img
 
 def sec_card(t):
     lt = t - 20.0
@@ -373,36 +483,25 @@ def sec_card(t):
     big_words(img, "ON THE APP STORE", t, 20.25, y=1130, size=96, box=INK, color=(255, 255, 255))
     return img
 
-SEC_FN = {
-    "mewing": lambda t: exercise(t, 2.0, FRONT, PF, 540, 1000, marks_mewing,
-                                 [((560, 900), "TONGUE UP", 0.7, CYAN)]),
-    "fish": lambda t: exercise(t, 5.6, FISH, PFISH, 540, 1050, marks_fish,
-                               [((560, 600), "CHEEKS", 0.7, CYAN)]),
-    "lift": lambda t: exercise(t, 9.2, LIFT, PLIFT, 600, 950, marks_lift,
-                               [((90, 860), "UNDER THE JAW", 0.9, CYAN)]),
-    "clench": lambda t: exercise(t, 12.8, FRONT, PF, 540, 1000, marks_clench,
-                                 [((40, 600), "MASSETER", 0.7, CYAN), ((470, 1010), "50%", 1.2, YELLOW)]),
-    "tuck": lambda t: exercise(t, 16.4, PROFILE, PPRO, 600, 1000, marks_tuck,
-                               [((60, 760), "EARS OVER SHOULDERS", 1.4, CYAN), ((420, 380), "HEAD FORWARD", 0.5, RED),
-                                ((500, 760), "JAW ANGLE", 2.1, YELLOW)]),
-}
+
+SEC_FN = {"hook": sec_hook, "mewing": sec_mewing, "fish": sec_fish, "lift": sec_lift, "clench": sec_clench,
+          "tuck": sec_tuck, "card": sec_card}
 
 def frame(t):
     for a, b, key in SECTIONS:
         if a <= t < b or (key == "card" and t >= a):
             break
-    if key == "hook":
-        img = sec_hook(t)
-    elif key == "card":
-        img = sec_card(t)
-    else:
-        img = SEC_FN[key](t)
+    img = SEC_FN[key](t)
+    if key in NUMBERS:
         n, title = NUMBERS[key]
         badge(img, n, t, a + 0.05)
         big_words(img, title, t, a + 0.12, y=330, size=112)
     caption(img, t)
-    flash(img, t, a)
+    if key != "hook": flash(img, t, a)  # no flash on the cover frame
     return img.convert("RGB")
+
+def frame_bytes(i):
+    return frame(i / FPS).tobytes()
 
 # ---------- sound: a phonk-style beat made in code, 120 BPM, with hits on each cut ----------
 SR = 44100
@@ -464,7 +563,7 @@ def sound():
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
 if STILLS:
-    times = [0.9, 3.4, 7.0, 11.0, 14.5, 18.9, 21.5]
+    times = [0.0, 1.2, 4.2, 8.0, 11.0, 14.6, 17.0, 19.0]
     shots = [frame(t) for t in times]
     for t, s in zip(times, shots):
         s.save(f"{OUT}/still-{t:04.1f}.jpg", quality=88)
@@ -481,8 +580,10 @@ else:
                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", f"{OUT}/021-five-exercises.mp4"],
                           stdin=subprocess.PIPE)
     total = int(END * FPS)
-    for i in range(total):
-        ff.stdin.write(frame(i / FPS).tobytes())
-        if i % 60 == 0: print(f"frame {i}/{total}", flush=True)
+    from multiprocessing import Pool
+    with Pool() as pool:  # frames drawn in parallel, written in order
+        for i, buf in enumerate(pool.imap(frame_bytes, range(total), chunksize=6)):
+            ff.stdin.write(buf)
+            if i % 60 == 0: print(f"frame {i}/{total}", flush=True)
     ff.stdin.close(); ff.wait()
     print("video ok", ff.returncode)

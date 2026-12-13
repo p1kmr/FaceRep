@@ -20,17 +20,18 @@ code, captions only (no narrator yet). Script 7 in the owner's Claude Doc "FaceR
 
 | Time | Shot | On screen | Caption |
 |---|---|---|---|
-| 0–2 | hook | His face under a cyan dot grid, scan line sweeping, corner brackets: 5 LOOKSMAX / FACE EXERCISES. | |
-| 2–5.6 | 5 mewing | Badge 5, MEWING. Cyan arc on his lips, an arrow pushing up behind them. | TONGUE UP, LIPS CLOSED · TRAINS HOW IT RESTS · WON'T MOVE BONE |
-| 5.6–9.2 | 4 fish face | Badge 4, FISH FACE. Rings on the hollows of his cheeks, a hold timer filling. | SUCK CHEEKS IN · WORKS YOUR CHEEKS · HOLD 5 |
-| 9.2–12.8 | 3 chin lift | Badge 3, CHIN LIFT. His profile looking up, a line traced down the front of his neck, UNDER THE JAW chip. | LOOK UP · LOWER LIP OVER · TRAINS UNDER THE JAW |
-| 12.8–16.4 | 2 jaw clench | Badge 2, JAW CLENCH. Cyan ovals on both masseters, a meter that stops at half. | HALF STRENGTH · HITS THE MASSETER · CLICKS? SKIP IT |
-| 16.4–20 | 1 chin tuck | Badge 1, CHIN TUCK. His profile: a red head-forward line slides back onto the cyan ear-over-shoulder line, the jaw's angle marked. | CHIN BACK · EARS OVER SHOULDERS · JAW ANGLE SHOWS |
+| 0–2 | hook | Cover: his face half X-ray (navy, edges glowing cyan), the scanner bar halfway down and running to the bottom; face points join into a mesh as it passes; the masseters and cheek muscles light up red. 5 LOOKSMAX / FACE EXERCISES, SCANNING FACE %, then 5 MOVES FOUND. | |
+| 2–5.6 | 5 mewing | His profile, close. The tongue-check X-ray lens on his mouth: the tongue low and red, then the tip and the whole tongue rise flat to the roof and turn cyan, the back part glows. TONGUE LOW, then TONGUE UP. | TONGUE UP, LIPS CLOSED · TRAINS HOW IT RESTS · WON'T MOVE BONE |
+| 5.6–9.2 | 4 fish face | A lens on each cheek: the cheek muscle (buccinator) pulls in and holds; yellow rings count the hold. | SUCK CHEEKS IN · WORKS YOUR CHEEKS · HOLD 5 |
+| 9.2–12.8 | 3 chin lift | Looking up; one big lens on his neck: the platysma's two sheets tighten with each rep. | LOOK UP · LOWER LIP OVER · TRAINS UNDER THE JAW |
+| 12.8–16.4 | 2 jaw clench | A lens on each jaw corner: the masseters tighten at half strength; a meter stops at 50%. | HALF STRENGTH · HITS THE MASSETER · CLICKS? SKIP IT |
+| 16.4–20 | 1 chin tuck | His profile; a lens on his neck: the neck bones tipped forward (red) glide back into a straight stack (cyan), then the ear-over-shoulder line and the jaw's angle. HEAD FORWARD, then EARS OVER SHOULDERS. | CHIN BACK · EARS OVER SHOULDERS · JAW ANGLE SHOWS |
 | 20–23 | card | His face fades into the pale blue, ON THE APP STORE, the App Store card "FaceRep: Looksmax Face Workout". | REAL REPS, NO GADGETS |
 
 ## Facts
 
 - Mewing is named as tongue posture only: "won't move bone". No face-shape or bone changes are promised.
+- The muscles and neck bones in the lenses are drawings of where they sit, not pictures of him changing.
 - Chin Lift's cue matches the app's ("push your lower lip over your top lip"). Jaw clench says half strength and
   to skip it if the jaw clicks.
 - No results, no prices, nothing free, no score or face rating. iOS only, the end card says ON THE APP STORE.
