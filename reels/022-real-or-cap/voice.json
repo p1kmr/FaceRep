@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, fact-checking looksmax trends for a friend on TikTok: punchy, confident, a little cocky and amused, a quick pace with almost no pauses inside a line. Each trend is asked as a quick, curious question. Each verdict word ('Cap.', 'Half.', 'Don't.', 'Real.') lands short and hard on its own, like a stamp, then the reason follows straight away in a matter-of-fact voice. 'Bonesmashing? Don't.' is serious, not joking. 'Real reps only. FaceRep, on the App Store.' is relaxed and friendly, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Looksmax trends. Real or cap?" },
+    { "id": "n-2", "who": "narrator", "text": "Mewing reshapes your jaw? Cap. There's no proof it moves adult bone. It's tongue posture." },
+    { "id": "n-3", "who": "narrator", "text": "Hard gum for a jawline? Half. It can grow your jaw muscle, but dentists warn about cracked teeth and jaw strain." },
+    { "id": "n-4", "who": "narrator", "text": "Bonesmashing? Don't. Doctors say it can break bones." },
+    { "id": "n-5", "who": "narrator", "text": "Chin tuck for your profile? Real. Ears over shoulders, and your jaw angle shows." },
+    { "id": "n-6", "who": "narrator", "text": "Real reps only. FaceRep, on the App Store." }
+  ]
+}
