@@ -7,7 +7,7 @@
 # reels/023-hollow-cheeks), each clip is mixed in at its line's start and its captions are stretched to the clip.
 import math, os, subprocess, sys, wave
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import ImageOps, Image, ImageDraw, ImageFilter, ImageFont
 
 REELS, OUT = sys.argv[1], sys.argv[2]
 HERE = f"{REELS}/023-hollow-cheeks"
@@ -143,6 +143,21 @@ def lifted_src(k):
         d.ellipse([X(305) - 60, 640, X(305) + 60, 740], fill=(255, 236, 220, int(34 * k)))
     img.alpha_composite(over.filter(ImageFilter.GaussianBlur(4)))
     return img.resize((W, H), Image.LANCZOS)
+# The app screen's camera mirror (the box at the lower right) shows a stock face that isn't our guy, so put him in
+# it, mirrored like a selfie camera and doing the cheek lift, the same exercise the screen shows.
+def put_him_in_mirror(screen):
+    box = (636, 1080, 1006, 1577)  # the mirror's inner rect in the 1080 x 2346 screen
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    face = lifted_src(1.0).convert("RGB")
+    cw = 900; ch = round(cw * bh / bw); cx, top = 541, 330  # his head and shoulders, in frame px
+    face = face.crop((cx - cw // 2, top, cx + cw // 2, top + ch)).resize((bw, bh), Image.LANCZOS)
+    face = ImageOps.mirror(face)
+    mask = Image.new("L", (bw, bh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, bw - 1, bh - 1], radius=34, fill=255)
+    screen = screen.copy()
+    screen.paste(face, box[:2], mask)
+    return screen
+SCREEN = put_him_in_mirror(SCREEN)
 LIFT_STEPS = 12
 _lift = {}
 def lift_looks(k):
