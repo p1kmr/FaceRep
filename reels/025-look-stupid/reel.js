@@ -1,0 +1,281 @@
+// "3 face exercises that look stupid" (script.md, scripts-11-15.md script 11), about 25 s with the estimated voice: a
+// 3-2-1 countdown on number cards (020's), each a funny-looking FaceRep exercise and what it trains: cheek puff, O
+// stretch, lion face; Lion Face carries the app's jaw caution.
+// Pictures: 01-front (017/019) and THREE NEW ONES that don't exist yet (Figma had no AI credits on 13 Dec):
+// 03-cheek-puff, 04-o-stretch and 05-lion-face. script.md has the exact prompt for each. Every point on them in POSES
+// below is a guess from 01-front's framing: read them off the new pictures (a 25 px grid) before the first render.
+// Render on the Mac: node reels/render.mjs reels/025-look-stupid --stills
+// Check here: node reels/check.mjs reels/025-look-stupid (it treats the missing pictures as 864 x 1536)
+// Voice: voice.json (Gemini Puck), made on the Mac. WORDS below are ESTIMATES (about 3 words a second); after the
+// voice is made, node reels/words.mjs reels/025-look-stupid measures it: paste its lines over WORDS.
+
+import { flash } from '/page/draw.js';
+import { CYAN, RED_LINE, YELLOW, caption, captions, clamp, endAtCuts, fontsReady, toScreen } from '/page/explain.js';
+import { barTimes, landmarks } from '/page/scanfx/mesh.js';
+import { hudTag, readout } from '/page/scanfx/hud.js';
+import { lens } from '/page/scanfx/lens.js';
+import { muscle } from '/page/scanfx/muscle.js';
+import { sweep } from '/page/scanfx/sweep.js';
+import { rgba, xrayPicture } from '/page/scanfx/xray.js';
+import { numberCard } from '/page/signs/marks.js';
+import {
+  FRONT_LM, FRONT_SPOTS, INK, RED_RGB, WHITE, YELLOW_RGB, ZYGO, endCard, eo, faceBoxes, looped, mirror, mix, picture,
+  round2, slamWords, smooth, timing, view, vignette,
+} from '/page/kit.js';
+
+await fontsReady();
+
+// ---- Timing (ESTIMATES until the Mac measures the voice) ------------------------------------------------------------
+const WORDS = {
+  'n-1': [["Three",0.06,0.42],["face",0.42,0.72],["exercises",0.72,1.29],["that",1.29,1.59],["look",1.59,1.89],["stupid,",1.89,2.3],["and",2.42,2.67],["what",2.67,2.96],["they",2.96,3.26],["train.",3.26,3.62]],
+  'n-2': [["Three:",0.06,0.42],["cheek",0.64,0.99],["puff.",0.99,1.29],["Air",1.51,1.75],["in,",1.75,1.94],["cheeks",2.06,2.48],["round.",2.48,2.83],["Cheeks",3.05,3.46],["and",3.46,3.71],["lips.",3.71,4.01]],
+  'n-3': [["Two:",0.06,0.3],["O",0.52,0.66],["stretch.",0.66,1.13],["Long",1.34,1.65],["O,",1.65,1.78],["lips",1.9,2.2],["over",2.2,2.5],["your",2.5,2.8],["teeth.",2.8,3.15],["The",3.37,3.62],["ring",3.62,3.92],["around",3.92,4.33],["your",4.33,4.63],["mouth.",4.63,4.98]],
+  'n-4': [["One:",0.06,0.3],["lion",0.52,0.82],["face.",0.82,1.13],["Mouth",1.34,1.7],["wide,",1.7,2],["tongue",2.12,2.53],["out,",2.53,2.78],["eyes",2.9,3.2],["wide.",3.2,3.5],["Cheeks",3.72,4.13],["and",4.13,4.37],["neck",4.37,4.67],["at",4.67,4.86],["once.",4.86,5.16]],
+  'n-5': [["Jaw",0.06,0.3],["hurts",0.3,0.66],["or",0.66,0.85],["clicks?",0.85,1.26],["Skip",1.48,1.78],["it.",1.78,1.97]],
+  'n-6': [["All",0.06,0.3],["three",0.3,0.66],["are",0.66,0.91],["in",0.91,1.09],["FaceRep.",1.09,1.56],["Tag",1.78,2.02],["who'd",2.02,2.38],["do",2.38,2.57],["number",2.57,2.98],["one.",2.98,3.23]],
+};
+const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { hold: 1.3 });
+const LOOP = 0.3;
+
+// ---- The three new pictures: points in picture px as if 864 x 1536 with 01-front's framing (GUESSES; scaled to the
+// real picture's width at draw time). Read them off each picture when it exists. -------------------------------------
+const POSES = {
+  '03-cheek-puff': {
+    lenses: [[282, 790], [584, 790]], // the middle of each puffed cheek
+    bucc: [[[336, 840], [282, 830], [228, 822]], [30, 38, 34]], // the buccinator, his right side (mirror() the other)
+    spots: { eyes: [250, 535, 615, 605], brows: [205, 480, 670, 548], mouth: [360, 800, 510, 880] },
+  },
+  '04-o-stretch': {
+    ring: [435, 860, 120, 150], // an ellipse round his tall O: centre x, y, half width, half height
+    spots: { eyes: [250, 535, 615, 605], brows: [205, 480, 670, 548], mouth: [345, 760, 525, 960] },
+  },
+  '05-lion-face': {
+    lenses: [[262, 712], [604, 712]], // the zygomaticus, as on 01-front
+    neck: [435, 1160], // the platysma lens, under his chin and tongue
+    platysma: [[[372, 1095], [352, 1160], [330, 1230]], [30, 36, 30]],
+    spots: { eyes: [235, 520, 630, 615], brows: [200, 460, 675, 540], mouth: [320, 760, 550, 1080] },
+  },
+};
+
+// ---- Cameras (pictures 864 x 1536 or the real size: k = 1080 x zoom / width) ----------------------------------------
+const dims = (pic) => [pic?.naturalWidth || pic?.width || 864, pic?.naturalHeight || pic?.height || 1536];
+const at864 = (w, [x, y]) => [(x * w) / 864, (y * w) / 864];
+const frontView = (t0, t, z0, z1, fy, dur = 4, w = 864, h = 1536) =>
+  view(w, h, w / 2, (fy * w) / 864, mix(z0, z1, eo((t - t0) / dur)));
+const CAMS = {
+  hook: (t) => frontView(0, t, 1.0, 1.06, 800),
+  puff: (t, w, h) => frontView(W('n-2', 1), t, 1.16, 1.24, 780, 4, w, h),
+  stretch: (t, w, h) => frontView(W('n-3', 1), t, 1.16, 1.24, 770, 4, w, h),
+  lion: (t, w, h) => frontView(W('n-4', 1), t, 0.95, 1.0, 820, 5, w, h),
+  caution: (t) => frontView(V['n-5'], t, 1.1, 1.2, 760, 2.5),
+};
+
+// ---- Shots ----------------------------------------------------------------------------------------------------------
+// Each number card holds the count word ("Three:"), then the cut to his pose lands on the exercise's name.
+const SHOTS = [[0, hook], [V['n-2'], card3], [W('n-2', 1), puff], [V['n-3'], card2], [W('n-3', 1), stretch],
+  [V['n-4'], card1], [W('n-4', 1), lion], [V['n-5'], caution], [V['n-6'], card]];
+const shotAt = (t) => SHOTS.findLastIndex(([at]) => t >= at);
+
+// 1. The hook and cover: his front picture, the scanner bar running down with the X-ray above it, the face points
+// joining; three dots pulse on his cheek, his mouth and his neck. AND WHAT THEY TRAIN types in.
+const BAR = { at: -0.55, dur: 1.25, y0: -40, y1: 2000 };
+const DOTS = [[300, 745], [435, 838], [435, 1150]];
+function hook(c, img, t) {
+  const pic = img['01-front'], cam = CAMS.hook(t), P = (q) => toScreen(q, cam);
+  picture(c, pic, cam);
+  const barY = BAR.y0 + ((BAR.y1 - BAR.y0) * (t - BAR.at)) / BAR.dur, xa = 1 - smooth(t, 0.5, 1.1);
+  if (xa > 0) sweep(c, barY, (cc) => { cc.globalAlpha = xa; xrayPicture(cc, pic, cam); cc.globalAlpha = 1; }, clamp(1 - (t - 0.6) / 0.2));
+  const pts = FRONT_LM.map(P);
+  landmarks(c, pts, t, barTimes(pts, BAR), 0.8 * (1 - smooth(t, 1.8, 2.6)));
+  vignette(c);
+  DOTS.forEach((q, i) => {
+    const on = clamp((t - (0.9 + 0.25 * i)) / 0.2);
+    if (on <= 0) return;
+    const [x, y] = P(q);
+    c.save();
+    for (let j = 0; j < 2; j++) {
+      const ph = (((t - 0.9 - 0.25 * i) * 1.1 + j / 2) % 1 + 1) % 1;
+      c.strokeStyle = rgba(YELLOW_RGB, on * (1 - ph) * 0.9);
+      c.lineWidth = 4;
+      c.beginPath();
+      c.arc(x, y, 16 + 44 * ph, 0, Math.PI * 2);
+      c.stroke();
+    }
+    c.fillStyle = c.shadowColor = CYAN;
+    c.shadowBlur = 18;
+    c.globalAlpha = on;
+    c.beginPath();
+    c.arc(x, y, 12, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+  });
+  readout(c, [70, 1300], 'AND WHAT THEY TRAIN', t, W('n-1', 6), { size: 40, cps: 30, color: YELLOW });
+  slamWords(c, '3 FACE EXERCISES', t, -0.3, { y: 345, size: 96 });
+  slamWords(c, 'THAT LOOK STUPID', t, -0.3, { y: 478, size: 88, box: WHITE });
+}
+
+// 2. The number cards (020's), each holding its count word.
+function card3(c, img, t) { numberCard(c, t, V['n-2'], '3', 'CHEEK PUFF'); }
+function card2(c, img, t) { numberCard(c, t, V['n-3'], '2', 'O STRETCH'); }
+function card1(c, img, t) { numberCard(c, t, V['n-4'], '1', 'LION FACE', { dark: true }); }
+
+// 3. #3 cheek puff: his puffed cheeks, an X-ray lens on each, the buccinator glowing; tags AIR IN, CHEEKS ROUND, then
+// CHEEKS + LIPS.
+function puff(c, img, t) {
+  const pic = img['03-cheek-puff'], [w, h] = dims(pic), cam = CAMS.puff(t, w, h), s = cam.k, P = (q) => toScreen(at864(w, q), cam);
+  const t0 = W('n-2', 1), lt = t - t0, X = POSES['03-cheek-puff'];
+  picture(c, pic, cam);
+  const k = eo((t - W('n-2', 3)) / 0.4) * (0.85 + 0.15 * Math.sin(lt * 16));
+  [X.bucc[0], mirror(X.bucc[0])].forEach((line, i) => lens(c, P(X.lenses[i]), 76 * s * (w / 864), clamp((lt - 0.15 - 0.1 * i) / 0.4), t + i, {
+    show: (cc) => xrayPicture(cc, pic, cam),
+    inside: (cc) => muscle(cc, line.map(P), X.bucc[1].map((v) => v * s * (w / 864)), Math.max(k, 0.3)),
+  }));
+  vignette(c);
+  const tag = t >= W('n-2', 7) ? ['CHEEKS + LIPS', YELLOW] : t >= W('n-2', 5) ? ['CHEEKS ROUND', CYAN] : t >= W('n-2', 3) ? ['AIR IN', CYAN] : null;
+  if (tag) hudTag(c, [540, 1290], tag[0], tag[1], 34);
+  if (lt > 0.5) hudTag(c, [290, 1215], 'BUCCINATOR', RED_LINE, 30);
+  slamWords(c, '#3 CHEEK PUFF', t, t0, { y: 300, size: 110 });
+}
+
+// 4. #2 O stretch: his tall O; on "ring" an ellipse of light runs round his mouth (the muscle ring round the lips),
+// then glows; tags LONG O, LIPS OVER TEETH, then THE RING AROUND YOUR MOUTH.
+function stretch(c, img, t) {
+  const pic = img['04-o-stretch'], [w, h] = dims(pic), cam = CAMS.stretch(t, w, h), s = cam.k * (w / 864);
+  const t0 = W('n-3', 1), X = POSES['04-o-stretch'];
+  picture(c, pic, cam);
+  vignette(c);
+  const draw = eo((t - W('n-3', 10)) / 0.6), [cx, cy] = toScreen(at864(w, X.ring), cam);
+  if (draw > 0) {
+    c.save();
+    c.strokeStyle = c.shadowColor = YELLOW;
+    c.shadowBlur = 24;
+    c.lineWidth = 10;
+    c.lineCap = 'round';
+    c.globalAlpha = 0.85 + 0.15 * Math.sin((t - W('n-3', 10)) * 9);
+    c.beginPath();
+    c.ellipse(cx, cy, X.ring[2] * s, X.ring[3] * s, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * draw);
+    c.stroke();
+    c.restore();
+  }
+  const tag = t >= W('n-3', 10) ? ['THE RING AROUND YOUR MOUTH', YELLOW] : t >= W('n-3', 5) ? ['LIPS OVER TEETH', CYAN] : t >= W('n-3', 3) ? ['LONG O', CYAN] : null;
+  if (tag) hudTag(c, [540, 1420], tag[0], tag[1], 34);
+  slamWords(c, '#2 O STRETCH', t, t0, { y: 300, size: 110 });
+}
+
+// 5. #1 lion face: mouth wide, tongue out, eyes wide; on "Cheeks" an X-ray lens lights the zygomaticus on each cheek,
+// on "neck" one lights the platysma down his neck, both glowing together on "at once".
+function lion(c, img, t) {
+  const pic = img['05-lion-face'], [w, h] = dims(pic), cam = CAMS.lion(t, w, h), s = cam.k * (w / 864);
+  const P = (q) => toScreen(at864(w, q), cam), X = POSES['05-lion-face'];
+  const t0 = W('n-4', 1);
+  picture(c, pic, cam);
+  const pulse = (a) => eo((t - a) / 0.35) * (0.85 + 0.15 * Math.sin((t - a) * 18));
+  const zk = pulse(W('n-4', 9)), pk = pulse(W('n-4', 11));
+  [ZYGO[0], mirror(ZYGO[0])].forEach((line, i) => lens(c, P(X.lenses[i]), 70 * s, clamp((t - W('n-4', 9) + 0.15 - 0.1 * i) / 0.4), t + i, {
+    show: (cc) => xrayPicture(cc, pic, cam),
+    inside: (cc) => muscle(cc, line.map(P), ZYGO[1].map((v) => v * s), zk),
+  }));
+  lens(c, P(X.neck), 80 * s, clamp((t - W('n-4', 11) + 0.15) / 0.4), t + 2, {
+    show: (cc) => xrayPicture(cc, pic, cam),
+    inside: (cc) => [X.platysma[0], mirror(X.platysma[0])].forEach((line) => muscle(cc, line.map(P), X.platysma[1].map((v) => v * s), pk)),
+    ring: YELLOW_RGB,
+  });
+  vignette(c);
+  const tag = t >= W('n-4', 12) ? ['CHEEKS + NECK', YELLOW] : t >= W('n-4', 7) ? ['EYES WIDE', CYAN]
+    : t >= W('n-4', 5) ? ['TONGUE OUT', CYAN] : t >= W('n-4', 3) ? ['MOUTH WIDE', CYAN] : null;
+  if (tag) hudTag(c, [230, 1300], tag[0], tag[1], 30); // beside the neck lens, off his mouth
+  slamWords(c, '#1 LION FACE', t, t0, { y: 300, size: 110 });
+}
+
+// 6. The jaw caution: his front picture, relaxed; his jaw corners pulse red. JAW HURTS? (red box), SKIP IT.
+const JAW = [[228, 905], [638, 905]];
+function caution(c, img, t) {
+  const t0 = V['n-5'], cam = CAMS.caution(t), P = (q) => toScreen(q, cam);
+  picture(c, img['01-front'], cam);
+  vignette(c, 0.65);
+  const on = clamp((t - t0 - 0.1) / 0.25);
+  c.save();
+  for (const q of JAW) {
+    const [x, y] = P(q);
+    for (let j = 0; j < 2; j++) {
+      const ph = ((((t - t0) * 1.3 + j / 2) % 1) + 1) % 1;
+      c.strokeStyle = rgba(RED_RGB, on * (1 - ph));
+      c.lineWidth = 6;
+      c.beginPath();
+      c.arc(x, y, 26 + 60 * ph, 0, Math.PI * 2);
+      c.stroke();
+    }
+    c.fillStyle = c.shadowColor = RED_LINE;
+    c.shadowBlur = 24;
+    c.globalAlpha = on;
+    c.beginPath();
+    c.arc(x, y, 18, 0, Math.PI * 2);
+    c.fill();
+    c.globalAlpha = 1;
+    c.shadowBlur = 0;
+  }
+  c.restore();
+  slamWords(c, 'JAW HURTS?', t, t0, { y: 300, size: 118, box: RED_LINE, color: WHITE });
+  slamWords(c, 'SKIP IT', t, W('n-5', 4), { y: 450, size: 92, box: WHITE });
+}
+
+// 7. The App Store card (021's) with his front picture soft behind; TAG WHO'D DO #1 on "Tag". The last 0.3 s fade
+// back into the cover.
+function card(c, img, t) {
+  endCard(c, t, img.icon, img['01-front'], { cardAt: W('n-6', 4), wordsAt: V['n-6'] + 0.15 });
+  slamWords(c, "TAG WHO'D DO #1", t, W('n-6', 5), { y: 300, size: 96 });
+}
+
+// ---- Captions: 2-3 words, *keyword* in yellow, on the words' own times; each ends at the next cut ---------------------
+const CAPS = endAtCuts(captions({
+  'n-1': ['*Three* face', '*exercises* that', 'look *stupid,*', 'and what', 'they *train.*'],
+  'n-2': ['*Three:*', '*cheek puff.*', '*Air in,*', 'cheeks *round.*', '*Cheeks* and', '*lips.*'],
+  'n-3': ['*Two:*', '*O stretch.*', '*Long O,*', '*lips* over', 'your *teeth.*', 'The *ring*', 'around your', '*mouth.*'],
+  'n-4': ['*One:*', '*lion face.*', '*Mouth wide,*', '*tongue out,*', '*eyes wide.*', '*Cheeks* and', '*neck* at once.'],
+  'n-5': ['*Jaw hurts*', 'or *clicks?*', '*Skip it.*'],
+  'n-6': ['All *three*', 'are in', '*FaceRep.*', '*Tag* who\'d', 'do *number one.*'],
+}, WORDS, V), SHOTS.map(([at]) => at));
+
+const NO_FLASH = new Set([hook, card3, card2, card1]); // the cover, and the cards slam in on their own
+function frame(c, t, img) {
+  const i = shotAt(t), [at, shot] = SHOTS[i];
+  c.fillStyle = INK;
+  c.fillRect(0, 0, 1080, 1920);
+  c.imageSmoothingQuality = 'high';
+  shot(c, img, t);
+  if (!NO_FLASH.has(shot)) flash(c, t - at);
+  caption(c, CAPS, t, { y: 1545, size: 86 });
+}
+
+// ---- For reels/check.mjs --------------------------------------------------------------------------------------------
+const PICS = { puff: '03-cheek-puff', stretch: '04-o-stretch', lion: '05-lion-face' };
+function check(t) {
+  const i = shotAt(t), [start, shot] = SHOTS[i], end = SHOTS[i + 1]?.[0] ?? REEL_SECONDS, name = shot.name;
+  let face = {};
+  if (name === 'card') face = faceBoxes({ fx: 0, fy: 0, sx: (1080 - 670) / 2, sy: 230, k: 670 / 864 }, FRONT_SPOTS);
+  else if (PICS[name]) face = faceBoxes(CAMS[name](t), POSES[PICS[name]].spots);
+  else if (CAMS[name]) face = faceBoxes(CAMS[name](t), FRONT_SPOTS);
+  return { shot: name, start, end, face };
+}
+
+export const REEL = {
+  seconds: REEL_SECONDS,
+  bpm: 120,
+  screens: [],
+  art: ['01-front', '03-cheek-puff', '04-o-stretch', '05-lion-face'],
+  stills: [0, 0.4, 1.6, V['n-2'] + 0.2, W('n-2', 1) + 0.3, W('n-2', 7), V['n-3'] + 0.2, W('n-3', 5), W('n-3', 12),
+    V['n-4'] + 0.2, W('n-4', 5), W('n-4', 12) + 0.2, V['n-5'] + 0.3, W('n-5', 4) + 0.2, W('n-6', 5) + 0.3,
+    REEL_SECONDS - 0.4, REEL_SECONDS - 0.05].map(round2),
+  // For page/sound.js: a hit on the cover and on each number card, a whoosh into each other cut; dings on "ring",
+  // "neck" and the card; a record scratch into the jaw caution.
+  cues: {
+    hits: [0, V['n-2'], V['n-3'], V['n-4'], V['n-5']],
+    cuts: [W('n-2', 1), W('n-3', 1), W('n-4', 1), V['n-6']],
+    dings: [W('n-3', 10), W('n-4', 11), W('n-6', 4)],
+    scratches: [V['n-5'] - 0.03],
+    end: END('n-6') + 0.6,
+  },
+  voice: Object.entries(V).map(([id, at]) => ({ id, at })),
+  draw: looped(frame, REEL_SECONDS, LOOP),
+  check,
+};
