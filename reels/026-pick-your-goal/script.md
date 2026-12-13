@@ -87,7 +87,7 @@ Turn the AI label on (AI pictures and AI voice).
 
 YouTube (Short):
 Jawline, cheekbones or eyes? One exercise for each #shorts
-Tongue press, cheek lift and lower lid lift. FaceRep has a program for each, on the App Store.
+Jaw jut, cheek lift and lower lid lift. FaceRep has a program for each, on the App Store.
 #looksmax #jawline #facerep #shorts
 Altered or synthetic content: No (an illustrated guy, not a real person, place or event).
 
