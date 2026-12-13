@@ -56,8 +56,8 @@ const POSES = {
   '05-lion-face': {
     lenses: [[290, 750], [576, 750]], // the zygomaticus, on his raised cheeks
     zygo: [[[258, 672], [290, 752], [322, 832]], [20, 26, 20]], // cheekbone to mouth corner, his right side
-    neck: [433, 1160], // the platysma lens, on his throat between chin (y 1105) and collar (y 1235)
-    neckR: 52,
+    neck: [433, 1146], // the platysma lens, on his throat between chin (y 1100) and collar (y 1280); high and small enough to clear the captions
+    neckR: 44,
     platysma: [[[407, 1115], [400, 1160], [393, 1205]], [20, 24, 20]],
     spots: { eyes: [250, 530, 610, 598], brows: [205, 474, 662, 528], mouth: [320, 790, 548, 1055] },
   },
