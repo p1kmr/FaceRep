@@ -12,7 +12,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `page/draw.js` | the phone, the lifted-out circle and card, the words, the icon and the button |
 | `page/sound.js` | the beat and the sound effects, made in code |
 | `page/encode.js`, `page/main.js`, `page/index.html` | the render page: draws each frame and writes the MP4 |
-| `render.mjs` | serves the page and only the files it may read, starts Chrome, saves `out/` |
+| `render.mjs` | serves the page and only the files it may read, starts Chrome (its own profile per run, so two reels can render at once), saves `out/` |
 | `voice.mjs` | the characters' voices with Gemini (`lib/gemini.mjs`, copied from Reel Studio): one request per character, cut into one clip per line |
 | `page/voice.js` | mixes the voice clips over the beat, the beat ducked under each line |
 | `page/frames.js` | `--ffmpeg` (cloud sessions): sends the sound and every frame to render.mjs, which pipes them into ffmpeg |
@@ -21,6 +21,11 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `page/profile/` | the profile style (from 014-phone-neck): `posture.js` moves an AI picture of a guy standing straight, seen from the side, into forward-head posture (his head slides forward, a double chin fills in under his jaw) at any amount, so both postures are the same picture and always line up |
 | `page/explain.js` | the explainer look (from 014): captions timed to the voice (2 or 3 words, one keyword yellow), label chips that type themselves, guide lines, a scan line, the App Store card, the pale blue background |
 | `page/bed.js` | a soft lo-fi bed for the explainer reels, under a narrator (`REEL.makeSound = softBed`; the others keep `page/sound.js`) |
+| `page/xray.js` | the X-ray of the explainer guy's mouth (his straight profile from 014): roof, teeth and a tongue that goes from low to up, and a wide card of his lower face with it (016's quiz) |
+| `page/hunter/` | the explainer guy from the front (017): `face.js` where his brows, eyes and lids sit on the picture, `warp.js` moves rows of pixels so his brows rise and his lids squinch or squint, `marks.js` the creases, bone, lock-on rings, lid brackets, stray hairs and brow outlines |
+| `page/jaw/` | the explainer guy straight on and turned (019): `face.js` where his jaw and neck sit on both pictures, `light.js` relights the front picture (flat flash light, or light from above with a shadow under the jaw), `marks.js` the jaw trace, the jaw's corner, the viewfinder, light from above, the flash bloom and the platysma |
+| `page/signs/` | the cartoon guy (020): `face.js` the dot mesh and his lowered brows on the pictures, `marks.js` the number cards, the dot mesh, brow outlines and the mirror on the wall, `photo.js` the instant photos and the check, `grid.js` the nine faces that fly together into the average face |
+| `page/eyes/`, `page/camera/` | code-drawn faces for 017 and 018, stopped half-made by the owner (11 Dec: people come from AI pictures, code only draws on top); not used |
 | `words.mjs` | prints when each word is said in each voice clip, for captions timed to the voice |
 | `screens.mjs` | copies FaceRep's store capture (real screens) into `reels/screens/`, optionally taking them first |
 | `assets/` | the Anton font with its licence, and the app icon (copied from FaceRep's `app/assets/`) |

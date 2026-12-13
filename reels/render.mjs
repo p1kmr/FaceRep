@@ -9,7 +9,7 @@
 // own pictures from <reel>/art/ (REEL.art: names without .png).
 
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -43,12 +43,19 @@ const out = join(reel, 'out');
 const began = Date.now();
 let chrome;
 let finished = false;
+// One Chrome profile per run, so two reels can render at the same time.
+const profile = join(tmpdir(), `facerep-reels-chrome-${process.pid}`);
 
 function finish(code) {
   if (finished) return;
   finished = true;
   chrome?.kill();
   server.close();
+  try {
+    rmSync(profile, { recursive: true, force: true });
+  } catch {
+    // Chrome may still be closing; the system cleans the temp folder later.
+  }
   const mp4 = join(out, 'reel.mp4');
   if (code === 0 && !job.stillsOnly) console.log(`     ${relative(process.cwd(), mp4)}  ${(statSync(mp4).size / 1e6).toFixed(1)} MB`);
   if (code === 0) console.log(`Done in ${((Date.now() - began) / 1000).toFixed(1)} s`);
@@ -148,7 +155,6 @@ const server = createServer(async (req, res) => {
 
 server.listen(0, '127.0.0.1', () => {
   const url = `http://127.0.0.1:${server.address().port}/`;
-  const profile = join(tmpdir(), 'facerep-reels-chrome');
   mkdirSync(profile, { recursive: true });
   const flags = ['--headless=new', '--no-first-run', '--no-default-browser-check', '--disable-extensions', `--user-data-dir=${profile}`];
   chrome = spawn(CHROME, [...flags, url], { stdio: 'ignore' });

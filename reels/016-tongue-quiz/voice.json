@@ -1,0 +1,17 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, hosting a fast, playful TikTok quiz about tongue posture for a friend: punchy, confident and a little amused, a quick pace with almost no pauses inside a line. 'Where's your tongue right now?' is a sudden, curious question, like catching the listener out; 'Don't move it.' is quick and playful. In the quiz line, 'One', 'Two' and 'Three' land crisp and bright, like a game show, each followed straight away by its answer. 'So, one, two or three? Comment your number.' is playful, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Where's your tongue right now? Don't move it." },
+    { "id": "n-2", "who": "narrator", "text": "One: low, behind your bottom teeth. Two: just the tip up. Three: the whole tongue up." },
+    { "id": "n-3", "who": "narrator", "text": "If you're a one or a two, try this." },
+    { "id": "n-4", "who": "narrator", "text": "Put the tip where you'd say the letter N." },
+    { "id": "n-5", "who": "narrator", "text": "Then lift your whole tongue flat to the roof of your mouth, back part too." },
+    { "id": "n-6", "who": "narrator", "text": "Lips closed, teeth lightly touching, breathe through your nose." },
+    { "id": "n-7", "who": "narrator", "text": "It's a resting spot, not a hard press." },
+    { "id": "n-8", "who": "narrator", "text": "In FaceRep it's called mewing: four holds of twenty seconds." },
+    { "id": "n-9", "who": "narrator", "text": "And the face scan measures how your face moves." },
+    { "id": "n-10", "who": "narrator", "text": "So, one, two or three? Comment your number." }
+  ]
+}

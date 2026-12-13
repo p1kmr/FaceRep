@@ -1,0 +1,20 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, giving fast looksmax tips to a friend on TikTok: punchy, confident, a little cocky and amused, a quick pace with almost no pauses inside a line. 'Hunter eyes are mostly bone.' is a blunt, cool reality check. 'One', 'Two' and 'Three' land crisp, each followed straight away by its tip. 'Squinch, don't squint.' is playful. 'A full squint looks like you lost your glasses.' is a deadpan joke with a small laugh in it. 'Search FaceRep on the App Store.' is relaxed and friendly, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Hunter eyes are mostly bone." },
+    { "id": "n-2", "who": "narrator", "text": "But three habits around your eyes are all yours." },
+    { "id": "n-3", "who": "narrator", "text": "One: stop raising your eyebrows." },
+    { "id": "n-4", "who": "narrator", "text": "Lots of people do it all day, at their phone or when they talk." },
+    { "id": "n-5", "who": "narrator", "text": "Relax your forehead and your brows sit lower, so less eyelid shows." },
+    { "id": "n-6", "who": "narrator", "text": "Two: squinch, don't squint." },
+    { "id": "n-7", "who": "narrator", "text": "Lift your lower lids just a little." },
+    { "id": "n-8", "who": "narrator", "text": "In photos it looks confident. A full squint looks like you lost your glasses." },
+    { "id": "n-9", "who": "narrator", "text": "Three: clean up between your brows and the strays." },
+    { "id": "n-10", "who": "narrator", "text": "Keep them thick, and don't over-pluck the arch." },
+    { "id": "n-11", "who": "narrator", "text": "FaceRep's eyes program trains these muscles on purpose: brow lifts, and wide eyes without lifting your brows." },
+    { "id": "n-12", "who": "narrator", "text": "Plus a camera mirror, and a face scan that measures how your face moves." },
+    { "id": "n-13", "who": "narrator", "text": "Search FaceRep on the App Store." }
+  ]
+}

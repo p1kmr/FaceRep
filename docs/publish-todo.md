@@ -435,9 +435,10 @@ rating with the overall score and summary; Premium: every part, the focus and a 
       13 locales, and the review notes (2026-12-11: eight languages, the DeviceCheck line, Monthly's trial; 3,962
       characters), read back 2026-12-11. The subscriptions' review note can't change on approved subscriptions: it goes
       in at their next review (docs/launch.md §6).
-- [ ] App Privacy: add **Photos or Videos** (App Functionality, not linked to the user, no tracking): Google keeps API
-      requests for a limited time against abuse. Needs the web session: the owner runs `asc web auth login` in
-      Terminal (two-factor), then `asc web privacy pull | plan | apply | publish`, or the owner clicks it in the browser. The scan's
+- [x] App Privacy: **Photos** (Photos or Videos) added and published by the owner in the browser on 2026-12-11
+      (App Functionality, not linked to the user, no tracking): Google keeps API requests for a limited time against
+      abuse. Build 16 (1.0.1) attached by CLI, `asc validate` 0 errors; 1.0.1 submitted by the owner 2026-12-11 7:48 AM,
+      Waiting for Review, manual release. The scan's
       numbers that go with a rating are exercise data, so they fall under **Fitness**, already declared (App
       Functionality, not linked, no tracking): no new label needed for them (the owner decides; Other Data if in doubt).
 - [ ] Simulator check after the deploy (the scan's AI rating switch and consent, the photo during the relaxed face, the

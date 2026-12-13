@@ -1,0 +1,18 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, sharing fast camera tricks with a friend on TikTok: punchy, confident and a little amused, a quick pace with almost no pauses inside a line. 'Your front camera is lying about your face.' lands like a reveal, sure of itself. 'about thirty percent wider' sounds a little shocked. 'Never shoot from below.' is quick and firm. 'It feels weird, but it shows your jawline.' is playful. FaceRep is said 'face rep'. 'Save this for your next photo.' is relaxed and friendly, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Your front camera is lying about your face." },
+    { "id": "n-2", "who": "narrator", "text": "From a foot away, a selfie can make your nose look about thirty percent wider." },
+    { "id": "n-3", "who": "narrator", "text": "So hold it farther away and zoom in." },
+    { "id": "n-4", "who": "narrator", "text": "Never shoot from below. It shows everything under your chin." },
+    { "id": "n-5", "who": "narrator", "text": "Keep it at eye level, or a little above." },
+    { "id": "n-6", "who": "narrator", "text": "Push your forehead toward the lens and tip your chin down a little." },
+    { "id": "n-7", "who": "narrator", "text": "It feels weird, but it shows your jawline." },
+    { "id": "n-8", "who": "narrator", "text": "Face the light: a window in front of you, never behind you." },
+    { "id": "n-9", "who": "narrator", "text": "And your jawline has muscles under it." },
+    { "id": "n-10", "who": "narrator", "text": "FaceRep's jawline program trains them, like the chin lift." },
+    { "id": "n-11", "who": "narrator", "text": "Save this for your next photo." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, giving fast looksmax tips to a friend on TikTok: punchy, confident, a little cocky and amused, a quick pace with almost no pauses inside a line. 'Why your jawline disappears in photos.' is a hooky, curious line, said like a statement, not a question. 'One', 'Two' and 'Three' land crisp, each followed straight away by its tip. 'Front light erases your jaw.' is a blunt reality check. 'Search FaceRep on the App Store.' is relaxed and friendly, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Why your jawline disappears in photos." },
+    { "id": "n-2", "who": "narrator", "text": "One: flat light." },
+    { "id": "n-3", "who": "narrator", "text": "Front light erases your jaw. Light from above puts a shadow under it." },
+    { "id": "n-4", "who": "narrator", "text": "Two: the angle." },
+    { "id": "n-5", "who": "narrator", "text": "Straight on, your jaw looks flat. Turn your face a little." },
+    { "id": "n-6", "who": "narrator", "text": "Three: train the front of your neck." },
+    { "id": "n-7", "who": "narrator", "text": "FaceRep's Chin Lift: tilt your head back and push your lower lip over your top lip." },
+    { "id": "n-8", "who": "narrator", "text": "Plus a camera mirror, and a face scan that measures how your face moves." },
+    { "id": "n-9", "who": "narrator", "text": "Search FaceRep on the App Store." }
+  ]
+}
