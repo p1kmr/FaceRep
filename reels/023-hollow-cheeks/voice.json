@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, giving fast looksmax tips to a friend on TikTok: punchy, confident, a little cocky and amused, a quick pace with almost no pauses inside a line. 'Sucking your cheeks in isn't hollow cheeks.' is a blunt, slightly amused call-out, said like a statement. 'Your cheeks are muscle and fat.' is plain and matter-of-fact. 'You can't pick where fat goes.' is an honest reality check. 'Train the muscle, skip the posing. FaceRep, on the App Store.' is relaxed and friendly, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Sucking your cheeks in isn't hollow cheeks." },
+    { "id": "n-2", "who": "narrator", "text": "Your cheeks are muscle and fat." },
+    { "id": "n-3", "who": "narrator", "text": "You can train the muscle. You can't pick where fat goes." },
+    { "id": "n-4", "who": "narrator", "text": "Fish face works the muscles inside your cheeks." },
+    { "id": "n-5", "who": "narrator", "text": "Cheek lift works the ones that raise your smile." },
+    { "id": "n-6", "who": "narrator", "text": "Train the muscle, skip the posing. FaceRep, on the App Store." }
+  ]
+}
