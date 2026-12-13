@@ -118,3 +118,8 @@ TikTok:
 3 face exercises that look stupid 😂 Tag who'd do number one. FaceRep is on the App Store.
 #looksmax #faceworkout #facerep
 AI-generated content: On (AI pictures and AI voice).
+
+## Voice (made on the Mac, 13 Dec)
+
+voice.mjs cut "Three." onto the end of n-1; it was moved back to the start of n-2 by hand, from the same take (no new
+Gemini request). Whisper heard every line right after that.

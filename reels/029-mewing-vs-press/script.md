@@ -75,3 +75,8 @@ TikTok:
 Mewing vs tongue press: not the same thing 👅 Which were you doing? FaceRep is on the App Store.
 #looksmax #mewing #facerep
 AI-generated content: On (AI pictures and AI voice).
+
+## Voice (made on the Mac, 13 Dec)
+
+The "j" of "jawline" in n-6 was soft (whisper heard "drawline"), so the "J" of "Jaw" from 025's n-5 (the same Puck
+voice) was spliced over it, with 4 ms fades. Re-cutting n-6 from narrator-take.wav would undo that.

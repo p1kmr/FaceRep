@@ -89,3 +89,8 @@ TikTok:
 Fish face, level 2 🐟 Keep the fish face and smile. Did you laugh on the first try? FaceRep is on the App Store.
 #looksmax #fishface #facerep
 AI-generated content: On (AI pictures and AI voice).
+
+## Voice (made on the Mac, 13 Dec)
+
+voice.mjs cut "Corners up." onto the start of n-4; it was moved back to the end of n-3 by hand, from the same take (no
+new Gemini request). Whisper heard every line right after that.
