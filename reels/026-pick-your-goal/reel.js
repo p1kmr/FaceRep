@@ -1,9 +1,8 @@
-// "Jawline, cheekbones or eyes?" (script.md, scripts-11-15.md script 12), about 23.3 s with the estimated voice: one
+// "Jawline, cheekbones or eyes?" (script.md, scripts-11-15.md script 12), about 25.3 s with the estimated voice: one
 // FaceRep exercise for each of three of the app's programs, then the App Store card with the five program names.
-// FALLBACK: the script's jaw jut needs a new profile picture (chin up, lower jaw forward). Figma's image tool had no
-// credits on 13 Dec, so this reel uses the script's own fallback: Tongue Press on 02-straight with the mouth X-ray,
-// and the voice line "Jawline: tongue press. Push your tongue up behind your top teeth and hum."
-// Pictures: 01-front (017/019) and 02-straight (014), both his own. Code only moves his pixels (023's cheek lift,
+// Jawline is Jaw Jut on its own profile picture (03-jaw-jut, Figma, 13 Dec; its prompt is in script.md). Jaw Jut is a
+// jawCaution exercise, so "Clicks? Skip it." stays in the line and shows red.
+// Pictures: 01-front (017/019) and 03-jaw-jut, both his own. Code only moves his pixels (023's cheek lift,
 // page/kit.js lifted(); 017's lower lids, page/hunter/warp.js) or draws on top.
 // Render on the Mac: node reels/render.mjs reels/026-pick-your-goal --stills
 // Check here: node reels/check.mjs reels/026-pick-your-goal
@@ -11,7 +10,7 @@
 // voice is made, node reels/words.mjs reels/026-pick-your-goal measures it: paste its lines over WORDS.
 
 import { flash } from '/page/draw.js';
-import { CYAN, YELLOW, caption, captions, chip, clamp, endAtCuts, fontsReady, popIn, toScreen } from '/page/explain.js';
+import { CYAN, RED_LINE, YELLOW, caption, captions, chip, clamp, endAtCuts, fontsReady, popIn, toScreen } from '/page/explain.js';
 import { lidArrows, lockOn } from '/page/hunter/marks.js';
 import { warped } from '/page/hunter/warp.js';
 import { barTimes, landmarks } from '/page/scanfx/mesh.js';
@@ -19,10 +18,10 @@ import { hudTag, readout } from '/page/scanfx/hud.js';
 import { lens } from '/page/scanfx/lens.js';
 import { muscle } from '/page/scanfx/muscle.js';
 import { sweep } from '/page/scanfx/sweep.js';
-import { xrayPicture } from '/page/scanfx/xray.js';
+import { rgba, xrayPicture } from '/page/scanfx/xray.js';
 import {
-  CHEEK_LIFT, FRONT_LM, FRONT_SPOTS, INK, PROFILE_SPOTS, WHITE, ZYGO, endCard, eo, faceBoxes, humWaves, lifted, looped,
-  mirror, mix, mouthLens, movedBy, picture, round2, slamWords, smooth, timing, view, vignette,
+  CHEEK_LIFT, FRONT_LM, FRONT_SPOTS, INK, RED_RGB, WHITE, ZYGO, endCard, eo, faceBoxes, lifted, looped, mirror, mix,
+  movedBy, picture, round2, slamWords, smooth, timing, view, vignette,
 } from '/page/kit.js';
 
 await fontsReady();
@@ -30,7 +29,7 @@ await fontsReady();
 // ---- Timing (ESTIMATES until the Mac measures the voice) ------------------------------------------------------------
 const WORDS = {
   'n-1': [["Jawline,",0.06,0.53],["cheekbones",0.65,1.27],["or",1.27,1.46],["eyes?",1.46,1.76],["Here's",1.98,2.4],["one",2.4,2.64],["exercise",2.64,3.16],["for",3.16,3.41],["each.",3.41,3.71]],
-  'n-2': [["Jawline:",0.06,0.53],["tongue",0.75,1.16],["press.",1.16,1.51],["Push",1.73,2.03],["your",2.03,2.33],["tongue",2.33,2.74],["up",2.74,2.93],["behind",2.93,3.34],["your",3.34,3.64],["top",3.64,3.89],["teeth",3.89,4.24],["and",4.24,4.49],["hum.",4.49,4.73]],
+  'n-2': [["Jawline:",0.06,0.53],["jaw",0.75,0.99],["jut.",0.99,1.24],["Chin",1.46,1.76],["up",1.76,1.95],["a",1.95,2.08],["little,",2.08,2.49],["lower",2.61,2.97],["jaw",2.97,3.21],["forward.",3.21,3.68],["Feel",3.9,4.2],["it",4.2,4.39],["under",4.39,4.74],["your",4.74,5.04],["chin.",5.04,5.34],["Clicks?",5.56,5.97],["Skip",6.19,6.49],["it.",6.49,6.68]],
   'n-3': [["Cheekbones:",0.06,0.69],["cheek",0.91,1.26],["lift.",1.26,1.56],["Closed-lip",1.78,2.36],["smile,",2.36,2.71],["push",2.83,3.13],["your",3.13,3.43],["cheeks",3.43,3.84],["up.",3.84,4.04]],
   'n-4': [["Eyes:",0.06,0.36],["lower",0.58,0.94],["lid",0.94,1.18],["lift.",1.18,1.48],["Look",1.7,2],["up",2,2.19],["and",2.19,2.44],["lift",2.44,2.73],["your",2.73,3.03],["lower",3.03,3.39],["lids,",3.39,3.69],["like",3.81,4.11],["squinting",4.11,4.68],["into",4.68,4.98],["the",4.98,5.23],["sun.",5.23,5.47]],
   'n-5': [["FaceRep",0.06,0.53],["has",0.53,0.77],["a",0.77,0.91],["program",0.91,1.37],["for",1.37,1.62],["each.",1.62,1.92],["Which",2.14,2.49],["one's",2.49,2.85],["yours?",2.85,3.2]],
@@ -39,12 +38,13 @@ const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { hold: 1.3 });
 const LOOP = 0.3;
 
 // ---- Cameras --------------------------------------------------------------------------------------------------------
-// 01-front is 864 x 1536 (k = 1.25 x zoom), 02-straight 720 x 1280 (k = 1.5 x zoom).
+// Both pictures are 864 x 1536 (k = 1.25 x zoom). On 03-jaw-jut his brows (y 445) land below y 575, and focus x 505
+// keeps the picture's right edge past the frame (it ends at x 864, just past his nose).
 const front = (t0, t, z0, z1, x = 432, y = 768, dur = 4) => view(864, 1536, x, y, mix(z0, z1, eo((t - t0) / dur)));
-const profile = (t0, t, z0, z1) => view(720, 1280, 467, 573, mix(z0, z1, eo((t - t0) / 4)));
+const profile = (t0, t, z0, z1) => view(864, 1536, 505, 675, mix(z0, z1, eo((t - t0) / 5)));
 const CAMS = {
   hook: (t) => front(0, t, 1.0, 1.06),
-  jawline: (t) => profile(V['n-2'], t, 1.24, 1.36),
+  jawline: (t) => profile(V['n-2'], t, 1.22, 1.32),
   cheeks: (t) => front(V['n-3'], t, 1.12, 1.2),
   eyes: (t) => front(V['n-4'], t, 1.5, 1.62, 432, 640, 5),
 };
@@ -74,19 +74,85 @@ function hook(c, img, t) {
   slamWords(c, 'OR EYES?', t, -0.3, { y: 470, size: 88, box: WHITE });
 }
 
-// 2. Jawline: tongue press (the fallback for jaw jut). His profile, the mouth X-ray: the front of the tongue goes up
-// behind his top teeth (yellow), then on "hum" sound waves come from his throat.
+// 2. Jawline: jaw jut. His profile with chin up and lower jaw forward (03-jaw-jut). Yellow chevrons: up at his chin on
+// "Chin up", forward at his lower lip on "forward"; on "Feel it under your chin" a cyan line runs under his chin and down
+// his neck; on "Clicks?" red rings pulse on his jaw corner and the title turns to CLICKS? SKIP IT in red.
+// Points on 03-jaw-jut, read off a 25 px grid: eye x 545-615, y 500-550; brow x 530-635, y 445-490; lips x 625-705,
+// y 645-710 (the lower lip just ahead of the upper); chin front (688, 745); the jaw corner below his ear (418, 688).
+const JAW_SPOTS = { eye: [545, 500, 615, 550], brow: [530, 445, 635, 490], mouth: [625, 645, 705, 710] };
+const UNDER_CHIN = [[665, 782], [628, 800], [590, 808], [560, 832], [543, 900], [528, 980]];
+const JAW_CORNER = [418, 688];
+function chevrons(c, [x, y], [dx, dy], t, on) {
+  if (on <= 0) return;
+  c.save();
+  c.strokeStyle = c.shadowColor = YELLOW;
+  c.shadowBlur = 14;
+  c.lineWidth = 7;
+  c.lineCap = c.lineJoin = 'round';
+  const [nx, ny] = [-dy, dx]; // across the arrow
+  for (let j = 0; j < 2; j++) {
+    const ph = (((t * 1.4 + j / 2) % 1) + 1) % 1, cx = x + dx * 50 * ph, cy = y + dy * 50 * ph;
+    c.globalAlpha = on * (1 - ph);
+    c.beginPath();
+    c.moveTo(cx - dx * 14 + nx * 16, cy - dy * 14 + ny * 16);
+    c.lineTo(cx, cy);
+    c.lineTo(cx - dx * 14 - nx * 16, cy - dy * 14 - ny * 16);
+    c.stroke();
+  }
+  c.restore();
+}
+function trace(c, pts, p, color) { // the first p (0 to 1) of the line through pts, glowing
+  if (p <= 0) return;
+  const segs = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));
+  let left = p * segs.reduce((a, b) => a + b, 0);
+  c.save();
+  c.strokeStyle = c.shadowColor = color;
+  c.shadowBlur = 18;
+  c.lineWidth = 8;
+  c.lineCap = c.lineJoin = 'round';
+  c.beginPath();
+  c.moveTo(...pts[0]);
+  for (let i = 0; i < segs.length && left > 0; i++) {
+    const f = Math.min(1, left / segs[i]);
+    c.lineTo(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f);
+    left -= segs[i];
+  }
+  c.stroke();
+  c.restore();
+}
 function jawline(c, img, t) {
-  const t0 = V['n-2'], pic = img['02-straight'], cam = CAMS.jawline(t);
-  picture(c, pic, cam);
-  const tip = eo((t - W('n-2', 6)) / 0.35), front = clamp((t - W('n-2', 3)) / 0.3) * (0.4 + 0.6 * tip);
-  mouthLens(c, pic, cam, t, clamp((t - t0) / 0.4), { tip, body: 0, front });
-  humWaves(c, cam, t, W('n-2', 12), clamp((t - W('n-2', 12)) / 0.3));
+  const t0 = V['n-2'], cam = CAMS.jawline(t), P = (q) => toScreen(q, cam), clicks = W('n-2', 15);
+  picture(c, img['03-jaw-jut'], cam);
   vignette(c);
-  const tag = t >= W('n-2', 12) ? 'AND HUM' : t >= W('n-2', 7) ? 'BEHIND TOP TEETH' : t >= W('n-2', 3) ? 'FRONT OF TONGUE' : null;
-  if (tag) hudTag(c, [310, 1215], tag, YELLOW, 32);
+  chevrons(c, P([700, 805]), [0, -1], t, clamp((t - W('n-2', 3)) / 0.2) * (1 - smooth(t, W('n-2', 9), W('n-2', 10))));
+  chevrons(c, P([725, 700]), [1, 0], t, clamp((t - W('n-2', 7)) / 0.2) * (1 - smooth(t, W('n-2', 14), clicks)));
+  trace(c, UNDER_CHIN.map(P), smooth(t, W('n-2', 10), W('n-2', 14)), CYAN);
+  const on = clamp((t - clicks) / 0.25);
+  if (on > 0) {
+    const [x, y] = P(JAW_CORNER);
+    c.save();
+    for (let j = 0; j < 2; j++) {
+      const ph = ((((t - clicks) * 1.3 + j / 2) % 1) + 1) % 1;
+      c.strokeStyle = rgba(RED_RGB, on * (1 - ph));
+      c.lineWidth = 6;
+      c.beginPath();
+      c.arc(x, y, 26 + 60 * ph, 0, Math.PI * 2);
+      c.stroke();
+    }
+    c.fillStyle = c.shadowColor = RED_LINE;
+    c.shadowBlur = 24;
+    c.globalAlpha = on;
+    c.beginPath();
+    c.arc(x, y, 18, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+  }
+  const tag = t >= clicks ? ['JAW CORNER', RED_LINE] : t >= W('n-2', 10) ? ['UNDER YOUR CHIN', CYAN]
+    : t >= W('n-2', 7) ? ['LOWER JAW FORWARD', YELLOW] : t >= W('n-2', 3) ? ['CHIN UP A LITTLE', YELLOW] : null;
+  if (tag) hudTag(c, [330, 1215], tag[0], tag[1], 32);
   slamWords(c, 'JAWLINE', t, t0, { y: 300, size: 118 });
-  slamWords(c, 'TONGUE PRESS', t, W('n-2', 1), { y: 450, size: 84, box: WHITE });
+  if (t < clicks) slamWords(c, 'JAW JUT', t, W('n-2', 1), { y: 450, size: 84, box: WHITE });
+  else slamWords(c, 'CLICKS? SKIP IT', t, clicks, { y: 450, size: 76, box: RED_LINE, color: WHITE });
 }
 
 // 3. Cheekbones: cheek lift. His front picture; his cheeks lift into a closed-lip smile (023's lift: his own pixels
@@ -157,7 +223,8 @@ function card(c, img, t) {
 // ---- Captions: 2-3 words, *keyword* in yellow, on the words' own times; each ends at the next cut ---------------------
 const CAPS = endAtCuts(captions({
   'n-1': ['*Jawline,*', '*cheekbones*', 'or *eyes?*', "Here's *one* exercise", 'for *each.*'],
-  'n-2': ['*Jawline:*', '*tongue press.*', '*Push* your', 'tongue *up*', 'behind your', '*top teeth*', 'and *hum.*'],
+  'n-2': ['*Jawline:*', '*jaw jut.*', '*Chin up* a little,', 'lower jaw', '*forward.*', '*Feel it*', 'under your *chin.*',
+    '*Clicks?*', '*Skip it.*'],
   'n-3': ['*Cheekbones:*', '*cheek lift.*', '*Closed-lip* smile,', '*push* your', '*cheeks up.*'],
   'n-4': ['*Eyes:*', '*lower lid lift.*', '*Look up*', 'and *lift* your', '*lower lids,*', 'like *squinting*', 'into the *sun.*'],
   'n-5': ['*FaceRep* has', 'a *program*', 'for *each.*', "Which one's", '*yours?*'],
@@ -178,7 +245,7 @@ function check(t) {
   const i = shotAt(t), [start, shot] = SHOTS[i], end = SHOTS[i + 1]?.[0] ?? REEL_SECONDS;
   const name = shot.name;
   let face;
-  if (name === 'jawline') face = faceBoxes(CAMS.jawline(t), PROFILE_SPOTS);
+  if (name === 'jawline') face = faceBoxes(CAMS.jawline(t), JAW_SPOTS);
   else if (name === 'card') face = faceBoxes({ fx: 0, fy: 0, sx: (1080 - 670) / 2, sy: 230, k: 670 / 864 }, FRONT_SPOTS);
   else face = faceBoxes(CAMS[name](t), FRONT_SPOTS);
   return { shot: name, start, end, face };
@@ -188,8 +255,8 @@ export const REEL = {
   seconds: REEL_SECONDS,
   bpm: 120,
   screens: [],
-  art: ['01-front', '02-straight'],
-  stills: [0, 0.5, 1.9, 3.0, V['n-2'] + 0.8, W('n-2', 7) + 0.4, W('n-2', 12) + 0.3, V['n-3'] + 0.8, W('n-3', 8) + 0.3,
+  art: ['01-front', '03-jaw-jut'],
+  stills: [0, 0.5, 1.9, 3.0, V['n-2'] + 0.8, W('n-2', 7) + 0.4, W('n-2', 13), W('n-2', 15) + 0.3, V['n-3'] + 0.8, W('n-3', 8) + 0.3,
     V['n-4'] + 0.8, W('n-4', 10) + 0.3, W('n-4', 13), V['n-5'] + 0.6, W('n-5', 7), REEL_SECONDS - 0.4, REEL_SECONDS - 0.05]
     .map(round2),
   // For page/sound.js: a hit on the cover and each cut with a whoosh into it; dings on the three program names in the
