@@ -14,25 +14,33 @@ the estimated voice (the hold runs 1.5 s past "Hold five." so the count of 5 has
 ## The smile: a picture of its own
 
 The first build bent his mouth corners on 02-fish (`bumped()`); the Mac stills showed it read as a wider pout with a
-boxy lower lip, not a smile. So 03-smiling-fish was made on 13 Dec in Figma (gemini-3.1-flash-image, 9:16, no
-reference picture; 768 x 1376, scaled to 864 wide and 6 px trimmed top and bottom to 864 x 1536) with this prompt:
+boxy lower lip, not a smile. So 03-smiling-fish is a Figma picture of its own (gemini-3.1-flash-image, 9:16, no
+reference picture; 768 x 1376, scaled to 864 wide and 6 px trimmed top and bottom to 864 x 1536).
 
-> Slightly cartoonish, soft-lit digital illustration of a young man in his early twenties with curly dark hair and a
-> short fade, wearing a plain black crew-neck tee, against a plain pale blue background. Head and shoulders, centred,
-> vertical 9:16 portrait, no text, no hands anywhere in the picture. Pose: facing the camera straight on, the same
-> framing as a passport photo; cheeks sucked in, lips puckered forward like a fish, and the corners of his mouth pulled
-> up into a smile at the same time, so the pucker curves up at both ends; eyes open, looking at the camera, a little
-> amused.
+The first version (13 Dec, round 3) read as a smiling fish but looked like a different, younger guy (tight curls,
+round face, warmer skin), because its prompt used other style words. It was remade the same evening in the Techian
+team's Figma file with 014's original style words (`reels/014-phone-neck/script.md`), with this exact prompt:
 
-Two tries; the first was kept. Both drifted from 02-fish (tighter curls, a rounder and smaller face, a lighter
-style); the second drifted further (younger, smaller still). The cut lands on "smile" with a white flash, so the change
-reads as a beat.
+> Vertical 9:16 semi-realistic digital illustration in a polished webtoon / manhwa style: soft painterly cel
+> shading, clean thin line art, realistic human proportions and anatomy. A lean, good-looking young man about 22
+> years old, facing the camera straight on, framed from mid-chest up, his head in the upper half of the frame.
+> Thick dark brown textured messy hair with a skin fade on the sides, a defined jaw and cheekbones, natural
+> light-tan skin, plain black crew-neck t-shirt. Pose: cheeks sucked in, lips puckered forward like a fish, and
+> the corners of his mouth pulled up into a smile at the same time, so the pucker curves up at both ends; eyes
+> open, looking at the camera, a little amused. No hands anywhere in the picture. Plain smooth pale blue-grey
+> studio background with a soft gradient, gentle front light. No text, no logos, no watermark.
 
-Points read off a 25 px grid (`reel.js`): mouth corners (378, 796) and (504, 796); eyes (355, 630) and (530, 630);
-brows y 540-600; mouth x 368-515, y 765-860; chin (441, 965); face middle x 441 (its mirror is 882 - x); the cheek lens
-at (322, 775) and its mirror, radius 66 px; the buccinator (352, 800) to (270, 792) and the zygomaticus (288, 680) to
-(374, 792). His face is smaller than on 02-fish (eyes 175 px apart, not 232), so the camera on it is closer (zoom
-1.44-1.52 at focus y 745 against 1.2-1.3 at y 740); on screen his face is about the same size either side of the cut.
+Two tries; the first is kept. It is closer to 02-fish than the first version in hair (messy dark brown with a fade,
+not tight curls), face shape (longer, with a defined jaw) and skin tone (lighter). His eyes and brows still differ
+(thinner brows, narrower eyes), and his cheeks aren't sucked in. The second try drifted further (smaller head, arms
+in the frame). The cut lands on "smile" with a white flash, so the change reads as a beat.
+
+Points read off a 25 px grid (`reel.js`): mouth corners (370, 662) and (502, 662); eyes (350, 497) and (520, 497);
+brows y 430-470; mouth x 362-512, y 632-720; chin (436, 800); face middle x 436 (its mirror is 872 - x); the cheek
+lens at (325, 645) and its mirror, radius 66 px; the buccinator (348, 664) to (284, 658) and the zygomaticus
+(292, 562) to (368, 658). His face is smaller and higher than on 02-fish (eyes 170 px apart, not 232), so the camera
+on it is closer (zoom 1.58-1.64 at focus y 632 against 1.2-1.3 at y 740); on screen his face is about the same size
+and height either side of the cut.
 
 ## Shots
 

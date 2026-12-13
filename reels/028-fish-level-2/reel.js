@@ -40,17 +40,17 @@ const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-2': 1.5
 const LOOP = 0.3;
 
 // ---- The Smiling Fish picture (03-smiling-fish, 864 x 1536; read off a 25 px grid) --------------------------------
-// His face sits smaller and a little lower than on 02-fish (eyes 175 px apart, not 232), and its middle is x 441, so
-// its own mirror is 882 - x. CORNERS: his mouth corners, curving up. LM_03: the scan dots in FISH_LM's order (eyes,
+// His face sits smaller and higher than on 02-fish (eyes 170 px apart, not 232; eyes at y 497), and its middle is
+// x 436, so its own mirror is 872 - x. CORNERS: his mouth corners, curving up. LM_03: the scan dots in FISH_LM's order (eyes,
 // brows, forehead, nose bridge and tip, mouth corners, upper and lower lip, chin, cheek edges, cheek hollows, jaw).
-const mirror03 = (pts) => pts.map(([x, y]) => [882 - x, y]);
-const CORNERS = [[378, 796], [504, 796]];
-const LM_03 = [[355, 630], [530, 630], [330, 575], [545, 575], [441, 520], [441, 640], [441, 725], [378, 796], [504, 796],
-  [441, 783], [441, 840], [441, 965], [275, 780], [607, 780], [322, 775], [560, 775], [296, 880], [588, 880]];
-const BUCC_03 = [[[352, 800], [322, 794], [292, 790], [270, 792]], [20, 26, 27, 23]];
-const ZYGO_03 = [[[288, 680], [332, 736], [374, 792]], [18, 22, 18]];
-const LENS_03 = [322, 775];
-const SPOTS_03 = { eyes: [300, 600, 585, 655], brows: [270, 540, 612, 600], mouth: [368, 765, 515, 860] };
+const mirror03 = (pts) => pts.map(([x, y]) => [872 - x, y]);
+const CORNERS = [[370, 662], [502, 662]];
+const LM_03 = [[350, 497], [520, 497], [335, 450], [535, 450], [436, 420], [436, 540], [436, 592], [370, 662], [502, 662],
+  [436, 645], [436, 712], [436, 800], [280, 640], [592, 640], [325, 645], [547, 645], [308, 728], [564, 728]];
+const BUCC_03 = [[[348, 664], [322, 660], [298, 657], [284, 658]], [20, 26, 27, 23]];
+const ZYGO_03 = [[[292, 562], [332, 612], [368, 658]], [18, 22, 18]];
+const LENS_03 = [325, 645];
+const SPOTS_03 = { eyes: [300, 475, 572, 522], brows: [282, 430, 590, 470], mouth: [362, 632, 512, 720] };
 
 // The buccinator (inside the cheek, from the mouth corner back; 023's) on his right side of 02-fish; mirror() for the
 // other side.
@@ -60,14 +60,15 @@ const FISH_SPOTS = { eyes: [255, 535, 615, 605], brows: [215, 480, 655, 548], mo
 
 // ---- Cameras (both pictures 864 wide: k = 1.25 x zoom) ---------------------------------------------------------------
 const fish = (t0, t, z0, z1, y = 740, dur = 4) => view(864, 1536, 437, y, mix(z0, z1, eo((t - t0) / dur)));
-// 03-smiling-fish: closer in, so his face reads about the same size as on 02-fish; his brows land below y 575.
-const smiler = (t0, t, z0, z1, dur = 4) => view(864, 1536, 441, 745, mix(z0, z1, eo((t - t0) / dur)));
+// 03-smiling-fish: closer in, so his face reads about the same size and height as on 02-fish across the cut; his
+// brows land below y 555.
+const smiler = (t0, t, z0, z1, dur = 4) => view(864, 1536, 436, 632, mix(z0, z1, eo((t - t0) / dur)));
 const SMILE_AT = () => W('n-3', 7); // the cut to 03-smiling-fish, on the word smile
 const CAMS = {
   hook: (t) => fish(0, t, 1.0, 1.06, 768),
   level1: (t) => fish(V['n-2'], t, 1.2, 1.28, 740, 5),
-  level2: (t) => (t < SMILE_AT() ? fish(V['n-3'], t, 1.22, 1.3) : smiler(SMILE_AT(), t, 1.46, 1.52, 3)),
-  both: (t) => smiler(V['n-4'], t, 1.44, 1.52, 5),
+  level2: (t) => (t < SMILE_AT() ? fish(V['n-3'], t, 1.22, 1.3) : smiler(SMILE_AT(), t, 1.58, 1.64, 3)),
+  both: (t) => smiler(V['n-4'], t, 1.56, 1.64, 5),
 };
 
 // ---- Shots ----------------------------------------------------------------------------------------------------------
