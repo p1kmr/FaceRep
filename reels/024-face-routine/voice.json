@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, running through his face routine for a friend on TikTok, sped up: punchy, confident, a little cocky and amused, a fast pace with almost no pauses inside a line. 'My looksmax face routine, sped up.' is a hooky opener with a grin. Each move's name ('Mewing', 'Chin lift', 'Jawline sweep', 'Eye squeeze') lands crisp, followed straight away by its cue, like counting reps. 'The full routine's in FaceRep, on the App Store.' is relaxed and friendly, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "My looksmax face routine, sped up." },
+    { "id": "n-2", "who": "narrator", "text": "Mewing: whole tongue on the roof, lips closed." },
+    { "id": "n-3", "who": "narrator", "text": "Ten chin tucks. Ears over your shoulders." },
+    { "id": "n-4", "who": "narrator", "text": "Chin lift: head back, lip over lip." },
+    { "id": "n-5", "who": "narrator", "text": "Jawline sweep: knuckles from chin to ears." },
+    { "id": "n-6", "who": "narrator", "text": "Eye squeeze, then let go slowly." },
+    { "id": "n-7", "who": "narrator", "text": "The full routine's in FaceRep, on the App Store." }
+  ]
+}
