@@ -3,7 +3,7 @@
 // Jawline is Jaw Jut on its own profile picture (03-jaw-jut, Figma, 13 Dec; its prompt is in script.md). Jaw Jut is a
 // jawCaution exercise, so "Clicks? Skip it." stays in the line and shows red.
 // Pictures: 01-front (017/019) and 03-jaw-jut, both his own. Code only moves his pixels (023's cheek lift,
-// page/kit.js lifted(); 017's lower lids, page/hunter/warp.js) or draws on top.
+// page/kit/bumped.js lifted(); 017's lower lids, page/hunter/warp.js) or draws on top.
 // Render on the Mac: node reels/render.mjs reels/026-pick-your-goal --stills
 // Check here: node reels/check.mjs reels/026-pick-your-goal
 // Voice: voice.json (Gemini Puck), made on the Mac. WORDS below are ESTIMATES (about 3 words a second); after the
@@ -19,10 +19,14 @@ import { lens } from '/page/scanfx/lens.js';
 import { muscle } from '/page/scanfx/muscle.js';
 import { sweep } from '/page/scanfx/sweep.js';
 import { rgba, xrayPicture } from '/page/scanfx/xray.js';
-import {
-  CHEEK_LIFT, FRONT_LM, FRONT_SPOTS, INK, RED_RGB, WHITE, ZYGO, endCard, eo, faceBoxes, lifted, looped, mirror, mix,
-  movedBy, picture, round2, slamWords, smooth, timing, view, vignette,
-} from '/page/kit.js';
+import { INK, RED_RGB, WHITE, eo, mix, round2, smooth } from '/page/kit/base.js';
+import { timing } from '/page/kit/timing.js';
+import { picture, view, vignette } from '/page/kit/camera.js';
+import { slamWords } from '/page/kit/titles.js';
+import { endCard } from '/page/kit/endcard.js';
+import { looped } from '/page/kit/loop.js';
+import { FRONT_LM, FRONT_SPOTS, ZYGO, faceBoxes, mirror } from '/page/kit/spots.js';
+import { CHEEK_LIFT, lifted, movedBy } from '/page/kit/bumped.js';
 
 await fontsReady();
 

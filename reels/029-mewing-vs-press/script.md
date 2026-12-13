@@ -9,7 +9,7 @@ boxes, a white flash on each cut, the mouth X-ray lens on his profile.
 - **The guy**: the explainer guy from 014-024. Only one picture: `art/02-straight.png`, 014's profile (the same file
   as 024's `02-straight`). No new pictures.
 - **Code on the picture**, never a drawn face: 021's mouth X-ray lens (`page/scanfx/lens.js` with the tongue from
-  `page/xray.js`'s points, now in `page/kit.js`), the muscle under his chin (`page/scanfx/muscle.js`), hum waves, a
+  `page/xray.js`'s points, now in `page/kit/mouth.js`), the muscle under his chin (`page/scanfx/muscle.js`), hum waves, a
   dashed line on his jaw bone.
 
 ## Shots

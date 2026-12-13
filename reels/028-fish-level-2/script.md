@@ -8,7 +8,7 @@ the estimated voice (the hold runs 1.5 s past "Hold five." so the count of 5 has
 - **The guy**: the explainer guy from 014-027. `art/02-fish.png` (023's fish face) for level one, and
   `art/03-smiling-fish.png` (new, 13 Dec) from "smile" on.
 - **Code on the picture**, never a drawn face: the scan sweep and face points (`page/scanfx/`), X-ray lenses with the
-  buccinator and zygomaticus (`page/scanfx/lens.js`, `muscle.js`), the hold dial (`page/kit.js`), yellow arrows. His
+  buccinator and zygomaticus (`page/scanfx/lens.js`, `muscle.js`), the hold dial (`page/kit/dial.js`), yellow arrows. His
   smile is the Smiling Fish picture, cut to on "smile".
 
 ## The smile: a picture of its own

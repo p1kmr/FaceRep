@@ -18,10 +18,13 @@ import { muscle } from '/page/scanfx/muscle.js';
 import { sweep } from '/page/scanfx/sweep.js';
 import { rgba, xrayPicture } from '/page/scanfx/xray.js';
 import { numberCard } from '/page/signs/marks.js';
-import {
-  FRONT_LM, FRONT_SPOTS, INK, RED_RGB, WHITE, YELLOW_RGB, endCard, eo, faceBoxes, looped, mirror, mix, picture,
-  round2, slamWords, smooth, timing, view, vignette,
-} from '/page/kit.js';
+import { INK, RED_RGB, WHITE, YELLOW_RGB, eo, mix, round2, smooth } from '/page/kit/base.js';
+import { timing } from '/page/kit/timing.js';
+import { picture, view, vignette } from '/page/kit/camera.js';
+import { slamWords } from '/page/kit/titles.js';
+import { endCard } from '/page/kit/endcard.js';
+import { looped } from '/page/kit/loop.js';
+import { FRONT_LM, FRONT_SPOTS, faceBoxes, mirror } from '/page/kit/spots.js';
 
 await fontsReady();
 

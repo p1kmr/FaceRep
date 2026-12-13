@@ -21,6 +21,11 @@ export const GLABELLA = [433, 528]; // between the brows
 export const BROW_BAND = { x0: 150, x1: 714, y0: 380, peak: 500, y1: 551, feather: 44, lift: 24 };
 export const LOWER_BAND = { half: 88, y0: 566, y1: 642, feather: 34 };
 export const UPPER_BAND = { half: 88, y0: 528, y1: 566, feather: 34 };
+// Eyes wide (027, warp.js step 3): each upper lid line shows the rows just under it, up to `lift` px, and each lower
+// lid line the rows just above it, up to `drop` px. Both start below the brows, so the brows stay still. Their width
+// and feather are UPPER_BAND's.
+export const OPEN_UPPER_BAND = { y0: 534, y1: 584, lift: 8 };
+export const OPEN_LOWER_BAND = { y0: 572, y1: 616, drop: 3 };
 
 // Forehead creases when the brows go up: three arcs, [x0, x1, y] with the middle 6 px higher.
 export const CREASES = [[338, 560, 424], [326, 575, 441], [342, 560, 458]];

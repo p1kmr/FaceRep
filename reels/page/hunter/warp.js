@@ -3,10 +3,11 @@
 //   brows: 0 rest, 1 raised (negative lowers them a little, for the squint)
 //   lids: 0 rest, 1 squinch (the lower lids up a little)
 //   squint: 0 rest, 1 a full squint (both lids close in)
-//   open: 0 rest, 1 eyes wide (the upper lids up about 8 px, the lower lids down about 3 px; brows stay still)
+//   open: 0 rest, 1 eyes wide (the upper lids up OPEN_UPPER_BAND.lift px, the lower lids down OPEN_LOWER_BAND.drop px;
+//     brows stay still)
 // Returns a canvas the size of the picture; the same canvas again while the amounts don't change.
 
-import { BROW_BAND, EYES, LIDS, LOWER_BAND, SIZE, UPPER_BAND } from '/page/hunter/face.js';
+import { BROW_BAND, EYES, LIDS, LOWER_BAND, OPEN_LOWER_BAND, OPEN_UPPER_BAND, SIZE, UPPER_BAND } from '/page/hunter/face.js';
 
 const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 // 0 at a, 1 at p, 0 at b, smooth on both sides.
@@ -64,11 +65,11 @@ export function warped(img, { brows = 0, lids = 0, squint = 0, open = 0 } = {}) 
   // stretches up a little; then each lower lid line shows the rows just above it, so the lower lid drops a touch.
   // The bands start below the brows, so the brows don't move.
   if (open) {
-    const half = UPPER_BAND.half, feather = UPPER_BAND.feather;
+    const half = UPPER_BAND.half, feather = UPPER_BAND.feather, U = OPEN_UPPER_BAND, L = OPEN_LOWER_BAND;
     snapshot();
-    for (const [ex] of EYES) band(snap, { x0: ex - half, x1: ex + half, y0: 534, y1: 584, feather, shift: (y) => 8 * open * bump(y, 534, LIDS.upper, 584) });
+    for (const [ex] of EYES) band(snap, { x0: ex - half, x1: ex + half, y0: U.y0, y1: U.y1, feather, shift: (y) => U.lift * open * bump(y, U.y0, LIDS.upper, U.y1) });
     snapshot();
-    for (const [ex] of EYES) band(snap, { x0: ex - half, x1: ex + half, y0: 572, y1: 616, feather, shift: (y) => -3 * open * bump(y, 572, LIDS.lower, 616) });
+    for (const [ex] of EYES) band(snap, { x0: ex - half, x1: ex + half, y0: L.y0, y1: L.y1, feather, shift: (y) => -L.drop * open * bump(y, L.y0, LIDS.lower, L.y1) });
   }
   return out;
 }

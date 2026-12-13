@@ -4,7 +4,7 @@
 // Both are in FaceRep's Jawline program.
 // The explainer guy's profile, 02-straight (014's picture, as in 021 and 024), with 021's mouth X-ray lens. Nothing
 // new painted: every picture is his own, and code only draws on top (the lens, the tongue, the muscle, the waves).
-// The shared bits (titles, dials, the tongue inside the lens, the end card, the loop) are in page/kit.js.
+// The shared bits (titles, dials, the tongue inside the lens, the end card, the loop) are in page/kit/.
 // Render on the Mac: node reels/render.mjs reels/029-mewing-vs-press --stills
 // Check here: node reels/check.mjs reels/029-mewing-vs-press
 // Voice: voice.json (Gemini Puck), made on the Mac with reels/voice.mjs. WORDS below are ESTIMATES (about 3 words a
@@ -16,10 +16,15 @@ import { CYAN, RED_LINE, YELLOW, caption, captions, clamp, endAtCuts, fontsReady
 import { hudTag } from '/page/scanfx/hud.js';
 import { muscle } from '/page/scanfx/muscle.js';
 import { CYAN_RGB, rgba } from '/page/scanfx/xray.js';
-import {
-  GREY_RGB, INK, MOUTH, PROFILE_SPOTS, WHITE, dial, endCard, eo, faceBoxes, humWaves, looped, mix, mouthLens, picture, reps,
-  round2, slamWords, smooth, timing, view, vignette,
-} from '/page/kit.js';
+import { GREY_RGB, INK, WHITE, eo, mix, round2, smooth } from '/page/kit/base.js';
+import { timing } from '/page/kit/timing.js';
+import { picture, view, vignette } from '/page/kit/camera.js';
+import { slamWords } from '/page/kit/titles.js';
+import { dial, reps } from '/page/kit/dial.js';
+import { MOUTH, humWaves, mouthLens } from '/page/kit/mouth.js';
+import { endCard } from '/page/kit/endcard.js';
+import { looped } from '/page/kit/loop.js';
+import { PROFILE_SPOTS, faceBoxes } from '/page/kit/spots.js';
 
 await fontsReady();
 

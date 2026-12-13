@@ -17,10 +17,14 @@ import { barTimes, landmarks } from '/page/scanfx/mesh.js';
 import { hudTag } from '/page/scanfx/hud.js';
 import { sweep } from '/page/scanfx/sweep.js';
 import { rgba, xrayPicture } from '/page/scanfx/xray.js';
-import {
-  FRONT_LM, FRONT_SPOTS, INK, RED_RGB, WHITE, YELLOW_RGB, dial, endCard, eo, faceBoxes, looped, mix, picture, round2,
-  slamWords, smooth, timing, view, vignette,
-} from '/page/kit.js';
+import { INK, RED_RGB, WHITE, YELLOW_RGB, eo, mix, round2, smooth } from '/page/kit/base.js';
+import { timing } from '/page/kit/timing.js';
+import { picture, view, vignette } from '/page/kit/camera.js';
+import { slamWords } from '/page/kit/titles.js';
+import { dial } from '/page/kit/dial.js';
+import { endCard } from '/page/kit/endcard.js';
+import { looped } from '/page/kit/loop.js';
+import { FRONT_LM, FRONT_SPOTS, faceBoxes } from '/page/kit/spots.js';
 
 await fontsReady();
 

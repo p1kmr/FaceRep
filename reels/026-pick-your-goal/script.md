@@ -8,7 +8,7 @@ program name, so the reel names a program and an exercise, never a result. About
 - **The guy**: the explainer guy from 014-024. `art/01-front.png` (017/019's front picture) and
   `art/03-jaw-jut.png` (new, 13 Dec: his profile, chin up, lower jaw forward).
 - **Code on the pictures**, never a drawn face: the scan sweep and face points (`page/scanfx/`), yellow chevrons, a cyan
-  line under his chin and red jaw-corner rings, the cheek lift (023's `lifted()`, now `page/kit.js`; his own pixels moved), the lower lids
+  line under his chin and red jaw-corner rings, the cheek lift (023's `lifted()`, now `page/kit/bumped.js`; his own pixels moved), the lower lids
   (`page/hunter/warp.js` `lids`, 017's squinch; his own pixels moved), lock-on rings and lid chevrons
   (`page/hunter/marks.js`).
 
