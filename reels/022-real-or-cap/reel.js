@@ -11,7 +11,8 @@
 
 import { flash, words as bigWords } from '/page/draw.js';
 import {
-  CYAN, RED_LINE, YELLOW, camera, caption, captions, clamp, easeBack, easeOut, fontsReady, storeCard, toScreen,
+  CYAN, RED_LINE, YELLOW, camera, caption, captions, clamp, easeBack, easeOut, endAtCuts, fontsReady, storeCard,
+  toScreen,
 } from '/page/explain.js';
 import { barTimes, landmarks } from '/page/scanfx/mesh.js';
 import { readout } from '/page/scanfx/hud.js';
@@ -50,13 +51,13 @@ const REEL_SECONDS = Math.round((END('n-6') + 1.6) * 100) / 100;
 // Captions carry only the reason after each verdict (the big words on screen say the question and the verdict), so
 // each clip's first chunk (the question and the verdict) is dropped after the words are checked.
 const ASKS = ['n-2', 'n-3', 'n-4', 'n-5'].map((id) => W(id, 0));
-const CAPS = captions({
+const CAPS = endAtCuts(captions({
   'n-2': ['Mewing reshapes your jaw? Cap.', "There's *no proof*", 'it moves *adult bone.*', "It's *tongue posture.*"],
   'n-3': ['Hard gum for a jawline? Half.', 'It can grow', 'your *jaw muscle,*', 'but dentists warn', 'about *cracked teeth*',
     'and *jaw strain.*'],
   'n-4': ["Bonesmashing? Don't.", 'Doctors say', 'it can *break bones.*'],
   'n-5': ['Chin tuck for your profile? Real.', '*Ears* over *shoulders,*', 'and your *jaw angle* shows.'],
-}, WORDS, V, 0.4).filter((ch) => !ASKS.some((a) => Math.abs(ch.from - a) < 1e-6));
+}, WORDS, V, 0.4).filter((ch) => !ASKS.some((a) => Math.abs(ch.from - a) < 1e-6)), Object.values(V));
 
 // ---- Pictures and cameras -------------------------------------------------------------------------------------------
 // reel.py fitted each picture to cover the frame (01-front 1.25x, 02-straight 1.5x) and pushed in slowly over a
@@ -220,7 +221,7 @@ function hook(c, img, t) {
 // 2. Mewing: a lens on the corner of his jaw, the jaw bone in white. On "reshapes" the promised jaw flickers on in
 // cyan, bigger and squarer. On "Cap." the ring turns red, the promised jaw falls away, and the bone hasn't moved.
 function mewing(c, img, t) {
-  const t0 = V['n-2'], lt = t - t0, pic = img['01-front'], cam = push(true, t0, t, 1.15, 1.28, 420, 1120), s = cam.k;
+  const t0 = V['n-2'], lt = t - t0, pic = img['01-front'], cam = push(true, t0, t, 1.05, 1.15, 420, 931), s = cam.k; // his eyes stay under the title, the lens above the captions
   const P = (p) => toScreen(p, cam);
   picture(c, pic, cam);
   const capped = t >= CAP, ring = capped ? RED_RGB : CYAN_RGB;
@@ -252,9 +253,9 @@ function mewing(c, img, t) {
   });
   vignette(c);
   question(c, t, 'MEWING', 'RESHAPES YOUR JAW?', t0 + 0.02, WHITE);
-  readout(c, [70, 540], capped ? 'ADULT BONE ▸ NO PROOF IT MOVES' : 'TREND ▸ BIGGER JAW', t, capped ? CAP + 0.1 : t0 + 0.4,
+  readout(c, [70, 500], capped ? 'ADULT BONE ▸ NO PROOF IT MOVES' : 'TREND ▸ BIGGER JAW', t, capped ? CAP + 0.1 : t0 + 0.4,
     { size: 36, color: capped ? RED_LINE : CYAN });
-  stamp(c, t, 'CAP', CAP, [720, 1240]);
+  stamp(c, t, 'CAP', CAP, [720, 1290]); // under his lips
 }
 
 // 3. Hard gum: a lens on each jaw corner, the masseters bunch up and let go like chewing, hotter on "jaw muscle".
@@ -275,7 +276,7 @@ function gum(c, img, t) {
   if (warn) redX(c, P([432, 860]), 70 * s, t, W('n-3', 16));
   vignette(c);
   question(c, t, 'HARD GUM', 'FOR A JAWLINE?', t0 + 0.02, WHITE);
-  readout(c, [70, 540], warn ? 'WARNING ▸ TEETH + JAW JOINT' : 'CHEW LOAD ▸ HIGH', t, warn ? W('n-3', 16) : t0 + 0.4,
+  readout(c, [70, 500], warn ? 'WARNING ▸ TEETH + JAW JOINT' : 'CHEW LOAD ▸ HIGH', t, warn ? W('n-3', 16) : t0 + 0.4,
     { size: 36, color: warn ? RED_LINE : YELLOW });
   stamp(c, t, 'HALF', HALF, [540, 1290], YELLOW_RGB, { rot: 7 });
 }
@@ -346,16 +347,16 @@ function tuck(c, img, t) {
   const P = (p) => toScreen(p, cam);
   picture(c, pic, cam);
   const back = eo((t - REAL + 0.15) / 0.7), col = RED_RGB.map((a, i) => Math.round(a + (CYAN_RGB[i] - a) * back));
+  const ca = clamp((t - W('n-5', 6)) / 0.4); // the ears-over-shoulders line, on 'Ears'
   lens(c, P([292, 668]), 150 * s, clamp((lt - 0.1) / 0.45), t, {
     show: (cc) => xrayPicture(cc, pic, cam),
     inside: (cc) => spine(cc, P, C7, 34 * (1 - back), 31, s, col),
-    label: back < 0.5 ? 'NECK' : 'STACKED', ring: col,
+    label: ca > 0.5 ? null : back < 0.5 ? 'NECK' : 'STACKED', ring: col, // the line's ear ring takes the label's place
   });
   c.save();
   c.lineJoin = 'round';
   c.shadowColor = CYAN;
   c.shadowBlur = 16;
-  const ca = clamp((t - W('n-5', 6)) / 0.4);
   if (ca > 0) { // ears over shoulders
     c.strokeStyle = rgba(CYAN_RGB, ca);
     c.lineWidth = 9;
@@ -426,7 +427,7 @@ export const REEL = {
   screens: [],
   art: ['01-front', '02-straight'],
   stills: [0, 1.3, 1.75, 2.6, 3.6, 6.0, 7.8, 8.4, 11.6, 12.9, 13.6, 15.0, 16.4, 17.2, 18.6, 19.5, 20.2, 21.6, 23.6, 25.2,
-    REEL_SECONDS - 0.04],
+    Math.round((REEL_SECONDS - 0.04) * 100) / 100],
   // For page/sound.js (reel.py's sound): a hit on each verdict, a whoosh into each section, the beat cut from DON'T
   // until "Doctors" with a record scratch, a ding on REAL and on the App Store card.
   cues: {

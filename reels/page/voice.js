@@ -1,7 +1,7 @@
 // Mixes a reel's voice clips (<reel>/voice/<id>.wav, made by reels/voice.mjs) over its beat. REEL.voice lists
-// { id, at }: each clip starts at `at` seconds, the beat ducks under it so the words stay clear, and a limiter on the
-// end keeps the mix from clipping. render.mjs says whether the reel has a voice folder yet; without one the reel
-// keeps its beat alone.
+// { id, at }: each clip starts at `at` seconds, the beat ducks under it so the words stay clear, and a limiter and a
+// ceiling on the end keep the mix from clipping. render.mjs says whether the reel has a voice folder yet; without
+// one the reel keeps its beat alone.
 
 const DUCK = 0.32; // the beat's level under a voice (about -10 dB)
 const VOICE = 1.0;
@@ -36,5 +36,19 @@ export async function withVoice(beat, reel) {
     v.start(at);
   });
   bed.start(0);
-  return ctx.startRendering();
+  return ceiling(await ctx.startRendering());
+}
+
+// The limiter's 2 ms attack lets a sharp hit (a stamp, a scratch) overshoot, so a mix whose peak passes CEILING is
+// scaled down to it. A mix under it is left as it is, byte for byte.
+const CEILING = 0.95; // about -0.45 dB
+function ceiling(mix) {
+  let peak = 0;
+  for (let ch = 0; ch < mix.numberOfChannels; ch++) for (const v of mix.getChannelData(ch)) peak = Math.max(peak, Math.abs(v));
+  if (peak <= CEILING) return mix;
+  for (let ch = 0; ch < mix.numberOfChannels; ch++) {
+    const d = mix.getChannelData(ch);
+    for (let i = 0; i < d.length; i++) d[i] *= CEILING / peak;
+  }
+  return mix;
 }

@@ -6,14 +6,13 @@
 // The phonk beat (page/sound.js).
 // This is the port of reel.py (kept next to it) to the browser renderer, the one to render now:
 //   node reels/render.mjs reels/021-five-exercises --stills
-// Voice: voice.json (Gemini Puck, one narrator), made with reels/voice.mjs into voice/. Until that take exists, WORDS
-// below are ESTIMATES (about 0.27 s a word, with short pauses at commas and full stops); after the take, run
-// node reels/words.mjs reels/021-five-exercises and paste its lines over WORDS. The shots follow the clips, so
-// nothing else changes.
+// Voice: voice.json (Gemini Puck, one narrator), made with reels/voice.mjs into voice/. WORDS below are measured by
+// node reels/words.mjs reels/021-five-exercises on that take; a new take means pasting its lines over WORDS again.
+// The shots follow the clips, so nothing else changes.
 
 import { flash, words as bigWords } from '/page/draw.js';
 import {
-  CYAN, RED_LINE, YELLOW, camera, caption, captions, chip, clamp, easeBack, easeOut, fontsReady, popIn, storeCard,
+  CYAN, RED_LINE, YELLOW, camera, caption, captions, chip, clamp, easeBack, easeOut, endAtCuts, fontsReady, popIn, storeCard,
   toScreen,
 } from '/page/explain.js';
 import { barTimes, landmarks } from '/page/scanfx/mesh.js';
@@ -34,15 +33,15 @@ const eo = (x) => easeOut(clamp(x)), eb = (x) => easeBack(clamp(x)); // reel.py'
 const mix = (a, b, k) => a + (b - a) * k;
 
 // ---- Timing: each voice clip's words --------------------------------------------------------------------------------
-// ESTIMATES until the voice is made (see the top): paste node reels/words.mjs's output over these lines.
+// Each clip's words, measured on the voice take (see the top): node reels/words.mjs reels/021-five-exercises.
 const WORDS = {
-  'n-1': [["Five",0.06,0.28],["looksmax",0.28,0.65],["face",0.65,0.88],["exercises,",0.88,1.28],["ranked.",1.4,1.7]],
-  'n-2': [["Number",0.06,0.36],["five,",0.36,0.58],["mewing:",0.7,1],["tongue",1.12,1.41],["up",1.41,1.56],["on",1.56,1.72],["the",1.72,1.9],["roof,",1.9,2.13],["lips",2.25,2.47],["closed.",2.47,2.77],["Posture",3.07,3.4],["only,",3.4,3.62],["it",3.74,3.9],["won't",3.9,4.12],["move",4.12,4.34],["bone.",4.34,4.57]],
-  'n-3': [["Number",0.06,0.36],["four,",0.36,0.58],["fish",0.7,0.92],["face:",0.92,1.15],["suck",1.27,1.49],["your",1.49,1.72],["cheeks",1.72,2.01],["in,",2.01,2.16],["hold",2.28,2.51],["five.",2.51,2.73]],
-  'n-4': [["Number",0.06,0.36],["three,",0.36,0.62],["chin",0.74,0.96],["lift:",0.96,1.18],["look",1.3,1.53],["up,",1.53,1.68],["lower",1.8,2.06],["lip",2.06,2.25],["over",2.25,2.47],["the",2.47,2.66],["top.",2.66,2.85]],
-  'n-5': [["Number",0.06,0.36],["two,",0.36,0.54],["jaw",0.66,0.85],["clench",0.85,1.15],["at",1.15,1.3],["half",1.3,1.52],["strength.",1.52,1.89],["If",2.19,2.34],["your",2.34,2.57],["jaw",2.57,2.76],["clicks,",2.76,3.05],["skip",3.17,3.4],["it.",3.4,3.55]],
-  'n-6': [["Number",0.06,0.36],["one,",0.36,0.54],["chin",0.66,0.89],["tuck:",0.89,1.11],["chin",1.23,1.46],["straight",1.46,1.82],["back,",1.82,2.05],["ears",2.17,2.39],["over",2.39,2.62],["your",2.62,2.84],["shoulders.",2.84,3.24]],
-  'n-7': [["Train",0.06,0.32],["them",0.32,0.54],["with",0.54,0.77],["FaceRep,",0.77,1.1],["on",1.22,1.37],["the",1.37,1.56],["App",1.56,1.75],["Store.",1.75,2.01]],
+  'n-1': [["Five",0.04,0.37],["looksmax",0.37,0.82],["face",0.82,1.15],["exercises,",1.15,1.83],["ranked.",1.83,2.22]],
+  'n-2': [["Number",0.06,0.34],["five,",0.34,0.57],["mewing:",0.84,1.18],["tongue",1.48,1.74],["up",1.74,1.85],["on",1.85,1.96],["the",1.96,2.1],["roof,",2.1,2.25],["lips",2.4,2.61],["closed.",2.61,2.98],["Posture",3.17,3.65],["only,",3.65,3.95],["it",3.95,4.1],["won't",4.1,4.31],["move",4.31,4.61],["bone.",4.61,4.91]],
+  'n-3': [["Number",0.06,0.38],["four,",0.38,0.57],["fish",0.78,0.97],["face:",0.97,1.23],["suck",1.37,1.58],["your",1.58,1.8],["cheeks",1.8,2.07],["in,",2.07,2.22],["hold",2.34,2.58],["five.",2.58,2.91]],
+  'n-4': [["Number",0.06,0.29],["three,",0.29,0.45],["chin",0.78,1.02],["lift:",1.02,1.26],["look",1.57,1.8],["up,",1.8,1.97],["lower",2.16,2.44],["lip",2.44,2.6],["over",2.6,2.86],["the",2.86,3.02],["top.",3.02,3.17]],
+  'n-5': [["Number",0.06,0.35],["two,",0.35,0.49],["jaw",0.73,0.95],["clench",0.95,1.29],["at",1.29,1.48],["half",1.48,1.74],["strength.",1.74,2.15],["If",2.46,2.6],["your",2.6,2.79],["jaw",2.79,2.96],["clicks,",2.96,3.21],["skip",3.21,3.4],["it.",3.4,3.54]],
+  'n-6': [["Number",0.06,0.34],["one,",0.34,0.55],["chin",0.74,0.89],["tuck:",0.89,1.04],["chin",1.37,1.58],["straight",1.58,1.9],["back,",1.9,2.11],["ears",2.11,2.32],["over",2.32,2.61],["your",2.61,2.82],["shoulders.",2.82,3.26]],
+  'n-7': [["Train",0.06,0.21],["them",0.21,0.34],["with",0.34,0.47],["FaceRep,",0.47,0.76],["on",1.02,1.11],["the",1.11,1.21],["App",1.21,1.31],["Store.",1.31,1.5]],
 };
 // When each clip starts: the hook gets at least 1.85 s, each move at least 3.4 s (reel.py gave each 3.6 s), and a
 // clip that runs longer pushes the next one back so no two lines overlap.
@@ -60,14 +59,14 @@ const SLOT = (id) => { const i = Object.keys(V).indexOf(id); return [V[id] - 0.1
 const REEL_SECONDS = Math.ceil(END('n-7') + 1.0);
 
 // The cover title says the first line, so the captions start with "Number five".
-const CAPS = captions({
+const CAPS = endAtCuts(captions({
   'n-2': ['*Number five,*', '*mewing:*', '*tongue up* on the roof,', '*lips closed.*', '*Posture* only,', "it *won't move bone.*"],
   'n-3': ['*Number four,*', '*fish face:*', 'suck your *cheeks in,*', '*hold five.*'],
   'n-4': ['*Number three,*', '*chin lift:*', '*look up,*', '*lower lip* over the top.'],
   'n-5': ['*Number two,*', '*jaw clench*', 'at *half strength.*', 'If your jaw *clicks,*', '*skip it.*'],
   'n-6': ['*Number one,*', '*chin tuck:*', 'chin *straight back,*', '*ears* over your *shoulders.*'],
   'n-7': ['Train them with', '*FaceRep,*', 'on the *App Store.*'],
-}, WORDS, V);
+}, WORDS, V), Object.keys(V).map((id) => SLOT(id)[0]));
 
 // ---- Pictures and cameras -------------------------------------------------------------------------------------------
 // reel.py fitted each picture to cover the frame and pushed in slowly over a section: z from z0 to z1 over 3.6 s from
@@ -377,6 +376,7 @@ function tuck(c, img, t) {
   const cam = push('02-straight', t0, t, 1.0, 1.07, 600, 1000), s = cam.k, P = (p) => toScreen(p, cam);
   picture(c, pic, cam);
   const back = eo((t - W('n-6', 4)) / 0.9), col = RED_RGB.map((a, i) => Math.round(mix(a, CYAN_RGB[i], back)));
+  const ca = clamp((t - W('n-6', 7)) / 0.4); // the ears-over-shoulders line, on 'ears'
   lens(c, P([292, 668]), 150 * s, clamp(lt / 0.45), t, {
     show: (cc) => xrayPicture(cc, pic, cam),
     inside: (cc) => {
@@ -387,13 +387,12 @@ function tuck(c, img, t) {
       cc.arc(tx, ty, 16 * s, 0, Math.PI * 2);
       cc.stroke();
     },
-    label: 'NECK', ring: col,
+    label: ca > 0.5 ? null : 'NECK', ring: col, // the line's ear ring takes the label's place
   });
   c.save();
   c.lineJoin = 'round';
   c.shadowColor = CYAN;
   c.shadowBlur = 16;
-  const ca = clamp((t - W('n-6', 7)) / 0.4);
   if (ca > 0) { // ears over shoulders
     c.strokeStyle = rgba(CYAN_RGB, ca);
     c.lineWidth = 9;

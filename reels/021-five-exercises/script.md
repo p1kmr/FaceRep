@@ -19,7 +19,8 @@ rulebook and hook scripts".
 
 ## Shots
 
-The times are estimates until the voice is made (see Voice below); the shots follow the clips, so they move with it.
+The times are from the first draft; the reel now runs 25 s on the real take (see Voice below), and the shots follow the
+clips.
 
 | Time | Shot | On screen | Narrator |
 |---|---|---|---|
@@ -49,9 +50,11 @@ first line. The beat: a whoosh and a hit into each shot, ticks on the fish face 
 
 ## Voice and rendering (on the Mac)
 
-`voice.json` holds seven lines, 74 words: the hook, the five exercises from 5 to 1, and the end. The voice is not
-made yet, so `WORDS` in `reel.js` are estimates (about 0.27 s a word, short pauses at commas and full stops). A take
-costs a Gemini request. From the repo root on the Mac:
+`voice.json` holds seven lines, 74 words: the hook, the five exercises from 5 to 1, and the end. The voice in `voice/`
+is one Gemini take (Puck, 13 Dec, made on the Mac), every clip checked with whisper (on n-2 alone it hears "bones";
+in the whole take it hears "bone.", and the cut keeps the whole word, so it is kept). `WORDS` in `reel.js` are measured
+from that take, so the shots and captions follow the real clips. A new take costs a Gemini request: only when the owner
+asks. From the repo root on the Mac:
 
     node --env-file=../.env reels/voice.mjs reels/021-five-exercises
     node reels/words.mjs reels/021-five-exercises

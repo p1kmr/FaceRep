@@ -12,10 +12,11 @@
 
 import { flash, words as bigWords } from '/page/draw.js';
 import {
-  CYAN, RED_LINE, YELLOW, camera, caption, captions, clamp, easeBack, easeOut, fontsReady, storeCard, toScreen,
+  CYAN, RED_LINE, YELLOW, camera, caption, captions, clamp, easeBack, easeOut, endAtCuts, fontsReady, storeCard,
+  toScreen,
 } from '/page/explain.js';
 import { barTimes, landmarks } from '/page/scanfx/mesh.js';
-import { readout } from '/page/scanfx/hud.js';
+import { hudTag, readout } from '/page/scanfx/hud.js';
 import { lens } from '/page/scanfx/lens.js';
 import { muscle } from '/page/scanfx/muscle.js';
 import { sweep } from '/page/scanfx/sweep.js';
@@ -56,14 +57,14 @@ const HOLD_FROM = V['n-4'] + 0.4, HOLD_DUR = V['n-5'] - 0.1 - HOLD_FROM, PER = H
 const SPEED = 1 / PER; // counts per real second: about 2
 
 // Captions: 2-3 words, *keyword* in yellow, on the words' own times.
-const CAPS = captions({
+const CAPS = endAtCuts(captions({
   'n-1': ['*Sucking* your', '*cheeks* in', "isn't *hollow cheeks.*"],
   'n-2': ['Your cheeks are', '*muscle* and *fat.*'],
   'n-3': ['You can *train*', 'the *muscle.*', "You *can't pick*", 'where *fat* goes.'],
   'n-4': ['*Fish face* works', 'the *muscles*', 'inside your *cheeks.*'],
   'n-5': ['*Cheek lift* works', 'the ones that', '*raise* your *smile.*'],
   'n-6': ['*Train the muscle,*', 'skip the *posing.*', '*FaceRep,* on the', '*App Store.*'],
-}, WORDS, V, 0.5);
+}, WORDS, V, 0.5), [V['n-2'], V['n-4'], V['n-5'], V['n-6']]); // the shot cuts (SHOTS, below)
 
 // ---- Pictures and cameras -------------------------------------------------------------------------------------------
 // Both pictures are 864 x 1536 (1.25x fills the frame). reel.py pushed in slowly over a section: z from z0 to z1 over
@@ -338,7 +339,7 @@ function scan(c, img, t) {
 // in, the yellow rings fill, and a big timer counts the hold down from 5. The hold is about 2.5 s with the real
 // voice, so the timer runs at 2X (said beside it) and still reaches 1 before the cut.
 function fish(c, img, t) {
-  const t0 = V['n-4'], lt = t - t0, pic = img['02-fish'], cam = push(t0, t, 1.2, 1.28, 540, 1000), s = cam.k;
+  const t0 = V['n-4'], lt = t - t0, pic = img['02-fish'], cam = push(t0, t, 1.2, 1.28, 540, 938), s = cam.k; // his brows under HOLD 5
   const P = (p) => toScreen(p, cam);
   picture(c, pic, cam);
   const hold = clamp((t - HOLD_FROM) / HOLD_DUR), k = eo((lt - 0.3) / 0.4) * (0.85 + 0.15 * Math.sin(lt * 20));
@@ -352,7 +353,7 @@ function fish(c, img, t) {
   const counted = Math.floor((t - HOLD_FROM) / PER); // counts done
   if (t >= HOLD_FROM) { // the big hold timer, top right: the count left
     const e = t - HOLD_FROM, left = Math.max(1, 5 - counted), bump = 1 + 0.2 * Math.exp(-(e % PER) / 0.08);
-    const [cx, cy] = [900, 560];
+    const [cx, cy] = [940, 300]; // beside FISH FACE, off his face
     c.save();
     c.fillStyle = 'rgba(4, 12, 24, 0.78)';
     c.beginPath();
@@ -395,8 +396,9 @@ function lift(c, img, t) {
     clamp((lt - 0.15 - 0.1 * i) / 0.4), t + i, {
       show: (cc) => xrayPicture(cc, pic, cam),
       inside: (cc) => muscle(cc, line.map((p) => P(moved(p, k))), ZYGO[1].map((w) => w * s), k),
-      label: i === 0 ? 'ZYGOMATICUS' : null,
     }));
+  const zc = P(moved([262, 712], k)); // the tag goes under the left lens: above it, it covers his eye
+  if ((lt - 0.15) / 0.4 > 0.5) hudTag(c, [zc[0], zc[1] + 74 * s + 58], 'ZYGOMATICUS');
   const a = clamp((k - 0.05) * 3);
   if (a > 0) { // yellow arrows up, both sides
     c.save();

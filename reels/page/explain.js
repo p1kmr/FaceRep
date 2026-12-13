@@ -47,6 +47,11 @@ export function captions(lines, words, at, hold = 0.5) {
 }
 
 // Draws the caption on screen at time t, if any.
+// Ends each caption at the first shot cut after it starts (cuts: the shots' start times), so a line's last words never
+// run on into the next shot.
+export const endAtCuts = (list, cuts) =>
+  list.map((ch) => ({ ...ch, to: Math.min(ch.to, cuts.find((x) => x > ch.from + 1e-6) ?? Infinity) }));
+
 export function caption(c, list, t, { y = 1344, size = 76 } = {}) {
   const ch = list.find((x) => t >= x.from && t < x.to);
   if (!ch) return;
