@@ -2,33 +2,36 @@
 // exercises, each fixed in the app's own words: mewing too hard (a resting position, not a hard press), brows up on
 // Wide Eyes (keep the forehead still), and number one, clenching full force (about half your strength; a light burn
 // is fine, pain is not, skip it if your jaw hurts or clicks).
-// No AI pictures (the owner's call, 14 Dec): no picture is shown and no person is drawn. Everything is a diagram in
-// code on the scan look of 021-029: 020's dot-mesh face, one cyan profile line and a jaw-bone line read off 014's
-// 02-straight in its picture px (the picture itself is never loaded), 021's mouth X-ray inside a lens, the masseter
-// (scanfx/muscle.js), and 017's eye and brow shapes stroked as neon lines.
-// Render on the Mac: node reels/render.mjs reels/030-three-mistakes --stills
-// Check here: node reels/check.mjs reels/030-three-mistakes
+// The person is Brody, 004-day-30's code-drawn bust (page/bust: spiky blond hair, grey hoodie), the owner's pick
+// (14 Dec). No AI pictures. His face's shape never changes: every drawing of him is brody() with k 0 (BRO below), so
+// only his expression moves (brows, eyes, mouth), never his jaw, cheeks or chin: no before and after.
+// Each mistake is a WRONG beat (hot red, shaking, strained) that snaps to a RIGHT beat (cool cyan, calm). Code draws
+// on top of him: the scan's dots, red X marks, the mouth X-ray (021's tongue in a lifted-out lens), arrows and
+// brackets on his brows, the masseters (scanfx/muscle.js), the strength meter, the jaw joint's flash.
+// Render: node reels/render.mjs reels/030-three-mistakes --stills (add --ffmpeg in a cloud session)
+// Check: node reels/check.mjs reels/030-three-mistakes
 // Voice: voice.json (Gemini Puck), made on the Mac with reels/voice.mjs. WORDS below are ESTIMATES (about 3 words a
 // second); after the voice is made, node reels/words.mjs reels/030-three-mistakes measures it: paste its lines over
 // WORDS.
 
 import { flash, slam, words as bigWords } from '/page/draw.js';
-import { CYAN, RED_LINE, YELLOW, caption, captions, chip, clamp, endAtCuts, fontsReady, guide, scanLine, toScreen } from '/page/explain.js';
+import { CYAN, RED_LINE, YELLOW, caption, captions, chip, clamp, endAtCuts, fontsReady, scanLine, toScreen } from '/page/explain.js';
 import { hudTag } from '/page/scanfx/hud.js';
 import { muscle } from '/page/scanfx/muscle.js';
 import { lens } from '/page/scanfx/lens.js';
 import { CYAN_RGB, rgba } from '/page/scanfx/xray.js';
-import { numberCard, faceMesh } from '/page/signs/marks.js';
-import { browLine } from '/page/eyes/brows.js';
-import { lids } from '/page/eyes/eye.js';
+import { numberCard } from '/page/signs/marks.js';
 import { INK, RED_RGB, WHITE, YELLOW_RGB, eb, eo, mix, round2, smooth } from '/page/kit/base.js';
 import { timing } from '/page/kit/timing.js';
-import { view, vignette } from '/page/kit/camera.js';
+import { vignette } from '/page/kit/camera.js';
 import { slamWords } from '/page/kit/titles.js';
 import { MOUTH, mouthInside } from '/page/kit/mouth.js';
 import { endCard } from '/page/kit/endcard.js';
 import { looped } from '/page/kit/loop.js';
-import { faceBoxes } from '/page/kit/spots.js';
+import { brody, place } from '/page/bust/people.js';
+import { ell, fill, stroke } from '/page/bust/pen.js';
+import { backdrop, rays, repStand, sweat } from '/page/cast/stage.js';
+import { use as castPen } from '/page/cast/pen.js';
 
 await fontsReady();
 
@@ -42,33 +45,9 @@ const WORDS = {
   'n-6': [["A",0.06,0.21],["light",0.21,0.54],["burn",0.54,0.82],["is",0.82,1],["fine.",1,1.28],["Pain",1.52,1.8],["is",1.8,1.98],["not.",1.98,2.21],["Jaw",2.45,2.68],["hurts",2.68,3.01],["or",3.01,3.19],["clicks?",3.19,3.57],["Skip",3.81,4.09],["it.",4.09,4.27]],
   'n-7': [["Which",0.06,0.39],["one",0.39,0.62],["were",0.62,0.9],["you",0.9,1.13],["making?",1.13,1.51]],
 };
-// A short hold after the eyes line, so the open lids get a moment before the app shot.
+// A short hold after the eyes line, so the open eyes get a moment before the app shot.
 const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-3': 0.4 }, hold: 1.4 });
 const LOOP = 0.3;
-
-// ---- Points (no picture is shown; the points only place the drawings) ------------------------------------------------
-// 020's dot-mesh face (page/signs/face.js MESH, c01-front's 864 x 1536 picture px) and where its parts are.
-const MESH_SPOTS = { brows: [225, 498, 645, 550], eyes: [245, 552, 622, 614], mouth: [338, 798, 527, 858] };
-const MESH_CAM = { fx: 432, fy: 724, sx: 540, sy: 960, k: 1.5 }; // cover: forehead at y 567, chin at y 1351
-const APP_CAM = { fx: 432, fy: 724, sx: 540, sy: 1040, k: 1.0 }; // the app shot: smaller and lower, under the icon
-const END_CAM = { fx: 0, fy: 0, sx: (1080 - 670) / 2, sy: 230, k: 670 / 864 }; // endCard's picture: 62% wide at y 230
-
-// The side view, in 02-straight's picture px (720 x 1280, read off a 25 px grid), so page/kit/mouth.js's tongue, roof
-// and teeth sit behind the lips. The profile from the brow down the nose, lips and chin to the throat.
-const PROFILE = [[566, 400], [556, 425], [575, 460], [602, 490], [594, 510], [576, 522], [580, 545], [570, 562], [577, 576],
-  [562, 600], [570, 630], [558, 654], [530, 662], [485, 666], [460, 680], [450, 700], [447, 735], [443, 775]];
-const LIPS = [548, 538, 585, 605];
-const BONE = [[560, 640], [518, 653], [458, 640], [404, 614], [388, 566], [376, 520]]; // 029's jaw bone, chin to the joint
-const JOINT = [373, 506]; // the jaw joint in front of the ear
-const MASSETER = [[428, 512], [424, 546], [417, 580], [409, 607]], MASSETER_W = [26, 34, 34, 24]; // cheekbone to jaw corner
-// The profile cameras: 02-straight is 720 x 1280, k = 1.5 x zoom.
-const mouthCam = (z) => view(720, 1280, 508, 560, z); // close on the mouth: the lens fills the middle
-const jawCam = (z) => view(720, 1280, 450, 600, z); // wider: cheekbone, jaw corner and joint
-
-// 017's eyes (page/eyes) in face units: the eye line y 0, inner corners x ±105, outer ±468. On screen at EYE_AT.
-const EYE_AT = [540, 1000], ES = 0.98;
-const E = ([x, y]) => [EYE_AT[0] + x * ES, EYE_AT[1] + y * ES];
-const EYE_SPOTS = { brows: [...E([-482, -245]), ...E([482, -100])], eyes: [...E([-472, -140]), ...E([472, 55])] };
 
 // ---- Shots ------------------------------------------------------------------------------------------------------------
 const SHOTS = [[0, hook], [V['n-2'], card3], [W('n-2', 1), mewing], [V['n-3'], card2], [W('n-3', 1), eyes], [V['n-4'], app],
@@ -82,82 +61,118 @@ const HARD = W('n-2', 3), RESTING = W('n-2', 6), EVEN = W('n-2', 8);
 const LIFT = W('n-3', 1), FOREHEAD_X = W('n-3', 3), KEEP = W('n-3', 7), OPEN = W('n-3', 9);
 const ICON = V['n-4'] + 0.3, ROW1 = W('n-4', 1) + 0.1, ROW2 = W('n-4', 2) + 0.1, ROW3 = W('n-4', 4);
 const FULL = W('n-5', 4), HALF = W('n-5', 7);
-const BURN = W('n-6', 1), PAIN = W('n-6', 5), HURTS = W('n-6', 8), SKIP = W('n-6', 12);
+const BURN = W('n-6', 1), PAIN = W('n-6', 5), HURTS = W('n-6', 8), CLICKS = W('n-6', 11), SKIP = W('n-6', 12);
+// The snaps from WRONG to RIGHT (and the pain beats): a white flash and a punch-in on each.
+const SNAPS = [RESTING, LIFT, KEEP, FULL, HALF, PAIN, SKIP];
 
-// ---- Drawing helpers --------------------------------------------------------------------------------------------------
-// The scan look's backdrop: ink, a navy glow in the middle and a faint cyan grid.
-function backdrop(c) {
-  c.fillStyle = INK;
-  c.fillRect(0, 0, 1080, 1920);
-  const g = c.createRadialGradient(540, 900, 0, 540, 900, 1100);
-  g.addColorStop(0, 'rgba(18, 44, 78, 0.95)');
-  g.addColorStop(1, 'rgba(6, 12, 24, 0)');
-  c.fillStyle = g;
-  c.fillRect(0, 0, 1080, 1920);
-  c.save();
-  c.strokeStyle = rgba(CYAN_RGB, 0.06);
-  c.lineWidth = 1;
-  c.beginPath();
-  for (let x = 0; x <= 1080; x += 60) { c.moveTo(x, 0); c.lineTo(x, 1920); }
-  for (let y = 0; y <= 1920; y += 60) { c.moveTo(0, y); c.lineTo(1080, y); }
-  c.stroke();
-  c.restore();
+// ---- Brody ------------------------------------------------------------------------------------------------------------
+// One face all through: k stays 0 (004's "how it started" Brody, in the grey hoodie), set last so nothing overrides it.
+// Only the expression changes. Bust units: the eye line y 0, eyes at x ±39, brows about y -38, mouth y 86, chin 146.
+const BRO = { k: 0, clothes: 'hoodie' };
+const S = (b, [x, y]) => [b.x + x * b.s, b.y + y * b.s]; // a bust point on screen (no tilt; shake left out)
+
+// Draws Brody (o: x, y, s, face, shake, hand), then `over` on top in his own units: flush (red cheeks), vein (an
+// anger mark), grit (clenched teeth), arrows (brows going up), brackets ({ k, lift, color }: corners round his
+// brows), lids (cyan on the upper lids), dots (a fingertip on each brow), jaw ({ k, glow, alpha }: the masseters),
+// joint (the jaw joint flashing red). Returns the bust's placement, for S().
+function bro(c, t, o, over = {}) {
+  const b = { ...o, ...BRO, t };
+  brody(c, b);
+  place(c, b, () => overlay(c, t, over));
+  return b;
 }
-// A glowing line through screen points.
-function neon(c, pts, { color = CYAN, width = 6, alpha = 1, blur = 16, dash = null } = {}) {
-  if (alpha <= 0 || pts.length < 2) return;
-  c.save();
-  c.globalAlpha *= alpha;
-  c.strokeStyle = c.shadowColor = color;
-  c.shadowBlur = blur;
-  c.lineWidth = width;
-  c.lineCap = 'round';
-  c.lineJoin = 'round';
-  if (dash) c.setLineDash(dash);
-  c.beginPath();
-  pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p)));
-  c.stroke();
-  c.restore();
+function overlay(c, t, o) {
+  if (o.flush) for (const s of [-1, 1]) fill(ell(s * 62, 48, 36, 21), '#FF3B3B', 0.42 * o.flush);
+  if (o.jaw) masseters(c, o.jaw);
+  if (o.grit) {
+    const d = 'M -30 78 Q 0 72 30 78 Q 32 88 28 98 Q 0 104 -28 98 Q -32 88 -30 78 Z';
+    fill(d, '#FFFFFF', o.grit);
+    stroke('M -30 88 Q 0 90 30 88', 2.2, undefined, o.grit);
+    for (const x of [-20, -10, 0, 10, 20]) stroke(`M ${x} 77 L ${x} 100`, 1.6, undefined, 0.7 * o.grit);
+    stroke(d, 2.8, undefined, o.grit);
+  }
+  if (o.vein) { // the anime anger mark on his temple, throbbing
+    const r = 13 * (1 + 0.18 * Math.sin(t * 14)), [cx, cy] = [-86, -112];
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const d = `M ${cx + sx * r} ${cy + sy * 3} Q ${cx + sx * 3} ${cy + sy * 3} ${cx + sx * 3} ${cy + sy * r}`;
+      stroke(d, 8, '#FFFFFF', o.vein);
+      stroke(d, 4.5, '#E5322D', o.vein);
+    }
+  }
+  if (o.brackets) {
+    const { k, lift = 0, color } = o.brackets, g = 16 * (1 - eo(k)), L = 10;
+    for (const s of [-1, 1]) {
+      const x0 = s * 10, x1 = s * 76, y0 = -58 - lift - g, y1 = -18 - lift + g;
+      for (const [x, y, dx, dy] of [[x0, y0, s, 1], [x1, y0, -s, 1], [x0, y1, s, -1], [x1, y1, -s, -1]]) {
+        const d = `M ${x + dx * L} ${y} L ${x} ${y} L ${x} ${y + dy * L}`;
+        stroke(d, 6, '#FFFFFF', clamp(k * 2));
+        stroke(d, 3.4, color, clamp(k * 2));
+      }
+    }
+  }
+  if (o.arrows) for (const s of [-1, 1]) { // red arrows shooting up off the brows
+    const x = s * 42, y = -60 - 8 * ((t * 3) % 1);
+    for (const [w, col] of [[9, '#FFFFFF'], [5, '#E5322D']]) {
+      stroke(`M ${x} ${y} L ${x} ${y - 38}`, w, col, o.arrows);
+      stroke(`M ${x - 11} ${y - 26} L ${x} ${y - 40} L ${x + 11} ${y - 26}`, w, col, o.arrows);
+    }
+  }
+  if (o.lids) for (const s of [-1, 1]) {
+    c.save();
+    c.shadowColor = CYAN;
+    c.shadowBlur = 14;
+    stroke(`M ${s * 20} 2 C ${s * 26} -17, ${s * 48} -18, ${s * 58} 0`, 4.5, CYAN, o.lids);
+    c.restore();
+  }
+  if (o.dots) for (const s of [-1, 1]) { // a fingertip on each brow: a dot and a ring (no hand drawn, as in 027)
+    const ph = (t * 1.3) % 1;
+    stroke(ell(s * 42, -40, 7 + 12 * ph, 7 + 12 * ph), 2.5, CYAN, o.dots * (1 - ph));
+    fill(ell(s * 42, -40, 6.5, 6.5), '#FFFFFF', o.dots);
+    fill(ell(s * 42, -40, 4.5, 4.5), CYAN, o.dots);
+  }
+  if (o.joint) for (const s of [-1, 1]) { // the joint in front of each ear, flashing red
+    const ph = (t * 2) % 1;
+    stroke(ell(s * 94, 14, 8 + 16 * ph, 8 + 16 * ph), 3, '#FF2D2D', o.joint * (1 - ph));
+    fill(ell(s * 94, 14, 8, 8), '#FF2D2D', o.joint);
+  }
 }
-// The profile line, its white core over a cyan glow; amount (0 to 1) draws it on from the brow down.
-function profileLine(c, P, s, amount = 1, alpha = 1) {
-  const pts = PROFILE.map(P), n = Math.max(1, Math.round(amount * (pts.length - 1)));
-  neon(c, pts.slice(0, n + 1), { width: 3.2 * s, alpha });
-  neon(c, pts.slice(0, n + 1), { color: 'rgba(233, 253, 255, 0.95)', width: 1.2 * s, blur: 0, alpha });
+// The masseters (jaw muscles) under his skin at both jaw corners, X-ray style: k contracts them (0-1); glow, a warm
+// yellow halo (a light burn).
+function masseters(c, { k = 0, glow = 0, alpha = 1 }) {
+  for (const s of [-1, 1]) {
+    const pts = [[s * 93, 20], [s * 96, 48], [s * 94, 78], [s * 86, 104]];
+    if (glow > 0) fill(ell(s * 92, 62, 30, 50), '#FFD233', 0.45 * glow);
+    c.save();
+    c.shadowColor = glow > 0 ? 'rgba(255, 210, 51, 0.9)' : 'rgba(255, 60, 60, 0.85)';
+    c.shadowBlur = 16;
+    muscle(c, pts, [9, 14, 14, 9], k, { fibers: 6, alpha });
+    c.restore();
+  }
 }
-// The jaw bone, grey and dashed (029's look), drawn on with amount.
-function boneLine(c, P, s, amount) {
-  const pts = BONE.map(P), n = Math.max(1, Math.round(clamp(amount) * (pts.length - 1)));
-  neon(c, pts.slice(0, n + 1), { color: 'rgba(236, 240, 246, 0.9)', width: 3.6 * s, blur: 8, alpha: clamp(amount * 3), dash: [9 * s, 7 * s] });
+
+// ---- Looks ------------------------------------------------------------------------------------------------------------
+// Backdrops: hot (a mistake), cool (the fix), pop (the hook and the app), warm (a light burn), dark (pain).
+const BG = {
+  hot: ['#FF8A4C', '#D3123A'], cool: ['#63F2DA', '#1A73D1'], pop: ['#6B2BE2', '#FF3D8B'],
+  warm: ['#FFE27A', '#FF8F3A'], dark: ['#8E0B22', '#260510'],
+};
+function stage(c, t, kind, at = [540, 980]) {
+  backdrop(c, BG[kind], t);
+  rays(c, at[0], at[1], t, kind === 'dark' ? 'rgba(255, 60, 60, 0.12)' : 'rgba(255, 255, 255, 0.13)');
 }
-// A pulsing red dot with a ring (the hook's three trouble spots, the jaw joint).
-function redDot(c, [x, y], t, on, r = 14) {
-  if (on <= 0) return;
-  const ph = (((t * 1.4) % 1) + 1) % 1;
-  c.save();
-  c.globalAlpha = on;
-  c.strokeStyle = RED_LINE;
-  c.lineWidth = 5;
-  c.globalAlpha = on * (1 - ph);
-  c.beginPath();
-  c.arc(x, y, r + 34 * ph, 0, Math.PI * 2);
-  c.stroke();
-  c.globalAlpha = on;
-  c.fillStyle = c.shadowColor = RED_LINE;
-  c.shadowBlur = 20;
-  c.beginPath();
-  c.arc(x, y, r, 0, Math.PI * 2);
-  c.fill();
-  c.restore();
-}
+// A punch-in after each snap: 1.07x back to 1x in 0.25 s.
+const punch = (t) => 1 + 0.07 * Math.max(0, ...SNAPS.map((a) => (t >= a ? 1 - eo((t - a) / 0.25) : 0)));
+// A shake of the whole frame for 0.3 s after FULL and PAIN.
+const jolt = (t) => Math.max(0, ...[FULL, PAIN].map((a) => (t >= a && t < a + 0.3 ? 1 - (t - a) / 0.3 : 0)));
+
 // The app's icon, rounded, popping in (pop 0 to 1, with overshoot).
 function appIcon(c, icon, x, y, size, pop) {
   if (pop <= 0.01) return;
   c.save();
   c.translate(x, y);
   c.scale(pop, pop);
-  c.shadowColor = 'rgba(62, 216, 228, 0.55)';
-  c.shadowBlur = 40;
+  c.shadowColor = 'rgba(0, 0, 0, 0.35)';
+  c.shadowBlur = 24;
   c.fillStyle = INK;
   c.beginPath();
   c.roundRect(-size / 2, -size / 2, size, size, size * 0.22);
@@ -174,12 +189,15 @@ function badge(c, x, y, kind, pop, r = 50) {
   c.translate(x, y);
   c.scale(pop, pop);
   c.fillStyle = kind === 'ok' ? CYAN : kind === 'no' ? RED_LINE : '#3A414C';
-  c.shadowColor = 'rgba(0, 0, 0, 0.45)';
-  c.shadowBlur = 20;
+  c.strokeStyle = WHITE;
+  c.lineWidth = r * 0.12;
+  c.shadowColor = 'rgba(0, 0, 0, 0.4)';
+  c.shadowBlur = 18;
   c.beginPath();
   c.arc(0, 0, r, 0, Math.PI * 2);
   c.fill();
   c.shadowColor = 'transparent';
+  c.stroke();
   c.strokeStyle = kind === 'ok' ? INK : WHITE;
   c.lineWidth = r * 0.24;
   c.lineCap = 'round';
@@ -205,13 +223,16 @@ function badge(c, x, y, kind, pop, r = 50) {
   }
   c.restore();
 }
-// A verdict: a word box with a tick or cross badge on its left (017's verdict, in the reel's cyan and red), slammed in
-// at `at`, gone at `out`.
-function mark(c, t, at, str, ok, { y = 320, size = 80, out = Infinity } = {}) {
+// WRONG (red, tilted left) or RIGHT (cyan, tilted right): a stamp slammed in at the top left, from `at` to `out`.
+function stamp(c, t, at, ok, { out = Infinity } = {}) {
   if (t < at || t >= out) return;
-  const pop = slam(t, at);
-  bigWords(c, str, { x: 590, y, size, color: ok ? INK : WHITE, box: ok ? CYAN : RED_LINE, pop, maxW: 760 });
-  badge(c, 120, y, ok ? 'ok' : 'no', pop, 54);
+  slamWords(c, ok ? 'RIGHT' : 'WRONG', t, at, { x: 300, y: 215, size: 112, rot: ok ? -4 : 6, box: ok ? CYAN : RED_LINE, color: ok ? INK : WHITE });
+  badge(c, 530, 190, ok ? 'ok' : 'no', slam(t, at + 0.06), 46);
+}
+// The mistake or the fix in words under the stamp: a box in the reel's red or yellow, from `at` to `out`.
+function mark(c, t, at, str, ok, { y = 375, size = 84, out = Infinity } = {}) {
+  if (t < at || t >= out) return;
+  slamWords(c, str, t, at, { y, size, box: ok ? YELLOW : INK, color: ok ? INK : WHITE });
 }
 // One row of the app shot's list: a badge and Anton words on a dark pill.
 function row(c, t, at, str, kind, x, y) {
@@ -220,74 +241,113 @@ function row(c, t, at, str, kind, x, y) {
   c.save();
   c.translate(x, y);
   c.scale(pop, pop);
-  c.font = '54px Anton';
-  c.fillStyle = kind === 'q' ? 'rgba(4, 6, 10, 0.94)' : 'rgba(10, 18, 30, 0.86)';
-  c.strokeStyle = kind === 'q' ? 'rgba(255, 90, 79, 0.7)' : rgba(CYAN_RGB, 0.5);
-  c.lineWidth = 3;
+  c.font = '58px Anton';
+  c.fillStyle = kind === 'q' ? 'rgba(4, 6, 10, 0.92)' : 'rgba(255, 255, 255, 0.95)';
+  c.shadowColor = 'rgba(0, 0, 0, 0.3)';
+  c.shadowBlur = 20;
   c.beginPath();
-  c.roundRect(0, -46, c.measureText(str).width + 140, 92, 46);
+  c.roundRect(0, -50, c.measureText(str).width + 150, 100, 50);
   c.fill();
-  c.stroke();
-  c.fillStyle = kind === 'q' ? '#AEB6C2' : WHITE;
+  c.shadowColor = 'transparent';
+  c.fillStyle = kind === 'q' ? '#C3CAD4' : INK;
   c.textBaseline = 'middle';
-  c.fillText(str, 98, 3);
+  c.fillText(str, 104, 3);
   c.restore();
-  badge(c, x + 46 * pop, y, kind, pop, 32);
+  badge(c, x + 50 * pop, y, kind, pop, 36);
 }
-// The strength meter (021's): a dark tube on the right, filled to f in color, the percent under it.
+// The strength meter (021's): a tube on the right, filled to f in color, the percent under it.
 function meter(c, f, color, pop) {
   if (pop <= 0) return;
-  const x0 = 920, y0 = 540, h = 300, fill = clamp(f);
+  const x0 = 905, y0 = 560, h = 330, fill2 = clamp(f);
   c.save();
-  c.translate(x0 + 25, y0 + h / 2);
+  c.translate(x0 + 30, y0 + h / 2);
   c.scale(pop, pop);
-  c.translate(-(x0 + 25), -(y0 + h / 2));
-  c.fillStyle = 'rgba(4, 12, 24, 0.78)';
+  c.translate(-(x0 + 30), -(y0 + h / 2));
+  c.fillStyle = 'rgba(4, 12, 24, 0.82)';
   c.strokeStyle = WHITE;
-  c.lineWidth = 5;
+  c.lineWidth = 7;
   c.beginPath();
-  c.roundRect(x0, y0, 50, h, 22);
+  c.roundRect(x0, y0, 60, h, 26);
   c.fill();
   c.stroke();
-  if (fill > 0.02) {
+  if (fill2 > 0.02) {
     c.fillStyle = c.shadowColor = color;
-    c.shadowBlur = 16;
+    c.shadowBlur = 18;
     c.beginPath();
-    c.roundRect(x0 + 9, y0 + 9 + (h - 18) * (1 - fill), 32, (h - 18) * fill, 15);
+    c.roundRect(x0 + 11, y0 + 11 + (h - 22) * (1 - fill2), 38, (h - 22) * fill2, 17);
     c.fill();
     c.shadowBlur = 0;
   }
-  const label = `${Math.round(fill * 100)}%`;
-  c.font = '56px Anton';
+  const label = `${Math.round(fill2 * 100)}%`;
+  c.font = '64px Anton';
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  c.lineWidth = 12;
+  c.lineWidth = 14;
   c.lineJoin = 'round';
   c.strokeStyle = INK;
-  c.strokeText(label, x0 + 25, y0 + h + 44);
-  c.fillStyle = color;
-  c.fillText(label, x0 + 25, y0 + h + 44);
+  c.strokeText(label, x0 + 30, y0 + h + 52);
+  c.fillStyle = color === CYAN ? CYAN : WHITE;
+  c.fillText(label, x0 + 30, y0 + h + 52);
   c.restore();
 }
 
 // ---- 1. The hook and cover --------------------------------------------------------------------------------------------
-// The dot-mesh face on navy, the scan line from its nose running down (the mesh joins up above it); three red dots
-// pulse on the mouth, a brow and a jaw corner. 3 LOOKSMAX / MISTAKES; #1 MATTERS MOST on "Number".
-const TROUBLE = [[[432, 828], 0.05], [[565, 512], 0.3], [[272, 905], 0.55]];
+// Brody on purple-pink doing all three wrong at once (brows high, eyes wide, teeth gritted, red, shaking). The scan
+// line runs down his face in under a second and leaves cyan dots joined up (FACEREP SCAN); three red X marks pop on a
+// brow, his mouth and a jaw corner. 3 LOOKSMAX / MISTAKES; #1 MATTERS MOST on "Number".
+const HOOK = { x: 540, y: 1215, s: 2.4 };
+const MESH = [[-42, -40], [42, -40], [-39, 0], [39, 0], [-100, 4], [100, 4], [0, -18], [0, 46], [-64, 48], [64, 48],
+  [-22, 88], [22, 88], [-88, 116], [88, 116], [0, 146], [-48, 132], [48, 132]];
+const EDGES = (() => {
+  const out = new Set();
+  MESH.forEach((p, i) => MESH.map((q, j) => [Math.hypot(p[0] - q[0], p[1] - q[1]), j]).filter(([, j]) => j !== i)
+    .sort((a, b) => a[0] - b[0]).slice(0, 3).forEach(([, j]) => out.add(i < j ? `${i}-${j}` : `${j}-${i}`)));
+  return [...out].map((e) => e.split('-').map(Number));
+})();
+function scanDots(c, b, y, alpha) {
+  if (alpha <= 0) return;
+  const pts = MESH.map((q) => S(b, q));
+  c.save();
+  c.globalAlpha = alpha;
+  c.strokeStyle = rgba(CYAN_RGB, 0.85);
+  c.lineWidth = 3;
+  c.shadowColor = CYAN;
+  c.shadowBlur = 10;
+  c.beginPath();
+  for (const [i, j] of EDGES) if (pts[i][1] < y && pts[j][1] < y) { c.moveTo(...pts[i]); c.lineTo(...pts[j]); }
+  c.stroke();
+  c.fillStyle = WHITE;
+  for (const p of pts) if (p[1] < y) { c.beginPath(); c.arc(p[0], p[1], 7, 0, Math.PI * 2); c.fill(); }
+  c.restore();
+}
+const TROUBLE = [[[-42, -44], 0.05], [[0, 88], 0.3], [[100, 76], 0.55]]; // a brow, his mouth, his jaw
+function redX(c, [x, y], t, on) {
+  if (on <= 0) return;
+  const ph = (((t * 1.4) % 1) + 1) % 1;
+  c.save();
+  c.globalAlpha = on * (1 - ph);
+  c.strokeStyle = RED_LINE;
+  c.lineWidth = 7;
+  c.beginPath();
+  c.arc(x, y, 50 + 40 * ph, 0, Math.PI * 2);
+  c.stroke();
+  c.restore();
+  badge(c, x, y, 'no', eb(on), 38);
+}
 function hook(c, img, t) {
-  backdrop(c);
-  const cam = MESH_CAM, P = (q) => toScreen(q, cam);
-  const nose = P([432, 680])[1], bottom = P([432, 985])[1] + 70, y = mix(nose, bottom, eo(t / 0.9));
-  faceMesh(c, cam, y);
+  stage(c, t, 'pop', [540, 1000]);
+  const b = bro(c, t, { ...HOOK, face: { brows: 'high', kind: 'wide', mouth: 'flat' }, shake: 3 },
+    { grit: 1, flush: 0.7, vein: 1 });
+  const top = S(b, [0, -240])[1], bottom = S(b, [0, 160])[1], y = mix(top, bottom, eo(t / 0.9));
+  scanDots(c, b, y, 1 - smooth(t, 1.5, 1.9));
   if (t < 1.25) scanLine(c, y, { alpha: 1 - smooth(t, 0.9, 1.25) });
-  for (const [q, at] of TROUBLE) redDot(c, P(q), t - at, t < at ? 0 : clamp((t - at) / 0.2));
-  vignette(c);
-  appIcon(c, img.icon, 380, 1395, 64, 1);
-  hudTag(c, [560, 1395], 'FACEREP SCAN', CYAN, 30);
-  // The cover's words sit inside y 280-1640 (the grid crops), so a little lower than the other titles.
-  slamWords(c, '3 LOOKSMAX', t, -0.3, { y: 350, size: 112 });
-  slamWords(c, 'MISTAKES', t, -0.3, { y: 482, size: 100, box: WHITE });
-  slamWords(c, '#1 MATTERS MOST', t, W('n-1', 3), { y: 1500, size: 76 });
+  for (const [q, at] of TROUBLE) redX(c, S(b, q), t - at, clamp((t - at) / 0.2));
+  appIcon(c, img.icon, 360, 614, 56, 1);
+  hudTag(c, [560, 614], 'FACEREP SCAN', CYAN, 30);
+  // The cover's words stay inside y 280-1640 (the profile grid crops covers to 3:4).
+  slamWords(c, '3 LOOKSMAX', t, -0.3, { y: 362, size: 128, rot: 3 });
+  slamWords(c, 'MISTAKES', t, -0.3, { y: 506, size: 112, box: WHITE, rot: -2 });
+  slamWords(c, '#1 MATTERS MOST', t, W('n-1', 3), { y: 1530, size: 70, box: RED_LINE, color: WHITE, rot: 2 });
 }
 
 // ---- Number cards (020's): 3 and 2 in the brand red, 1 dark -----------------------------------------------------------
@@ -296,9 +356,28 @@ function card2(c, img, t) { numberCard(c, t, V['n-3'], '2', 'BROWS UP ON WIDE EY
 function card1(c, img, t) { numberCard(c, t, V['n-5'], '1', 'CLENCHING FULL FORCE', { dark: true }); }
 
 // ---- 2. Mewing too hard -----------------------------------------------------------------------------------------------
-// The profile line close on the mouth and a big X-ray lens: the tongue up and red, shoving into the roof (red arrows,
-// a shake): HARD PRESS. On "resting" it settles flat, cyan, one even glow: RESTING POSITION, then LIGHT + EVEN.
-const mewCam = (t) => mouthCam(mix(1.6, 1.72, eo((t - startOf(mewing)) / 4)));
+// WRONG: hot red, Brody straining (red cheeks, the anger mark, shaking, sweat), and lifted out of his mouth an X-ray
+// lens (021's tongue): the tongue shoves up into the roof, red, with red arrows: HARD PRESS. RIGHT on "resting":
+// cool cyan, Brody calm, the tongue settles flat and glows even: RESTING POSITION, then LIGHT + EVEN.
+// The side view in the lens: 02-straight's picture px (the picture itself is never shown), page/kit/mouth.js's
+// tongue, roof and teeth, and one cyan profile line (forehead, nose, lips, chin, throat).
+const PROFILE = [[566, 400], [556, 425], [575, 460], [602, 490], [594, 510], [576, 522], [580, 545], [570, 562], [577, 576],
+  [562, 600], [570, 630], [558, 654], [530, 662], [485, 666], [460, 680], [450, 700], [447, 735], [443, 775]];
+const LENS = [790, 745], LENS_R = 190;
+function neon(c, pts, { color = CYAN, width = 6, alpha = 1, blur = 16 } = {}) {
+  if (alpha <= 0 || pts.length < 2) return;
+  c.save();
+  c.globalAlpha *= alpha;
+  c.strokeStyle = c.shadowColor = color;
+  c.shadowBlur = blur;
+  c.lineWidth = width;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  c.beginPath();
+  pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p)));
+  c.stroke();
+  c.restore();
+}
 function shoveArrows(cc, P, s, push, a) {
   for (const x of [462, 494, 526]) {
     const [ax, ay] = P([x, 592]), [bx, by] = P([x, 556 - 5 * push]);
@@ -306,223 +385,229 @@ function shoveArrows(cc, P, s, push, a) {
     neon(cc, [[bx - 6 * s, by + 7 * s], [bx, by], [bx + 6 * s, by + 7 * s]], { color: RED_LINE, width: 2.6 * s, alpha: a, blur: 10 });
   }
 }
-function mewing(c, img, t) {
-  const t0 = startOf(mewing);
-  backdrop(c);
-  const rest = smooth(t, RESTING, RESTING + 0.35), even = smooth(t, EVEN, EVEN + 0.4);
-  const cam = { ...mewCam(t) };
-  cam.sx += (1 - rest) * Math.sin(t * 70) * 7 * clamp((t - HARD + 0.3) / 0.2); // the shake while it shoves
-  const s = cam.k, P = (q) => toScreen(q, cam);
-  profileLine(c, P, s, eo((t - t0) / 0.35));
-  const push = (1 - rest) * (0.5 + 0.5 * Math.sin((t - t0) * 18)), up = 1 + 0.1 * push;
-  lens(c, P(MOUTH), 100 * s, clamp((t - t0) / 0.35), t, {
+function mouthLens(c, t, p, rest, even, from) {
+  const cam = { fx: MOUTH[0] - 8, fy: MOUTH[1] - 6, sx: LENS[0], sy: LENS[1], k: LENS_R / 100 };
+  const s = cam.k, P = (q) => toScreen(q, cam), push = (1 - rest) * (0.5 + 0.5 * Math.sin(t * 18)), up = 1 + 0.1 * push;
+  // The leader from his mouth to the lens, white with a dot at his lips.
+  c.save();
+  c.globalAlpha = clamp(p * 2);
+  c.strokeStyle = WHITE;
+  c.lineWidth = 7;
+  c.lineCap = 'round';
+  c.shadowColor = 'rgba(0, 0, 0, 0.35)';
+  c.shadowBlur = 12;
+  const ang = Math.atan2(from[1] - LENS[1], from[0] - LENS[0]);
+  c.beginPath();
+  c.moveTo(...from);
+  c.lineTo(LENS[0] + Math.cos(ang) * LENS_R, LENS[1] + Math.sin(ang) * LENS_R);
+  c.stroke();
+  c.fillStyle = WHITE;
+  c.beginPath();
+  c.arc(...from, 12, 0, Math.PI * 2);
+  c.fill();
+  c.restore();
+  lens(c, LENS, LENS_R, p, t, {
     show: (cc) => {
       cc.fillStyle = 'rgb(6, 18, 38)';
       cc.fillRect(0, 0, 1080, 1920);
-      profileLine(cc, P, s, 1, 0.9);
+      neon(cc, PROFILE.map(P), { width: 3.4 * s, alpha: 0.9 });
     },
     inside: (cc) => {
-      mouthInside(cc, P, s, { tip: up, body: up, edge: rest < 0.5 ? RED_LINE : null, front: 0.4 * even, back: 0.4 * even });
+      mouthInside(cc, P, s, { tip: up, body: up, edge: rest < 0.5 ? RED_LINE : null, front: 0.5 * even, back: 0.5 * even });
       shoveArrows(cc, P, s, push, 1 - rest);
     },
     ring: rest < 0.5 ? RED_RGB : CYAN_RGB,
     beam: rest >= 0.5,
   });
-  vignette(c);
+}
+function mewing(c, img, t) {
+  const t0 = startOf(mewing), rest = t >= RESTING ? 1 : 0, even = smooth(t, EVEN, EVEN + 0.4);
+  stage(c, t, rest ? 'cool' : 'hot', [380, 1100]);
+  const k = punch(t);
+  const face = rest ? { brows: 'flat', lid: 0.12, mouth: 'flat' } : { brows: 'angry', lid: 0.35, mouth: 'flat' };
+  const b = bro(c, t, { x: 380, y: 1150, s: 2.45 * k, face, shake: rest ? 0 : 4 }, rest ? {} : { flush: 1, vein: 1 });
+  if (!rest) { castPen(c); sweat(c, b.x, b.y - 60, t, 120, 4); }
+  mouthLens(c, t, eb((t - t0 - 0.1) / 0.4), rest, even, S(b, [14, 88]));
+  stamp(c, t, t0, false, { out: RESTING });
+  stamp(c, t, RESTING, true);
   mark(c, t, HARD, 'HARD PRESS', false, { out: RESTING });
-  mark(c, t, RESTING, 'RESTING POSITION', true);
-  slamWords(c, 'LIGHT + EVEN', t, EVEN, { x: 590, y: 455, size: 72, box: WHITE });
-  chip(c, t, [[t0 + 0.3, 'MEWING · TONGUE POSTURE']], { x: 540, y: 1330 });
+  mark(c, t, RESTING, 'RESTING POSITION', true, { size: 80 });
+  slamWords(c, 'LIGHT + EVEN', t, EVEN, { x: 790, y: 492, size: 64, box: WHITE, rot: -3 });
+  chip(c, t, [[t0 + 0.3, 'MEWING · TONGUE POSTURE']], { x: 540, y: 1455 });
 }
 
 // ---- 3. Brows up on Wide Eyes -----------------------------------------------------------------------------------------
-// The eye lines close: on "lifting" both brows shoot up and three red forehead lines draw on (FOREHEAD DOING THE
-// WORK, FRONTALIS). On "Keep" the brows drop back and cyan brackets lock onto them; on "forehead" the upper lids open
-// wide and glow cyan (BROWS STILL, EYES WIDE; WIDE EYES · UPPER EYELIDS). Two cyan dots: a fingertip on each brow.
-function eyeLines(c, { brow, open, lidColor }) {
-  const { u1, u2, l1, l2 } = lids({});
-  for (const s of [-1, 1]) {
-    const bl = browLine(s, { brow }), pts = bl.map((p) => E([p.x, p.y]));
-    neon(c, pts, { color: brow > 0.3 ? RED_LINE : WHITE, width: 15 * ES, blur: 14, alpha: 0.95 });
-    neon(c, pts, { color: 'rgba(255, 255, 255, 0.9)', width: 4, blur: 0 });
-    // 017's lids, with `open`: the upper lid lifts as it does with raised brows, but the brows stay put.
-    const I = E([105 * s, 12]), U1 = E([165 * s, u1 - 26 * open]), U2 = E([370 * s, u2 - 30 * open]), O = E([468 * s, -16]);
-    const L1 = E([390 * s, l1]), L2 = E([190 * s, l2]), iris = E([289 * s, -6]);
-    c.save();
-    c.beginPath();
-    c.moveTo(...I);
-    c.bezierCurveTo(...U1, ...U2, ...O);
-    c.bezierCurveTo(...L1, ...L2, ...I);
-    c.closePath();
-    c.save();
-    c.clip();
-    c.strokeStyle = 'rgba(233, 253, 255, 0.85)';
-    c.lineWidth = 4;
-    c.beginPath();
-    c.arc(iris[0], iris[1], 60 * ES, 0, Math.PI * 2);
-    c.stroke();
-    c.fillStyle = 'rgba(233, 253, 255, 0.85)';
-    c.beginPath();
-    c.arc(iris[0], iris[1], 22 * ES, 0, Math.PI * 2);
-    c.fill();
-    c.restore();
-    c.strokeStyle = 'rgba(233, 253, 255, 0.7)'; // the lower lid, thin
-    c.lineWidth = 4;
-    c.beginPath();
-    c.moveTo(...O);
-    c.bezierCurveTo(...L1, ...L2, ...I);
-    c.stroke();
-    c.strokeStyle = c.shadowColor = lidColor; // the upper lid
-    c.shadowBlur = 16;
-    c.lineWidth = 8;
-    c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(...I);
-    c.bezierCurveTo(...U1, ...U2, ...O);
-    c.stroke();
-    c.restore();
-  }
-}
-// Cyan corner brackets round each brow (at rest), locking on with k (0 to 1).
-function browBrackets(c, k) {
-  if (k <= 0) return;
-  for (const s of [-1, 1]) {
-    const pts = browLine(s, {}).map((p) => E([p.x, p.y]));
-    const x0 = Math.min(...pts.map((p) => p[0])) - 26, x1 = Math.max(...pts.map((p) => p[0])) + 26;
-    const y0 = Math.min(...pts.map((p) => p[1])) - 40, y1 = Math.max(...pts.map((p) => p[1])) + 36, g = 40 * (1 - eo(k)), L = 34;
-    const corners = [[x0 - g, y0 - g, 1, 1], [x1 + g, y0 - g, -1, 1], [x0 - g, y1 + g, 1, -1], [x1 + g, y1 + g, -1, -1]];
-    for (const [x, y, dx, dy] of corners) neon(c, [[x + dx * L, y], [x, y], [x, y + dy * L]], { width: 6, alpha: clamp(k * 2) });
-  }
-}
+// Close on his face. WRONG on "lifting": hot red, his brows shoot up as high as they go, red arrows fly off them and red
+// brackets ride up: FOREHEAD DOING THE WORK. RIGHT on "Keep": cool cyan, brows back down inside cyan brackets that lock
+// on and stay still, eyes wide with the upper lids glowing cyan: BROWS STILL, EYES WIDE; a fingertip dot on each brow.
+const EYES = { x: 540, y: 1000, s: 3.4 };
 function eyes(c, img, t) {
-  const t0 = startOf(eyes);
-  backdrop(c);
-  const drop = smooth(t, KEEP, KEEP + 0.25), brow = eb((t - LIFT) / 0.25) * (1 - drop), open = smooth(t, OPEN, OPEN + 0.3);
-  const lines = clamp(1 - drop * 1.6);
-  [-300, -345, -390].forEach((y, i) => guide(c, t, [-300, -200, -100, 0, 100, 200, 300].map((x) => E([x, y + 0.00035 * x * x - 10 * brow])),
-    { at: LIFT + 0.15 + 0.08 * i, dur: 0.3, color: RED_LINE, width: 6, alpha: lines, dots: false }));
-  eyeLines(c, { brow, open, lidColor: open > 0.3 ? CYAN : 'rgba(233, 253, 255, 0.9)' });
-  browBrackets(c, clamp((t - KEEP - 0.1) / 0.3));
-  if (t >= KEEP + 0.2) { // a fingertip on each brow: two dots, no hand drawn (as in 027)
-    for (const s of [-1, 1]) {
-      const [x, y] = E([s * 230, -150]), on = clamp((t - KEEP - 0.2) / 0.2);
-      c.save();
-      c.globalAlpha = on;
-      c.fillStyle = c.shadowColor = CYAN;
-      c.shadowBlur = 18;
-      c.beginPath();
-      c.arc(x, y - 6, 15, 0, Math.PI * 2);
-      c.fill();
-      c.restore();
-    }
-    hudTag(c, [540, 1150], 'FINGERTIP ON EACH BROW', CYAN, 30);
-  }
-  vignette(c, 0.5);
-  mark(c, t, FOREHEAD_X, 'FOREHEAD DOING THE WORK', false, { out: KEEP, size: 72 });
-  chip(c, t, [[FOREHEAD_X + 0.15, 'FRONTALIS']], { x: 540, y: 500, out: KEEP });
-  mark(c, t, OPEN, 'BROWS STILL, EYES WIDE', true, { size: 72 });
-  chip(c, t, [[OPEN + 0.1, 'WIDE EYES · UPPER EYELIDS']], { x: 540, y: 1265 });
-  if (t < FOREHEAD_X) slamWords(c, 'WIDE EYES', t, t0, { y: 320, size: 100, box: WHITE });
+  const t0 = startOf(eyes), wrong = t >= LIFT && t < KEEP, right = t >= KEEP;
+  stage(c, t, wrong ? 'hot' : right ? 'cool' : 'pop', [540, 900]);
+  const face = wrong ? { brows: 'high', kind: 'wide', mouth: 'o' } : right ? { brows: 'flat', kind: 'wide', mouth: 'flat' }
+    : { brows: 'flat', mouth: 'flat' };
+  bro(c, t, { ...EYES, s: EYES.s * punch(t), face, shake: wrong ? 2 : 0 }, {
+    arrows: wrong ? 1 : 0, flush: wrong ? 0.5 : 0,
+    brackets: wrong ? { k: 1, lift: 14, color: RED_LINE } : right ? { k: clamp((t - KEEP) / 0.3), color: CYAN } : null,
+    lids: right ? smooth(t, OPEN - 0.3, OPEN) : 0, dots: right ? clamp((t - KEEP - 0.25) / 0.2) : 0,
+  });
+  if (t < LIFT) slamWords(c, 'WIDE EYES', t, t0, { y: 300, size: 110, box: WHITE });
+  stamp(c, t, LIFT, false, { out: KEEP });
+  stamp(c, t, KEEP, true);
+  mark(c, t, FOREHEAD_X, 'FOREHEAD DOING THE WORK', false, { out: KEEP, size: 70 });
+  mark(c, t, OPEN, 'BROWS STILL, EYES WIDE', true, { size: 70 });
+  if (t >= KEEP + 0.3) hudTag(c, [540, 520], 'FINGERTIP ON EACH BROW', CYAN, 32);
+  chip(c, t, [[FOREHEAD_X + 0.1, 'FRONTALIS']], { x: 540, y: 520, out: KEEP });
+  chip(c, t, [[OPEN + 0.1, 'WIDE EYES · UPPER EYELIDS']], { x: 540, y: 1660 - 210 });
 }
 
 // ---- 4. All three are in FaceRep --------------------------------------------------------------------------------------
-// The dot mesh again, smaller, the scan line sweeping once more; the icon pops big with FACEREP, the mesh dims, and
-// a list: MEWING and WIDE EYES ticked, #1 left dark with a question mark (never a lock: a lock reads as Premium).
+// Rep (the app's icon come alive) jumps in on purple-pink, the scan line sweeps over him once more (the rulebook's
+// rule 4), FACEREP, and a list: MEWING and WIDE EYES ticked, #1 left dark with a question mark (never a lock: a lock
+// reads as Premium).
 function app(c, img, t) {
   const t0 = V['n-4'];
-  backdrop(c);
-  const P = (q) => toScreen(q, APP_CAM), top = P([432, 462])[1] - 70, bottom = P([432, 985])[1] + 70;
-  const y = mix(top, bottom, eo((t - t0) / 0.7));
-  faceMesh(c, APP_CAM, y, 1 - 0.72 * smooth(t, ICON, ICON + 0.3));
-  if (t < t0 + 0.95) scanLine(c, y, { alpha: 1 - smooth(t, t0 + 0.7, t0 + 0.95) });
-  vignette(c);
-  appIcon(c, img.icon, 540, 410, 230, eb((t - ICON) / 0.3));
-  slamWords(c, 'FACEREP', t, ICON + 0.1, { y: 640, size: 100, box: WHITE });
-  row(c, t, ROW1, 'MEWING', 'ok', 300, 1150);
-  row(c, t, ROW2, 'WIDE EYES', 'ok', 300, 1260);
-  row(c, t, ROW3, '#1', 'q', 300, 1370);
+  stage(c, t, 'pop', [540, 560]);
+  castPen(c);
+  const k = clamp((t - t0) / 0.3), hop = Math.abs(Math.sin((t - t0) * 2 * Math.PI)) * 36;
+  repStand(c, { x: 540, y: 560 - hop, size: 330 * eb(k), eyes: 'open', arms: 'up', legs: 'jump' });
+  const y = mix(330, 800, eo((t - ICON) / 0.6));
+  if (t >= ICON && t < ICON + 0.85) scanLine(c, y, { alpha: 1 - smooth(t, ICON + 0.6, ICON + 0.85) });
+  slamWords(c, 'FACEREP', t, ICON + 0.1, { y: 880, size: 120, box: WHITE });
+  row(c, t, ROW1, 'MEWING', 'ok', 290, 1060);
+  row(c, t, ROW2, 'WIDE EYES', 'ok', 290, 1180);
+  row(c, t, ROW3, '#1', 'q', 290, 1300);
+  appIcon(c, img.icon, 360, 1430, 56, eb((t - ICON) / 0.3));
+  if (t >= ICON) hudTag(c, [560, 1430], 'FACEREP SCAN', CYAN, 30);
 }
 
 // ---- 5. Clenching full force ------------------------------------------------------------------------------------------
-// The profile line wider, the jaw bone and the masseter. On "full" it bunches hot red and shakes, the meter slams to
-// 100% red: FULL FORCE. On "about" it drops to 50% cyan and the muscle eases: ABOUT HALF YOUR STRENGTH.
-const clenchCam = (t) => jawCam(mix(1.35, 1.42, eo((t - startOf(clench)) / 3)));
-const painCam = (t) => jawCam(mix(1.42, 1.5, eo((t - V['n-6']) / 4.5)));
-function jaw(c, P, s, k, { on = 1, glow = 0 } = {}) {
-  c.save();
-  c.shadowColor = glow > 0 ? rgba(YELLOW_RGB, 0.9) : 'rgba(255, 90, 79, 0.8)';
-  c.shadowBlur = 18 + 30 * glow;
-  muscle(c, MASSETER.map(P), MASSETER_W.map((w) => w * s), k, { alpha: on, fibers: 8 });
-  c.restore();
-  if (glow > 0) { // a soft yellow warmth round the muscle: a light burn
-    const [x, y] = P([420, 560]), g = c.createRadialGradient(x, y, 0, x, y, 70 * s);
-    g.addColorStop(0, rgba(YELLOW_RGB, 0.38 * glow));
-    g.addColorStop(1, rgba(YELLOW_RGB, 0));
-    c.fillStyle = g;
-    c.fillRect(x - 70 * s, y - 70 * s, 140 * s, 140 * s);
-  }
-}
+// WRONG on "full": hot red, Brody grits his teeth, red, the anger mark, a hard shake and sweat; his masseters bunch up
+// hot red at both jaw corners and the meter slams to 100%: FULL FORCE. RIGHT on "half": cool cyan, lips closed and
+// calm, the muscles ease and the meter drops to 50%: ABOUT HALF YOUR STRENGTH.
+const JAW = { x: 450, y: 1135, s: 2.6 };
 function clench(c, img, t) {
-  const t0 = startOf(clench);
-  backdrop(c);
-  const full = smooth(t, FULL - 0.05, FULL + 0.1), half = smooth(t, HALF, HALF + 0.3), hard = full * (1 - half);
-  const cam = { ...clenchCam(t) };
-  cam.sx += hard * Math.sin(t * 75) * 8;
-  const s = cam.k, P = (q) => toScreen(q, cam), on = eo((t - t0) / 0.35);
-  profileLine(c, P, s, 1, on);
-  boneLine(c, P, s, eo((t - t0) / 0.4));
-  jaw(c, P, s, mix(mix(0.2, 1, full), 0.5 + 0.06 * Math.sin((t - HALF) * 6), half), { on });
-  vignette(c);
-  meter(c, mix(eo((t - FULL) / 0.12), 0.5, half), half > 0.5 ? CYAN : RED_LINE, t < FULL ? 0 : eb((t - FULL) / 0.18));
-  mark(c, t, FULL, 'FULL FORCE', false, { out: HALF });
-  mark(c, t, HALF, 'ABOUT HALF YOUR STRENGTH', true, { size: 68 });
-  chip(c, t, [[t0 + 0.25, 'JAW CLENCH · MASSETER']], { x: 540, y: 1420 });
+  const t0 = startOf(clench), full = t >= FULL && t < HALF, half = t >= HALF;
+  stage(c, t, half ? 'cool' : 'hot', [450, 1100]);
+  const face = half ? { brows: 'flat', lid: 0.12, mouth: 'flat' } : { brows: 'angry', lid: full ? 0.32 : 0.15, mouth: 'flat' };
+  const jk = half ? 0.5 + 0.06 * Math.sin((t - HALF) * 6) : full ? 0.85 + 0.15 * Math.sin(t * 30) : 0.3;
+  const b = bro(c, t, { ...JAW, s: JAW.s * punch(t), face, shake: full ? 7 : 0 },
+    { grit: half ? 0 : 1, flush: full ? 1 : 0, vein: full ? 1 : 0, jaw: { k: jk, alpha: clamp((t - t0) / 0.25) } });
+  if (full) { castPen(c); sweat(c, b.x, b.y - 60, t, 130, 6); }
+  meter(c, half ? mix(1, 0.5, eo((t - HALF) / 0.3)) : eo((t - FULL) / 0.12), half ? CYAN : RED_LINE, t < FULL ? 0 : eb((t - FULL) / 0.18));
+  stamp(c, t, FULL, false, { out: HALF });
+  stamp(c, t, HALF, true);
+  if (t < FULL) slamWords(c, 'JAW CLENCH', t, t0, { y: 300, size: 110, box: WHITE });
+  mark(c, t, FULL, 'FULL FORCE', false, { out: HALF, size: 96 });
+  mark(c, t, HALF, 'ABOUT HALF YOUR STRENGTH', true, { size: 70 });
+  chip(c, t, [[t0 + 0.25, 'JAW CLENCH · MASSETER']], { x: 540, y: 1455 });
 }
 
 // ---- 6. Light burn fine, pain not -------------------------------------------------------------------------------------
-// The same jaw: a soft yellow glow (LIGHT BURN); on "Pain" the joint in front of the ear flashes red with rings (PAIN)
-// as a record scratch stops the beat; JAW HURTS? (025's red box); SKIP IT and the beat comes back.
+// "A light burn is fine": warm yellow, Brody steady, the masseters glow soft yellow: LIGHT BURN. "Pain is not": dark
+// red, he winces (eyes shut, teeth gritted), the joints in front of his ears flash red with a jolt and a record
+// scratch (the beat stops): PAIN. "Jaw hurts or clicks?": JAW HURTS?, a CLICK! burst at his jaw. "Skip it": cool cyan,
+// he relaxes, a SKIP IT button slams in and the beat comes back.
+function clickBurst(c, t, at, x, y) {
+  if (t < at) return;
+  const k = eb((t - at) / 0.2), n = 12;
+  c.save();
+  c.translate(x, y);
+  c.rotate(-0.15);
+  c.scale(k, k);
+  c.beginPath();
+  for (let i = 0; i <= n * 2; i++) {
+    const a = (i / (n * 2)) * Math.PI * 2, r = i % 2 ? 62 : 108;
+    c.lineTo(Math.cos(a) * r * 1.25, Math.sin(a) * r);
+  }
+  c.closePath();
+  c.fillStyle = YELLOW;
+  c.strokeStyle = INK;
+  c.lineWidth = 8;
+  c.lineJoin = 'round';
+  c.fill();
+  c.stroke();
+  c.font = '62px Anton';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.fillStyle = INK;
+  c.fillText('CLICK!', 0, 4);
+  c.restore();
+}
+function skipButton(c, t, at, x, y) {
+  const pop = slam(t, at);
+  if (!pop) return;
+  c.save();
+  c.translate(x, y);
+  c.scale(pop, pop);
+  c.font = '92px Anton';
+  const w = c.measureText('SKIP IT').width + 210;
+  c.fillStyle = WHITE;
+  c.shadowColor = 'rgba(0, 0, 0, 0.35)';
+  c.shadowBlur = 24;
+  c.beginPath();
+  c.roundRect(-w / 2, -66, w, 132, 66);
+  c.fill();
+  c.shadowColor = 'transparent';
+  c.fillStyle = INK;
+  c.textAlign = 'left';
+  c.textBaseline = 'middle';
+  c.fillText('SKIP IT', -w / 2 + 58, 5);
+  const gx = w / 2 - 128; // the skip glyph: two triangles and a bar
+  c.beginPath();
+  for (const dx of [0, 34]) { c.moveTo(gx + dx, -30); c.lineTo(gx + dx + 34, 0); c.lineTo(gx + dx, 30); c.closePath(); }
+  c.rect(gx + 70, -30, 11, 60);
+  c.fill();
+  c.restore();
+}
 function pain(c, img, t) {
-  const t0 = V['n-6'];
-  backdrop(c);
-  const cam = painCam(t), s = cam.k, P = (q) => toScreen(q, cam);
-  const burn = smooth(t, BURN, BURN + 0.3) * (1 - smooth(t, PAIN, PAIN + 0.2));
-  profileLine(c, P, s);
-  boneLine(c, P, s, 1);
-  jaw(c, P, s, 0.35 + 0.05 * Math.sin((t - t0) * 5), { glow: burn });
-  const hit = t >= PAIN ? 1 - clamp((t - PAIN) / 0.3) : 0;
-  redDot(c, P(JOINT), t - PAIN, t < PAIN ? 0 : 1, 16 + 10 * hit);
-  if (hit > 0) { // one red flash on the joint
-    const [x, y] = P(JOINT), g = c.createRadialGradient(x, y, 0, x, y, 180);
-    g.addColorStop(0, rgba(RED_RGB, 0.55 * hit));
+  const t0 = V['n-6'], hurt = t >= PAIN && t < SKIP, skip = t >= SKIP;
+  stage(c, t, skip ? 'cool' : hurt ? 'dark' : 'warm', [450, 1100]);
+  const face = skip ? { brows: 'flat', mouth: 'smile', lid: 0.1 } : hurt ? { brows: 'worried', kind: 'closed', mouth: 'flat' }
+    : { brows: 'flat', lid: 0.15, mouth: 'flat' };
+  const burn = smooth(t, BURN, BURN + 0.3) * (hurt || skip ? 0 : 1);
+  const b = bro(c, t, { ...JAW, s: JAW.s * punch(t), face, shake: hurt ? 3 + 6 * jolt(t) : 0 }, {
+    grit: hurt ? 1 : 0, jaw: skip ? null : { k: hurt ? 0.7 : 0.35 + 0.05 * Math.sin((t - t0) * 5), glow: burn },
+    joint: hurt ? 1 : 0,
+  });
+  if (hurt) { // one red flash and three bolts from the joint on "Pain"
+    const [x, y] = S(b, [94, 14]), hit = 1 - clamp((t - PAIN) / 0.35), g = c.createRadialGradient(x, y, 0, x, y, 260);
+    g.addColorStop(0, rgba(RED_RGB, 0.6 * hit + 0.15));
     g.addColorStop(1, rgba(RED_RGB, 0));
     c.fillStyle = g;
-    c.fillRect(x - 180, y - 180, 360, 360);
+    c.fillRect(x - 260, y - 260, 520, 520);
+    for (const a of [-0.7, 0, 0.7]) {
+      const pts = [[x, y]];
+      for (let i = 1; i <= 4; i++) pts.push([x + Math.cos(a) * 40 * i + (i % 2 ? 14 : -14), y + Math.sin(a) * 40 * i]);
+      neon(c, pts, { color: '#FFE14D', width: 8, blur: 14, alpha: 0.5 + 0.5 * Math.abs(Math.sin(t * 25)) });
+    }
   }
-  vignette(c);
-  mark(c, t, BURN, 'LIGHT BURN', true, { out: HURTS });
-  mark(c, t, PAIN, 'PAIN', false, { y: 470, out: HURTS });
-  slamWords(c, 'JAW HURTS?', t, HURTS, { y: 300, size: 112, box: RED_LINE, color: WHITE });
-  slamWords(c, 'SKIP IT', t, SKIP, { y: 450, size: 92, box: WHITE });
-  chip(c, t, [[HURTS + 0.15, 'JAW PROBLEM? ASK A DOCTOR OR DENTIST']], { x: 540, y: 1420, size: 28 });
+  if (hurt) clickBurst(c, t, CLICKS, 830, 1000);
+  if (!skip && !hurt) stamp(c, t, BURN, true);
+  if (hurt) stamp(c, t, PAIN, false);
+  if (skip) stamp(c, t, SKIP, true);
+  mark(c, t, BURN, 'LIGHT BURN: FINE', true, { out: PAIN, size: 84 });
+  mark(c, t, PAIN, 'PAIN: NOT FINE', false, { out: HURTS, size: 84 });
+  slamWords(c, 'JAW HURTS?', t, HURTS, { y: 375, size: 104, box: RED_LINE, color: WHITE, alpha: skip ? 0 : 1 });
+  skipButton(c, t, SKIP, 540, 375);
+  chip(c, t, [[HURTS + 0.15, 'JAW PROBLEM? ASK A DOCTOR OR DENTIST']], { x: 540, y: 1455, size: 28 });
 }
 
-// ---- 7. The end card (021's) with the dot-mesh face soft behind ------------------------------------------------------
-// The mesh on a navy oval, made once at 02's size; endCard blurs its edges. The last 0.3 s fade into the cover.
-let MESH_PIC = null;
-function meshPic() {
-  if (!MESH_PIC) {
-    MESH_PIC = Object.assign(document.createElement('canvas'), { width: 864, height: 1536 });
-    const mc = MESH_PIC.getContext('2d');
-    mc.fillStyle = 'rgb(10, 24, 44)';
-    mc.fillRect(0, 0, 864, 1536);
-    faceMesh(mc, { fx: 0, fy: 0, sx: 0, sy: 0, k: 1 }, 1e9);
+// ---- 7. The end card (021's) with Brody soft behind --------------------------------------------------------------------
+// Brody (k 0, smiling) drawn once into a picture-sized canvas; endCard blurs its edges. The last 0.3 s fade into the
+// cover.
+let BRODY_PIC = null;
+function brodyPic() {
+  if (!BRODY_PIC) {
+    BRODY_PIC = Object.assign(document.createElement('canvas'), { width: 864, height: 1536 });
+    const bc = BRODY_PIC.getContext('2d');
+    brody(bc, { x: 432, y: 800, s: 2.45, face: { mouth: 'smile', brows: 'cocky', lid: 0.1 }, ...BRO });
   }
-  return MESH_PIC;
+  return BRODY_PIC;
 }
 function card(c, img, t) {
   const t0 = V['n-7'];
-  endCard(c, t, img.icon, meshPic(), { cardAt: W('n-7', 2), wordsAt: t0 + 0.4 });
+  endCard(c, t, img.icon, brodyPic(), { cardAt: W('n-7', 2), wordsAt: t0 + 0.4 });
   slamWords(c, 'WHICH ONE WERE YOU MAKING?', t, t0, { y: 300, size: 74 });
 }
 
@@ -536,37 +621,39 @@ const CAPS = endAtCuts(captions({
   'n-6': ['A light *burn*', 'is *fine.*', '*Pain* is not.', 'Jaw *hurts*', 'or *clicks?*', '*Skip* it.'],
   'n-7': ['Which one', 'were you *making?*'],
 }, WORDS, V), SHOTS.map(([at]) => at));
-const CAPTION = { y: 1545, size: 86 };
+const CAPTION = { y: 1550, size: 86 };
 
 function frame(c, t, img) {
   const i = shotAt(t), [at, shot] = SHOTS[i];
   c.fillStyle = INK;
   c.fillRect(0, 0, 1080, 1920);
   c.imageSmoothingQuality = 'high';
+  castPen(c);
+  const j = 14 * jolt(t);
+  c.save();
+  if (j) c.translate(j * Math.sin(t * 97), j * 0.7 * Math.cos(t * 83));
   shot(c, img, t);
+  c.restore();
+  vignette(c, 0.25);
   if (i > 0) flash(c, t - at); // a white flash on each cut, none on the cover
+  const snap = SNAPS.findLast((a) => t >= a);
+  if (snap !== undefined && snap > at) flash(c, t - snap); // and on each snap inside a shot
   caption(c, CAPS, t, CAPTION);
 }
 
-// ---- For reels/check.mjs: the shot and where the drawn face parts are on screen ---------------------------------------
-function lensBox(cam) {
-  const [x, y] = toScreen(MOUTH, cam), r = 100 * cam.k;
-  return [x - r, y - r, x + r, y + r];
-}
-function jawBox(cam) {
-  const pts = [...MASSETER, JOINT, BONE[3]].map((q) => toScreen(q, cam));
-  return [Math.min(...pts.map((p) => p[0])) - 40, Math.min(...pts.map((p) => p[1])) - 40, Math.max(...pts.map((p) => p[0])) + 40, Math.max(...pts.map((p) => p[1])) + 40];
+// ---- For reels/check.mjs: the shot and where Brody's eyes, brows and mouth are on screen ------------------------------
+const PARTS = { eyes: [-62, -18, 62, 14], brows: [-74, -62, 74, -22], mouth: [-34, 72, 34, 106] };
+function boxes(b, sfx = '') {
+  return Object.fromEntries(Object.entries(PARTS).map(([k, [x0, y0, x1, y1]]) => [k + sfx, [...S(b, [x0, y0]), ...S(b, [x1, y1])]]));
 }
 function check(t) {
-  const i = shotAt(t), [start, shot] = SHOTS[i], end = shotEnd(i);
+  const i = shotAt(t), [start, shot] = SHOTS[i], end = shotEnd(i), k = punch(t);
   let face = {};
-  if (shot === hook) face = faceBoxes(MESH_CAM, MESH_SPOTS);
-  else if (shot === mewing) face = { lens: lensBox(mewCam(t)), ...faceBoxes(mewCam(t), { lips: LIPS }) };
-  else if (shot === eyes) face = EYE_SPOTS;
-  else if (shot === app) face = t < ICON ? faceBoxes(APP_CAM, MESH_SPOTS) : {}; // dimmed under the list once the icon is in
-  else if (shot === clench) face = { jaw: jawBox(clenchCam(t)), ...faceBoxes(clenchCam(t), { lips: LIPS }) };
-  else if (shot === pain) face = { jaw: jawBox(painCam(t)), ...faceBoxes(painCam(t), { lips: LIPS }) };
-  else if (shot === card) face = faceBoxes(END_CAM, MESH_SPOTS);
+  if (shot === hook) face = boxes(HOOK);
+  else if (shot === mewing) face = boxes({ x: 380, y: 1150, s: 2.45 * k });
+  else if (shot === eyes) face = boxes({ ...EYES, s: EYES.s * k });
+  else if (shot === clench || shot === pain) face = boxes({ ...JAW, s: JAW.s * k });
+  else if (shot === card) face = boxes({ x: (1080 - 670) / 2 + 432 * (670 / 864), y: 230 + 800 * (670 / 864), s: 2.45 * (670 / 864) });
   return { shot: shot.name, start, end, face };
 }
 
@@ -574,16 +661,18 @@ export const REEL = {
   seconds: REEL_SECONDS,
   bpm: 120,
   screens: [],
-  art: [], // no pictures: everything is drawn (the icon is reels/assets/icon.png)
-  stills: [0, 1.7, V['n-2'] + 0.3, HARD + 0.3, RESTING + 0.4, EVEN + 0.35, V['n-3'] + 0.3, LIFT + 0.5, FOREHEAD_X + 0.4,
+  art: [], // no pictures: Brody and everything else is drawn in code (the icon is reels/assets/icon.png)
+  stills: [0, W('n-1', 3) + 0.3, V['n-2'] + 0.3, HARD + 0.3, RESTING + 0.4, EVEN + 0.35, V['n-3'] + 0.3, LIFT + 0.5, FOREHEAD_X + 0.4,
     KEEP + 0.4, OPEN + 0.4, ICON + 0.2, ROW3 + 0.3, V['n-5'] + 0.4, FULL + 0.3, HALF + 0.4, BURN + 0.4, PAIN + 0.15,
-    HURTS + 0.3, SKIP + 0.3, V['n-7'] + 0.3, W('n-7', 2) + 0.5, REEL_SECONDS - 0.4, REEL_SECONDS - 0.05].map(round2),
-  // For page/sound.js: a hit on the cover, each number card and each red cross; a whoosh into every other cut; a ding
-  // on each cyan tick, the icon and the App Store card; a record scratch on "Pain", the beat quiet until "Skip".
+    CLICKS + 0.3, SKIP + 0.3, V['n-7'] + 0.3, W('n-7', 2) + 0.5, REEL_SECONDS - 0.4, REEL_SECONDS - 0.05].map(round2),
+  // For page/sound.js: a hit on the cover, each number card and each WRONG; a whoosh into every other cut; a ding on
+  // each RIGHT, the icon and the App Store card; a tick on "clicks"; a record scratch on "Pain", the beat quiet until
+  // "Skip".
   cues: {
-    hits: [0, V['n-2'], V['n-3'], V['n-5'], HARD, FOREHEAD_X, FULL, SKIP],
+    hits: [0, V['n-2'], V['n-3'], V['n-5'], HARD, LIFT, FULL, SKIP],
     cuts: [W('n-2', 1), W('n-3', 1), V['n-4'], W('n-5', 3), V['n-6'], V['n-7']],
-    dings: [RESTING, OPEN, ICON, ROW1, ROW2, HALF, BURN, W('n-7', 2)],
+    dings: [RESTING, KEEP, ICON, ROW1, ROW2, HALF, BURN, W('n-7', 2)],
+    ticks: [CLICKS],
     scratches: [PAIN],
     quiet: [[PAIN, SKIP]],
     end: END('n-7') + 0.6,

@@ -40,8 +40,9 @@ export function eye(s, o) {
   if (o.bags) stroke(`M ${s * 24} 14 Q ${s * 38} 22 ${s * 54} 12`, 2.4, '#8E6A9E', 0.8 * o.bags);
 }
 
-// [inner, peak] lift of each brow by mood; cocky raises the right brow only.
-const MOODS = { flat: [0, 0], worried: [-9, -3], angry: [7, 2], up: [-7, -6] };
+// [inner, peak] lift of each brow by mood; cocky raises the right brow only; high is up as far as they go (030's
+// brows-up mistake), still under the bangs' tips.
+const MOODS = { flat: [0, 0], worried: [-9, -3], angry: [7, 2], up: [-7, -6], high: [-15, -13] };
 
 // Brows, thick at the inner end, a low peak two thirds out. o: shape, mood, color, thin (a narrower, arched brow).
 export function brows(o) {

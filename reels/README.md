@@ -10,7 +10,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `scripts-11-15.md` | the next five scripts (reels 025-029), after the owner's Doc "FaceRep reels: rulebook and hook scripts" (scripts 1-10) |
 | `NNN-name/script.md` | the shots, the words and the post text, for the owner's OK |
 | `NNN-name/reel.js` | the same reel as code: one function per shot, cut on the beat |
-| `030-three-mistakes/` | the tips countdown (3 looksmax mistakes, #1 matters most): no AI pictures, the owner's call (14 Dec); the face, mouth, brows and jaw are diagrams drawn in code, and only the app icon is a picture |
+| `030-three-mistakes/` | the tips countdown (3 looksmax mistakes, #1 matters most): no AI pictures, the owner's call (14 Dec); the person is Brody, 004's code-drawn bust, always at k 0 so his face's shape never changes, each mistake a WRONG beat snapping to RIGHT; only the app icon is a picture |
 | `page/draw.js` | the phone, the lifted-out circle and card, the words, the icon and the button |
 | `page/sound.js` | the beat and the sound effects, made in code |
 | `page/encode.js`, `page/main.js`, `page/index.html` | the render page: draws each frame and writes the MP4 |
@@ -45,7 +45,8 @@ Make one, from the reels-studio folder:
 `--stills` saves only the still pictures (`out/still-<seconds>.jpg` and `out/sheet.jpg`), for a quick look.
 In a Claude Code cloud session add `--ffmpeg`: jsdelivr (the page's encoder) is blocked there, so the page sends its
 frames to the ffmpeg that is already installed (Reel Studio's rules allow that one in a cloud session). About 3 min
-for 18 s.
+for 18 s. With no Chrome there, render.mjs uses the Chromium that comes with Playwright (`/opt/pw-browsers/chromium`,
+with `--no-sandbox` when it runs as root; `CHROME=<path>` picks another): nothing to install.
 
 The screens are the app's real screens in `reels/screens/` (1080-wide JPGs, kept out of git: no screenshots in git),
 copied from the FaceRep repo's store capture (a free user with demo data; its Simulator shots are git-ignored there).

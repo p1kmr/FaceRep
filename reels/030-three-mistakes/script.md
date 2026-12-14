@@ -2,65 +2,81 @@
 
 A tips reel (hook type: countdown 3-2-1), written 14 Dec 2026: three mistakes people make with looksmax face
 exercises, each fixed in the app's own words, building to number one, the one that matters most, because it's about
-not getting hurt. About 25 s with the estimated voice (65 words), 1080 x 1920, the phonk beat (`page/sound.js`),
-narrator Puck (Gemini). Script only: no `reel.js`, no voice yet. Drive name when made: `39 Three mistakes` (after
-029's 38).
+not getting hurt. About 25.5 s with the estimated voice (65 words), 1080 x 1920, the phonk beat (`page/sound.js`),
+narrator Puck (Gemini). Built (`reel.js`); no voice yet: the Mac makes it. Drive name when made: `39 Three mistakes`
+(after 029's 38).
 
-## No AI pictures: everything is drawn in code
+## The look: Brody, drawn in code, no AI pictures
 
-The owner asked for this reel with no AI pictures, only code-drawn visuals. That goes against two rulebook
-defaults: rule 13 (the guy in every reel) and rule 18 (people are never drawn in code). The README says the owner's
-word comes first, so when this reel is built, add a line to the README's rules: "030: no AI pictures, the owner's
-call (14 Dec)".
+The owner's calls (14 Dec): no AI pictures, and the person is Brody, 004-day-30's code-drawn bust (`page/bust`:
+spiky blond hair, grey hoodie; 004 shows him at 0:06, "HOW IT STARTED"). That goes against two rulebook defaults,
+rule 13 (the guy in every reel) and rule 18 (people are never drawn in code); the owner's word comes first (README).
 
-So the reel draws no person. There's no picture of the guy and no code-drawn face standing in for him. It uses
-diagrams in the scan look of 021-029 (the darker navy grade and vignette, cyan `#3ED8E4`, yellow `#FFD233`, red
-`#FF5A4F`, Anton titles, a white flash on each cut):
+**His face's shape never changes.** Every drawing of him is `brody()` with `k: 0` (`BRO` in `reel.js`, applied last
+so nothing can override it), the round day-1 face, from the cover to the end card. Only his expression moves (brows,
+eyes, mouth) and the marks drawn on top of him: no before and after, no jaw that gets sharper.
+
+Each mistake is a **WRONG** beat that snaps to a **RIGHT** beat:
+- WRONG: a hot backdrop (orange to red), rays, Brody straining and shaking, red marks, a red WRONG stamp top left
+  with a ✕ badge, the mistake's words in a red box;
+- RIGHT: on the fix's word a punch-in and a white flash, a cool backdrop (mint to blue), Brody calm, cyan marks, a
+  cyan RIGHT stamp with a ✓ badge, the app's words in a cyan box.
+
+What's drawn, all in code:
 
 | What | From |
 |---|---|
-| The face as a dot mesh (cover, app moment, end card) | 020's `MESH` points (`page/signs/face.js`) drawn alone with `faceMesh` (`page/signs/marks.js`, "nothing here draws a person"); the picture they were read off is never shown |
-| The side view: one thin cyan profile line (forehead, nose, lips, chin, throat) | new: about 12 points read off 014's `02-straight.png`, in its picture pixels so that `page/kit/mouth.js` lines up with it; the picture is never shown |
-| The tongue, roof and teeth in an X-ray lens | `mouthInside` (`page/kit/mouth.js`), already pure code |
-| The jaw: a grey jaw-bone line (chin, jaw corner, up to the joint in front of the ear) and the masseter | new jaw-bone line in the same picture pixels; the muscle is `page/scanfx/muscle.js` |
-| The eyes: both brows, lids and irises as neon lines only, with no skin, plus three forehead lines | the shapes of 017's code eyes (`page/eyes/brows.js` `browLine`, `page/eyes/eye.js` `lids`), stroked as lines; the lids need a new `open` amount (eyes wide, brows still), as 027 added to `warp.js` |
-| Number cards | 020's `numberCard` (`page/signs/marks.js`), card 1 dark |
-| Strength meter | 021's meter that stops at 50% on "half" |
-| Chips, captions, scan line, store card, end card | `page/explain.js`, `page/kit/` (`endCard` takes any canvas as `pic`: give it the dot-mesh face) |
+| Brody (k 0, hoodie), and his faces: high brows (new `high` mood), wide or closed eyes, clenched teeth, an O mouth, a smile | `page/bust` (`brody`, `place`); `high` added to `MOODS` in `page/bust/features.js` |
+| Strain marks: red flush, the anger mark, sweat drops | new overlays in `reel.js` (bust units); `sweat` from `page/cast/stage.js` |
+| Backdrops with rays (hot, cool, pop, warm, dark red) | `backdrop`, `rays` (`page/cast/stage.js`) |
+| The scan on the cover: dots and lines on his face, the scan line running down | new dot mesh in bust units; `scanLine` (`page/explain.js`) |
+| The mouth X-ray: a lifted-out lens with the tongue, roof and teeth, a white leader from his mouth | `lens` (`page/scanfx/lens.js`), `mouthInside` (`page/kit/mouth.js`), 021's profile points (the picture is never shown) |
+| Arrows, brackets and fingertip dots on his brows, cyan lids | new overlays in `reel.js` |
+| The masseters, hot red or soft yellow | `muscle` (`page/scanfx/muscle.js`) |
+| Strength meter (100% red, 50% cyan) | new in `reel.js` (021's idea) |
+| Rep (the app icon with arms and legs) jumping in the app shot | `repStand` (`page/cast/stage.js`) |
+| Number cards (card 1 dark) | 020's `numberCard` (`page/signs/marks.js`) |
+| Stamps, CLICK! burst, SKIP IT button | new in `reel.js`; words by `slamWords` (`page/kit/titles.js`) |
+| Chips, captions, store card, end card | `page/explain.js`, `page/kit/` (`endCard` gets a canvas of Brody, k 0, smiling) |
 | The app icon | `reels/assets/icon.png`, which `brand/logo.mjs` draws in code |
 
-No app screens are used: they hold the app's exercise drawings, which aren't code-drawn.
+No app screens are used: they hold the app's exercise drawings.
 
 ## Shots
 
 | Time | Shot | On screen | Narrator |
 |---|---|---|---|
-| 0-2.8 | hook | Cover: the dot-mesh face on navy, the scan line at its nose and running down, the mesh joining up above it (under a second); tag FACEREP SCAN with the icon. 3 LOOKSMAX (yellow), MISTAKES (white). Three red dots pulse: the mouth, the brows, the jaw corner. On "Number one" a yellow box #1 MATTERS MOST. | Three looksmax mistakes. Number one matters most. |
-| 2.8-3.3 | card3 | Number card: 3, MEWING TOO HARD. | Three: |
-| 3.3-7.3 | mewing | The cyan profile line, close on the mouth; a big X-ray lens with the tongue up and red, pushing, short red arrows shoving into the roof, a small shake. ✕ HARD PRESS (red). On "resting position" the shake stops, the whole tongue settles flat and the edge turns cyan with one even glow along its length: ✓ RESTING POSITION, then LIGHT + EVEN. Chip MEWING · TONGUE POSTURE. | mewing too hard. It's a resting position, not a hard press. |
-| 7.3-7.8 | card2 | Number card: 2, BROWS UP ON WIDE EYES. | Two: |
-| 7.8-11.4 | eyes | The eye lines, close. On "lifting" both brows shoot up, three forehead lines draw on in red: ✕ FOREHEAD DOING THE WORK, chip FRONTALIS. On "still" the brows drop back and cyan brackets lock onto them; then the upper lids open wide (`open`), the lid lines glow cyan: ✓ BROWS STILL, EYES WIDE, chip WIDE EYES · UPPER EYELIDS. Two small cyan dots sit on the brows: FINGERTIP ON EACH BROW (no hand drawn, as in 027). | lifting your brows on Wide Eyes. Keep your forehead still. |
-| 11.4-13.3 | app | The dot-mesh face again, the scan line sweeps once more (rulebook rule 4). The icon pops big with FACEREP; three chips under it: ✓ MEWING, ✓ WIDE EYES and a dark one, #1 ?, so the loop stays open (a question mark, never a lock: a lock reads as Premium). | All three are in FaceRep. |
-| 13.3-14.2 | card1 | Number card (dark): 1, CLENCHING FULL FORCE. | And number one: |
-| 14.2-17.2 | clench | The profile line, wider: the grey jaw-bone line and the masseter from cheekbone to jaw corner. On "full force" the muscle bunches hot red and shakes, the meter slams to 100% in red: ✕ FULL FORCE. On "half" the meter drops to 50% and turns cyan, the muscle eases: ✓ ABOUT HALF YOUR STRENGTH. Chip JAW CLENCH · MASSETER. | clenching full force. Use about half your strength. |
-| 17.2-22.0 | pain | The same jaw. "A light burn is fine": the muscle glows soft yellow, ✓ LIGHT BURN. "Pain is not": the joint in front of the ear flashes red with rings, ✕ PAIN, a record scratch and the beat stops. "Jaw hurts or clicks?": JAW HURTS? (025's red box). "Skip it": SKIP IT slams and the beat comes back. Small chip: JAW PROBLEM? ASK A DOCTOR OR DENTIST. | A light burn is fine. Pain is not. Jaw hurts or clicks? Skip it. |
-| 22.0-25.0 | card | 021's end card: the pale blue studio, the dot-mesh face soft behind, ON THE APP STORE, the store card; WHICH ONE WERE YOU MAKING? slams on "Which". A 1.4 s hold after the last word, then the last 0.3 s fade into the cover (same mesh, same scan line spot). | Which one were you making? |
+| 0-3.2 | hook | Cover: purple-to-pink pop backdrop with rays. Brody, brows shot up, eyes wide, teeth clenched, red flush and the anger mark, shaking. The scan's dots and lines cover his face and the scan line runs down him (under a second). Three red ✕ badges pop on a brow, his mouth and his jaw corner. The icon with FACEREP SCAN. 3 LOOKSMAX (yellow), MISTAKES (white). On "Number one" a red box #1 MATTERS MOST. | Three looksmax mistakes. Number one matters most. |
+| 3.2-3.9 | card3 | Number card: 3, MEWING TOO HARD. | Three: |
+| 3.9-7.7 | mewing | Hot backdrop. Brody (left) strains: angry brows, flush, anger mark, sweat, shaking; WRONG. The lifted-out X-ray lens (right) shows his tongue red and shoving, arrows into the roof: HARD PRESS. On "resting" the snap: cool backdrop, Brody calm, RIGHT, the whole tongue settles and its edge glows cyan: RESTING POSITION, then LIGHT + EVEN. Chip MEWING · TONGUE POSTURE. | mewing too hard. It's a resting position, not a hard press. |
+| 7.7-8.2 | card2 | Number card: 2, BROWS UP ON WIDE EYES. | Two: |
+| 8.2-12.2 | eyes | Close on Brody's eyes. WIDE EYES. On "lifting" the hot backdrop: his brows shoot up (`high`), mouth O, red arrows up and red brackets lifted off the brows, WRONG, FOREHEAD DOING THE WORK, chip FRONTALIS. On "Keep" the snap: cool, brows back down, cyan brackets lock on, RIGHT, two fingertip dots on the brows, FINGERTIP ON EACH BROW (no hand drawn, as in 027); on "still" the lids glow cyan: BROWS STILL, EYES WIDE, chip WIDE EYES · UPPER EYELIDS. A 0.4 s hold after the line. | lifting your brows on Wide Eyes. Keep your forehead still. |
+| 12.2-13.8 | app | Pop backdrop. Rep jumps in, the scan line sweeps over him (rulebook rule 4), FACEREP slams. Three rows: ✓ MEWING, ✓ WIDE EYES and a dark #1 ?, so the loop stays open (a question mark, never a lock: a lock reads as Premium). The icon with FACEREP SCAN. | All three are in FaceRep. |
+| 13.8-15.0 | card1 | Number card (dark): 1, CLENCHING FULL FORCE. | And number one: |
+| 15.0-18.1 | clench | Hot backdrop. JAW CLENCH; the masseters drawn on his face. On "full" the frame jolts: teeth clenched, flush, anger mark, sweat, hard shaking, the masseters bunch hot red, the meter slams to 100% red: WRONG, FULL FORCE. On "half" the snap: cool, lips closed, calm, the meter drops to 50% cyan: RIGHT, ABOUT HALF YOUR STRENGTH. Chip JAW CLENCH · MASSETER. | clenching full force. Use about half your strength. |
+| 18.1-22.6 | pain | Warm backdrop, the masseters glow soft yellow: RIGHT, LIGHT BURN: FINE. On "Pain" the frame jolts and goes dark red: eyes shut, teeth clenched, the joint in front of the ear flashes red with bolts, WRONG, PAIN: NOT FINE, a record scratch and the beat stops. JAW HURTS? (red box); on "clicks" a CLICK! burst. On "Skip" the beat comes back: cool, Brody smiles, the SKIP IT ▶▶| button slams. Chip JAW PROBLEM? ASK A DOCTOR OR DENTIST. | A light burn is fine. Pain is not. Jaw hurts or clicks? Skip it. |
+| 22.6-25.5 | card | 021's end card: the pale blue studio, Brody soft behind (k 0, smiling), ON THE APP STORE, the store card; WHICH ONE WERE YOU MAKING? slams on "Which". A 1.4 s hold after the last word, then the last 0.3 s fade into the cover. | Which one were you making? |
 
 The times follow the estimated voice (about 3 words a second, and a beat on each number card). The Mac measures the
 real take and the shots move with it. Each number card cuts to its shot on the mistake's first word (a beat), never on a fade.
 
 Captions: 2-3 words, one yellow keyword, each ending at the next cut (`endAtCuts`), from "Three:" on; the cover title
-says the first line. Suggested chunks: *Mewing* too hard / a *resting* position / not a *hard* press; lifting your
-*brows* / on *Wide Eyes* / keep your forehead *still*; All three are / in *FaceRep*; clenching *full force* / about
-*half* / your strength; a light *burn* / is fine / *Pain* is not / Jaw *hurts* / or *clicks*? / *Skip* it; Which one /
-were you *making*?
+says the first line (the chunks are in `reel.js`).
 
-Something changes every 1.5 to 2 s: a cut, a ✕ or ✓ chip, a stamp, the scan.
+Something changes every 1.5 to 2 s: a cut, a WRONG to RIGHT snap, a stamp, a chip, the scan.
 
-Safe zones: captions above y 1600, the right 140 px clear below y 1100, the cover's words between y 280 and 1640.
+Safe zones: captions above y 1600, the right 140 px clear below y 1100, the cover's words between y 280 and 1640
+(`check.mjs`: no warnings).
 
-Sound: a hit on each number card and under each red ✕; a whoosh into every other cut; a ding on each cyan ✓, on the
-icon and on the store card; a record scratch on "Pain is not", with the beat quiet until "Skip it".
+Sound: a hit on the cover, each number card and each WRONG (hard press, lifting, full force), and on SKIP IT; a whoosh
+into every other cut; a ding on each RIGHT, on the icon, the two ✓ rows, the light burn and the store card; a tick on
+CLICK!; a record scratch on "Pain is not", with the beat quiet until "Skip it".
+
+## Preview
+
+A rough preview without the voice (the Gemini key is only on the Mac) can be made in a cloud session with
+`node reels/render.mjs reels/030-three-mistakes --ffmpeg` (Playwright's Chromium and the installed ffmpeg; `out/` is
+not committed). `reels/preview/` needs cairocffi, which a cloud session may not have.
 
 ## Word count
 
@@ -90,7 +106,7 @@ The words in the pain shot are the app's own:
 - onboarding safety: "A light burn in the muscle is fine; pain is not." and "If you have jaw pain, clicking or a jaw
   joint problem (TMJ), skip the jaw clench, jaw jut and lion face, and ask a doctor or dentist first.";
 - the exercise page: "Skip this one if you have jaw pain, clicking or a TMJ problem.";
-- the face map: "Go gently, and skip jaw exercises if your jaw hurts or clicks."
+- the jaw area's text: "Go gently, and skip jaw exercises if your jaw hurts or clicks."
 
 "Jaw hurts or clicks? Skip it." is 025's line for the same caution.
 
@@ -101,15 +117,17 @@ cite experts warning that hard daily jaw training can hurt the jaw joint. The re
 Rules checked:
 - No promise. Nothing says any move changes the jaw, the bones, the eyes or the face shape, or what anyone will
   look like. The fixes are form ("resting position", "forehead still", "half your strength"), not results.
-- No rating. The dot mesh is decoration, with no score, no rating, no symmetry and no looks words; the face scan and
-  its AI rating aren't mentioned.
+- No rating. The scan's dots on the cover are decoration, with no score, no rating, no symmetry and no looks words;
+  the face scan's numbers and its AI rating aren't mentioned.
 - Nothing free and no price. Mewing and Jaw Clench are Premium in the app and Wide Eyes is free; the reel says nothing
   about it, and the #1 chip is a question mark, not a lock.
 - No other apps, App Store only. The store card uses `APP_NAME` in `page/kit/base.js` ("FaceRep: Looksmax Face
   Workout", the 1.0.1 name, live since 12 Dec per the rulebook).
-- "Number one" and "#1" are the countdown's places, as in 020 and 025, not a rank claim for the app. The app's
-  `review:check` flags "#1" and "number one" in store text, so keep them out of the post text's App Store words.
-- Safe moments only: nobody is shown doing anything, so there's no setting to get wrong.
+- "Number one" and "#1" are places in the countdown, as in 020 and 025, not a rank claim for the app. The app's
+  `review:check` flags them in store text, where they would read as "the #1 app"; they never go there.
+- Brody does each mistake only under a WRONG stamp, and each one snaps to its fix in the app's words. Full force is
+  shown as the mistake, never as the move; the pain beat ends on SKIP IT and the doctor-or-dentist chip.
+- His face's shape stays the same all through (k 0): the only changes are his expression and the marks on top.
 
 ## Voice
 
@@ -148,7 +166,7 @@ YouTube (Short):
 Mewing too hard, brows up on Wide Eyes, and clenching full force: the fixes, in FaceRep's own words. FaceRep is on the
 App Store.
 #looksmax #mewing #jawline #facerep #shorts
-Altered or synthetic content: No (drawn diagrams, not a real person, place or event).
+Altered or synthetic content: No (a cartoon drawn in code, not a real person, place or event).
 
 TikTok:
 3 looksmax mistakes, and number 1 matters most ⚠️ Which one were you making? FaceRep is on the App Store.

@@ -16,8 +16,10 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-// The owner's Mac, then Chrome for Testing in a Claude Code cloud session.
-const CHROME = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].find(existsSync);
+// The owner's Mac, then Chrome for Testing in a Claude Code cloud session, then the Chromium that comes with
+// Playwright in a cloud session that has no Chrome (/opt/pw-browsers/chromium). CHROME=<path> picks another one.
+const CHROME = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome',
+  '/opt/pw-browsers/chromium'].filter(Boolean).find(existsSync);
 const SCREENS = (name) => [join(here, 'screens', `${name}.jpg`)];
 const ASSETS = {
   '/font/anton.ttf': join(here, 'assets', 'Anton-Regular.ttf'),
@@ -157,6 +159,7 @@ server.listen(0, '127.0.0.1', () => {
   const url = `http://127.0.0.1:${server.address().port}/`;
   mkdirSync(profile, { recursive: true });
   const flags = ['--headless=new', '--no-first-run', '--no-default-browser-check', '--disable-extensions', `--user-data-dir=${profile}`];
+  if (process.getuid?.() === 0) flags.push('--no-sandbox'); // a cloud session runs as root, where Chrome needs it
   chrome = spawn(CHROME, [...flags, url], { stdio: 'ignore' });
   chrome.on('exit', () => {
     console.log('FAIL Chrome closed before the reel was done.');
