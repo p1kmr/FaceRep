@@ -10,6 +10,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `scripts-11-15.md` | the next five scripts (reels 025-029), after the owner's Doc "FaceRep reels: rulebook and hook scripts" (scripts 1-10) |
 | `NNN-name/script.md` | the shots, the words and the post text, for the owner's OK |
 | `NNN-name/reel.js` | the same reel as code: one function per shot, cut on the beat |
+| `030-three-mistakes/` | the tips countdown (3 looksmax mistakes, #1 matters most): no AI pictures, the owner's call (14 Dec); the face, mouth, brows and jaw are diagrams drawn in code, and only the app icon is a picture |
 | `page/draw.js` | the phone, the lifted-out circle and card, the words, the icon and the button |
 | `page/sound.js` | the beat and the sound effects, made in code |
 | `page/encode.js`, `page/main.js`, `page/index.html` | the render page: draws each frame and writes the MP4 |
@@ -30,6 +31,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `page/kit/` | what reels 025-029 share (split out of `page/kit.js` on 13 Dec), one job per file: `base.js` the app's name, colours, grade and easing helpers, `timing.js` when each clip and word starts, `camera.js` the camera on a picture and the vignette, `titles.js` titles that slam in, `dial.js` the hold timer or rep counter, `mouth.js` the mouth X-ray lens on his profile and the hum waves, `endcard.js` the App Store end card, `loop.js` the loop back into the cover, `spots.js` the face boxes for `check.mjs` and the face points on 01-front and the fish picture, `bumped.js` moving his own pixels (023's cheek lift) |
 | `page/eyes/`, `page/camera/` | code-drawn faces for 017 and 018, stopped half-made by the owner (11 Dec: people come from AI pictures, code only draws on top); not used |
 | `check.mjs` | checks a reel without Chrome: draws every frame on a mock canvas that throws where Chrome throws (and on NaN), then prints each shot's text boxes beside his face boxes, with OVERLAP, LOW, RIGHT and COVER warnings (`node reels/check.mjs reels/NNN-name`; needs `REEL.check`) |
+| `preview/` | a rough preview MP4 without Chrome (cloud sessions where Chrome can't be installed): `record.mjs` runs a reel's draw calls in node and writes them out, `replay.py` draws them again with cairo (cairocffi, numpy, the Anton and Inter fonts), `beat.py` is a numpy copy of `page/sound.js`; no voice, and fonts, shadows and the beat are close to Chrome's, not the same. See `preview/README.md` |
 | `words.mjs` | prints when each word is said in each voice clip, for captions timed to the voice |
 | `pose.sh` | a new pose of the guy, made on the Mac as an edit of `art/01-front.png` with Antigravity's image tool (agy), never from words alone, so he stays the same man (14 Dec); 864 x 1536 png |
 | `screens.mjs` | copies FaceRep's store capture (real screens) into `reels/screens/`, optionally taking them first |

@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, giving a friend quick tips on TikTok about three looksmax mistakes: punchy, confident, a little amused, a fast pace with almost no pauses inside a line. 'Three:' and 'Two:' land crisp, each followed straight away by the mistake. 'All three are in FaceRep.' is quick and light, a teaser. 'And number one:' slows a touch and turns serious: this one matters most. 'A light burn is fine. Pain is not.' is calm and firm, a friend who cares, with a short beat after 'fine'. 'Jaw hurts or clicks? Skip it.' is matter-of-fact. 'Which one were you making?' is relaxed and playful, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Three looksmax mistakes. Number one matters most." },
+    { "id": "n-2", "who": "narrator", "text": "Three: mewing too hard. It's a resting position, not a hard press." },
+    { "id": "n-3", "who": "narrator", "text": "Two: lifting your brows on Wide Eyes. Keep your forehead still." },
+    { "id": "n-4", "who": "narrator", "text": "All three are in FaceRep." },
+    { "id": "n-5", "who": "narrator", "text": "And number one: clenching full force. Use about half your strength." },
+    { "id": "n-6", "who": "narrator", "text": "A light burn is fine. Pain is not. Jaw hurts or clicks? Skip it." },
+    { "id": "n-7", "who": "narrator", "text": "Which one were you making?" }
+  ]
+}
