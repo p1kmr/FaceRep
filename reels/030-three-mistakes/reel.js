@@ -10,9 +10,8 @@
 // brackets on his brows, the masseters (scanfx/muscle.js), the strength meter, the jaw joint's flash.
 // Render: node reels/render.mjs reels/030-three-mistakes --stills (add --ffmpeg in a cloud session)
 // Check: node reels/check.mjs reels/030-three-mistakes
-// Voice: voice.json (Gemini Puck), made on the Mac with reels/voice.mjs. WORDS below are ESTIMATES (about 3 words a
-// second); after the voice is made, node reels/words.mjs reels/030-three-mistakes measures it: paste its lines over
-// WORDS.
+// Voice: voice.json (Gemini Puck), made on the Mac with reels/voice.mjs on 15 Dec (n-6 and n-7 re-cut by hand from
+// the same take, so "Skip it." ends n-6). WORDS below are measured by node reels/words.mjs reels/030-three-mistakes.
 
 import { flash, slam, words as bigWords } from '/page/draw.js';
 import { CYAN, RED_LINE, YELLOW, caption, captions, chip, clamp, endAtCuts, fontsReady, scanLine, toScreen } from '/page/explain.js';
@@ -35,15 +34,15 @@ import { use as castPen } from '/page/cast/pen.js';
 
 await fontsReady();
 
-// ---- Timing (ESTIMATES: replace with reels/words.mjs's lines once the voice is made) ------------------------------
+// ---- Timing (measured from the voice by reels/words.mjs, 15 Dec) --------------------------------------------------
 const WORDS = {
-  'n-1': [["Three",0.06,0.39],["looksmax",0.39,0.87],["mistakes.",0.87,1.35],["Number",1.59,1.97],["one",1.97,2.2],["matters",2.2,2.63],["most.",2.63,2.91]],
-  'n-2': [["Three:",0.06,0.39],["mewing",0.67,1.05],["too",1.05,1.28],["hard.",1.28,1.56],["It's",1.8,2.08],["a",2.08,2.23],["resting",2.23,2.66],["position,",2.66,3.14],["not",3.24,3.47],["a",3.47,3.62],["hard",3.62,3.9],["press.",3.9,4.23]],
-  'n-3': [["Two:",0.06,0.29],["lifting",0.57,1],["your",1,1.28],["brows",1.28,1.61],["on",1.61,1.79],["Wide",1.79,2.07],["Eyes.",2.07,2.35],["Keep",2.59,2.87],["your",2.87,3.15],["forehead",3.15,3.63],["still.",3.63,3.96]],
-  'n-4': [["All",0.06,0.29],["three",0.29,0.62],["are",0.62,0.85],["in",0.85,1.03],["FaceRep.",1.03,1.46]],
-  'n-5': [["And",0.06,0.29],["number",0.29,0.67],["one:",0.67,0.9],["clenching",1.18,1.68],["full",1.68,1.96],["force.",1.96,2.29],["Use",2.53,2.76],["about",2.76,3.09],["half",3.09,3.37],["your",3.37,3.65],["strength.",3.65,4.13]],
-  'n-6': [["A",0.06,0.21],["light",0.21,0.54],["burn",0.54,0.82],["is",0.82,1],["fine.",1,1.28],["Pain",1.52,1.8],["is",1.8,1.98],["not.",1.98,2.21],["Jaw",2.45,2.68],["hurts",2.68,3.01],["or",3.01,3.19],["clicks?",3.19,3.57],["Skip",3.81,4.09],["it.",4.09,4.27]],
-  'n-7': [["Which",0.06,0.39],["one",0.39,0.62],["were",0.62,0.9],["you",0.9,1.13],["making?",1.13,1.51]],
+  'n-1': [["Three",0,0.28],["looksmax",0.28,0.78],["mistakes.",0.78,1.39],["Number",1.59,1.99],["one",1.99,2.29],["matters",2.29,2.72],["most.",2.72,2.95]],
+  'n-2': [["Three:",0.06,0.31],["mewing",0.55,1.09],["too",1.09,1.36],["hard.",1.36,1.68],["It's",2.06,2.25],["a",2.25,2.38],["resting",2.38,2.79],["position,",2.79,3.32],["not",3.32,3.51],["a",3.51,3.64],["hard",3.64,3.86],["press.",3.86,4.11]],
+  'n-3': [["Two:",0.06,0.3],["lifting",0.52,0.94],["your",0.94,1.16],["brows",1.16,1.42],["on",1.42,1.58],["Wide",1.58,1.9],["Eyes.",1.9,2.12],["Keep",2.31,2.48],["your",2.48,2.64],["forehead",2.64,3.05],["still.",3.05,3.24]],
+  'n-4': [["All",0.06,0.23],["three",0.23,0.45],["are",0.45,0.7],["in",0.7,0.84],["FaceRep.",0.84,1.28]],
+  'n-5': [["And",0.06,0.19],["number",0.19,0.44],["one:",0.44,0.63],["clenching",0.9,1.51],["full",1.51,1.8],["force.",1.8,2.25],["Use",2.51,2.73],["about",2.73,3],["half",3,3.17],["your",3.17,3.34],["strength.",3.34,3.61]],
+  'n-6': [["A",0.06,0.17],["light",0.17,0.37],["burn",0.37,0.56],["is",0.56,0.69],["fine.",0.69,0.95],["Pain",1.31,1.63],["is",1.63,1.86],["not.",1.86,2.14],["Jaw",2.59,2.79],["hurts",2.79,3.06],["or",3.06,3.23],["clicks?",3.23,3.53],["Skip",3.79,3.99],["it.",3.99,4.13]],
+  'n-7': [["Which",0.06,0.19],["one",0.19,0.33],["were",0.33,0.49],["you",0.49,0.58],["making?",0.58,0.77]],
 };
 // A short hold after the eyes line, so the open eyes get a moment before the app shot.
 const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-3': 0.4 }, hold: 1.4 });
@@ -420,12 +419,14 @@ function mouthLens(c, t, p, rest, even, from) {
     beam: rest >= 0.5,
   });
 }
+// Placed like JAW: his lower chin line stays above the captions at the punch-in (1060 + 179 x 2.25 x 1.07 = 1491).
+const MEW = { x: 380, y: 1060, s: 2.25 };
 function mewing(c, img, t) {
   const t0 = startOf(mewing), rest = t >= RESTING ? 1 : 0, even = smooth(t, EVEN, EVEN + 0.4);
   stage(c, t, rest ? 'cool' : 'hot', [380, 1100]);
   const k = punch(t);
   const face = rest ? { brows: 'flat', lid: 0.12, mouth: 'flat' } : { brows: 'angry', lid: 0.35, mouth: 'flat' };
-  const b = bro(c, t, { x: 380, y: 1150, s: 2.45 * k, face, shake: rest ? 0 : 4 }, rest ? {} : { flush: 1, vein: 1 });
+  const b = bro(c, t, { ...MEW, s: MEW.s * k, face, shake: rest ? 0 : 4 }, rest ? {} : { flush: 1, vein: 1 });
   if (!rest) { castPen(c); sweat(c, b.x, b.y - 60, t, 120, 4); }
   mouthLens(c, t, eb((t - t0 - 0.1) / 0.4), rest, even, S(b, [14, 88]));
   stamp(c, t, t0, false, { out: RESTING });
@@ -485,7 +486,9 @@ function app(c, img, t) {
 // WRONG on "full": hot red, Brody grits his teeth, red, the anger mark, a hard shake and sweat; his masseters bunch up
 // hot red at both jaw corners and the meter slams to 100%: FULL FORCE. RIGHT on "half": cool cyan, lips closed and
 // calm, the muscles ease and the meter drops to 50%: ABOUT HALF YOUR STRENGTH.
-const JAW = { x: 450, y: 1135, s: 2.6 };
+// Placed so his lower chin line (bust y 179, k 0) stays above the captions (y 1507) even at the punch-in (1.07x) and
+// the shake: 1040 + 179 x 2.35 x 1.07 + 5 = 1496. At y 1135, s 2.6 it ran through them (y 1500-1601, measured).
+const JAW = { x: 450, y: 1040, s: 2.35 };
 function clench(c, img, t) {
   const t0 = startOf(clench), full = t >= FULL && t < HALF, half = t >= HALF;
   stage(c, t, half ? 'cool' : 'hot', [450, 1100]);
@@ -582,7 +585,7 @@ function pain(c, img, t) {
       neon(c, pts, { color: '#FFE14D', width: 8, blur: 14, alpha: 0.5 + 0.5 * Math.abs(Math.sin(t * 25)) });
     }
   }
-  if (hurt) clickBurst(c, t, CLICKS, 830, 1000);
+  if (hurt) clickBurst(c, t, CLICKS, ...S(b, [146, -52])); // up and out from his right jaw joint
   if (!skip && !hurt) stamp(c, t, BURN, true);
   if (hurt) stamp(c, t, PAIN, false);
   if (skip) stamp(c, t, SKIP, true);
@@ -608,7 +611,11 @@ function brodyPic() {
 function card(c, img, t) {
   const t0 = V['n-7'];
   endCard(c, t, img.icon, brodyPic(), { cardAt: W('n-7', 2), wordsAt: t0 + 0.4 });
-  slamWords(c, 'WHICH ONE WERE YOU MAKING?', t, t0, { y: 300, size: 74 });
+  // slamWords' slam, but popping from 1.15 instead of 1.35: the question is 888 px wide, and at 1.35 it ran past both
+  // edges of the frame (1199 px); at 1.15 it's 1021 px.
+  if (t < t0) return;
+  const p = (t - t0) / 0.18, jolt = p < 1 ? Math.sin((t - t0) * 90) * 8 * (1 - clamp(p)) : 0;
+  bigWords(c, 'WHICH ONE WERE YOU MAKING?', { x: 540 + jolt, y: 300, size: 74, color: INK, box: YELLOW, pop: 1.15 - 0.15 * eo(p) });
 }
 
 // ---- Captions: 2-3 words, *keyword* in yellow, on the words' own times; each ends at the next cut ---------------------
@@ -650,7 +657,7 @@ function check(t) {
   const i = shotAt(t), [start, shot] = SHOTS[i], end = shotEnd(i), k = punch(t);
   let face = {};
   if (shot === hook) face = boxes(HOOK);
-  else if (shot === mewing) face = boxes({ x: 380, y: 1150, s: 2.45 * k });
+  else if (shot === mewing) face = boxes({ ...MEW, s: MEW.s * k });
   else if (shot === eyes) face = boxes({ ...EYES, s: EYES.s * k });
   else if (shot === clench || shot === pain) face = boxes({ ...JAW, s: JAW.s * k });
   else if (shot === card) face = boxes({ x: (1080 - 670) / 2 + 432 * (670 / 864), y: 230 + 800 * (670 / 864), s: 2.45 * (670 / 864) });
