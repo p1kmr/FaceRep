@@ -2,8 +2,8 @@
 // their own face along with him (left brow only, right brow only, smirk left, smirk right) and learns that one side being
 // easier is normal. FaceRep's face scan, which checks how evenly both sides move, only from shot 6.
 // Screen left is LEFT (his picture is the viewer's mirror): cyan is always left, yellow always right.
-// The explainer guy: 01-front and 02-straight in art/. Nothing new painted: every move is his own pixels moved in code, one
-// side at a time. The look, every position, size, colour and camera is target/layout.js (the approved stills in target/);
+// The explainer guy: in art/: 01-front, 02-straight, and real pictures of him for each brow, each smirk and the uneven cover
+// (reels/blend.py). The look, every position, size, colour and camera is target/layout.js (the approved stills in target/);
 // this file adds the motion in build.md.
 // Render on the Mac: node reels/render.mjs reels/031-not-symmetrical --stills
 // Check here: node reels/check.mjs reels/031-not-symmetrical
@@ -15,7 +15,8 @@ import { GRADE, INK, WHITE, eo, mix, round2, smooth } from '/page/kit/base.js';
 import { timing } from '/page/kit/timing.js';
 import { picture, view, vignette } from '/page/kit/camera.js';
 import { slamWords } from '/page/kit/titles.js';
-import { bumped, movedBy } from '/page/kit/bumped.js';
+import { movedBy } from '/page/kit/bumped.js';
+import { BROW_UP, SMIRK, flip, posed } from '/page/kit/posed.js';
 import { dial } from '/page/kit/dial.js';
 import { FRONT_SPOTS, PROFILE_SPOTS, faceBoxes } from '/page/kit/spots.js';
 import { endCard } from '/page/kit/endcard.js';
@@ -37,21 +38,10 @@ const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-2': 0.7
 const LOOP = 0.3;
 
 // ---- Pictures, moves, cameras and marks (target/layout.js) -------------------------------------------------------------
-// His own pixels move, one side at a time: bumps are [cx, cy, rx, ry, ux, uy] on 01-front (kit/bumped.js). bumped() keeps a
-// cache per bump list, so each list is made once, here, and always given img['01-front'].
-const flip = (b) => b.map(([x, y, rx, ry, ux, uy]) => [866 - x, y, rx, ry, -ux, uy]);
-const BROW_L = [[308, 500, 118, 44, 0, 30], [215, 505, 50, 36, 0, 8]], BROW_R = flip(BROW_L); // screen left = LEFT
-const SMIRK_L = [[300, 715, 105, 90, 0, 34], [331, 842, 62, 52, 30, 44], [310, 606, 58, 22, 0, 9]], SMIRK_R = flip(SMIRK_L);
+// The expressions are pictures of him (art/, made by reels/blend.py); posed() glides from 01-front to them. The lists say how
+// far each side travels and are made once, one per picture (kit/posed.js). Screen left = LEFT.
+const BROW_L = [...BROW_UP], BROW_R = flip(BROW_UP), SMIRK_L = [...SMIRK], SMIRK_R = flip(SMIRK);
 const BOTH_R = [...BROW_R, ...SMIRK_R]; // the cover: his right side higher
-// The crease beside the mouth, on one side only (m: 1 screen left, -1 screen right). Passed as bumped's `over`, made once.
-const crease = (m) => (v, k) => {
-  v.strokeStyle = `rgba(95, 55, 45, ${0.26 * k})`;
-  v.lineWidth = 5;
-  v.beginPath();
-  [[392, 735], [382, 760], [366, 790], [348, 815], [328, 830]].forEach(([x, y], j) => (j ? v.lineTo(433 + m * (x - 433), y) : v.moveTo(433 + m * (x - 433), y)));
-  v.stroke();
-};
-const CREASE_L = crease(1), CREASE_R = crease(-1);
 // 01-front is 864 x 1536 (k = 1.25 x zoom). brows() centres on his brows, mouth() on his mouth.
 const front = (z) => view(864, 1536, 433, 700, z), brows = (z = 1.5) => view(864, 1536, 433, 640, z), mouth = (z = 1.45) => view(864, 1536, 433, 760, z);
 // A push from z0 to z1 over the shot (t0 its start, d its length), easing out.
@@ -124,15 +114,15 @@ const smirkL = (t) => smooth(t, W('n-4', 1), W('n-4', 1) + 0.3), smirkR = (t) =>
 // NOBODY'S IS slams a second time on its word, and from then the lines pulse.
 const NOBODY = W('n-1', 4);
 function hook(c, img, t) {
-  const cam = hookCam(t), pic = bumped(img['01-front'], BOTH_R, 1, { over: CREASE_R });
+  const cam = hookCam(t);
   const on = (at) => (t < 0.2 ? 1 : eo((t - at) / 0.35)), fb = on(W('n-1', 2)), fm = on(W('n-1', 3));
-  picture(c, pic, cam);
+  picture(c, img['07-uneven'], cam);
   vignette(c);
   c.save();
   c.globalAlpha = t >= NOBODY ? 0.8 + 0.2 * Math.cos((t - NOBODY) * 2 * Math.PI * 1.5) : 1;
   stroke(c, [[433, 440], [433, 1010]].map((p) => toScreen(p, cam)), CYAN, 6, [22, 16]);
   level(c, cam, [205, 410], 488, CYAN, fb); level(c, cam, [456, 661], 456, YELLOW, fb);
-  level(c, cam, [215, 312], 846, CYAN, fm); level(c, cam, [578, 675], 800, YELLOW, fm);
+  level(c, cam, [215, 312], 842, CYAN, fm); level(c, cam, [578, 675], 806, YELLOW, fm);
   c.restore();
   // layout.js has y 300 and 452: 32 px down so the cover passes the 3:4 crop check
   slamWords(c, "YOUR FACE ISN'T", t, -1, { y: 332, size: 104 });
@@ -142,8 +132,8 @@ function hook(c, img, t) {
 
 // The raised brow's line rides on top of the brow (picture y 485 to 461) with the arrow above it, bobbing 10 px; the
 // round timer empties from 1 to 0 over the viewer's turn.
-function browShot(c, img, t, { cam, bumps, k, x, line, color, timer, from, to, startT }) {
-  picture(c, bumped(img['01-front'], bumps, k), cam);
+function browShot(c, img, t, { cam, to: pose, bumps, k, x, line, color, timer, from, until, startT }) {
+  picture(c, posed(img['01-front'], img[pose], bumps, k), cam);
   vignette(c);
   if (t >= startT) {
     const y = mix(485, 461, k), [sx, sy] = toScreen([x, 440 + (y - 461)], cam), bob = 10 * Math.sin((t - startT) * 2 * Math.PI * 1.3);
@@ -153,14 +143,14 @@ function browShot(c, img, t, { cam, bumps, k, x, line, color, timer, from, to, s
     level(c, cam, line, y, color);
     c.restore();
   }
-  if (t >= from) dial(c, t, { x: timer, y: 560, r: 96, big: 'YOU', small: 'NOW', fill: 1 - clamp((t - from) / (to - from)), color, at: from });
+  if (t >= from) dial(c, t, { x: timer, y: 560, r: 96, big: 'YOU', small: 'NOW', fill: 1 - clamp((t - from) / (until - from)), color, at: from });
 }
 
 // 2. Left brow: his face neutral, TRY IT then LEFT BROW ONLY; from "left" his left brow goes up and stays up; the timer
 // comes in just before the voice stops and empties through the viewer's turn.
 function leftBrow(c, img, t) {
-  browShot(c, img, t, { cam: leftCam(t), bumps: BROW_L, k: browL(t), x: 308, line: [205, 410], color: CYAN, timer: 885,
-    from: END('n-2') - 0.5, to: V['n-3'], startT: W('n-2', 5) });
+  browShot(c, img, t, { cam: leftCam(t), to: '03-brow-left', bumps: BROW_L, k: browL(t), x: 308, line: [205, 410], color: CYAN, timer: 885,
+    from: END('n-2') - 0.5, until: V['n-3'], startT: W('n-2', 5) });
   if (t < W('n-2', 2)) slamWords(c, 'TRY IT', t, W('n-2', 0), { y: 300, size: 136 });
   else slamWords(c, 'LEFT BROW ONLY', t, W('n-2', 2), { y: 300, size: 118 });
 }
@@ -168,17 +158,17 @@ function leftBrow(c, img, t) {
 // 3. Right brow: a hard cut, the left brow down; his right brow up on "just", the yellow line and arrow, the timer on the
 // left; the chip BOTH MOVE? ALSO NORMAL early, so there is time to read it.
 function rightBrow(c, img, t) {
-  browShot(c, img, t, { cam: rightCam(t), bumps: BROW_R, k: browR(t), x: 558, line: [456, 661], color: YELLOW, timer: 195,
-    from: END('n-3'), to: V['n-4'], startT: W('n-3', 1) });
+  browShot(c, img, t, { cam: rightCam(t), to: '04-brow-right', bumps: BROW_R, k: browR(t), x: 558, line: [456, 661], color: YELLOW, timer: 195,
+    from: END('n-3'), until: V['n-4'], startT: W('n-3', 1) });
   slamWords(c, 'RIGHT BROW ONLY', t, W('n-3', 0), { y: 300, size: 118, box: WHITE });
   // layout.js has y 1440: 22 px down, clear of his mouth at the end of the push
   chip(c, t, [[W('n-3', 1), 'BOTH MOVE? ALSO NORMAL']], { x: 500, y: 1462, size: 36 });
 }
 
 // 4. The smirks: SMIRK LEFT with his left mouth corner up and the cyan arrow; a hard cut to SMIRK RIGHT, the yellow arrow.
-function smirk(c, img, t, { k, bumps, over, x, color }) {
+function smirk(c, img, t, { to, k, bumps, x, color }) {
   const cam = smirkCam(t);
-  picture(c, bumped(img['01-front'], bumps, k, { over }), cam);
+  picture(c, posed(img['01-front'], img[to], bumps, k), cam);
   vignette(c);
   const [sx, sy] = toScreen([x, 812], cam);
   c.save();
@@ -187,11 +177,11 @@ function smirk(c, img, t, { k, bumps, over, x, color }) {
   c.restore();
 }
 function smirkLeft(c, img, t) {
-  smirk(c, img, t, { k: smirkL(t), bumps: SMIRK_L, over: CREASE_L, x: 258, color: CYAN });
+  smirk(c, img, t, { to: '05-smirk-left', k: smirkL(t), bumps: SMIRK_L, x: 230, color: CYAN });
   slamWords(c, 'SMIRK LEFT', t, W('n-4', 1), { y: 300, size: 124 });
 }
 function smirkRight(c, img, t) {
-  smirk(c, img, t, { k: smirkR(t), bumps: SMIRK_R, over: CREASE_R, x: 608, color: YELLOW });
+  smirk(c, img, t, { to: '06-smirk-right', k: smirkR(t), bumps: SMIRK_R, x: 636, color: YELLOW });
   slamWords(c, 'SMIRK RIGHT', t, SMIRK_R_AT, { y: 300, size: 124, box: WHITE });
 }
 
@@ -271,7 +261,7 @@ export const REEL = {
   seconds: REEL_SECONDS,
   bpm: 120,
   screens: ['scan-result'],
-  art: ['01-front', '02-straight'],
+  art: ['01-front', '02-straight', '03-brow-left', '04-brow-right', '05-smirk-left', '06-smirk-right', '07-uneven'],
   stills: [0, 1.0, 2.7, 3.7, 6.6, 7.0, 8.7, 10.3, 11.6, 12.4, 13.6, 14.8, 17.6, 20.4].map(round2),
   // For page/sound.js: a hit on the cover and on each cut (the second smirk included), with a whoosh into each cut; dings
   // on "normal." and the App Store card.

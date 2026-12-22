@@ -7,7 +7,8 @@ Puck. The voice is recorded. **How to build it: `build.md`, which wins over this
 
 - **The guy**: the explainer guy from 014-029. **No new pictures**: `01-front` (017), `02-fish` (028's, the one edited
   from 01-front) and `01-straight` (014, his profile).
-- **Code moves his own pixels**: `lifted()` for the cheek lift, 014's `posture()` for head forward and back. His face
+- **The cheek lift is his real smile** (`art/03-real-smile.png`, 028's picture; `kit/posed.js` glides into it).
+- **Code moves his own pixels**: 014's `posture()` for head forward and back. His face
   shape never changes; only outlines drawn on top do.
 
 ## Shots

@@ -1,5 +1,8 @@
 # 033 · How to build it
 
+**Changed on 22 Dec, after the first build:** his cheek lift is now a real picture (`../blend.py`, `kit/posed.js`), not pixels moved with
+`bumped()` or `lifted()`. Where this guide or `target/` shows the old way, `reel.js` is right.
+
 For whoever writes `reel.js`. The words, captions, word times and limits are in `script.md`. The look is decided:
 `target/*.jpg` are the approved layouts and `target/layout.js` is the code that drew them. The job is to turn those
 stills into one moving reel, not to design a new one.

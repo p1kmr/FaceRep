@@ -1,8 +1,8 @@
 // "That's not a smile" (script.md), about 17 s with the voice: he smiles with his mouth only and something looks off;
 // it's his eyes. Then the viewer fixes it on their own face: lips closed, smile wide, cheeks up toward the eyes, and
 // the eyes join in. Hold five, twelve reps: Cheek Lift. FaceRep only in the last line.
-// The explainer guy: 01-front and 02-straight in art/. Nothing new painted: both smiles are his own pixels moved in code
-// (mouthSmile moves the mouth corners only, realSmile pushes the cheeks and lower lids up on top of it). The look, every
+// The explainer guy: in art/: 01-front, 02-straight and two real pictures of him (reels/blend.py): 03-mouth-smile (his mouth
+// smiles, his eyes are 01-front's) and 04-real-smile (the cheeks and eyes too). The look, every
 // position, size, colour and camera is target/layout.js (the approved stills in target/); this file adds the motion in build.md.
 // Render on the Mac: node reels/render.mjs reels/034-not-a-smile --stills
 // Check here: node reels/check.mjs reels/034-not-a-smile
@@ -18,7 +18,8 @@ import { INK, WHITE, eo, mix, round2, smooth } from '/page/kit/base.js';
 import { timing } from '/page/kit/timing.js';
 import { picture, view, vignette } from '/page/kit/camera.js';
 import { slamWords } from '/page/kit/titles.js';
-import { bumped, cheekLiftOver, movedBy } from '/page/kit/bumped.js';
+import { movedBy } from '/page/kit/bumped.js';
+import { SMILE, posed } from '/page/kit/posed.js';
 import { dial } from '/page/kit/dial.js';
 import { FRONT_SPOTS, PROFILE_SPOTS, ZYGO, faceBoxes, mirror } from '/page/kit/spots.js';
 import { endCard } from '/page/kit/endcard.js';
@@ -44,16 +45,15 @@ const LOOP = 0.3;
 const front = (z) => view(864, 1536, 433, 700, z), eyes = (z = 1.55) => view(864, 1536, 433, 620, z);
 // A push from z0 to z1 over the shot (t0 its start, d its length), easing out.
 const pushZ = (t, t0, d, z0, z1) => mix(z0, z1, eo((t - t0) / d));
-// A smile with the mouth only: the corners go up and out, the cheeks and eyes stay still. bumped() keeps a cache per bump
-// list, so each list is made once here and always given img['01-front'] (or, for the real one, the finished mouth smile).
-const MOUTH_ONLY = [[331, 842, 60, 44, 34, 34], [535, 842, 60, 44, -34, 34], [433, 850, 66, 30, 0, -6]];
-const mouthSmile = (img, k) => bumped(img['01-front'], MOUTH_ONLY, k);
-// The real one, built on the finished mouth smile: the cheeks push up under the eyes and the lower lids rise. At k 0 it is
-// mouthSmile(img, 1) itself, so his face glides from one to the other.
-const CHEEKS = [[300, 705, 105, 80, 0, 34], [566, 705, 105, 80, 0, 34], [310, 608, 66, 24, 0, 13], [556, 608, 66, 24, 0, 13]];
-const realSmile = (img, k) => bumped(mouthSmile(img, 1), CHEEKS, k, { over: cheekLiftOver });
+// A smile with the mouth only: his face glides from 01-front to 03-mouth-smile.
+const mouthSmile = (img, k) => posed(img['01-front'], img['03-mouth-smile'], SMILE, k);
+// The real one: from the mouth smile to 04-real-smile, the cheeks up and the eyes joining in. CHEEKS is how far his face
+// travels; the lenses and the muscle ride a little further (RIDE), so the lift reads.
+const CHEEKS = [[300, 700, 105, 80, 0, 10], [566, 700, 105, 80, 0, 10], [308, 497, 118, 42, 0, 6], [558, 497, 118, 42, 0, 6]];
+const RIDE = [[300, 705, 105, 80, 0, 34], [566, 705, 105, 80, 0, 34]];
+const realSmile = (img, k) => posed(img['03-mouth-smile'], img['04-real-smile'], CHEEKS, k);
 // Where a point of 01-front ends up on each smile.
-const onMouth = (p, k = 1) => movedBy(MOUTH_ONLY, p, k), onReal = (p, k) => movedBy(CHEEKS, onMouth(p), k);
+const onMouth = (p, k = 1) => movedBy(SMILE, p, k), onReal = (p, k) => movedBy(CHEEKS, onMouth(p), k);
 function stroke(c, pts, color, width) {
   c.save();
   c.strokeStyle = c.shadowColor = color;
@@ -158,7 +158,7 @@ function yourTurn(c, img, t) {
 const LIFT_SPOTS = [[262, 712], [604, 712]];
 function cheeksUp(c, img, t) {
   const t0 = V['n-4'], cam = cheeksCam(t), k = cheeksAt(t), pic = realSmile(img, k);
-  const P = (p) => toScreen(p, cam), m = (p) => movedBy(CHEEKS, p, k), R = 74 * cam.k;
+  const P = (p) => toScreen(p, cam), m = (p) => movedBy(RIDE, p, k), R = 74 * cam.k;
   picture(c, pic, cam);
   [ZYGO[0], mirror(ZYGO[0])].forEach((line, i) => lens(c, P(m(LIFT_SPOTS[i])), R, clamp((t - t0 - 0.05) / 0.35), t + i, {
     show: (cc) => xrayPicture(cc, pic, cam),
@@ -248,7 +248,7 @@ export const REEL = {
   seconds: REEL_SECONDS,
   bpm: 120,
   screens: [],
-  art: ['01-front', '02-straight'],
+  art: ['01-front', '02-straight', '03-mouth-smile', '04-real-smile'],
   stills: [0, 0.9, 1.9, 2.8, 3.6, 5.8, 6.6, 8.6, 10.7, 11.8, 12.9, 13.6, 15.8].map(round2),
   // For page/sound.js: a hit on the cover, on each cut, on "eyes" and on "Smile", with a whoosh into each cut; a record
   // scratch into "eyes"; dings on "joined" and the App Store card.

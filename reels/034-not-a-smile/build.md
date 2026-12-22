@@ -1,5 +1,8 @@
 # 034 · That's not a smile: how to build it
 
+**Changed on 22 Dec, after the first build:** his two smiles are now real pictures (`../blend.py`, `kit/posed.js`), not pixels moved with
+`bumped()` or `lifted()`. Where this guide or `target/` shows the old way, `reel.js` is right.
+
 Read `../DUET.md` first. **The idea:** he smiles with his mouth only, and something looks off. It's his eyes. Then the viewer
 fixes it on their own face: cheeks up, and the eyes join in.
 

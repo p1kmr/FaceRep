@@ -1,5 +1,8 @@
 # 032 · You can't train your face shape: how to build it
 
+**Changed on 22 Dec, after the first build:** his cheek lift is now a real picture (`../blend.py`, `kit/posed.js`), not pixels moved with
+`bumped()` or `lifted()`. Where this guide or `target/` shows the old way, `reel.js` is right.
+
 Read `../DUET.md` first. **The idea:** a face app says what exercises can't do, then counts down three things you can train.
 Number one is the only one you see right away: posture. His face shape never changes; only outlines on top of him move.
 

@@ -21,7 +21,8 @@ import { GRADE, INK, WHITE, eo, mix, round2, smooth } from '/page/kit/base.js';
 import { timing } from '/page/kit/timing.js';
 import { picture, view, vignette } from '/page/kit/camera.js';
 import { slamWords } from '/page/kit/titles.js';
-import { CHEEK_LIFT, lifted, movedBy } from '/page/kit/bumped.js';
+import { CHEEK_LIFT, movedBy } from '/page/kit/bumped.js';
+import { SMILE, posed } from '/page/kit/posed.js';
 import { FRONT_SPOTS, PROFILE_SPOTS, ZYGO, faceBoxes, mirror } from '/page/kit/spots.js';
 import { endCard } from '/page/kit/endcard.js';
 import { looped } from '/page/kit/loop.js';
@@ -124,7 +125,7 @@ function hook(c, img, t) {
 // 2. Three: black behind, TRAIN THESE THREE; the three panels slide in from the right with their numbers (3 smile,
 // 2 fish face, 1 profile), each picture pushing in slowly.
 function three(c, img, t) {
-  const cells = [[lifted(img['01-front'], 1), 864, 433, 745], [img['02-fish'], 864, 433, 745], [img['02-straight'], 720, 365, 520]];
+  const cells = [[img['03-real-smile'], 864, 433, 745], [img['02-fish'], 864, 433, 745], [img['02-straight'], 720, 365, 520]];
   const at = [W('n-2', 1), W('n-2', 3), W('n-2', 5)], grow = 1 + 0.05 * clamp((t - V['n-2']) / len(1));
   slamWords(c, 'TRAIN THESE THREE', t, W('n-2', 1), { y: 270, size: 108 });
   cells.forEach(([pic, w, x, y], i) => {
@@ -148,10 +149,10 @@ function cardThree(c, img, t) { numberCard(c, t, V['n-3'], '3', 'SMILE MUSCLES')
 function cardTwo(c, img, t) { numberCard(c, t, V['n-4'], '2', 'CHEEKS'); }
 function cardOne(c, img, t) { numberCard(c, t, V['n-5'], '1', 'YOUR POSTURE', { dark: true }); }
 
-// 3. Smile muscles: the lenses open on his face with the muscle relaxed; from the second "smile" his cheeks lift (023's
-// lift), the muscle shortens and the lenses ride up with his cheeks.
+// 3. Smile muscles: the lenses open on his face with the muscle relaxed; from the second "smile" his cheeks lift into
+// his real smile (kit/posed.js), the muscle shortens and the lenses ride up with his cheeks.
 function smile(c, img, t) {
-  const t0 = SHOTS[4][0], cam = smileCam(t), k = liftAt(t), pic = lifted(img['01-front'], k);
+  const t0 = SHOTS[4][0], cam = smileCam(t), k = liftAt(t), pic = posed(img['01-front'], img['03-real-smile'], SMILE, k);
   const P = (p) => toScreen(p, cam), m = (p) => movedBy(CHEEK_LIFT, p, k);
   picture(c, pic, cam);
   [ZYGO[0], mirror(ZYGO[0])].forEach((line, i) => lens(c, P(m(LIFT_SPOTS[i])), 74 * cam.k, clamp((t - t0 - 0.1 * i) / 0.35), t + i, {
@@ -258,7 +259,7 @@ export const REEL = {
   seconds: REEL_SECONDS,
   bpm: 120,
   screens: [],
-  art: ['01-front', '02-fish', '02-straight'],
+  art: ['01-front', '02-fish', '02-straight', '03-real-smile'],
   stills: [0, 1.2, 3.1, 4.9, 5.9, 7.2, 8.4, 10.3, 11.1, 12.9, 13.7, 15.5, 16.6, 17.9, 19.4, 21.6].map(round2),
   // For page/sound.js: a hit on the cover, each shot and number card, and the fall on "bone."; a whoosh into each cut;
   // dings on "there" and the App Store card.

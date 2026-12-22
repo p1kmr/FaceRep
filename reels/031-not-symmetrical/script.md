@@ -4,10 +4,10 @@ Hook type: try this now. A "you" reel (the owner, 22 Dec 2026: content first, th
 own face without a mirror, hears that uneven is normal, and only then meets the app. 44 words, about 20 s with the
 estimated voice and the pauses, 1080 x 1920, the phonk beat (`page/sound.js`), narrator Puck. The voice is recorded. **How to build it: `build.md`, which wins over this file.** Drive name when made: `40 Not symmetrical`.
 
-- **The guy**: the explainer guy from 014-029, his front picture `01-front` (017's file). **No new pictures.** Code
-  moves his own pixels: `warped({ brows })` (`page/hunter/warp.js`) and `lifted()` (`page/kit/bumped.js`), a different
-  amount on each half of his face, joined down the middle with a 60 px soft seam. Tried on 22 Dec: one brow up and a
-  one-sided smile both look natural, and he stays the same man.
+- **The guy**: the explainer guy from 014-029, his front picture `01-front` (017's file). The brows, the
+  smirks and the uneven cover are real pictures of him, not pushed pixels: the owner found the code-moved smirks unnatural
+  (22 Dec). `blend.py` puts one side of his smile (028) or his raised brow (028's fish face) on `01-front`, so he stays the
+  same man, and `kit/posed.js` glides between them. No new AI pictures, no credits.
 - **The test needs no mirror and no hands**, because the viewer is holding the phone and watching the reel.
 - **Left and right**: his picture works as the viewer's mirror, so screen left is LEFT.
 

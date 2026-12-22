@@ -20,7 +20,8 @@ import { GRADE, INK, WHITE, eo, mix, round2, smooth } from '/page/kit/base.js';
 import { timing } from '/page/kit/timing.js';
 import { picture, view, vignette } from '/page/kit/camera.js';
 import { slamWords } from '/page/kit/titles.js';
-import { CHEEK_LIFT, lifted, movedBy } from '/page/kit/bumped.js';
+import { CHEEK_LIFT, movedBy } from '/page/kit/bumped.js';
+import { SMILE, posed } from '/page/kit/posed.js';
 import { FRONT_LM, FRONT_SPOTS, PROFILE_SPOTS, ZYGO, faceBoxes, mirror } from '/page/kit/spots.js';
 import { endCard } from '/page/kit/endcard.js';
 import { looped } from '/page/kit/loop.js';
@@ -181,10 +182,10 @@ function pose(c, img, t) {
   slamWords(c, 'LOOK AGAIN', t, W('n-5', 9), { y: 452, size: 92, box: WHITE });
 }
 
-// 6. The muscle: a lens on each cheek with the smile muscle; on "That," his cheeks lift (023's lift), the muscle
+// 6. The muscle: a lens on each cheek with the smile muscle; on "That," his cheeks lift (kit/posed.js, his real smile), the muscle
 // shortens and the lenses ride up with his cheeks.
 function train(c, img, t) {
-  const t0 = V['n-6'], lt = t - t0, cam = trainCam(t), k = liftAt(t), pic = lifted(img['01-front'], k);
+  const t0 = V['n-6'], lt = t - t0, cam = trainCam(t), k = liftAt(t), pic = posed(img['01-front'], img['03-real-smile'], SMILE, k);
   const P = (p) => toScreen(p, cam), m = (p) => movedBy(CHEEK_LIFT, p, k), R = 74 * cam.k;
   picture(c, pic, cam);
   [ZYGO[0], mirror(ZYGO[0])].forEach((line, i) => lens(c, P(m(LIFT_SPOTS[i])), R, clamp((lt - 0.1 - 0.1 * i) / 0.4), t + i, {
@@ -249,7 +250,7 @@ export const REEL = {
   seconds: REEL_SECONDS,
   bpm: 120,
   screens: [],
-  art: ['01-front', '02-straight'],
+  art: ['01-front', '02-straight', '03-real-smile'],
   stills: [0, 1.6, 3.4, 4.5, 5.3, 6.3, 7.2, 8.4, 9.5, 11.75, 12.6, 14.5, 15.8, 17.0, 18.6, 21.0].map(round2),
   // For page/sound.js: a hit on the cover and on each cut with a whoosh into each cut; no beat on "But" with a record
   // scratch into it; dings on "water.", "posture.", "That," and the App Store card.
