@@ -18,6 +18,8 @@ stills into one moving reel, not to design a new one.
 - Something moves in every second: the bar, the water, his head, the muscle, or at least the slow camera push.
 - Each title lands on the word it belongs to, not before it and not after it. Always use `W('n-4', 0)`, never a typed time.
 - One idea on screen at a time: at most two title boxes, one small tag and the caption.
+- The man is only the one in `033-face-fat/art/`: loose wavy hair with a fade. Never a curly-haired man, and never a
+  picture from another reel's `art/` (023's fish picture looks like someone else; use 023 for its code only).
 - He is the same man in the same light in every shot. Only the "but" shot drains the colour.
 - With the sound off it still makes sense.
 

@@ -75,6 +75,11 @@ Rules:
   the head forward (a double chin) and straight (a clear jaw angle), shown side by side in time;
 - the store text's rules apply (FaceRep's docs/store-listing.md): no results promised, no before/after pictures, no prices,
   no other apps. The face scan is never shown as a rating of looks;
+- the explainer guy is always the man in `017-hunter-eyes/art/01-front.png` (loose wavy hair with a fade), never the
+  curly-haired one (owner, 22 Dec 2026: "Not that curly hair"). His good pictures: 01-front, 014's 01-straight (also saved
+  as 02-straight), 019's 02-turn, and the poses in 025, 026 and 028 edited from 01-front. Not for new reels: anything in
+  `v1-from-words/`, 023's 02-fish, 021's 03-fish-face and 04-chin-lift. A new pose is always an edit of 01-front
+  (`pose.sh`), never made from words;
 - voices only as the owner asked (Gemini, the voices in voice.json until the owner picks others); tick the platform's
   AI label when posting a reel with them;
 - exercises only in a safe, still moment: a break, a desk, the couch, the bathroom mirror, the gym between sets.
