@@ -43,7 +43,7 @@ const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-2': 0.7
 **3. right brow, `V['n-3']` (7.23) to `V['n-4']` (8.90)** · target `3-right-brow`
 - A hard cut. Same camera, z 1.45 to 1.52. RIGHT BROW ONLY at `W('n-3', 0)` (7.30). The right brow goes up from `W('n-3', 1)` (7.56) over 0.25 s (`BROW_R`),
   the left one is down. Yellow line and arrow, the timer on the left, emptying from `END('n-3')` (8.02) to `V['n-4']` (8.90).
-- The chip BOTH MOVE? ALSO NORMAL at `END('n-3')` (8.02) + 0.1.
+- The chip BOTH MOVE? ALSO NORMAL at `W('n-3', 1)`, so there is time to read it.
 
 **4. smirks, `V['n-4']` (8.90) to `V['n-5']` (11.85)** · targets `4a-smirk-left`, `4b-smirk-right`
 - `mouth`, z 1.42 to 1.48. SMIRK LEFT at `W('n-4', 1)` (9.32), the smirk goes 0 to 1 from `W('n-4', 1)` (9.32) over 0.3 s (`SMIRK_L`, `crease(1)`), with the

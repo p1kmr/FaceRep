@@ -166,13 +166,13 @@ function leftBrow(c, img, t) {
 }
 
 // 3. Right brow: a hard cut, the left brow down; his right brow up on "just", the yellow line and arrow, the timer on the
-// left; the chip BOTH MOVE? ALSO NORMAL as the voice stops.
+// left; the chip BOTH MOVE? ALSO NORMAL early, so there is time to read it.
 function rightBrow(c, img, t) {
   browShot(c, img, t, { cam: rightCam(t), bumps: BROW_R, k: browR(t), x: 558, line: [456, 661], color: YELLOW, timer: 195,
     from: END('n-3'), to: V['n-4'], startT: W('n-3', 1) });
   slamWords(c, 'RIGHT BROW ONLY', t, W('n-3', 0), { y: 300, size: 118, box: WHITE });
   // layout.js has y 1440: 22 px down, clear of his mouth at the end of the push
-  chip(c, t, [[END('n-3') + 0.1, 'BOTH MOVE? ALSO NORMAL']], { x: 500, y: 1462, size: 36 });
+  chip(c, t, [[W('n-3', 1), 'BOTH MOVE? ALSO NORMAL']], { x: 500, y: 1462, size: 36 });
 }
 
 // 4. The smirks: SMIRK LEFT with his left mouth corner up and the cyan arrow; a hard cut to SMIRK RIGHT, the yellow arrow.
