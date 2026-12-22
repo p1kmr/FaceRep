@@ -11,17 +11,17 @@ flash on each cut, X-ray lenses.
 
 ## Shots
 
-Shot times start at the voice clips (`V['n-1']` and so on). Word numbers count from 0. Points are picture px.
+What happens in each shot. `build.md` has the exact motion, `target/` has a picture of each layout and its code.
 
 | Time | Shot | On screen | Narrator |
 |---|---|---|---|
-| 0-3.2 | hook | Cover. 01-front, `view(864, 1536, 433, 700, z)`, z 1.1 to 1.2. The scanner bar runs down his face with the X-ray above it and the face points joining up (023's hook, before its freeze); at t 0 the bar is already a third of the way down. YOU CAN'T BURN (white, y 345, size 104) and FACE FAT (yellow, y 490, size 136), both there at t 0. | You can't burn face fat with face exercises. |
-| 3.2-5.9 | body | 01-front pulls back, z 1.2 to 1.0. The bar runs on from his chin to his shirt and out of the frame. WHOLE BODY (yellow, y 300) on word 4 "whole"; NOT ONE SPOT (red box, white text, y 450) on word 7 "can't". | Fat comes off your whole body. You can't choose where. |
-| 5.9-7.9 | but | The beat stops with a record scratch. The same frame, frozen and drained of colour (023's freeze grade). BUT... (yellow, y 330, size 170) on word 0; NOT ALL OF IT IS FAT (white, y 500, size 84) on word 1 "not". | But not all of it is fat. |
-| 7.9-11.9 | water | Colour and beat are back. 01-front, z 1.12 to 1.22. An X-ray lens on each cheek ([276, 765] and [590, 772], radius 88 x k, as in 023's scan), half full of blue water with a soft moving surface and a few rising drops, label WATER on the left one. SALT (yellow) on word 0, + BAD SLEEP (white) on word 2, then both make way for THAT'S WATER on word 4. On word 8 "goes" the water level in both lenses sinks to about a fifth. Only the water moves: **his face never changes**. | Salty dinner? Bad sleep? That's water. It usually goes down. |
-| 11.9-16.1 | posture | 02-straight, `view(720, 1280, 440, 600, 1.3)`, through `posture(img, FORWARD)` (014's spec, copied as it is). Head forward (amount 1) from the start; POSTURE (yellow, y 300) on word 5; the head glides back to 0 from word 6 "Ears" to the end of word 8 "shoulders."; then a cyan guide line from his ear [305, 485] to his shoulder [305, 755]. LOOK AGAIN (white, y 440) on word 9. | Head forward all day? That's posture. Ears over shoulders. Look again. |
-| 16.1-18.8 | muscle | 01-front, z 1.12 to 1.22, on `lifted(pic, k)` from `kit/bumped.js`: k goes 0 to 1 once on word 5 "That," and stays up. A lens on each cheek with the smile muscle (ZYGO and its mirror) contracting, label SMILE MUSCLE on the left one. THIS YOU CAN TRAIN (yellow, y 330, size 104) on word 5; a small tag CHEEK LIFT under the lenses. | And the muscle under it? That, you can train. |
-| 18.8-23.9 | card | `endCard` with 02-straight: card on word 2 "FaceRep.", ON THE APP STORE at the start. SALT, SLEEP OR POSTURE? (y 300, size 84) on word 3. The last 0.3 s fade into the cover (`looped`). | That part's FaceRep. Salt, sleep or posture: which is you? |
+| 0-3.2 | hook | Cover: YOU CAN'T BURN / FACE FAT over his face, the scanner bar just under his eyes, X-ray above it. The bar runs down. | You can't burn face fat with face exercises. |
+| 3.2-5.9 | body | The camera pulls back, the bar runs over his shoulders and out, all of him is X-ray. WHOLE BODY, then NOT ONE SPOT. | Fat comes off your whole body. You can't choose where. |
+| 5.9-7.9 | but | The beat stops, a record scratch, the picture drained of colour. BUT..., then NOT ALL OF IT IS FAT. | But not all of it is fat. |
+| 7.9-11.9 | water | Colour and beat are back. A round lens on each cheek, half full of water. SALT, + BAD SLEEP, then THAT'S WATER, and the water sinks. His face never changes. | Salty dinner? Bad sleep? That's water. It usually goes down. |
+| 11.9-16.1 | posture | From the side, head forward, a red leaning line from ear to shoulder. POSTURE. His head glides back, the line turns upright and cyan. LOOK AGAIN. | Head forward all day? That's posture. Ears over shoulders. Look again. |
+| 16.1-18.8 | muscle | A lens on each cheek with the smile muscle. THIS YOU CAN TRAIN: his cheeks lift, the muscle shortens. CHEEK LIFT. | And the muscle under it? That, you can train. |
+| 18.8-23.9 | card | The App Store card. SALT, SLEEP OR POSTURE? The end fades into the cover. | That part's FaceRep. Salt, sleep or posture: which is you? |
 
 Captions, y 1545, size 86, one *yellow* keyword each:
 
@@ -49,28 +49,7 @@ Captions, y 1545, size 86, one *yellow* keyword each:
 Sound cues: a hit on the cover and each cut, a whoosh into each cut, `quiet: [[V['n-3'], V['n-4']]]` with a scratch at
 `V['n-3'] - 0.03`, dings on "water." (n-4 word 5), "posture." (n-5 word 5), "That," (n-6 word 5) and the store card.
 
-## How to write reel.js
-
-- Copy the structure of `029-mewing-vs-press/reel.js`: header comment, WORDS, a SHOTS list with one function per shot,
-  CAPS, `frame`, `check(t)`, and the REEL export with stills, cues, voice, `draw: looped(...)` and `check`.
-- Take the drawing from `page/kit/`, `page/scanfx/`, `page/explain.js` and `page/profile/posture.js`. The hook's sweep,
-  the freeze grade and the two cheek lenses are in `023-hollow-cheeks/reel.js`; the FORWARD spec is in
-  `014-phone-neck/reel.js`. The water inside the lens is the only new drawing.
-- Write one file only: `reels/033-face-fat/reel.js`, under 300 lines. Don't change shared code or other reels.
-- For `check(t)`: `faceBoxes(cam, FRONT_SPOTS)` on 01-front, `faceBoxes(cam, PROFILE_SPOTS)` on 02-straight.
-- Keep words off his eyes, brows and mouth; nothing below y 1600; the right 140 px free below y 1100; the cover's words
-  inside y 280-1640. If a size here makes an overlap, make the words smaller or move them up, not the face.
-
-Check, from the repo root (node only, nothing to install):
-
-    node reels/check.mjs reels/033-face-fat
-
-It must finish with no error and no OVERLAP, LOW, RIGHT or COVER warning. Then, where Chrome or Chromium exists:
-
-    node reels/render.mjs reels/033-face-fat --stills
-    node reels/render.mjs reels/033-face-fat --ffmpeg
-
-and look at `out/sheet.jpg`: the check can't see the picture.
+The motion, the code rules and the checks are in `build.md`.
 
 ## Facts and limits
 
