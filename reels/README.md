@@ -9,6 +9,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `plan.md` | the research, the formats, the character idea and the next step: read it first |
 | `scripts-11-15.md` | the next five scripts (reels 025-029), after the owner's Doc "FaceRep reels: rulebook and hook scripts" (scripts 1-10) |
 | `NNN-name/script.md` | the shots, the words and the post text, for the owner's OK |
+| `DUET.md`, `NNN-name/build.md`, `NNN-name/target/` | how someone else builds a finished design (031 to 036): the shared rules, each reel's guide, and its approved stills with the code that drew them |
 | `NNN-name/reel.js` | the same reel as code: one function per shot, cut on the beat |
 | `030-three-mistakes/` | the tips countdown (3 looksmax mistakes, #1 matters most): no AI pictures, the owner's call (14 Dec); the person is Brody, 004's code-drawn bust, always at k 0 so his face's shape never changes, each mistake a WRONG beat snapping to RIGHT; only the app icon is a picture |
 | `page/draw.js` | the phone, the lifted-out circle and card, the words, the icon and the button |

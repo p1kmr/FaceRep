@@ -2,8 +2,7 @@
 
 Hook type: try this now. A "you" reel (the owner, 22 Dec 2026: content first, the promo last): the viewer tests their
 own face without a mirror, hears that uneven is normal, and only then meets the app. 44 words, about 20 s with the
-estimated voice and the pauses, 1080 x 1920, the phonk beat (`page/sound.js`), narrator Puck. Script only: no
-`reel.js`, no voice yet. Drive name when made: `40 Not symmetrical`.
+estimated voice and the pauses, 1080 x 1920, the phonk beat (`page/sound.js`), narrator Puck. The voice is recorded. **How to build it: `build.md`, which wins over this file.** Drive name when made: `40 Not symmetrical`.
 
 - **The guy**: the explainer guy from 014-029, his front picture `01-front` (017's file). **No new pictures.** Code
   moves his own pixels: `warped({ brows })` (`page/hunter/warp.js`) and `lifted()` (`page/kit/bumped.js`), a different
@@ -53,7 +52,8 @@ on each side switch, a soft tick through each pause, a ding on THAT'S NORMAL and
 
 ## Voice
 
-One Gemini request on the Mac, the text exactly as in the Narrator column.
+Recorded on 22 Dec 2026 (one Gemini request, `narrator-take.wav`). The first cut put lines 3 to 6 in the wrong
+places; the clips were cut again from the same take.
 
 ```json
 {

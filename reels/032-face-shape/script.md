@@ -3,7 +3,7 @@
 Hook type: stop or myth, then a 3-2-1 countdown. A "you" reel (the owner, 22 Dec 2026: content first, the promo last):
 a face-exercise app says what exercises can't do, then shows three things you can train, ending on the one you can see
 right away. 69 words, about 25 s with the estimated voice, 1080 x 1920, the phonk beat (`page/sound.js`), narrator
-Puck. Script only: no `reel.js`, no voice yet. Drive name when made: `41 Face shape`.
+Puck. The voice is recorded. **How to build it: `build.md`, which wins over this file.** Drive name when made: `41 Face shape`.
 
 - **The guy**: the explainer guy from 014-029. **No new pictures**: `01-front` (017), `02-fish` (028's, the one edited
   from 01-front) and `01-straight` (014, his profile).
@@ -48,7 +48,7 @@ outlines, a hit when they fall and on each number card, a ding on "there it is" 
 
 ## Voice
 
-One Gemini request on the Mac, the text exactly as in the Narrator column. voice.mjs tends to cut "Three:", "Two:" and
+Recorded on 22 Dec 2026 (one Gemini request, `narrator-take.wav`). voice.mjs tends to cut "Three:", "Two:" and
 "One:" onto the line before (025): check each one.
 
 ```json

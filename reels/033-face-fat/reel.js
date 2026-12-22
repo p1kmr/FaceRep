@@ -153,8 +153,8 @@ function waterShot(c, img, t) {
     });
   });
   vignette(c);
-  if (t < W('n-4', 8)) readout(c, [70, 1410], 'CHEEKS ▸ WATER', t, t0 + 0.5, { size: 40 });
-  else readout(c, [70, 1410], 'WATER ▸ GOING DOWN', t, W('n-4', 8), { size: 40 });
+  if (t < W('n-4', 7)) readout(c, [70, 1410], 'CHEEKS ▸ WATER', t, t0 + 0.5, { size: 40, cps: 60 });
+  else readout(c, [70, 1410], 'WATER ▸ GOING DOWN', t, W('n-4', 7), { size: 40, cps: 60 });
   if (t < W('n-4', 4)) {
     slamWords(c, 'SALT', t, W('n-4', 0), { y: 300, size: 124 });
     slamWords(c, '+ BAD SLEEP', t, W('n-4', 2), { y: 460, size: 100, box: WHITE });

@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the truth on TikTok: confident, fast, a little amused, almost no pauses inside a line. The first line is flat and blunt, like bad news. 'But you can train these three' lifts, the good news. 'Three:', 'Two:' and 'One:' land crisp. 'Head forward, your jaw hides' is a small tease, 'there it is' is pleased. 'Same bones. Same face.' is two dry beats. The last question is relaxed and friendly" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You can't train your face shape. Exercises don't change bone." },
+    { "id": "n-2", "who": "narrator", "text": "But you can train these three. Number one shows right away." },
+    { "id": "n-3", "who": "narrator", "text": "Three: smile muscles. Lips closed, smile wide, cheeks up toward your eyes." },
+    { "id": "n-4", "who": "narrator", "text": "Two: cheeks. Suck them in and pucker like a fish." },
+    { "id": "n-5", "who": "narrator", "text": "One: your posture. Head forward, your jaw hides. Ears over shoulders, there it is." },
+    { "id": "n-6", "who": "narrator", "text": "Same bones. Same face." },
+    { "id": "n-7", "who": "narrator", "text": "All three are in FaceRep. Which one first?" }
+  ]
+}
