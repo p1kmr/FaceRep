@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, setting a friend straight on TikTok: punchy, confident, a little cocky and amused, a fast pace with almost no pauses inside a line. The first line is a blunt call-out with a grin. 'Say N, and freeze.' is a crisp command. 'Now the back.' is a reveal. 'Light and even. Not a hard press.' is calm and easy. The last question is a playful challenge" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You're not mewing. You're just closing your mouth." },
+    { "id": "n-2", "who": "narrator", "text": "Say N, and freeze. That's where your tongue tip goes." },
+    { "id": "n-3", "who": "narrator", "text": "Now the back. Lift it too, flat against the roof." },
+    { "id": "n-4", "who": "narrator", "text": "Light and even. Not a hard press." },
+    { "id": "n-5", "who": "narrator", "text": "Breathe through your nose. Hold for twenty." },
+    { "id": "n-6", "who": "narrator", "text": "That's mewing, in FaceRep. Pass, or fail?" }
+  ]
+}

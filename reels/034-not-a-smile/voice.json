@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, teasing a friend on TikTok: playful, warm, fast, a grin in the voice. 'That's not a smile.' is a dry, funny verdict. 'Your eyes aren't.' lands like a punchline. The instructions ('Lips closed. Smile wide.', 'Now push your cheeks up, toward your eyes.') are quick and clear, like a coach. 'Feel that?' is delighted. 'Hold five. Twelve reps.' is crisp gym talk. The last question is a friendly dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "That's not a smile." },
+    { "id": "n-2", "who": "narrator", "text": "Your mouth is smiling. Your eyes aren't." },
+    { "id": "n-3", "who": "narrator", "text": "Try it. Lips closed. Smile wide." },
+    { "id": "n-4", "who": "narrator", "text": "Now push your cheeks up, toward your eyes." },
+    { "id": "n-5", "who": "narrator", "text": "Feel that? Your eyes just joined in." },
+    { "id": "n-6", "who": "narrator", "text": "Hold five. Twelve reps." },
+    { "id": "n-7", "who": "narrator", "text": "That's Cheek Lift, in FaceRep. Did your eyes move?" }
+  ]
+}

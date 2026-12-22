@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, catching a friend out on TikTok, then helping them relax: starts punchy and knowing, ends calm and easy. 'You're not relaxed.' is a sure, teasing call-out. 'Are you clenching right now?' is quiet and close, like he can see them. The instructions are slower and softer, never sleepy. 'Breathe out slowly.' is gentle. The last question has a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You're not relaxed. Check your jaw." },
+    { "id": "n-2", "who": "narrator", "text": "Are you clenching, right now?" },
+    { "id": "n-3", "who": "narrator", "text": "Let your teeth part. Lips closed. Shoulders down." },
+    { "id": "n-4", "who": "narrator", "text": "Now, fingertips on your jaw muscle. Slow circles. Light pressure." },
+    { "id": "n-5", "who": "narrator", "text": "Breathe out slowly." },
+    { "id": "n-6", "who": "narrator", "text": "That's Jaw Release, in FaceRep. Were you clenching?" }
+  ]
+}

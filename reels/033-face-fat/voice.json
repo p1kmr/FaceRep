@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend a blunt truth on TikTok and then the good news: confident, fast, a little amused, almost no pauses inside a line. The first line is flat and blunt, like bad news. 'But not all of it is fat.' turns, slower, like a secret. The questions ('Salty dinner? Bad sleep?', 'Head forward all day?') are quick teases, the answers land dry and sure. 'That, you can train.' lifts. The last question is relaxed and friendly" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You can't burn face fat with face exercises." },
+    { "id": "n-2", "who": "narrator", "text": "Fat comes off your whole body. You can't choose where." },
+    { "id": "n-3", "who": "narrator", "text": "But not all of it is fat." },
+    { "id": "n-4", "who": "narrator", "text": "Salty dinner? Bad sleep? That's water. It usually goes down." },
+    { "id": "n-5", "who": "narrator", "text": "Head forward all day? That's posture. Ears over shoulders. Look again." },
+    { "id": "n-6", "who": "narrator", "text": "And the muscle under it? That, you can train." },
+    { "id": "n-7", "who": "narrator", "text": "That part's FaceRep. Salt, sleep or posture: which is you?" }
+  ]
+}
