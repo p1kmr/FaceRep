@@ -82,6 +82,8 @@ Rules:
   as 02-straight), 019's 02-turn, and the poses in 025, 026 and 028 edited from 01-front. Not for new reels: anything in
   `v1-from-words/`, 023's 02-fish, 021's 03-fish-face and 04-chin-lift. A new pose is always an edit of 01-front
   (`pose.sh`), never made from words;
+- new reels (after 036) never raise his eyebrows or widen his eyes (owner, 22 Dec 2026: it doesn't look good): his mouth,
+  cheeks and head may move, his brows and eyes stay as in `01-front`;
 - voices only as the owner asked (Gemini, the voices in voice.json until the owner picks others); tick the platform's
   AI label when posting a reel with them;
 - exercises only in a safe, still moment: a break, a desk, the couch, the bathroom mirror, the gym between sets.

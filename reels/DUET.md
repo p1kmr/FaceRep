@@ -42,6 +42,8 @@ One reel at a time. A finished reel is worth more than two half-finished ones.
 - Typed labels must finish typing: `readout` needs `cps: 60`. `chip` and `hudTag` are fast enough.
 - A smile, a smirk or a raised brow is never `bumped()` or `lifted()`: they look stiff. Use the real pictures from `blend.py` with
   `posed()` (`page/kit/posed.js`), as in 031 and 034.
+- After 036, his eyebrows and eyes never move up: no raised brow, no widened eyes, not even from a real picture (the owner, 22 Dec 2026:
+  it doesn't look good). A pose whose brows sit higher (028's `02-fish`) gives only its mouth and cheeks.
 - `bumped()` (his moving face) keeps one cache per bump list. Make each list once at the top of the file, always give it the
   same picture, and never build a list inside a shot.
 - `posture()` is slow: make it once (`guy ??= posture(...)`), never on every frame.
