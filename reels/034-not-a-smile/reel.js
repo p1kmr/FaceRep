@@ -1,8 +1,8 @@
 // "That's not a smile" (script.md), about 17 s with the voice: he smiles with his mouth only and something looks off;
 // it's his eyes. Then the viewer fixes it on their own face: lips closed, smile wide, cheeks up toward the eyes, and
 // the eyes join in. Hold five, twelve reps: Cheek Lift. FaceRep only in the last line.
-// The explainer guy: in art/: 01-front, 02-straight and two real pictures of him (reels/blend.py): 03-mouth-smile (his mouth
-// smiles, his eyes are 01-front's) and 04-real-smile (the cheeks and eyes too). The look, every
+// The explainer guy: in art/: 01-front, 02-straight and two generated pictures of him (reels/new-poses.md): 03-mouth-smile (only
+// his mouth smiles) and 04-real-smile (the cheeks and eyes too). The look, every
 // position, size, colour and camera is target/layout.js (the approved stills in target/); this file adds the motion in build.md.
 // Render on the Mac: node reels/render.mjs reels/034-not-a-smile --stills
 // Check here: node reels/check.mjs reels/034-not-a-smile
@@ -19,7 +19,7 @@ import { timing } from '/page/kit/timing.js';
 import { picture, view, vignette } from '/page/kit/camera.js';
 import { slamWords } from '/page/kit/titles.js';
 import { movedBy } from '/page/kit/bumped.js';
-import { SMILE, posed } from '/page/kit/posed.js';
+import { MOUTH_SMILE, SMILE_TO_REAL, posed } from '/page/kit/posed.js';
 import { dial } from '/page/kit/dial.js';
 import { FRONT_SPOTS, PROFILE_SPOTS, ZYGO, faceBoxes, mirror } from '/page/kit/spots.js';
 import { endCard } from '/page/kit/endcard.js';
@@ -46,14 +46,13 @@ const front = (z) => view(864, 1536, 433, 700, z), eyes = (z = 1.55) => view(864
 // A push from z0 to z1 over the shot (t0 its start, d its length), easing out.
 const pushZ = (t, t0, d, z0, z1) => mix(z0, z1, eo((t - t0) / d));
 // A smile with the mouth only: his face glides from 01-front to 03-mouth-smile.
-const mouthSmile = (img, k) => posed(img['01-front'], img['03-mouth-smile'], SMILE, k);
-// The real one: from the mouth smile to 04-real-smile, the cheeks up and the eyes joining in. CHEEKS is how far his face
-// travels; the lenses and the muscle ride a little further (RIDE), so the lift reads.
-const CHEEKS = [[300, 700, 105, 80, 0, 10], [566, 700, 105, 80, 0, 10], [308, 497, 118, 42, 0, 6], [558, 497, 118, 42, 0, 6]];
+const mouthSmile = (img, k) => posed(img['01-front'], img['03-mouth-smile'], MOUTH_SMILE, k);
+// The real one: from the mouth smile to 04-real-smile, the cheeks up and the eyes joining in (his brows
+// stay where they are). The lenses and the muscle ride a little further (RIDE), so the lift reads.
 const RIDE = [[300, 705, 105, 80, 0, 34], [566, 705, 105, 80, 0, 34]];
-const realSmile = (img, k) => posed(img['03-mouth-smile'], img['04-real-smile'], CHEEKS, k);
+const realSmile = (img, k) => posed(img['03-mouth-smile'], img['04-real-smile'], SMILE_TO_REAL, k);
 // Where a point of 01-front ends up on each smile.
-const onMouth = (p, k = 1) => movedBy(SMILE, p, k), onReal = (p, k) => movedBy(CHEEKS, onMouth(p), k);
+const onMouth = (p, k = 1) => movedBy(MOUTH_SMILE, p, k), onReal = (p, k) => movedBy(SMILE_TO_REAL, onMouth(p), k);
 function stroke(c, pts, color, width) {
   c.save();
   c.strokeStyle = c.shadowColor = color;

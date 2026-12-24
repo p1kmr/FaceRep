@@ -40,8 +40,8 @@ One reel at a time. A finished reel is worth more than two half-finished ones.
 - Titles: `slamWords(c, words, t, at, {...})` with the size, place and colour from `layout.js`. A title goes away at the end of its shot,
   or when the guide says so. On the first shot `at` is -1: the first frame is the cover, finished, nothing fading in.
 - Typed labels must finish typing: `readout` needs `cps: 60`. `chip` and `hudTag` are fast enough.
-- A smile, a smirk or a raised brow is never `bumped()` or `lifted()`: they look stiff. Use the real pictures from `blend.py` with
-  `posed()` (`page/kit/posed.js`), as in 031 and 034.
+- A smile, a smirk or a raised brow is never `bumped()` or `lifted()`: they look stiff. Use the generated pictures with `posed()`
+  (`page/kit/posed.js`), as in 034: 034's `03-mouth-smile` with `MOUTH_SMILE`, its `04-real-smile` with `SMILE`. A new one: `new-poses.md`.
 - After 036, his eyebrows and eyes never move up: no raised brow, no widened eyes, not even from a real picture (the owner, 22 Dec 2026:
   it doesn't look good). A pose whose brows sit higher (028's `02-fish`) gives only its mouth and cheeks.
 - `bumped()` (his moving face) keeps one cache per bump list. Make each list once at the top of the file, always give it the

@@ -5,9 +5,10 @@ a face-exercise app says what exercises can't do, then shows three things you ca
 right away. 69 words, about 25 s with the estimated voice, 1080 x 1920, the phonk beat (`page/sound.js`), narrator
 Puck. The voice is recorded. **How to build it: `build.md`, which wins over this file.** Drive name when made: `41 Face shape`.
 
-- **The guy**: the explainer guy from 014-029. **No new pictures**: `01-front` (017), `02-fish` (028's, the one edited
-  from 01-front) and `01-straight` (014, his profile).
-- **The cheek lift is his real smile** (`art/03-real-smile.png`, 028's picture; `kit/posed.js` glides into it).
+- **The guy**: the explainer guy from 014-029. `01-front` (017), `02-fish` (028's fish mouth
+  with 01-front's normal eyes, `blend.py`) and `01-straight` (014, his profile).
+- **The cheek lift is his real smile** (`art/03-real-smile.png`, a generated edit of 01-front, `../new-poses.md`; `kit/posed.js`
+  glides into it).
 - **Code moves his own pixels**: 014's `posture()` for head forward and back. His face
   shape never changes; only outlines drawn on top do.
 

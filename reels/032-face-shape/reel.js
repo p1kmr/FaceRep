@@ -246,7 +246,7 @@ function check(t) {
   const i = shotAt(t), [start, shot] = SHOTS[i], end = shotEnd(i);
   let face = {}; // the number cards and the panels
   if (shot === hook) face = faceBoxes(hookCam(t), FRONT_SPOTS);
-  else if (shot === smile) face = faceBoxes(smileCam(t), movedSpots(FRONT_SPOTS, (p) => movedBy(CHEEK_LIFT, p, liftAt(t))));
+  else if (shot === smile) face = faceBoxes(smileCam(t), movedSpots(FRONT_SPOTS, (p) => movedBy(SMILE, p, liftAt(t))));
   else if (shot === cheeks) face = faceBoxes(cheeksCam(t), FRONT_SPOTS);
   else if (shot === pose || shot === same) { // the profile spots, moved with his head
     const a = shot === pose ? headAt(t) : sameAt(t), at = (p) => (guy ? guy.at(p, a) : p);

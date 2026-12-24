@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Real expressions for the reels' guy, blended from pictures we already have (the owner, 22 Dec 2026: the smirks moved by
-code don't look natural, and nothing paid). Every source is an edit of 017's 01-front.png made with pose.sh, in the same
+"""Expressions for the reels' guy, blended from pictures we already have: 031's brows and smirks until their generated pictures
+come (new-poses.md), and 032's fish face with his normal eyes. 034's two smiles are generated pictures since 24 Dec 2026. Every source is an edit of 017's 01-front.png made with pose.sh, in the same
 framing, so he stays the same man: only the part inside a soft mask comes from another picture of him.
 
-  python3 reels/blend.py        writes the seven pictures listed in OUT (864 x 1536)
+  python3 reels/blend.py        writes the six pictures listed in OUT (864 x 1536)
 
 Needs numpy and Pillow. "Left" and "right" are the sides of the picture, as the viewer sees them."""
 from pathlib import Path
@@ -61,7 +61,6 @@ raised = lift(FISH, [[305, 497, 135, 62, 20], [560, 497, 135, 62, 20]])
 brow_l = oval(300, 520, 150, 118, 0.45)
 brow_r = oval(566, 520, 150, 118, 0.45)
 
-mouth_smile = blend(FRONT, SMILE, mouth, 0.7)
 smirk_l, smirk_r = blend(FRONT, SMILE, mouth * left, 0.7), blend(FRONT, SMILE, mouth * (1 - left), 0.7)
 OUT = {
     '031-not-symmetrical/art/03-brow-left.png': blend(FRONT, raised, brow_l, 0.7),
@@ -69,8 +68,7 @@ OUT = {
     '031-not-symmetrical/art/05-smirk-left.png': smirk_l,
     '031-not-symmetrical/art/06-smirk-right.png': smirk_r,
     '031-not-symmetrical/art/07-uneven.png': blend(smirk_r, raised, brow_r, 0.7),
-    '034-not-a-smile/art/03-mouth-smile.png': mouth_smile,
-    '034-not-a-smile/art/04-real-smile.png': SMILE,
+    '032-face-shape/art/02-fish.png': blend(FRONT, FISH, step(Y, 625, 700), 0.7),  # no wide eyes or high brows
 }
 if __name__ == '__main__':
     for name, a in OUT.items():

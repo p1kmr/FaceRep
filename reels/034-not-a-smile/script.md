@@ -17,8 +17,8 @@ He smiles with his mouth and something looks off: his eyes. The viewer fixes it 
 
 ## Facts and rules
 
-- Both smiles are real pictures of him, not pushed pixels (`blend.py`): 04-real-smile is 028's picture, and 03-mouth-smile is its
-  mouth with 01-front's neutral eyes. No new AI pictures.
+- Both smiles are AI pictures of him, each an edit of 01-front (24 Dec 2026, `../new-poses.md`): 03-mouth-smile, only his mouth, and
+  04-real-smile, his cheeks and eyes too. His brows never move.
 - Cheek Lift in the app: "Smile wide with closed lips and lift your cheeks toward your eyes.", hold 5 s, 12 reps, zygomaticus.
 - The muscle round the eye (orbicularis oculi) lifts the cheek and narrows the eye in a full smile. That part is standard
   anatomy. No numbers about smiles: the "7 in 10" figure we saw wasn't confirmed.

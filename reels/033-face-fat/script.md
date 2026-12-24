@@ -56,7 +56,8 @@ The motion, the code rules and the checks are in `build.md`.
 - No promise. Never "reduce", "lose" or "melt" face fat, never "slimmer", never a puffy face beside a slim one. The
   water lens empties, his face stays the same. The head moving back (posture) is the only change shown on him.
 - "It usually goes down" stays "usually". No diet tips, no weight talk: many viewers are teenagers.
-- The cheek lift is his real smile (`art/03-real-smile.png`, 028's picture; `kit/posed.js` glides into it).
+- The cheek lift is his real smile (`art/03-real-smile.png`, a generated edit of 01-front, `../new-poses.md`; `kit/posed.js`
+  glides into it).
 - Cheek Lift is the app's exercise: "Smile wide with closed lips and lift your cheeks toward your eyes."
 - No rating, no price, nothing about free, no other apps.
 

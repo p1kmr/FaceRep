@@ -1,6 +1,6 @@
 # 033 · How to build it
 
-**Changed on 22 Dec, after the first build:** his cheek lift is now a real picture (`../blend.py`, `kit/posed.js`), not pixels moved with
+**Changed on 24 Dec, after the first build:** his cheek lift is now a generated picture (`../new-poses.md`, `kit/posed.js`), not pixels moved with
 `bumped()` or `lifted()`. Where this guide or `target/` shows the old way, `reel.js` is right.
 
 For whoever writes `reel.js`. The words, captions, word times and limits are in `script.md`. The look is decided:

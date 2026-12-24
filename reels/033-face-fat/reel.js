@@ -239,7 +239,7 @@ function check(t) {
     const spots = Object.fromEntries(Object.entries(PROFILE_SPOTS).map(([k, [x0, y0, x1, y1]]) => [k, [...at([x0, y0]), ...at([x1, y1])]]));
     face = faceBoxes(poseCam(t), spots);
   } else if (shot === train) { // the front spots, moved with the lift
-    const k = liftAt(t), m = (p) => movedBy(CHEEK_LIFT, p, k);
+    const k = liftAt(t), m = (p) => movedBy(SMILE, p, k);
     const spots = Object.fromEntries(Object.entries(FRONT_SPOTS).map(([n, [x0, y0, x1, y1]]) => [n, [...m([x0, y0]), ...m([x1, y1])]]));
     face = faceBoxes(trainCam(t), spots);
   } else face = faceBoxes(CAMS[i](t), FRONT_SPOTS);
