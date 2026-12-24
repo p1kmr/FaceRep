@@ -14,7 +14,7 @@ Follow **docs/screenshots.md**. It is the full recipe; this is the order of work
    (every screen in every language without a tap; files in `capture/sim/<lang>/`). The web capture (§5) can't film
    the face scan.
 3. What the Simulator can't do (§4): the camera (stand-in pictures, Simulator-only), Premium (every screen shows a
-   free user), and only 3 free Coach answers per ID (a new ID per language). Read every Coach answer the script
+   free user, except the Coach: the script waits while the owner grants its app ID Premium in RevenueCat). Read every Coach answer the script
    prints. Never add a hidden Premium or test switch to the app (App Store 2.3.1).
 4. Frame and cut with `node frame.js --sim` and `node art.js --sim` (no `--sim` for web captures). Then export as in
    §6.

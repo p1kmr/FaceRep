@@ -7,13 +7,14 @@ off the iPhone: its photo and, when the user goes on to the moves, the scan's nu
 
 ## 1. What the user gets
 
-- **Without Premium:** one rating in all (`FREE_LIMITS.ratings`, the Worker's `FREE_RATINGS`): the overall score and a
-  short summary. The parts show locked, with a button to the paywall.
+- **Without Premium: no AI rating** (from 1.0.2; the Worker's `FREE_RATINGS` is 0). The switch in the scan's intro opens
+  the paywall. Version 1.0.1 and earlier keep their one free rating (`worker/src/lib/freeLimits.js`): the overall score
+  and a short summary, with the parts locked. A rating made that way stays on the iPhone and still shows.
 - **Premium:** one new rating a day (`PREMIUM_PER_DAY`), with every part (jawline, cheekbones, eyes, skin, symmetry: a
   score and a note each), the two lowest parts tagged **Focus** with their exercises (symmetry: the face scan, which shows
   how evenly both sides move; skin: no exercise), and one tip. A rating made before Premium keeps showing only its
   overall score ("older").
-- **The scan note** (everyone): when the scan's numbers went with the photo, the AI adds one or two sentences on them
+- **The scan note:** when the scan's numbers went with the photo, the AI adds one or two sentences on them
   (`scanNote`, at most 200 characters): the move or side that moved least or least evenly, and, if the numbers look off
   (a move barely done, one side at 0), that something may have thrown them off and a new scan may help. It reads
   movement only: never looks, a cause or a diagnosis, and it never changes the scores, which come only from the photo.
@@ -26,15 +27,14 @@ off the iPhone: its photo and, when the user goes on to the moves, the scan's nu
 
 ## 2. The flow
 
-1. **Where:** only in the face scan. Today's Face scan card says "plus an AI rating" before the first scan while one can
-   be made; the paywall lists the full rating as a benefit. No Today card or Progress section of its own.
+1. **Where:** only in the face scan. With Premium, Today's Face scan card says "plus an AI rating" while one can be made; the paywall lists the full rating as a benefit. No Today card or Progress section of its own.
 2. **The scan's intro** (`ScanIntro`): an **AI rating** switch under the progress photo. Off until the consent is given;
    turning it on the first time opens the consent (`RatingConsent`, App Store 5.1.2(i)): the photo goes to our server and
    Google Gemini, the photo isn't kept, the score is an estimate, only your own face (front camera, never the photo
    library), the scan's numbers going with it after the moves, and no age question (§4). Nothing is taken or sent
    before Agree. The answer is `settings.ratingConsent` (`null` asked never, `true`, `false`); Settings → Privacy shows
    "AI rating photos" only after a yes, to withdraw it. With the consent the switch is on for each scan (it can be turned
-   off for one scan). Without a rating left the row says "Next one tomorrow" (Premium) or opens the paywall (free used).
+   off for one scan). Without a rating left the row says "Next one tomorrow" (Premium) or opens the paywall (no Premium; before the consent, because nothing is sent).
 3. **The photo, during the scan:** `useScanRun` takes it in the relaxed face (step 0), `RATING.scanHoldAt` into the
    hold, once the face also passes the rating's own checks (`scanRatingMoment`: `RATING.maxTurnDeg`, `minDistance`–
    `maxDistance`). It's `rating-<scan id>.jpg`, separate from the progress photo; the panel shows "Photo for your AI
@@ -42,9 +42,9 @@ off the iPhone: its photo and, when the user goes on to the moves, the scan's nu
 4. **The choice, after the relaxed face** (only with the AI rating on: the engine's `choice` stage,
    `createScanRun({ askAfterRest: true })`): the panel says "Photo taken" and offers **AI rating now** (it waits for the
    photo) or **Do the 6 moves** (`ScanChoice`).
-   - **AI rating now** (`useRatingNow`): the camera stops and only the photo is sent. No scan is saved (no free scan is
+   - **AI rating now** (`useRatingNow`): the camera stops and only the photo is sent. No scan is saved (no scan is
      used, the progress photo is deleted), the rating gets an id of its own and `/rate-result` opens. An error shows an
-     alert: Close, plus Try again (the scan from the start) when another photo may work. Free rating used: the paywall.
+     alert: Close, plus Try again (the scan from the start) when another photo may work. No Premium any more: the paywall.
    - **Do the 6 moves:** the scan goes on, and its numbers go with the photo at the end.
 5. **Sending, after the scan is saved:** the panel says "Rating your photo…"; `useSendRating` reads the photo as base64,
    posts it to `POST /rate` with the scan's numbers (`ratingScanOf`: Movement, Balance, and for each move read its
@@ -62,7 +62,7 @@ off the iPhone: its photo and, when the user goes on to the moves, the scan's nu
    deleting never gives a rating back (`used` counts every rating made).
 
 Errors (on the scan's result, or an alert in `/rate`): no face / more than one face / unclear photo / offline / server →
-Try again (none of them is counted). Free rating used (402) → Premium (the paywall). Premium's rating for today done (429
+Try again (none of them is counted). No Premium (402) → the paywall. Premium's rating for today done (429
 `today`) → a note. Too many tries (429), iPhone not verified (403) → no retry.
 
 ## 3. The Worker (`POST /rate`)
@@ -75,8 +75,8 @@ Try again (none of them is counted). Free rating used (402) → Premium (the pay
 - `ratingScan.js`: the scan's numbers, checked strictly (Movement and Balance whole numbers 0–100 or null, 1 to 6 known
   moves, each once, no other keys; anything off refuses the request) and given to the model as a few lines of text after
   the photo ("My face scan from just now: Movement 56, Balance 83 …"). Never stored or logged either.
-- `ratingAccess.js`: Premium (RevenueCat) gets `PREMIUM_PER_DAY` per UTC day; everyone else `FREE_RATINGS` in all per
-  app ID, and only with a valid DeviceCheck token. Counted in D1 `rating_usage` (migration `0003`) only after a rating
+- `ratingAccess.js`: Premium (RevenueCat) gets `PREMIUM_PER_DAY` per UTC day; everyone else `FREE_RATINGS` (0) from 1.0.2,
+  and in 1.0.1 one in all per app ID, only with a valid DeviceCheck token. Counted in D1 `rating_usage` (migration `0003`) only after a rating
   succeeded; daily rows older than two days are pruned by the cron. The day is the server's UTC day, so near midnight it
   can differ from the iPhone's day (the app then shows the "today" note).
 - `ratingPrompt.js`: the system prompt (scores, text lengths, the language, and the never list: insults, comparisons,
@@ -85,7 +85,7 @@ Try again (none of them is counted). Free rating used (402) → Premium (the pay
   the numbers, name the move or side that moved least or least evenly, say so when they look off, and never let them
   change a score; without them, an empty note. `ratingAnswer.js` checks the answer again (scores clamped to 3–10, banned
   words in every app language empty the text, among them paralysis, stroke, nerve and diagnosis for the scan note) and sends
-  free users only the overall score, the summary and the scan note: **Premium content comes only from the Worker**
+  1.0.1's free users only the overall score, the summary and the scan note: **Premium content comes only from the Worker**
   (CLAUDE.md).
 - `scripts/rate-test.mjs`: the owner's check with their own photos (`node scripts/rate-test.mjs photo.jpg --runs 3`,
   with `GEMINI_API_KEY` set in their terminal only). It prints each run's scores and the spread.

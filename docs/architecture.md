@@ -7,7 +7,7 @@ Same layout as Elowa: layer folders (`state`, `hooks`, `services`, `constants`, 
 app/src/
 ├── app/            Routes (Expo Router). Thin: read hooks, render components. No business logic.
 │   ├── _layout.tsx          providers, splash, Stack with onboarding guard
-│   ├── onboarding/          welcome → guide → goal
+│   ├── onboarding/          welcome → guide → goal → scan (the first face scan; only with face tracking)
 │   ├── (tabs)/              Today · Exercises · Progress · Settings (native iOS tab bar)
 │   ├── coach.tsx            the AI Coach, a sheet opened by the floating button; ?q= starts a question
 │   ├── exercise/[id].tsx    exercise detail
@@ -266,7 +266,8 @@ from their exercise (`services/progress/sessionRows.ts`, tested); the hold isn't
 `components/coach/AskBubble.tsx`, rendered once in the root layout over every main screen (hidden on the Coach itself,
 the workout player and the modals). Tap opens the Coach sheet; drag moves it, it snaps to the nearest side and the spot is
 remembered (`settings.askButton`: visible, side, y as a 0–1 fraction so it fits any screen). On the first 3 app opens it
-wiggles and shows `AskHint` with shortcuts that open the Coach with a question ready. Settings → Coach button hides it.
+wiggles and shows `AskHint` with shortcuts that open the Coach with a question ready. The Coach is Premium (docs/premium.md):
+without it the sheet opens and says so, and Send opens the paywall with the question kept in the box. Settings → Coach button hides it.
 `Screen` keeps `ASK_BUTTON_ROOM` free at the bottom so it never covers the last row. There is no Coach tab: one way in, as in Elowa.
 
 ## Reminders

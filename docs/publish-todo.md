@@ -485,6 +485,41 @@ rating with the overall score and summary; Premium: every part, the focus and a 
 - [ ] 5 January 2027: re-read Google's Gemini API terms (the updated Prohibited Use Policy takes effect) for the photo
       and their 18+ rule (the app asks no age: the owner's choice for now).
 
+## 8. Version 1.0.2: the first scan, and the AI only with Premium
+Made 2026-12-25 on the branch `claude/scan-first-premium`. What it changes and why: docs/premium.md §2, docs/face-scan.md
+"Free and Premium". Free: a set of exercises, days 1 to 3, reminders, one face scan with its lowest score. Premium:
+everything else, and all the AI.
+- [x] App: the onboarding's last step offers the first scan; a free scan's result shows its lowest score, the others
+      locked; "Plan exercises with the Coach" fills in the question; Send without Premium opens the paywall; no free AI
+      rating. Eight languages, tests, `review:check` (`app/scripts/review-premium.js`). Version 1.0.2 in `app.json`.
+- [x] Worker: no free Coach answers and no free AI rating for apps that send their version (1.0.2 on); 1.0.1 keeps its
+      free uses (`worker/src/lib/freeLimits.js`). Terms and privacy page describe both.
+- [x] Store text for 1.0.2 (docs/store-listing.md: promotional text, What's New, description in eight languages) and the
+      review notes (docs/launch.md §6).
+
+In this order (the owner):
+- [ ] **Gemini billing** (Google AI Studio, the key's project): the AI rating uses Gemini only, so without billing it
+      fails, and from 1.0.2 people pay for it. Must work before the submission (2.1; the reviewer will try it). Check it
+      from `worker/`: `node scripts/rate-test.mjs photo.jpg`. The Coach has a backup model.
+- [ ] Merge the branch into `main`.
+- [ ] Set the date at the top of `worker/src/pages.js` (`UPDATED`) to the day you deploy, then `npm test` and
+      `npm run deploy` in `worker/`. No database change. Safe before 1.0.2 is out: 1.0.1 sends no version and keeps its
+      limits. Must be live before the review, because the Terms and the free limits of 1.0.2 come from it.
+- [ ] Test on an iPhone with a development or TestFlight build: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2
+      lines), once as a new install and once as an update from 1.0.1.
+- [ ] Screenshots 3, 4 and 9 again in every language (their labels still say 3 free scans and 3 free answers a month,
+      which isn't true any more: 2.3.2). On the Mac, docs/screenshots.md §4 to §6; the Coach step now asks for a one-day
+      Premium grant instead of turning DeviceCheck off. New labels are in `capture/copy.js`; upload only those three.
+- [ ] App Store Connect, version 1.0.2: promotional text, What's New and description in every locale (English copies for
+      en-GB, en-AU and en-CA, French for fr-CA), and the review notes. The promotional text can change without a review:
+      change it only when 1.0.2 is released, or 1.0.1's page would promise less than 1.0.1 gives.
+- [ ] App Privacy: nothing new to declare. The app version goes with each AI request and isn't stored.
+- [ ] A native speaker checks the new lines in `scan.json`, `onboarding.json`, `coach.json` and `paywall.json` (made with
+      AI, like the rest).
+- [ ] The build (EAS) and the submission.
+- [ ] Later, when hardly anyone has 1.0.1 any more: remove `worker/src/lib/freeLimits.js`, its lines in the Terms and the
+      privacy page, and the DeviceCheck step for free users.
+
 ## Not needed for 1.0
 - Product Page Optimization tests, Custom Product Pages (the women-focused page in docs/launch.md §3 can come later),
   In-App Events, promo codes, subscription promotional images (warnings only).

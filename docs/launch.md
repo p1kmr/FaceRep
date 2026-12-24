@@ -39,7 +39,7 @@ Research done 2026-10-06 (App Store lookup/search APIs, USPTO, Apple guidelines 
   (no word from the name or subtitle; Apple counts each word once. "jawline" moved here from the subtitle, `rate` is for
   "rate my face", and `fitness` made room. "lookmax" is left out: Apple's search already returns the looksmax apps for
   it.)
-- **Promotional text (159):** New: an AI rating out of 10 from one photo. Guided face workouts for jawline, cheekbones, lips and eyes, with voice cues and a face scan. Days 1 to 3 are free.
+- **Promotional text (164, from 1.0.2):** Guided face workouts for jawline, cheekbones, lips and eyes, with voice cues and a face scan that shows where to start. Days 1 to 3 are free. AI Coach with Premium.
 - **Custom product page (women):** in App Store Connect → Custom Product Pages, same app, her screenshots (Woman pictures,
   Lips program first) and promotional text that leads with lips and eyes. Use its link for ads aimed at women.
   Since July 2025 a custom product page can also show in normal search for keywords assigned to it (from the keyword
@@ -67,7 +67,8 @@ Alternative (Facewerk): `Facewerk: Face Workout for Men` / `Jawline, Mewing & Ch
   app in the iOS Simulator (a free user with demo data, free exercises only), in `store-screenshots/export/<lang>/`
   (how they are made and rebuilt: `store-screenshots/README.md`, docs/screenshots.md). Red and black slides with a
   glow behind the phones, Anton headlines with one highlighted word, tilted iPhones, magnified details, lifted cards.
-  Order: (1) Train your face like your body (her Cheek Lift mid-squeeze) · (2) See the muscle you train (his Chin
+  **For 1.0.2 slides 3, 4 and 9 get new labels** (1 free scan, the chart and the Coach with Premium): docs/publish-todo.md §8.
+  Order (as uploaded for 1.0.1): (1) Train your face like your body (her Cheek Lift mid-squeeze) · (2) See the muscle you train (his Chin
   Lift) · (3) Scan. Measure. Compare. (his face scanned, the results' rings with the change since the last scan), "3 free scans" · (4) Track your progress (streak and the scan chart) ·
   (5) A workout every day, "Days 1–3 free" · (6) Just listen and follow (voice cues) · (7) Check your form in the
   mirror (her and his camera mirror, "Nothing recorded") · (8) For him. For her. · (9) Ask the Coach, "3 free answers
@@ -77,7 +78,7 @@ Alternative (Facewerk): `Facewerk: Face Workout for Men` / `Jawline, Mewing & Ch
 
 ## 5. What competitors get wrong (and FaceRep already does differently)
 Reviews complain about: price jumps and web-checkout funnels, charges after cancelling, AI avatar demos, paywalls right after onboarding, ads mid-workout, login failures, "random scores", can't delete photos, repetitive programs, joint/ear pain.
-FaceRep: free exercises, in-app pricing only, real anatomy visuals, no login, no ads, no looks scores (the face scan measures movement and explains how), progress photos that stay on the iPhone and can be deleted, on-device data, safety + jaw caution.
+FaceRep: free exercises, no paywall in the onboarding (the first scan's free score comes with a button, not a wall), in-app pricing only, real anatomy visuals, no login, no ads, no looks scores (the face scan measures movement and explains how), progress photos that stay on the iPhone and can be deleted, on-device data, safety + jaw caution.
 Done since: voice cues, keep-screen-on, camera mirror, five languages. Next idea: a home-screen widget for the streak.
 
 ## 6. App Store rules: status
@@ -85,32 +86,34 @@ The rule-by-rule status, the checklist for every new feature and the automatic c
 
 **App Privacy labels:** User ID (not linked to identity), Purchases (App Functionality), Other User Content (Coach questions and the reminder names/times sent with them, processed but not stored; declare to be safe), Fitness (the streak and workouts in the last 7 days sent with each Coach question; same reason), Photos or Videos (from 1.0.1: the AI rating's photo, passed to Google Gemini, which keeps API requests for a limited time against abuse). All Not linked, App Functionality. Workout history and reminders stay on device → not "collected". The mirror's camera picture is shown live and never stored or sent → not "collected". No tracking.
 
-**Review notes** (App Store Connect → the version → App Review Information → Notes; ready to paste, 3,962
-characters of the 4,000 allowed). This is the version 1.0.1 text, in App Store Connect since 2026-12-11; version 1.0 went
-out with the earlier text (build 15, docs/publish-todo.md §6):
+**Review notes** (App Store Connect → the version → App Review Information → Notes; ready to paste, 3,993
+characters of the 4,000 allowed). This is the version 1.0.2 text; App Store Connect has the 1.0.1 text until the new
+version is made there (docs/publish-todo.md §8):
 
-> FaceRep is a facial exercise app with no account. It follows the iPhone's language (English, Spanish, Portuguese
-> (Brazil), German, French, Italian, Japanese, Korean); Settings > Language opens the per-app language page.
+> FaceRep is a facial exercise app with no account. It follows the iPhone's language (eight languages); Settings >
+> Language opens the per-app language page.
 >
-> FREE AND PREMIUM: a set of exercises, days 1 to 3 of the weekly workouts, 3 AI Coach answers a month, 3 face scans
-> and 1 AI rating are free. Free AI uses are verified with Apple DeviceCheck. Premium (weekly, monthly or yearly;
-> monthly has a 3-day and yearly a 1-week free trial) unlocks every exercise, every day of the weekly workouts,
-> unlimited Coach answers, unlimited face scans and a full AI rating once a day. The paywall opens from Settings > Get
-> Premium, from a locked day (on Today tap "Week 1 · Day 1": Days 4 to 7 show locked, with "Unlock Day 4"), from a
-> locked exercise (Exercises tab), from the Coach after its free answers, and from the face scan after the free scans
-> or rating. After a purchase the Premium exercises download from our server. Day 4 starts only after workouts on
-> three different days. Restore is on the paywall and in Settings. A free trial shows only to accounts that haven't
-> had one.
+> FREE AND PREMIUM (new in 1.0.2): a set of exercises, days 1 to 3 of the weekly workouts, reminders and 1 face scan
+> that shows its lowest score are free. Premium (weekly, monthly or yearly; monthly has a 3-day and yearly a 1-week
+> free trial) unlocks every exercise, every day of the weekly workouts, every score of the face scan, unlimited scans,
+> unlimited AI Coach answers and an AI rating once a day. The paywall opens from Settings > Get Premium, from a locked
+> day (on Today tap "Week 1 · Day 1", then "Unlock Day 4"), from a locked exercise, from the scan's result, from the AI
+> rating switch and when a Coach question is sent. After a purchase the Premium
+> exercises download from our server. Restore is on the paywall and in Settings.
 >
-> AI COACH: answers come from the Google Gemini API, with Cloudflare Workers AI as a backup. A consent screen names
+> FIRST SCAN (new in 1.0.2, iPhones with face tracking): the onboarding ends with an offer to do the first face scan;
+> "Not now" skips it. Before the scan the app says that the free scan shows one score. After it, "Plan exercises with
+> the Coach" opens the Coach with a question filled in; the user sends it.
+>
+> AI COACH (Premium): answers come from the Google Gemini API, with Cloudflare Workers AI as a backup. A consent screen names
 > both before the first question; Settings > Allow AI Coach turns it off. No account, name or IP address goes to the
 > AI.
 >
-> AI RATING (new in 1.0.1, part of the face scan; iPhone X or later): turn on "AI rating" in the face scan's intro.
+> AI RATING (Premium, part of the face scan): turn on "AI rating" in the face scan's intro.
 > One photo of the relaxed face is taken with the front camera (never the photo library). Then the user picks "AI
 > rating now" (the photo alone; no scan saved) or "Do the 6 moves" (then the photo goes with the scan's numbers and
-> the AI adds a note on them). Our server passes them to the Google Gemini API, which returns a score out of 10 and a
-> summary; Premium adds five parts, focus areas and a tip. Before the first photo a consent screen names Google and
+> the AI adds a note on them). Our server passes them to the Google Gemini API, which returns a score out of 10, a
+> summary, five parts, focus areas and a tip. Before the first photo a consent screen names Google and
 > the scan's numbers; Settings > AI rating photos withdraws it. The app deletes the photo after sending, our server
 > stores neither, and the rating stays on the iPhone. It is shown as an AI estimate, not a measurement.
 >
@@ -140,11 +143,12 @@ Yearly has a 1-week free trial", read back 2026-12-11): an approved subscription
 it, so the text below goes in at their next review (for example with the Japanese and Korean names). The
 subscriptions' public description is in docs/store-listing.md.
 
-> Premium unlocks every exercise, every day of the weekly workouts, unlimited AI Coach answers, unlimited face scans
-> and a full AI rating once a day. Free users get a set of exercises, days 1 to 3 of the weekly workouts, 3 Coach
-> answers a month, 3 face scans and 1 AI rating (the overall score and a summary). The paywall opens from Settings > Get
-> Premium, from a locked day (on Today tap "Week 1 · Day 1", then "Unlock Day 4"), from a locked exercise in the
-> Exercises tab, from the Coach after its free answers, and from Progress after the free scans or rating. After the purchase the Premium exercises download (progress on the Today card). Restore is on the
+> Premium unlocks every exercise, every day of the weekly workouts, unlimited AI Coach answers, every score of the face
+> scan, unlimited scans and a full AI rating once a day. Free users get a set of exercises, days 1 to 3 of the weekly
+> workouts, reminders and 1 face scan that shows its lowest score. The paywall opens from Settings > Get Premium, from a
+> locked day (on Today tap "Week 1 · Day 1", then "Unlock Day 4"), from a locked exercise in the Exercises tab, from the
+> face scan's result, and when a Coach question is sent. After the purchase the Premium exercises download (progress on
+> the Today card). Restore is on the
 > paywall and in Settings. No account or sign-in is needed. Weekly, Monthly and Yearly are in one group; Monthly
 > has a 3-day and Yearly a 1-week free trial, shown only to accounts that haven't had one (others see the regular price).
 

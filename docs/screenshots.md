@@ -17,15 +17,14 @@ Files and commands in detail: [store-screenshots/README.md](../store-screenshots
   Today's workout. No real names, no real health data. The people in the pictures are AI-generated and fictional, the
   same pictures the app uses (the camera's stand-in pictures are cut from the app's welcome picture, §4).
 - **A free user** (2.3.2). Every screen shows what a free user gets: free exercises only (Cheek Lift, Chin Lift, Brow
-  Lift; never a Premium one), the free face scans and Coach answers, and the app's own Premium buttons where a limit
-  is reached. Never a hidden Premium or test switch in the app (2.3.1).
+  Lift; never a Premium one). Three slides show something Premium and say so in their label: the scan's numbers (3), the
+  scan chart (4) and the Coach (9). Never a hidden Premium or test switch in the app (2.3.1).
 - **One idea per slide.** A short label line, then a headline of 2–3 short lines (about 12 letters a line) with
   **one** highlighted word. The phone is the proof of the headline.
 - **The first three slides sell.** App Store search shows only slides 1–3, so their label lines carry the search
   words of each language ("FACE YOGA & JAWLINE", "FACE EXERCISES", "FACE SCAN").
-- **Say what is free** (2.3.2). A slide that shows something with a free limit says what's free ("3 free scans",
-  "Days 1–3 free", "3 free answers a month"). `npm run review:check` keeps the English scan and Coach labels equal to
-  the app's limits.
+- **Say what is free and what is Premium** (2.3.2). "1 free · more with Premium" (the scan), "Days 1–3 free", "AI Coach ·
+  Premium". `npm run review:check` keeps the scan, chart and Coach labels true in every language.
 - **The face scan measures movement** (1.4.1, docs/face-scan.md). Never looks, face shape, attractiveness or
   "symmetry" on a slide, and never a promise that the numbers rise: the demo scans go up and down a little.
 - **The AI rating** (docs/face-rating.md), if a slide ever shows it: labelled an AI estimate, Premium parts labelled,
@@ -77,13 +76,13 @@ no text smaller than the label, and no screenshot without the frame.
 |---|---|---|---|
 | 1 | Face yoga & jawline · Train your *face* like your body | Workout player, her Cheek Lift mid-squeeze (`workout`) | Timer ring magnified |
 | 2 | Face exercises · See the *muscle* you train | Chin Lift page, man pictures (`exercise-man`) | Neck muscle magnified |
-| 3 | Face scan · 3 free scans · Scan. Measure. *Compare.* | The face scan, his face in the oval while it's measured (`scan`) | The results' two rings with the change since the last scan rising from the bottom (`scan-result`); chip "The scan runs on this iPhone" over the screen's top buttons |
-| 4 | Streak & scan chart · Track your *progress* | Progress: 30-day streak, totals, the face scan card (`progress`) | The scan chart lifted out |
+| 3 | Face scan · 1 free · more with Premium · Scan. Measure. *Compare.* | The face scan, his face in the oval while it's measured (`scan`) | The results' two rings with the change since the last scan rising from the bottom (`scan-result`); chip "The scan runs on this iPhone" over the screen's top buttons |
+| 4 | Streak · scan chart with Premium · Track your *progress* | Progress: 30-day streak, totals, the face scan card (`progress`) | The scan chart lifted out |
 | 5 | Daily workout · Days 1–3 free · A workout *every* day | Today on day 3 (`today`) | – |
 | 6 | Voice cues · Just *listen* and follow | Workout player, his Brow Lift (`workout-man`) | Three speech bubbles |
 | 7 | Camera mirror · Nothing recorded · Check your form in the *mirror* | Her and his player with the mirror on (`workout-mirror`, `workout-mirror-man`) | Two phones |
 | 8 | For men & women · For *him*. For *her*. | "Who should the exercises show?" (`guide`) | Both portraits |
-| 9 | AI Coach · 3 free answers a month · Questions? Ask the *Coach* | The Coach: a routine and a reminder it prepared (`coach`) | The reminder card lifted out |
+| 9 | AI Coach · Premium · Questions? Ask the *Coach* | The Coach: a routine and a reminder it prepared (`coach`) | The reminder card lifted out |
 
 The set of 2026-10-09 (eight slides from the web capture, with the 28-day plan and Premium exercises) is kept in
 `store-screenshots/export/v1-web/`. The earlier slide 3 (the face scan without its results, "Scan how your face moves") is in
@@ -184,14 +183,14 @@ CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" nod
   Cheek Lift drawing; the scan during the relaxed face.
 - **The face scan:** the Simulator's pretend face does the moves (docs/face-scan.md §5); behind the stand-in picture
   the "pretend face" caption is left out.
-- **Premium:** none. Every screen shows a free user (§1). The script starts from a new app ID, so a Simulator that has
+- **Premium:** only for the Coach (below). Every other screen shows a free user (§1). The demo scans are saved with every
+  score open, as scans made with Premium are, so the rings and the chart show. The script starts from a new app ID, so a Simulator that has
   Premium (a promotional entitlement for testing) loses it: write its old ID back into kv `facerep.appUserId` after
   `xcrun simctl keychain booted reset` to get it back.
-- **The Coach's 3 free answers a month** belong to the app ID, and each language needs 2: the script gives each
-  language a new ID (Keychain reset, `sim-seed.js --new-id`, which also clears the app's own count). DeviceCheck has
-  been on in the Worker since 2026-11-25, and the Simulator has no DeviceCheck, so it gets no answers. To re-capture
-  the Coach slide, the owner turns DeviceCheck off for the capture (`npx wrangler secret delete DEVICECHECK_KEY` in
-  `worker/`) and puts it back right after (docs/publish-todo.md §2).
+- **The Coach is Premium** (from 1.0.2). The script takes it last, for every language: it prints the Simulator's app ID
+  and waits. In RevenueCat → FaceRep → Customers, open that ID and grant the entitlement `premium` for one day, then
+  press Enter. The Worker asks RevenueCat too, and Premium needs no DeviceCheck (which the Simulator doesn't have), so
+  `DEVICECHECK_KEY` stays on. The app keeps showing the real Coach; nothing in it is switched.
 
 After the capture, `xcrun simctl status_bar booted clear` gives the Simulator its own clock back.
 

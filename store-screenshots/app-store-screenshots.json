@@ -154,12 +154,12 @@
         "id": "facerep-3",
         "layout": "device-bottom",
         "label": {
-          "en": "FACE SCAN · 3 FREE SCANS",
-          "es": "ESCANEO FACIAL · 3 ESCANEOS GRATIS",
-          "pt-BR": "ESCANEAMENTO FACIAL · 3 GRÁTIS",
-          "de": "GESICHTSSCAN · 3 SCANS GRATIS",
-          "fr": "SCAN DU VISAGE · 3 SCANS GRATUITS",
-          "it": "SCANSIONE DEL VISO · 3 GRATIS"
+          "en": "FACE SCAN · 1 FREE · MORE WITH PREMIUM",
+          "es": "ESCANEO FACIAL · 1 GRATIS · MÁS: PREMIUM",
+          "pt-BR": "ESCANEAMENTO · 1 GRÁTIS · MAIS: PREMIUM",
+          "de": "GESICHTSSCAN · 1 GRATIS · MEHR: PREMIUM",
+          "fr": "SCAN DU VISAGE · 1 GRATUIT · + PREMIUM",
+          "it": "SCANSIONE VISO · 1 GRATIS · PIÙ: PREMIUM"
         },
         "headline": {
           "en": "Scan.\nMeasure.\n*Compare.*",
@@ -225,12 +225,12 @@
         "id": "facerep-4",
         "layout": "device-bottom",
         "label": {
-          "en": "STREAK & SCAN CHART",
-          "es": "RACHA Y GRÁFICO DE ESCANEOS",
-          "pt-BR": "SEQUÊNCIA E ESCANEAMENTOS",
-          "de": "SERIE & SCAN-VERLAUF",
-          "fr": "SÉRIE & COURBE DES SCANS",
-          "it": "SERIE E GRAFICO DELLE SCANSIONI"
+          "en": "STREAK · SCAN CHART WITH PREMIUM",
+          "es": "RACHA · GRÁFICO DE ESCANEOS: PREMIUM",
+          "pt-BR": "SEQUÊNCIA · ESCANEAMENTOS: PREMIUM",
+          "de": "SERIE · SCAN-VERLAUF: PREMIUM",
+          "fr": "SÉRIE · COURBE DES SCANS : PREMIUM",
+          "it": "SERIE · GRAFICO SCANSIONI: PREMIUM"
         },
         "headline": {
           "en": "Track your\n*progress*",
@@ -536,12 +536,12 @@
         "id": "facerep-9",
         "layout": "device-bottom",
         "label": {
-          "en": "AI COACH · 3 FREE ANSWERS A MONTH",
-          "es": "COACH CON IA · 3 RESPUESTAS GRATIS AL MES",
-          "pt-BR": "COACH COM IA · 3 RESPOSTAS GRÁTIS POR MÊS",
-          "de": "KI-COACH · 3 ANTWORTEN IM MONAT GRATIS",
-          "fr": "COACH IA · 3 RÉPONSES GRATUITES PAR MOIS",
-          "it": "COACH IA · 3 RISPOSTE GRATIS AL MESE"
+          "en": "AI COACH · PREMIUM",
+          "es": "COACH CON IA · PREMIUM",
+          "pt-BR": "COACH COM IA · PREMIUM",
+          "de": "KI-COACH · PREMIUM",
+          "fr": "COACH IA · PREMIUM",
+          "it": "COACH IA · PREMIUM"
         },
         "headline": {
           "en": "Questions?\nAsk the\n*Coach*",

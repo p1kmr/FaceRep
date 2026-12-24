@@ -124,8 +124,8 @@ updated by Apple on **October 16, 2026**, checked against FaceRep on 2026-10-18.
 - In the app it's the "AI rating": the LOOKS words ("face rating", "rate your face", attractiveness…) stay banned in the
   app texts, and the rating's own texts have stricter words (`RATING_CLAIMS`). The store lines that say "face rating"
   are exact sentences in `ALLOWED`.
-- Free: one rating with the overall score and summary. Premium: one a day with every part, the focus and a tip, sent
-  only by the Worker. The paywall, the Terms and the store text (WHAT'S FREE, PREMIUM) say exactly that (3.1.2, 2.3.2).
+- Premium only (from 1.0.2): one a day with every part, the focus and a tip, sent only by the Worker. The paywall, the
+  Terms, the store text (its AI RATING heading says Premium) and the review notes say exactly that (3.1.2, 2.3.2).
 - App Privacy lists Photos or Videos (App Functionality, not linked to the user, no tracking) and a type for the scan's
   numbers (docs/publish-todo.md §7); the privacy policy has the "AI rating photo" paragraph and table row; the camera
   purpose string names the AI rating's photo and, after the moves, the scan's numbers.
@@ -182,8 +182,10 @@ updated by Apple on **October 16, 2026**, checked against FaceRep on 2026-10-18.
   rating's texts (`rating.json`) also fail on accuracy, measuring, potential, rank, celebrity and looks words;
 - prices in the screenshot words;
 - a paywall that lost the price, renewal text, Restore, Terms, Privacy or close button;
-- a free limit in the text that differs from the Worker (3 answers a month, 1 AI rating), a Worker ceiling below 100 a day while
-  the Coach is sold as unlimited, or any text that names that ceiling;
+- free and Premium not being the same everywhere (`app/scripts/review-premium.js`): a free Coach answer or AI rating
+  offered in any language, a Worker free limit above 0, a different number of free scans in the app, the Terms, the
+  store text and the screenshots, or a slide that shows something Premium without saying so;
+- a Worker ceiling below 100 a day while the Coach is sold as unlimited, or any text that names that ceiling;
 - ad, analytics or tracking packages, or a privacy manifest that allows tracking.
 
 A word list can't judge meaning, so §1 still applies. If the check flags an honest sentence, reword it first. If it
@@ -208,23 +210,29 @@ read with `./.tools/asc` in read-only mode. What the owner still has to do, in o
 | 1.4.1, 2.3.1 health and claims | no medical or result claims; "check with a doctor" | Safety line on the welcome screen, Settings → Exercise safety, jaw caution; the word check passes in every app language ✅. The face scan reads movement only, says "Not a medical test" and explains its method ✅ |
 | 2.1 completeness | final build, backend live, IAP reachable | ❌ Version 1.0 still has build 7, which has the 28-day plan. Build 13 (`a838531`) predates the face scan and the beeps that the store page shows: build 14 from `main` is needed. The live Worker has no `/content` yet, so a reviewer's Premium download would fail |
 | 2.3.1(a), 2.3.2, 3.1.2(c) metadata | store text, review notes and subscription texts match the app | Rewritten on 2026-10-19 in all seven locales (docs/store-listing.md): days 1 to 3 free, Premium named exactly as the paywall (mewing named, since the subtitle features it), the face scan, the beeps; review notes with the way to a locked day; the subscriptions' descriptions and review notes ✅. They describe build 14, not 13 |
-| 2.3.3, 2.3.7 screenshots | the current app, no prices | New set of 9 from the Simulator (2026-10-19): a free user, free exercises only, limits labelled, uploaded to all 7 locales ✅ |
+| 2.3.3, 2.3.7 screenshots | the current app, no prices | New set of 9 from the Simulator (2026-10-19): a free user, free exercises only, limits labelled, uploaded to all 7 locales ✅. ❌ For 1.0.2 slides 3, 4 and 9 need their new labels (they still say 3 free scans and 3 free answers): docs/publish-todo.md §8 |
 | 2.3.6 age rating | honest answers, including the social-media questions | Answered; 13+ ✅ |
 | 2.3.14 creative assets | Asset Library rules | None used ✅ |
 | 2.4.1 iPad | works in an iPhone window | iPhone-only; still to check on an iPad ⚠️ |
 | 2.5.2, 2.5.19 downloads, hidden features | media only, nothing hidden | The Premium download is texts, drawings and clips; there are no debug menus or server switches ✅ |
 | 2.5.14 recording | consent and an indicator | The mirror is a preview only; iOS asks first and shows the camera dot ✅. The scan's photo needs a yes first and shows "Photo saved on this iPhone" when taken ✅ |
 | 3.1.1, 3.1.2 subscriptions | in-app purchase; price, period, trial, renewal, Restore, Terms, Privacy | `PaywallView`. Its trial line comes from the App Store offer, and only for buyers StoreKit says can still get the trial, so it matches Apple's payment sheet ✅ |
+| 3.1.2(a), 2.3.1(a) free part (1.0.2) | what's free is said before people use it | The onboarding step and the scan's intro say the free scan shows one score; the Coach screen says it's Premium before Send; days 1 to 3, reminders and progress stay free, so the app is useful without paying (4.2). Nobody loses scans or ratings they already have; 1.0.1 keeps its free AI uses ✅ |
 | 3.1.2(a) ongoing value | keeps giving value | Every day and exercise, the unlimited Coach and unlimited face scans ✅ |
 | 4.2.1 ARKit | rich AR, not a model in a view | ARKit only reads movement, for the move check and the face scan; FaceRep isn't an AR app. Say so in the review notes ✅ |
 | 4.2.3 downloads | nothing required at first launch | The free part is in the app; the Premium download (about 9 MB) comes after purchase ✅ |
-| 4.10 built-in capabilities | the camera isn't sold | The mirror is free for everyone. Premium sells unlimited face scans (the guided moves, the numbers and their history), not camera access; 3 scans are free ✅ |
+| 4.10 built-in capabilities | the camera isn't sold | The mirror is free for everyone. Premium sells unlimited face scans (the guided moves, the numbers and their history), not camera access; 1 scan is free ✅ |
 | 5.1.1(i) privacy policy | in the app and in App Store Connect; data, retention, deletion | `/privacy` from Settings, the paywall and the consent screen ✅ |
 | 5.1.2(i) third-party AI | say who gets the data, ask first | The consent screen and paywall name Google Gemini (backup Cloudflare Workers AI); switch in Settings ✅ |
 | 5.1.2(vi) face data | never for marketing; explain its use | "Face data" paragraphs (move check, face scan), camera purpose string, Settings → Move check in the mirror and Face scan photos ✅. The review notes must answer Apple's face-data questions (docs/launch.md) |
 | 5.6.1 ratings | Apple's prompt only | `expo-store-review` ✅ |
 
 **Judgment calls (kept, low risk):**
+- **The first face scan in the onboarding** (1.0.2): "Get your face scan score", never "face score", because the scan reads
+  movement and a score of a face would be a looks claim (1.4.1, 2.3.1). It can be skipped, and its result says "Start
+  here", not "worst": the app is rated 13+ and a low number about a face shouldn't hurt (1.1.1).
+- **The subtitle "AI Face Rating, Scan & Coach"** names two Premium features. The promotional text, the AI RATING heading
+  and WHAT'S FREE say they need Premium (2.3.2). If a reviewer objects, change the subtitle first (docs/launch.md §3).
 - The microphone purpose string exists only because the camera and audio libraries can record sound. FaceRep never asks
   for the microphone (docs/architecture.md), and has no background audio (2.5.4).
 - The keywords "glow" and "skincare": the app calls the topic "face care", but people search for "skincare", and the
