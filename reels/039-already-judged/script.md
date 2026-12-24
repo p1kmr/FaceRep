@@ -1,7 +1,11 @@
 # 039 · You already judged me
 
-Hook type: "you" and a negative (the owner, 22 Dec 2026: content first, the promo last; approved 24 Dec). 61 words, about
-23 s, 1080 x 1920, the phonk beat, narrator Puck. Drive name when made: `48 Already judged`.
+Hook type: "you" and a negative (the owner, 22 Dec 2026: content first, the promo last; approved 24 Dec). 61 words, 23.5 s,
+1080 x 1920, the phonk beat, narrator Puck. The voice is recorded. Drive name when made: `48 Already judged`.
+
+**Voice and render, 24 Dec 2026:** one Gemini request, every clip and the finished sound checked with whisper. voice.mjs cut the lines in
+the wrong places, so they were cut again from the same take (`voice/narrator-take.wav`) at the right pauses. n-2's word times were set by
+hand, so the stamps land on "Mad?" and "Cold?": `words.mjs --write` would move them off.
 
 The viewer is caught judging a stranger, sees the same guy smile, and learns that people do it to them too. Then the part they can
 do something about: not the bones, the muscles.

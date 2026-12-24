@@ -1,4 +1,4 @@
-// "You already judged me" (script.md), about 23 s with the voice: his serious face, then the dark, and his face again for exactly
+// "You already judged me" (script.md), 23.5 s: his serious face, then the dark, and his face again for exactly
 // a tenth of a second. Stamps slam down round him: MAD?, COLD?, DON'T TRUST HIM. You blink, and he's smiling: same guy, same
 // bones, one smile. People do that to you too. You can't pick your bones, but you can train the muscles that smile.
 // FaceRep only in the last line.
@@ -6,7 +6,7 @@
 // other (page/kit/posed.js); his brows and eyes never lift. The people around YOU are line faces (page/kit/you.js).
 // Render on the Mac: node reels/render.mjs reels/039-already-judged --stills
 // Check here: node reels/check.mjs reels/039-already-judged
-// Voice: voice.json (Gemini Puck). WORDS below are a guess until the voice is made: node reels/words.mjs <this folder> --write
+// Voice: voice.json (Gemini Puck). in voice/. WORDS are measured by reels/words.mjs; n-2's were set by hand at its two pauses
 
 import { flash } from '/page/draw.js';
 import { CYAN, RED_LINE, YELLOW, caption, captions, chip, clamp, endAtCuts, fontsReady, scanLine, toScreen } from '/page/explain.js';
@@ -32,13 +32,13 @@ await fontsReady();
 
 // ---- Timing (measured from the voice by reels/words.mjs) --------------------------------------------------------------
 const WORDS = {
-  'n-1': [["You",0.04,0.21],["already",0.21,0.68],["judged",0.68,1.03],["me.",1.03,1.17],["It",1.59,1.74],["took",1.74,1.94],["a",1.94,2.06],["tenth",2.06,2.29],["of",2.29,2.43],["a",2.43,2.55],["second.",2.55,2.9]],
-  'n-2': [["Mad?",0.04,0.21],["Cold?",0.63,0.84],["Maybe",1.26,1.58],["you",1.58,1.75],["don't",1.75,1.95],["trust",1.95,2.19],["me.",2.19,2.33]],
-  'n-3': [["Now",0.04,0.21],["look",0.21,0.42],["again.",0.42,0.74]],
-  'n-4': [["Same",0.04,0.33],["guy.",0.33,0.5],["Same",0.92,1.21],["bones.",1.21,1.53],["One",1.95,2.21],["smile.",2.21,2.53]],
-  'n-5': [["People",0.04,0.39],["do",0.39,0.53],["that",0.53,0.74],["to",0.74,0.88],["you",0.88,1.06],["too,",1.06,1.23],["before",1.38,1.81],["you",1.81,1.99],["say",1.99,2.16],["a",2.16,2.28],["word.",2.28,2.48]],
-  'n-6': [["You",0.04,0.21],["can't",0.21,0.42],["pick",0.42,0.62],["your",0.62,0.82],["bones.",0.82,1.14],["But",1.56,1.74],["the",1.74,1.91],["muscles",1.91,2.29],["that",2.29,2.49],["smile?",2.49,2.81],["You",3.23,3.4],["can",3.4,3.58],["train",3.58,3.81],["those.",3.81,4.13]],
-  'n-7': [["That's",0.04,0.27],["FaceRep.",0.27,0.74],["What",1.16,1.36],["did",1.36,1.53],["you",1.53,1.71],["think",1.71,1.94],["of",1.94,2.08],["me",2.08,2.23],["first?",2.23,2.46]],
+  'n-1': [["You",0,0.17],["already",0.17,0.63],["judged",0.63,0.97],["me.",0.97,1.11],["It",1.56,1.69],["took",1.69,1.88],["a",1.88,1.98],["tenth",1.98,2.19],["of",2.19,2.33],["a",2.33,2.43],["second.",2.43,2.75]],
+  'n-2': [["Mad?",0.06,0.33],["Cold?",0.77,1.05],["Maybe",1.5,1.72],["you",1.72,1.86],["don't",1.86,2.09],["trust",2.09,2.36],["me.",2.36,2.57]],
+  'n-3': [["Now",0.06,0.22],["look",0.22,0.4],["again.",0.4,0.69]],
+  'n-4': [["Same",0.06,0.34],["guy.",0.34,0.51],["Same",0.96,1.26],["bones.",1.26,1.6],["One",2.05,2.41],["smile.",2.41,2.85]],
+  'n-5': [["People",0.06,0.36],["do",0.36,0.49],["that",0.49,0.67],["to",0.67,0.8],["you",0.8,0.95],["too,",0.95,1.1],["before",1.55,2.08],["you",2.08,2.29],["say",2.29,2.5],["a",2.5,2.64],["word.",2.64,2.88]],
+  'n-6': [["You",0.06,0.22],["can't",0.22,0.42],["pick",0.42,0.61],["your",0.61,0.8],["bones.",0.8,1.1],["But",1.55,1.88],["the",1.88,2.04],["muscles",2.04,2.4],["that",2.4,2.6],["smile?",2.6,2.9],["You",3.35,3.49],["can",3.49,3.62],["train",3.62,3.8],["those.",3.8,4.05]],
+  'n-7': [["That's",0.06,0.29],["FaceRep.",0.29,0.75],["What",1.2,1.39],["did",1.39,1.55],["you",1.55,1.71],["think",1.71,1.92],["of",1.92,2.05],["me",2.05,2.19],["first?",2.19,2.4]],
 };
 const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-1': 0.25, 'n-2': 0.45, 'n-3': 0.6, 'n-4': 0.5, 'n-5': 0.45, 'n-6': 0.5 }, hold: 1.3 });
 const LOOP = 0.3;
