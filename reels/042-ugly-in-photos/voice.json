@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'You look ugly in photos.' is a flat, blunt statement. 'It's not your face.' comes after a small beat, softer. 'You freeze.' is the reveal, short. The steps are clear and calm, one at a time, like a coach, with a real breath out after 'Breathe out.' The last question is a friendly dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You look ugly in photos. It's not your face. You freeze." },
+    { "id": "n-2", "who": "narrator", "text": "You hold your smile too long, and it goes stiff." },
+    { "id": "n-3", "who": "narrator", "text": "So close your eyes. Breathe out. Open them, then smile." },
+    { "id": "n-4", "who": "narrator", "text": "Face a little forward, chin a little down." },
+    { "id": "n-5", "who": "narrator", "text": "And push your cheeks up, not just your mouth." },
+    { "id": "n-6", "who": "narrator", "text": "That push is Cheek Lift, in FaceRep. Do you freeze too?" }
+  ]
+}
