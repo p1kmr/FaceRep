@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, playing a little trick on a friend on TikTok: quick, sure and playful, holding back a grin. 'You're about to copy my face.' is a calm, cocky prediction. 'Don't move. Just watch.' is low and serious, then he counts 'Three... Two... One.' slowly, with a clear beat between the numbers, like a staring contest. 'Did your mouth move?' is sudden and delighted, 'Even a little?' is a teasing whisper. 'So your smile muscle just did one rep.' is a proud punchline. 'Lips closed, smile wide, cheeks up.' is clear, like a coach, one step at a time. The last question is a friendly dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You're about to copy my face." },
+    { "id": "n-2", "who": "narrator", "text": "Don't move. Just watch. Three... Two... One." },
+    { "id": "n-3", "who": "narrator", "text": "Did your mouth move? Even a little?" },
+    { "id": "n-4", "who": "narrator", "text": "Your face copies faces. It can happen in half a second, before you notice." },
+    { "id": "n-5", "who": "narrator", "text": "So your smile muscle just did one rep." },
+    { "id": "n-6", "who": "narrator", "text": "The full set is twelve. Lips closed, smile wide, cheeks up." },
+    { "id": "n-7", "who": "narrator", "text": "That's Cheek Lift, in FaceRep. Be honest: did you smile?" }
+  ]
+}
