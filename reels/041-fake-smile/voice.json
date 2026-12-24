@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, giving a friend a quick test on TikTok: sure, playful, a little cocky, never mean. 'You can't spot the fake smile.' is a flat dare. 'One, or two?' is slow, with a clear beat between the numbers. 'Don't look at the mouth. Look at the eyes.' is low, like a secret. 'So number one is fake.' is the reveal, quick and sure. 'Now do yours.' is a friendly order, and 'Did your eyes move?' comes after a small beat, curious. The last question is a teasing dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You can't spot the fake smile. One, or two?" },
+    { "id": "n-2", "who": "narrator", "text": "Don't look at the mouth. Look at the eyes." },
+    { "id": "n-3", "who": "narrator", "text": "In a real smile, the cheeks push up, and the eyes usually crinkle." },
+    { "id": "n-4", "who": "narrator", "text": "So number one is fake. Only his mouth is smiling." },
+    { "id": "n-5", "who": "narrator", "text": "Now do yours. Did your eyes move?" },
+    { "id": "n-6", "who": "narrator", "text": "Cheek Lift, in FaceRep, trains that push. Did you get it right?" }
+  ]
+}
