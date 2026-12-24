@@ -1,7 +1,11 @@
 # 038 · You're about to copy my face
 
-Hook type: "you" and a dare (the owner, 22 Dec 2026: content first, the promo last; approved 24 Dec). 63 words, about
-26 s, 1080 x 1920, the phonk beat, narrator Puck. Drive name when made: `47 Copy my face`.
+Hook type: "you" and a dare (the owner, 22 Dec 2026: content first, the promo last; approved 24 Dec). 63 words, 28.4 s,
+1080 x 1920, the phonk beat, narrator Puck. The voice is recorded. Drive name when made: `47 Copy my face`.
+
+**Voice and render, 24 Dec 2026:** one Gemini request, every clip and the finished sound checked with whisper. voice.mjs cut the lines in
+the wrong places, so they were cut again from the same take (`voice/narrator-take.wav`) at the right pauses. The countdown keeps Puck's
+own 0.84 s between the numbers. Don't run voice.mjs again on this reel: it would bring the wrong cuts back.
 
 A staring contest. He counts down, then smiles at the viewer in silence, and many viewers smile back before they notice. Then the
 reel tells them why, and that it was one rep of Cheek Lift.

@@ -1,4 +1,4 @@
-// "You're about to copy my face" (script.md), about 26 s with the voice: a staring contest. He says you'll copy him, counts
+// "You're about to copy my face" (script.md), 28.4 s: a staring contest. He says you'll copy him, counts
 // down, and then, in silence and with nothing else on screen, he smiles. Did your mouth move? A line face called YOU copies
 // him half a second late and says it isn't smiling. That was one rep of Cheek Lift; the full set is twelve.
 // FaceRep only in the last line.
@@ -6,7 +6,7 @@
 // picture to the next (page/kit/posed.js); his brows and eyes never lift.
 // Render on the Mac: node reels/render.mjs reels/038-copy-my-face --stills
 // Check here: node reels/check.mjs reels/038-copy-my-face
-// Voice: voice.json (Gemini Puck). WORDS below are a guess until the voice is made: node reels/words.mjs <this folder> --write
+// Voice: voice.json (Gemini Puck). in voice/. WORDS are measured by reels/words.mjs
 
 import { flash } from '/page/draw.js';
 import { CYAN, RED_LINE, caption, captions, clamp, endAtCuts, fontsReady, toScreen } from '/page/explain.js';
@@ -31,13 +31,13 @@ await fontsReady();
 
 // ---- Timing (measured from the voice by reels/words.mjs) --------------------------------------------------------------
 const WORDS = {
-  'n-1': [["You're",0.04,0.36],["about",0.36,0.68],["to",0.68,0.82],["copy",0.82,1.11],["my",1.11,1.26],["face.",1.26,1.55]],
-  'n-2': [["Don't",0.04,0.24],["move.",0.24,0.53],["Just",0.95,1.16],["watch.",1.16,1.39],["Three...",1.81,2.04],["Two...",2.46,2.63],["One.",3.05,3.32]],
-  'n-3': [["Did",0.04,0.21],["your",0.21,0.42],["mouth",0.42,0.65],["move?",0.65,0.94],["Even",1.36,1.65],["a",1.65,1.77],["little?",1.77,2.11]],
-  'n-4': [["Your",0.04,0.24],["face",0.24,0.53],["copies",0.53,0.88],["faces.",0.88,1.2],["It",1.62,1.77],["can",1.77,1.94],["happen",1.94,2.29],["in",2.29,2.43],["half",2.43,2.64],["a",2.64,2.75],["second,",2.75,3.1],["before",3.25,3.68],["you",3.68,3.86],["notice.",3.86,4.29]],
-  'n-5': [["So",0.04,0.19],["your",0.19,0.39],["smile",0.39,0.71],["muscle",0.71,1.06],["just",1.06,1.26],["did",1.26,1.43],["one",1.43,1.69],["rep.",1.69,1.87]],
-  'n-6': [["The",0.04,0.21],["full",0.21,0.42],["set",0.42,0.59],["is",0.59,0.74],["twelve.",0.74,1.08],["Lips",1.5,1.71],["closed,",1.71,2.06],["smile",2.21,2.52],["wide,",2.52,2.81],["cheeks",2.96,3.23],["up.",3.23,3.37]],
-  'n-7': [["That's",0.04,0.27],["Cheek",0.27,0.5],["Lift,",0.5,0.71],["in",0.86,1],["FaceRep.",1,1.47],["Be",1.89,2.03],["honest:",2.03,2.38],["did",2.38,2.55],["you",2.55,2.73],["smile?",2.73,3.05]],
+  'n-1': [["You're",0.02,0.37],["about",0.37,0.71],["to",0.71,0.87],["copy",0.87,1.19],["my",1.19,1.35],["face.",1.35,1.66]],
+  'n-2': [["Don't",0.06,0.29],["move.",0.29,0.62],["Just",1.07,1.34],["watch.",1.34,1.64],["Three...",2.33,2.68],["Two...",3.51,3.9],["One.",4.72,5.01]],
+  'n-3': [["Did",0.06,0.2],["your",0.2,0.35],["mouth",0.35,0.53],["move?",0.53,0.76],["Even",1.21,1.37],["a",1.37,1.44],["little?",1.44,1.63]],
+  'n-4': [["Your",0.06,0.31],["face",0.31,0.68],["copies",0.68,1.11],["faces.",1.11,1.51],["It",1.85,1.96],["can",1.96,2.1],["happen",2.1,2.36],["in",2.36,2.48],["half",2.48,2.63],["a",2.63,2.72],["second,",2.72,2.99],["before",3.3,3.64],["you",3.64,3.78],["notice.",3.78,4.12]],
+  'n-5': [["So",0.06,0.26],["your",0.26,0.53],["smile",0.53,0.96],["muscle",0.96,1.43],["just",1.43,1.7],["did",1.7,1.93],["one",1.93,2.29],["rep.",2.29,2.52]],
+  'n-6': [["The",0.06,0.21],["full",0.21,0.39],["set",0.39,0.54],["is",0.54,0.67],["twelve.",0.67,0.97],["Lips",1.42,1.7],["closed,",1.7,2.19],["smile",2.47,2.85],["wide,",2.85,3.2],["cheeks",3.53,3.85],["up.",3.85,4.03]],
+  'n-7': [["That's",0.06,0.33],["Cheek",0.33,0.6],["Lift,",0.6,0.83],["in",0.83,1],["FaceRep.",1,1.53],["Be",1.98,2.13],["honest:",2.13,2.49],["did",2.91,3.04],["you",3.04,3.17],["smile?",3.17,3.4]],
 };
 // The quiet after "one" is the reel: he smiles, and nobody says anything.
 const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-1': 0.15, 'n-2': 2, 'n-3': 0.35, 'n-4': 0.35, 'n-5': 0.25, 'n-6': 0.35 }, hold: 1.3 });
