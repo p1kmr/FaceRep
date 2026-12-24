@@ -1,7 +1,8 @@
 // "You've never seen your real face" (script.md), about 24 s with the voice: the mirror swaps his left and right, a photo
 // doesn't, and that's why photos look wrong to you. It ends kindly (you're just not used to you); FaceRep only on the card.
-// The explainer guy: 01-front as it is (the photo, what others see) and flipped (the mirror), 034's real smile near the end
-// and 02-straight on the card. His brows and eyes never lift.
+// The explainer guy with his head turned (019's turn), because his front face is so even that flipping it shows nothing (the
+// owner, 24 Dec): in the mirror he looks right, in the photo left. 01-front and 034's real smile near the end, 02-straight
+// on the card. His brows and eyes never lift.
 // Render on the Mac: node reels/render.mjs reels/037-mirror-face --stills
 // Check here: node reels/check.mjs reels/037-mirror-face
 // Voice: voice.json (Gemini Puck). Every time below comes from WORDS: after recording, node reels/words.mjs
@@ -34,6 +35,10 @@ const WORDS = {
 };
 const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-1': 0.15, 'n-2': 0.2, 'n-4': 0.2, 'n-5': 0.25, 'n-6': 0.3 }, hold: 1.4 });
 const LOOP = 0.3;
+
+// ---- The two of him -------------------------------------------------------------------------------------------------------
+// As the mirror shows him (04-turn: he looks right) and as he is (left). Side by side they look at each other.
+const mirrored = (img) => img['04-turn'], real = (img) => flipped(img['04-turn']);
 
 // ---- The mirror ---------------------------------------------------------------------------------------------------------
 // A round-topped mirror with a warm light behind it, 820 x 1170 at z 1, growing from its middle (540, 1175). His face in it
@@ -79,7 +84,7 @@ function mirrorShot(c, img, z, { turn = -1, light = 1, glint = -1, label = null 
   c.translate(540, 0);
   c.scale(Math.abs(turn) < 0.02 ? 0.02 : turn, 1);
   c.translate(-540, 0);
-  picture(c, img['01-front'], mirrorCam(z), 'contrast(1.08) saturate(1.02) brightness(0.92)');
+  picture(c, real(img), mirrorCam(z), 'contrast(1.08) saturate(1.02) brightness(0.92)');
   if (label) pill(c, label, 540, 1560, { size: 66, bg: turn < 0 ? CYAN : YELLOW, fg: INK });
   c.fillStyle = `rgba(5, 8, 14, ${0.55 * (1 - Math.abs(turn))})`;
   c.fillRect(0, 0, 1080, 1920);
@@ -206,7 +211,7 @@ function photo(c, img, t) {
   c.beginPath();
   c.rect(...INSIDE);
   c.clip();
-  picture(c, img['01-front'], cardCam(INSIDE, SHOWS));
+  picture(c, real(img), cardCam(INSIDE, SHOWS));
   c.restore();
   c.fillStyle = INK;
   c.font = '84px Anton';
@@ -224,15 +229,16 @@ function photo(c, img, t) {
 
 // 4. Side by side: the mirror and the real one. On "everyone" the real card lights up, the mirror one goes dark, and a crowd
 // comes in under it; under the mirror there's only one person.
-const LEFT = [36, 570, 494, 750], RIGHT = [550, 570, 494, 750], SIDE = { k: 0.76, fy: 620 };
+const LEFT = [36, 570, 494, 750], RIGHT = [550, 570, 494, 750], SIDE = { k: 0.74, fy: 620 };
+const L_AT = { ...SIDE, fx: 405 }, R_AT = { ...SIDE, fx: 459 }; // his face in the middle of each card
 const ALL = W('n-4', 4);
 function others(c, img, t) {
   const q = smooth(t, ALL, ALL + 0.3), at = V['n-4'];
   const rise = (d) => 60 * (1 - eo((t - at - d) / 0.25));
   backdrop(c, img['01-front']);
   const l = [LEFT[0], LEFT[1] + rise(0), LEFT[2], LEFT[3]], r = [RIGHT[0], RIGHT[1] + rise(0.08), RIGHT[2], RIGHT[3]];
-  card(c, flipped(img['01-front']), l, SIDE, { ring: CYAN, dim: q });
-  card(c, img['01-front'], r, SIDE, { ring: YELLOW, glow: q });
+  card(c, mirrored(img), l, L_AT, { ring: CYAN, dim: q });
+  card(c, real(img), r, R_AT, { ring: YELLOW, glow: q });
   pill(c, 'MIRROR', 283, l[1] + 750, { bg: CYAN, fg: INK, back: true });
   pill(c, 'REAL', 797, r[1] + 750, { bg: YELLOW, fg: INK });
   people(c, 283, 1420, 1, CYAN, () => (t - at - 0.2) / 0.25);
@@ -251,29 +257,29 @@ function studyCards(t) { // [mirror, real]: where each card is, how big, how dar
     { x: 790 + came, y: 960, rot: 4, z: 1 - 0.08 * a + 0.12 * b, dim: 0.7 * clamp(a) * (1 - clamp(b)), glow: clamp(b) },
   ];
 }
-function held(c, pic, m, ring, draw) {
+function held(c, pic, at, m, ring, draw) {
   c.save();
   c.translate(m.x, m.y);
   c.rotate((m.rot * Math.PI) / 180);
   c.scale(m.z, m.z);
-  card(c, pic, HAND, SIDE, { ring, dim: m.dim, glow: m.glow });
+  card(c, pic, HAND, at, { ring, dim: m.dim, glow: m.glow });
   draw();
   c.restore();
 }
 function study(c, img, t) {
   const [l, r] = studyCards(t);
   backdrop(c, img['01-front']);
-  const mirror = () => held(c, flipped(img['01-front']), l, CYAN, () => {
+  const inMirror = () => held(c, mirrored(img), L_AT, l, CYAN, () => {
     pill(c, 'MIRROR', 0, -385, { bg: CYAN, fg: INK, back: true });
     pill(c, 'YOU PICK', 0, 380, { size: 66, k: (t - YOU) / 0.25 });
     tick(c, t, YOU, 186, -330, CYAN);
   });
-  const real = () => held(c, img['01-front'], r, YELLOW, () => {
+  const inPhoto = () => held(c, real(img), R_AT, r, YELLOW, () => {
     pill(c, 'REAL', 0, -385, { bg: YELLOW, fg: INK });
     pill(c, 'FRIENDS PICK', -14, 380, { size: 60, k: (t - FRIENDS) / 0.25 });
     tick(c, t, FRIENDS, -186, -330, YELLOW);
   });
-  if (t < FRIENDS) { real(); mirror(); } else { mirror(); real(); } // the picked one on top
+  if (t < FRIENDS) { inPhoto(); inMirror(); } else { inMirror(); inPhoto(); } // the picked one on top
   slamWords(c, 'WHICH ONE?', t, V['n-5'], { y: 340, size: 132, box: WHITE });
   chip(c, t, [[V['n-5'] + 0.3, 'ONE SMALL STUDY, 1977']], { x: 540, y: 466, size: 30 });
 }
@@ -318,14 +324,19 @@ function frame(c, t, img) {
 }
 
 // ---- For reels/check.mjs: the shot and where his eyes, brows and mouth are on screen ----------------------------------------
+const IN_MIRROR = { eyes: [370, 525, 710, 610], brows: [330, 460, 730, 545], mouth: [450, 780, 610, 855] }; // on 04-turn
+const IN_PHOTO = Object.fromEntries(Object.entries(IN_MIRROR).map(([k, [x0, y0, x1, y1]]) => [k, [864 - x1, y0, 864 - x0, y1]]));
 function check(t) {
   const i = shotAt(t), [start, shot] = SHOTS[i], face = {};
   const add = (cam, suffix = '', spots = FRONT_SPOTS) => Object.assign(face, faceBoxes(cam, spots, suffix));
-  if (shot === hook) add(mirrorCam(hookZ(t)));
-  else if (shot === flips) add(mirrorCam(flipsZ(t)));
-  else if (shot === photo) add(cardCam(INSIDE, SHOWS));
-  else if (shot === others) { add(cardCam(LEFT, SIDE), ' mirror'); add(cardCam(RIGHT, SIDE), ' real'); }
-  else if (shot === study) { studyCards(t).forEach((m, n) => add({ ...SIDE, fx: 433, sx: m.x, sy: m.y, k: SIDE.k * m.z }, n ? ' real' : ' mirror')); }
+  if (shot === hook) add(mirrorCam(hookZ(t)), '', IN_MIRROR);
+  else if (shot === flips) add(mirrorCam(flipsZ(t)), '', t < TURN + 0.22 ? IN_PHOTO : IN_MIRROR);
+  else if (shot === photo) add(cardCam(INSIDE, SHOWS), '', IN_PHOTO);
+  else if (shot === others) { add(cardCam(LEFT, L_AT), ' mirror', IN_MIRROR); add(cardCam(RIGHT, R_AT), ' real', IN_PHOTO); }
+  else if (shot === study) studyCards(t).forEach((m, n) => {
+    const at = n ? R_AT : L_AT;
+    add({ ...at, sx: m.x, sy: m.y, k: at.k * m.z }, n ? ' real' : ' mirror', n ? IN_PHOTO : IN_MIRROR);
+  });
   else if (shot === kind) {
     const m = (p) => movedBy(SMILE, p, smileAt(t));
     add(kindCam(t), '', Object.fromEntries(Object.entries(FRONT_SPOTS).map(([n, [x0, y0, x1, y1]]) => [n, [...m([x0, y0]), ...m([x1, y1])]])));
@@ -337,7 +348,7 @@ export const REEL = {
   seconds: REEL_SECONDS,
   bpm: 120,
   screens: [],
-  art: ['01-front', '02-straight', '03-real-smile'],
+  art: ['01-front', '02-straight', '03-real-smile', '04-turn'],
   stills: [0, REAL + 0.35, W('n-2', 1) + 0.25, TURN + 0.14, TURN + 0.5, LIFE + 0.35, V['n-3'] + 0.5, WRONG + 0.4, ALL - 0.1, ALL + 0.7,
     YOU + 0.5, FRIENDS + 0.5, W('n-6', 5), W('n-6', 12), W('n-7', 5) + 0.5].map(round2),
   // For page/sound.js: hits on the cover, "real", the flip, the photo, "wrong", "everyone" and the card; whooshes into each

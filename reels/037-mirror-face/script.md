@@ -15,14 +15,17 @@ node --env-file=.env reels/voice.mjs reels/037-mirror-face && node reels/words.m
 
 The viewer learns why photos of them look wrong: the mirror swaps left and right, a photo doesn't. It ends kindly.
 
+**His head is turned** (019's `02-turn`, here `04-turn`): his front face is so even that the mirror and the photo looked the same (the
+owner, 24 Dec). In the mirror he looks right, in the photo left, so side by side he looks at himself.
+
 | Shot | On screen | Narrator |
 |---|---|---|
-| hook | The cover: him in a lit, round-topped mirror, flipped. YOU'VE NEVER SEEN / YOUR REAL FACE. A band of light crosses the glass on "real". | You've never seen your real face. |
-| flips | The mirror is dark and he's the right way round, labelled REAL YOU. On "flips" he turns over, the light comes on, and both FLIPS IT and REAL YOU end up written backwards. Then EVERY MORNING and a counter that runs to 7,300 TIMES. | The mirror flips it. Every morning. Your whole life. |
+| hook | The cover: him in a lit, round-topped mirror, looking right. YOU'VE NEVER SEEN / YOUR REAL FACE. A band of light crosses the glass on "real". | You've never seen your real face. |
+| flips | The mirror is dark and he looks left, labelled REAL YOU. On "flips" he turns over to look right, the light comes on, and both FLIPS IT and REAL YOU end up written backwards. Then EVERY MORNING and a counter that runs to 7,300 TIMES. | The mirror flips it. Every morning. Your whole life. |
 | photo | A camera flash, a printed photo drops in, REAL YOU the right way round. PHOTOS DON'T, then LOOKS WRONG? and the print tips. | Photos don't. So photos look wrong to you. |
 | others | MIRROR and REAL side by side. On "everyone" the real one lights up and a crowd comes in under it; one person stays under the mirror. | But that's the face everyone else knows. |
 | study | WHICH ONE? The two faces like playing cards: YOU PICK ticks the mirror one, FRIENDS PICK the real one. Chip: ONE SMALL STUDY, 1977. | In one study, people picked their mirror face. Their friends picked the real one. |
-| kind | The real photo fills the frame. YOU DON'T LOOK BAD, then YOU'RE NOT USED TO YOU, and he smiles. | So you don't look bad in photos. You're just not used to you. |
+| kind | Him straight on, filling the frame. YOU DON'T LOOK BAD, then YOU'RE NOT USED TO YOU, and he smiles. | So you don't look bad in photos. You're just not used to you. |
 | card | 021's end card. MIRROR OR PHOTO? | Training that face? That's FaceRep. Mirror you, or photo you? |
 
 ## Facts and rules
@@ -35,7 +38,8 @@ The viewer learns why photos of them look wrong: the mirror swaps left and right
   answer: "True, some selfies are flipped too. Turn that off and look again 👀".
 - No face rating, no "attractive", no "better side", no promise that FaceRep changes how photos look.
 - His brows and eyes stay still (the owner, 22 Dec 2026). The only new expression is 034's generated smile.
-- Pictures: 017's `01-front` as it is and flipped by `kit/cards.js`, `034`'s real smile, `02-straight` on the card. Nothing new.
+- Pictures: 019's turn as it is (the mirror) and flipped by `kit/cards.js` (the photo), 017's `01-front`, 034's real smile,
+  `02-straight` on the card. Nothing new. Another mirror reel needs a turned head, or anything clearly one-sided.
 
 ## Post text
 
