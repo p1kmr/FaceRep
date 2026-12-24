@@ -1,17 +1,10 @@
 # 037 · You've never seen your real face
 
-Hook type: "you" and a negative (the owner, 22 Dec 2026: content first, the promo last; approved 24 Dec). 70 words, about
-26 s, 1080 x 1920, the phonk beat, narrator Puck. Drive name when made: `46 Mirror face`.
+Hook type: "you" and a negative (the owner, 22 Dec 2026: content first, the promo last; approved 24 Dec). 70 words, 24.7 s,
+1080 x 1920, the phonk beat, narrator Puck. The voice is recorded. Drive name when made: `46 Mirror face`.
 
-**The voice isn't recorded yet**, so the times in `reel.js` are a guess at Puck's usual speed. To finish it on the Mac, from the
-repo root (one free Gemini request):
-
-```bash
-node --env-file=.env reels/voice.mjs reels/037-mirror-face && node reels/words.mjs reels/037-mirror-face --write && node reels/render.mjs reels/037-mirror-face
-```
-
-`--write` puts the real word times into `reel.js`; every shot, title, caption and sound moves with them. Then commit
-`voice/` and `reel.js`.
+**Voice and render, 24 Dec 2026:** one Gemini request, every clip and the finished sound checked with whisper. "picked their" runs
+together, so "picked" can sound like "pick". The hook's caption is in three parts, so it stays clear of the Reels buttons.
 
 The viewer sees himself: good in the bathroom mirror, bad in a photo somebody took. The reel says why (the mirror flips you, the
 light, the phone too close) and ends kindly.
