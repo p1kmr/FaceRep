@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, ruining a friend's day on TikTok and enjoying it: quick, sure, playful, never mean. 'You can see your nose right now.' is calm and certain. 'Your brain just hides it.' is a little secret. 'Now you can't stop seeing it.' is slow and delighted, and 'Sorry.' comes after a small beat, short and not sorry at all. 'And your tongue?' is a wicked new idea. 'Better.' is warm and satisfied. 'Were you clenching?' catches them. 'Let your teeth part.' is soft and slow, a breath out. The last question is really curious" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You can see your nose right now." },
+    { "id": "n-2", "who": "narrator", "text": "You always could. Your brain just hides it." },
+    { "id": "n-3", "who": "narrator", "text": "Now you can't stop seeing it. Sorry." },
+    { "id": "n-4", "who": "narrator", "text": "And your tongue? Now you can feel it too." },
+    { "id": "n-5", "who": "narrator", "text": "Put the tip where you say N. Better." },
+    { "id": "n-6", "who": "narrator", "text": "And your jaw: were you clenching? Let your teeth part." },
+    { "id": "n-7", "who": "narrator", "text": "You never think about those muscles. FaceRep does. Which one got you?" }
+  ]
+}

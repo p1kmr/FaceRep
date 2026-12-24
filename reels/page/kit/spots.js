@@ -16,6 +16,8 @@ export const FRONT_SPOTS = { eyes: [250, 535, 615, 605], brows: [205, 480, 670, 
 // The zygomaticus (cheekbone down to the mouth corner, his right side on 01-front; mirror() for the other) and its widths.
 export const mirror = (pts) => pts.map(([x, y]) => [866 - x, y]);
 export const ZYGO = [[[228, 660], [262, 712], [298, 770]], [24, 30, 24]];
+// The masseter, the chewing muscle at the back of the cheek (036's), the same way.
+export const MASSETER = [[[226, 700], [214, 790], [206, 885]], [58, 74, 62]];
 // 023's face points on 01-front (the scan's dots), and on the fish picture (023's 02-fish, 768 x 1376).
 export const FRONT_LM = [[290, 565], [350, 568], [515, 568], [580, 565], [300, 515], [565, 515], [435, 470], [435, 640],
   [435, 705], [392, 742], [480, 742], [335, 832], [530, 832], [435, 805], [435, 866], [435, 1015], [195, 830], [300, 950],
