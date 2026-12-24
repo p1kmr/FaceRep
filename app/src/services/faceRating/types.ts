@@ -34,9 +34,9 @@ export interface FaceRating extends RatingReply {
 }
 
 /**
- * Why there's no rating. noFace / manyFaces / unclear: take another photo (not counted). freeUsed: the free rating is
- * used (paywall). today: Premium's rating for today is done. rateLimited: too many tries today. device: not a verified
- * iPhone. notConfigured / offline / server: try later (not counted).
+ * Why there's no rating. noFace / manyFaces / unclear: take another photo (not counted). freeUsed: the server
+ * says this app ID has no Premium (402, the paywall). today: Premium's rating for today is done. rateLimited: too many
+ * tries today. device: not a verified iPhone. notConfigured / offline / server: try later (not counted).
  */
 export type RatingError =
   | 'notConfigured'

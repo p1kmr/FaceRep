@@ -6,10 +6,9 @@
     "hold": "Hold your iPhone at eye level, about a forearm away.",
     "private": "Your moves are read on this iPhone and sent only for the AI rating, if it's on.",
     "start": "Start scan",
-    "freeLeft_one": "{{count}} free scan left",
-    "freeLeft_other": "{{count}} free scans left",
     "note": "The scan reads movement, not face shape or looks. Not a medical test."
   },
+  "free": "Your free scan shows one score: where to start. Premium shows them all.",
   "photo": {
     "askTitle": "Save a progress photo?",
     "askBody": "{{app}} can take one photo of your relaxed face at the start of each scan, so you can compare over time. It stays in {{app}} on this iPhone: never uploaded and not in backups. Delete it anytime.",
@@ -117,7 +116,7 @@
     "moves": "Moves",
     "sides": "Left {{left}} · Right {{right}}",
     "notRead": "Not read this time",
-    "smallest": "Smallest move",
+    "start": "Start here",
     "practice": "Exercises for this area",
     "photo": "Photo saved on this iPhone",
     "how": "How it's measured",
@@ -125,19 +124,32 @@
     "done": "Done",
     "delete": "Delete scan",
     "deleteTitle": "Delete this scan?",
-    "deleteBody": "Its numbers, photo and AI rating are deleted from this iPhone. It still counts as one of your free scans.",
+    "deleteBody": "Its numbers, photo and AI rating are deleted from this iPhone. Without Premium, it still counts as your free scan.",
     "deleteConfirm": "Delete",
     "notFound": "This scan was deleted."
   },
+  "locked": {
+    "title": "More scores",
+    "start": "The lowest score of this scan, so a good place to start.",
+    "body": "Premium shows every score, and the AI Coach plans exercises for this area.",
+    "unlock": "Unlock all scores and plan"
+  },
+  "plan": {
+    "button": "Plan exercises with the Coach",
+    "question": {
+      "forehead": "Plan exercises for my forehead",
+      "eyes": "Plan exercises for my eyes",
+      "cheeks": "Plan exercises for my cheeks",
+      "lips": "Plan exercises for my lips"
+    }
+  },
   "card": {
     "emptyTitle": "Face scan",
-    "emptyBody": "30 seconds, 6 moves: see how far your face moves and how evenly both sides move. Add an AI rating if you like.",
+    "emptyBody": "30 seconds, 6 moves: see how far your face moves and how evenly both sides move. With Premium, add an AI rating if you like.",
     "start": "Start your first scan",
     "new": "New scan",
     "unlock": "Unlimited scans with Premium",
     "last": "Last scan {{date}}",
-    "freeLeft_one": "{{count}} free scan left",
-    "freeLeft_other": "{{count}} free scans left",
     "photos": "Progress photos",
     "photosCount_one": "{{count}} photo",
     "photosCount_other": "{{count}} photos",

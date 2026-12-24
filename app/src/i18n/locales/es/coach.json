@@ -16,10 +16,8 @@
     "deleteBody": "No se puede deshacer."
   },
   "thinking": "El Coach está escribiendo",
-  "freeLeft_one": "Te queda {{count}} respuesta gratis este mes",
-  "freeLeft_other": "Te quedan {{count}} respuestas gratis este mes",
-  "freeRefill": "Las respuestas gratis se renuevan el {{date}}",
-  "unlock": "Respuestas ilimitadas con Premium",
+  "premium": "El Coach con IA es parte de Premium.",
+  "seePremium": "Ver Premium",
   "aiNote": "Las respuestas de la IA pueden ser incorrectas. No es consejo médico. Mantén presionada una respuesta para reportarla.",
   "reportHint": "Mantén presionado para reportar esta respuesta",
   "reportSubject": "Reportar una respuesta del Coach con IA",
@@ -71,7 +69,7 @@
     "notConfigured": "El Coach aún no está configurado en esta versión.",
     "offline": "Parece que no tienes conexión. Compruébala e inténtalo de nuevo.",
     "rateLimited": "Son muchas preguntas para un solo día. Vuelve a intentarlo mañana.",
-    "freeUsed": "Ya usaste las respuestas gratis de este mes.",
+    "freeUsed": "El Coach con IA es parte de Premium. ¿Ya tienes una suscripción? Toca Restaurar compras en Ajustes.",
     "device": "No pudimos verificar este iPhone. Actualiza la app e inténtalo de nuevo.",
     "server": "El Coach no pudo responder ahora. Inténtalo de nuevo en un momento.",
     "retry": "Reintentar"

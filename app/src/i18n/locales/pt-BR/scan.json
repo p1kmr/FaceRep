@@ -6,10 +6,9 @@
     "hold": "Segure o iPhone na altura dos olhos, a um antebraço de distância.",
     "private": "Seus movimentos são lidos neste iPhone e só são enviados para a avaliação com IA, se ela estiver ativada.",
     "start": "Começar escaneamento",
-    "freeLeft_one": "Resta {{count}} escaneamento grátis",
-    "freeLeft_other": "Restam {{count}} escaneamentos grátis",
     "note": "O escaneamento lê o movimento, não o formato do rosto nem a aparência. Não é um exame médico."
   },
+  "free": "Seu escaneamento grátis mostra uma pontuação: por onde começar. O Premium mostra todas.",
   "photo": {
     "askTitle": "Salvar uma foto de progresso?",
     "askBody": "O {{app}} pode tirar uma foto do seu rosto relaxado no início de cada escaneamento, para você comparar com o tempo. Ela fica no {{app}} neste iPhone: nunca é enviada e não vai para os backups. Apague quando quiser.",
@@ -117,7 +116,7 @@
     "moves": "Movimentos",
     "sides": "Esq. {{left}} · Dir. {{right}}",
     "notRead": "Não lido desta vez",
-    "smallest": "Menor movimento",
+    "start": "Comece aqui",
     "practice": "Exercícios para esta área",
     "photo": "Foto salva neste iPhone",
     "how": "Como é medido",
@@ -125,19 +124,32 @@
     "done": "Concluir",
     "delete": "Apagar escaneamento",
     "deleteTitle": "Apagar este escaneamento?",
-    "deleteBody": "Os números, a foto e a avaliação com IA dele são apagados deste iPhone. Ele continua contando como um dos seus escaneamentos grátis.",
+    "deleteBody": "Os números, a foto e a avaliação com IA dele são apagados deste iPhone. Sem o Premium, ele continua contando como seu escaneamento grátis.",
     "deleteConfirm": "Apagar",
     "notFound": "Este escaneamento foi apagado."
   },
+  "locked": {
+    "title": "Mais pontuações",
+    "start": "A pontuação mais baixa deste escaneamento: um bom ponto de partida.",
+    "body": "O Premium mostra todas as pontuações, e o Coach de IA planeja exercícios para esta área.",
+    "unlock": "Liberar pontuações e plano"
+  },
+  "plan": {
+    "button": "Planejar exercícios com o Coach",
+    "question": {
+      "forehead": "Planeje exercícios para minha testa",
+      "eyes": "Planeje exercícios para meus olhos",
+      "cheeks": "Planeje exercícios para minhas bochechas",
+      "lips": "Planeje exercícios para meus lábios"
+    }
+  },
   "card": {
     "emptyTitle": "Escaneamento facial",
-    "emptyBody": "30 segundos, 6 movimentos: veja o quanto seu rosto se move e se os dois lados se movem por igual. Adicione uma avaliação com IA, se quiser.",
+    "emptyBody": "30 segundos, 6 movimentos: veja o quanto seu rosto se move e se os dois lados se movem por igual. Com o Premium, você pode adicionar uma avaliação com IA.",
     "start": "Comece seu primeiro escaneamento",
     "new": "Novo escaneamento",
     "unlock": "Escaneamentos ilimitados com o Premium",
     "last": "Último escaneamento: {{date}}",
-    "freeLeft_one": "Resta {{count}} escaneamento grátis",
-    "freeLeft_other": "Restam {{count}} escaneamentos grátis",
     "photos": "Fotos de progresso",
     "photosCount_one": "{{count}} foto",
     "photosCount_other": "{{count}} fotos",

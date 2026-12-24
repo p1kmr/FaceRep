@@ -3,16 +3,18 @@
  * so no separate website is required. English only for v1.
  * Contact details come from Worker vars (`LEGAL_NAME`, `SUPPORT_EMAIL` in wrangler.jsonc).
  */
-import { FREE_PER_MONTH } from './lib/access.js';
-import { FREE_RATINGS, PREMIUM_PER_DAY } from './lib/ratingAccess.js';
+import { LEGACY_FREE } from './lib/freeLimits.js';
+import { PREMIUM_PER_DAY } from './lib/ratingAccess.js';
 
 /** Days of the weekly workouts that are free: the same as WEEKS.freeDays in the app (npm run review:check compares them). */
 export const FREE_DAYS = 3;
 
 /** Face scans free in all: the same as FREE_LIMITS.scans in the app (npm run review:check compares them). */
-export const FREE_SCANS = 3;
+export const FREE_SCANS = 1;
+/** What 1.0.1 and earlier give for free: the pages are shared by every version still in use (lib/freeLimits.js). */
+const LEGACY_SCANS = 3;
 
-const UPDATED = { privacy: 'December 10, 2026', terms: 'December 10, 2026' };
+const UPDATED = { privacy: 'December 25, 2026', terms: 'December 25, 2026' };
 
 const escape = (text) =>
   String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -120,7 +122,9 @@ rating photos).</p>
   <td><strong>Your Coach question</strong>: the text you type, the last few messages of the chat, an anonymous training
   context (your focus area, your current streak and how many workouts you did in the last 7 days), the names, times and
   days of your reminders (so the Coach can suggest changes to them, which you confirm in the app), whether the AI rating
-  works on your iPhone (so the Coach mentions it only then), the app language and a random app ID.<br><em>Please don't
+  works on your iPhone (so the Coach mentions it only then), the app's language and version and a random app ID. After a
+  face scan the app can fill in a question for you that names one area of your face, for example your cheeks: it never
+  has a score in it, and it is sent only if you send it.<br><em>Please don't
   include your name or other details that identify you in questions.</em></td>
   <td>Only when you send a question, after you allowed the AI Coach on the consent screen</td>
   <td>Our server on Cloudflare, which has the answer written by Google's AI model (Google Gemini API) or, when it is
@@ -130,7 +134,7 @@ rating photos).</p>
 </tr>
 <tr>
   <td><strong>Your AI rating photo</strong>: one photo of your face from the front camera, after a full face scan its
-  numbers, the app language and a random app ID</td>
+  numbers, the app's language and version and a random app ID</td>
   <td>Only for a face scan with the AI rating turned on, after you allowed it on its consent screen</td>
   <td>Our server on Cloudflare, which passes the photo and the numbers (never the app ID or your IP address) to Google's AI
   model (Google Gemini API)</td>
@@ -160,12 +164,14 @@ disclosures. Cloudflare states that it does not
 use customer content sent to Workers AI to train models. To prevent abuse our server keeps two daily counters:
 one keyed by the random app ID and one keyed by a one-way, secret-keyed hash of your IP address (the IP itself is never
 stored). They are deleted automatically after about two days. Premium downloads have their own counters of the same kind.
-For the free monthly allowance it also keeps a count of free answers per random app ID, deleted after about two months.
+For the free answers of version 1.0.1 and earlier it also keeps a count of them per random app ID, deleted after about
+two months.
 For AI ratings it keeps a count of ratings per random app ID (in all, and per day for about two days): never the photo
 or the rating.
 Cloudflare processes your IP address to deliver the request.</p>
 <p>To check that a request really comes from ${c.app} on an iPhone, the app sends a one-time Apple DeviceCheck token with
-free Coach questions and the free AI rating, which our server passes to Apple to check that it is valid and never stores. To check Premium for the
+Coach questions and AI ratings. Without Premium (version 1.0.1 and earlier) our server passes it to Apple to check that it
+is valid; it never stores it. To check Premium for the
 Coach, the AI rating and the Premium downloads, our server asks RevenueCat whether the random app ID has an active subscription.</p>
 
 <h2>Service providers</h2>
@@ -236,12 +242,16 @@ AI Coach answers are generated automatically and may be wrong.</p>
 <h2>Premium subscriptions and purchases</h2>
 <ul>
   <li>Premium is offered as auto-renewing weekly, monthly and yearly subscriptions. Prices are shown in the app before you buy.</li>
-  <li>A set of exercises, the first ${FREE_DAYS} days of the weekly workouts (made from those exercises), ${FREE_PER_MONTH}
-  AI Coach answers a month and ${FREE_SCANS} face scans are free, and so is ${FREE_RATINGS} AI rating (the overall score
-  and a short summary). Premium unlocks every day of the weekly workouts, every exercise,
-  unlimited AI Coach answers for personal use (see fair use below), unlimited face scans, and a full AI rating (every
-  part and a tip) ${PREMIUM_PER_DAY === 1 ? 'once' : `${PREMIUM_PER_DAY} times`} a day.
-  The Premium exercises are downloaded to your iPhone once you subscribe, so the first time needs an internet connection.</li>
+  <li>A set of exercises, the first ${FREE_DAYS} days of the weekly workouts (made from those exercises) and ${FREE_SCANS}
+  face scan are free. The free scan shows one of its scores, the lowest. Premium unlocks every day of the weekly
+  workouts, every exercise, every score of the face scan, unlimited face scans,
+  unlimited AI Coach answers for personal use (see fair use below), and a full AI rating (every
+  part and a tip) ${PREMIUM_PER_DAY === 1 ? 'once' : `${PREMIUM_PER_DAY} times`} a day. The AI Coach and the AI rating are part of Premium only.
+  A scan made with Premium keeps all its scores if the subscription ends.</li>
+  <li>${c.app} 1.0.1 and earlier: ${LEGACY_SCANS} face scans with every score, ${LEGACY_FREE.answersPerMonth} AI Coach
+  answers a month and ${LEGACY_FREE.ratings} AI rating (the overall score and a short summary) are free. After you update
+  the app, the point above applies, and the scans and ratings you already have stay visible in full.</li>
+  <li>The Premium exercises are downloaded to your iPhone once you subscribe, so the first time needs an internet connection.</li>
   <li>The AI rating is an AI's estimate of one photo, for your own self-improvement. Light, angle and expression change
   it. It is not a measurement, not medical advice and not a judgment of your worth. Rate only your own face.</li>
   <li>Payment is charged to your Apple Account at confirmation of purchase.</li>
@@ -251,8 +261,8 @@ AI Coach answers are generated automatically and may be wrong.</p>
   <li>Refunds are handled by Apple under its policies.</li>
 </ul>
 
-<h2>Free Coach answers and fair use</h2>
-<p>Without Premium you get ${FREE_PER_MONTH} AI Coach answers per month. With Premium, Coach answers are unlimited for personal
+<h2>AI Coach and fair use</h2>
+<p>The AI Coach is part of Premium. With Premium, Coach answers are unlimited for personal
 use. To keep the service available for everyone, automated or abusive use (far more questions than one person asks in a
 day) may be paused until the next day. We may
 change or discontinue AI features, for example if a provider changes its service.</p>

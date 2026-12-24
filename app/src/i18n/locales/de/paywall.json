@@ -1,11 +1,11 @@
 {
   "headline": "Alle Übungen freischalten",
-  "subhead": "Tag 1 bis {{free}} des Wochentrainings sind mit einer Auswahl an Übungen kostenlos. Premium schaltet alle Tage danach frei, dazu alle Übungen, unbegrenzte Antworten vom KI-Coach und unbegrenzte Gesichtsscans.",
+  "subhead": "Tag 1 bis {{free}} des Wochentrainings sind mit einer Auswahl an Übungen kostenlos. Premium schaltet alle Tage danach frei, dazu alle Übungen, alle Werte des Gesichtsscans, den KI-Coach und die KI-Bewertung.",
   "benefits": {
     "exercises": "Die ganze Übungsbibliothek, für jeden Bereich des Gesichts",
     "weeks": "Jeder Tag deines Wochentrainings, jeden Tag neu gemischt",
-    "coach": "Unbegrenzte Antworten vom KI-Coach zu Technik und Routine",
-    "scans": "Unbegrenzte Gesichtsscans: Verfolge, wie sich dein Gesicht mit der Zeit bewegt",
+    "coach": "Unbegrenzte Antworten vom KI-Coach, mit geplanten Übungen für den Bereich, nach dem du fragst",
+    "scans": "Unbegrenzte Gesichtsscans mit allen Werten: Verfolge, wie sich dein Gesicht mit der Zeit bewegt",
     "rating": "Eine vollständige KI-Bewertung pro Tag: jeder Bereich, dein Fokus und ein Tipp"
   },
   "aiNote": "Coach-Fragen beantwortet eine KI (Google Gemini, als Reserve Cloudflare Workers AI). Vor deiner ersten Frage wirst du um Erlaubnis gebeten.",

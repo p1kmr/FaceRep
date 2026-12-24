@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { LEGACY_FREE } from '../src/lib/freeLimits.js';
 import { handleRating, validateRatingRequest } from '../src/lib/rating.js';
 import { cleanRating, parseRatingText } from '../src/lib/ratingAnswer.js';
-import { createRatingAccess, createRatingUsage, FREE_RATINGS, pruneRatingUsage } from '../src/lib/ratingAccess.js';
+import { createRatingAccess, createRatingUsage, pruneRatingUsage } from '../src/lib/ratingAccess.js';
 import { RATING_FORMAT, ratingPrompt } from '../src/lib/ratingPrompt.js';
 import { scanText, validateRatingScan } from '../src/lib/ratingScan.js';
 
@@ -207,13 +208,23 @@ test('rating answer: scores within 3.0–10.0 with one decimal, banned words nev
   assert.equal(cleanRating({ ...GOOD, summary: '자세에 신경 써 보세요.' }).summary, '자세에 신경 써 보세요.');
 });
 
-test('rating access: one rating in all without Premium (verified iPhone), one a day with Premium', async () => {
+test('rating access: Premium only from 1.0.2, answered before Apple is asked', async () => {
+  const check = createRatingAccess({ isPremium: async () => false, usage: createRatingUsage(fakeDb()), deviceCheck: device() });
+  assert.deepEqual(await check({ appUserId: ID }, NOW), { ok: false, status: 402, body: { error: 'freeUsed' } });
+});
+
+test('rating access, 1.0.1 and earlier: one rating in all without Premium (verified iPhone), one a day with Premium', async () => {
   const db = fakeDb();
   let premium = false;
-  const check = createRatingAccess({ isPremium: async () => premium, usage: createRatingUsage(db), deviceCheck: device() });
+  const check = createRatingAccess({
+    isPremium: async () => premium,
+    usage: createRatingUsage(db),
+    deviceCheck: device(),
+    freeRatings: LEGACY_FREE.ratings,
+  });
 
   assert.deepEqual(await check({ appUserId: ID }, NOW), { ok: false, status: 403, body: { error: 'device' } });
-  for (let i = 0; i < FREE_RATINGS; i++) {
+  for (let i = 0; i < LEGACY_FREE.ratings; i++) {
     const access = await check({ appUserId: ID, deviceToken: 't' }, NOW);
     assert.equal(access.ok && access.premium, false);
     await access.commit();

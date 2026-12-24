@@ -9,6 +9,9 @@ import type { BlendShape } from './moves';
 export const SCAN_MOVE_IDS = ['browRaise', 'eyeSquint', 'smile', 'lipPucker', 'mouthOpen', 'cheekPuff'] as const;
 export type ScanMoveId = (typeof SCAN_MOVE_IDS)[number];
 
+/** The areas the moves belong to (exercises, and the question for the Coach after a scan). */
+export type ScanArea = Extract<FaceArea, 'forehead' | 'eyes' | 'cheeks' | 'lips'>;
+
 export interface ScanMove {
   id: ScanMoveId;
   /** Blend shapes of the user's own left and right side (ARKit's "Left" is the face's left), for the balance. */
@@ -23,7 +26,7 @@ export interface ScanMove {
    */
   full: number;
   /** "Exercises for this area" on the results. */
-  area: FaceArea;
+  area: ScanArea;
 }
 
 export const SCAN_MOVES: Record<ScanMoveId, ScanMove> = {

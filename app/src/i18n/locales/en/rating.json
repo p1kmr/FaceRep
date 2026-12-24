@@ -2,7 +2,6 @@
   "title": "AI rating",
   "intro": {
     "body": "One photo of your face, and an AI gives its estimate: a score out of 10 with a short summary.",
-    "free": "You get one rating with the overall score and a summary. Premium adds every part, your focus and a tip, with a new rating each day.",
     "premium": "Premium: every part, your focus and a tip. One new rating a day."
   },
   "consent": {
@@ -50,7 +49,7 @@
       "body": "Something went wrong on our side. Try again in a moment. This try didn't count."
     },
     "freeUsed": {
-      "title": "Your free AI rating is used",
+      "title": "The AI rating is part of Premium",
       "body": "Premium gives a new AI rating each day, with every part, your focus and a tip."
     },
     "today": {

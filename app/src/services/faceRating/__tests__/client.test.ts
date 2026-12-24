@@ -1,6 +1,7 @@
 import { RatingRequestError } from '../types';
 
 jest.mock('@/constants/config', () => ({ CONFIG: { rateUrl: 'https://example.test/rate' } }));
+jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { version: '1.0.2' } } }));
 jest.mock('@/services/ai/deviceCheck', () => ({ getDeviceCheckToken: async () => 'dGVzdHRva2VuMTIzNDU2Nzg=' }));
 
 // eslint-disable-next-line import/first
@@ -18,11 +19,12 @@ const kindOf = async (promise: Promise<unknown>) => {
 };
 
 describe('AI rating client', () => {
-  it('posts the photo with the app ID, language and the DeviceCheck token', async () => {
+  it('posts the photo with the app ID, language, app version and the DeviceCheck token', async () => {
     const fetchImpl = respond(200, { overall: 7.2, summary: 'Even and calm.' });
     await expect(requestRating(input, fetchImpl)).resolves.toEqual({ overall: 7.2, summary: 'Even and calm.', parts: null, tip: '', scanNote: '' });
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('https://example.test/rate');
+    expect(init.headers).toMatchObject({ 'X-FaceRep-Version': '1.0.2' });
     expect(JSON.parse(String(init.body))).toEqual({ ...input, deviceToken: 'dGVzdHRva2VuMTIzNDU2Nzg=' });
   });
 

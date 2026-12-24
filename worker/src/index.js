@@ -1,6 +1,7 @@
 import { createAccessCheck, createFreeUsage, createPremiumCheck, pruneFreeUsage } from './lib/access.js';
 import { CONTENT_LIMITS, createContentTokens, handleContentFile, handleContentRequest, tokenOf } from './lib/content.js';
 import { createDeviceCheck } from './lib/devicecheck.js';
+import { freeLimitsFor, VERSION_HEADER } from './lib/freeLimits.js';
 import { chooseModels, createGemini, createModels } from './lib/gemini.js';
 import { handleChat } from './lib/handler.js';
 import { handleRating, RATING_LIMITS } from './lib/rating.js';
@@ -11,8 +12,9 @@ import { renderPage } from './pages.js';
 /**
  * FaceRep API (Cloudflare Worker).
  * POST /chat → a Coach question (+ recent turns and an anonymous training context) in, an answer out.
- *   Google's Gemini API answers (GEMINI_API_KEY), Workers AI (env.AI) when it fails. With REVENUECAT_SECRET_KEY set, only Premium users and
- *   free users with answers left this month get through; the DEVICECHECK_* secrets add the iPhone check.
+ *   Google's Gemini API answers (GEMINI_API_KEY), Workers AI (env.AI) when it fails. With REVENUECAT_SECRET_KEY set,
+ *   only Premium users get through, and apps up to 1.0.1 with free answers left (lib/freeLimits.js); the DEVICECHECK_*
+ *   secrets add the iPhone check for those.
  * POST /content, GET /content/files/… → the Premium exercises, only after RevenueCat confirms Premium (lib/content.js).
  * POST /rate → the AI rating: one selfie in (after the rating's consent), the rating out (lib/rating.js). The photo
  *   goes only to Gemini and is never stored; the ratings are counted per app ID (lib/ratingAccess.js).
@@ -45,6 +47,7 @@ export default {
         isPremium,
         freeUsage: createFreeUsage(env.DB),
         deviceCheck: createDeviceCheck({ keyP8: env.DEVICECHECK_KEY, keyId: env.DEVICECHECK_KEY_ID, teamId: env.APPLE_TEAM_ID }),
+        freePerMonth: freeLimitsFor(request.headers.get(VERSION_HEADER)).answersPerMonth,
       }),
     });
     return Response.json(result.body, { status: result.status, headers: { 'Cache-Control': 'no-store' } });
@@ -72,6 +75,7 @@ async function rate(request, env) {
         isPremium: createPremiumCheck({ secretKey: env.REVENUECAT_SECRET_KEY }),
         usage: env.DB ? createRatingUsage(env.DB) : null,
         deviceCheck: createDeviceCheck({ keyP8: env.DEVICECHECK_KEY, keyId: env.DEVICECHECK_KEY_ID, teamId: env.APPLE_TEAM_ID }),
+        freeRatings: freeLimitsFor(request.headers.get(VERSION_HEADER)).ratings,
       }),
     },
   );

@@ -1,20 +1,15 @@
-/** Free-plan limits (Premium removes them). */
+/**
+ * What's free besides the free exercises and days 1 to 3 (constants/weeks.ts). The AI (the Coach and the AI rating) has
+ * no free use: it's Premium, and the Worker answers nobody else (FREE_PER_MONTH and FREE_RATINGS are 0 in worker/src/lib;
+ * npm run review:check compares them).
+ */
 export const FREE_LIMITS = {
   /**
-   * AI Coach answers per calendar month on the free plan. A small taste so people see the
-   * value before paying. Must match FREE_PER_MONTH in worker/src/lib/access.js.
+   * Face scans in all (not per month) without Premium. A free scan shows one score, the lowest (`open` in
+   * services/faceScan/scansRepo.ts, docs/face-scan.md "Free and Premium"). The scan runs only on the iPhone, so this is
+   * the one limit the app itself keeps. Must match FREE_SCANS in worker/src/pages.js (the Terms).
    */
-  aiPerMonth: 3,
-  /**
-   * Face scans in all (not per month) on the free plan. The scan runs only on the iPhone, so this is the one limit the
-   * app itself keeps (docs/face-scan.md). Must match FREE_SCANS in worker/src/pages.js (the Terms).
-   */
-  scans: 3,
-  /**
-   * AI ratings in all on the free plan: the overall score and its summary (docs/face-rating.md). The Worker decides
-   * (FREE_RATINGS in worker/src/lib/ratingAccess.js, also in the Terms); npm run review:check keeps them equal.
-   */
-  ratings: 1,
+  scans: 1,
 } as const;
 
 // Premium Coach answers are unlimited. The Worker's daily ceiling (LIMITS in worker/src/lib/ratelimit.js) only stops

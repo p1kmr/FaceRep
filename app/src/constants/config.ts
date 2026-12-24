@@ -22,7 +22,7 @@ export const CONFIG = {
    * is then GET <contentUrl>/files/<path> with the token.
    */
   contentUrl: CONTENT_URL,
-  /** POST: one selfie in, the AI rating out (the Worker checks Premium and the free rating itself). */
+  /** POST: one selfie in, the AI rating out (Premium only; the Worker checks it itself). */
   rateUrl: RATE_URL,
   /** For the pack request. */
   contentTimeoutMs: 20_000,

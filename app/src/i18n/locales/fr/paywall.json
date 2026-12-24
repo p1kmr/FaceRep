@@ -1,11 +1,11 @@
 {
   "headline": "Débloque tous les exercices",
-  "subhead": "Les jours 1 à {{free}} des séances hebdomadaires sont gratuits, avec une sélection d’exercices. Premium débloque tous les jours suivants, tous les exercices, des réponses illimitées du Coach IA et des scans du visage illimités.",
+  "subhead": "Les jours 1 à {{free}} des séances hebdomadaires sont gratuits, avec une sélection d’exercices. Premium débloque tous les jours suivants, tous les exercices, tous les scores du scan du visage, le Coach IA et l’évaluation IA.",
   "benefits": {
     "exercises": "Toute la bibliothèque d’exercices, pour chaque zone du visage",
     "weeks": "Toutes tes séances hebdomadaires, un nouveau mélange chaque jour",
-    "coach": "Réponses illimitées du Coach IA sur la technique et ta routine",
-    "scans": "Scans du visage illimités : suis comment ton visage bouge au fil du temps",
+    "coach": "Réponses illimitées du Coach IA, avec des exercices prévus pour la zone que tu demandes",
+    "scans": "Scans du visage illimités avec tous les scores : suis comment ton visage bouge au fil du temps",
     "rating": "Une évaluation IA complète par jour : chaque partie, tes priorités et un conseil"
   },
   "aiNote": "Le Coach répond grâce à une IA (Google Gemini, ou Cloudflare Workers AI en secours). On te demandera ton accord avant ta première question.",

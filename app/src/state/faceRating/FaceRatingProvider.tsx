@@ -1,16 +1,12 @@
-import { createContext, useEffect, useMemo, useReducer, type Dispatch, type ReactNode } from 'react';
+import { createContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
 
-import { STORAGE_KEYS } from '@/constants/storageKeys';
 import { deleteRatingRow, insertRating, listRatings } from '@/services/faceRating/ratingsRepo';
 import type { FaceRating, RatingReply } from '@/services/faceRating/types';
-import { load, save } from '@/services/storage/kv';
 import { todayISO } from '@/utils/dates';
 
-import { hydrateFaceRatings, ratingAdded, ratingDeleted, resetFaceRatings, type FaceRatingAction } from './actions';
+import { hydrateFaceRatings, ratingAdded, ratingDeleted, resetFaceRatings } from './actions';
 import { faceRatingReducer, initialFaceRatingState } from './reducer';
 import type { FaceRatingState } from './types';
-
-const VERSION = 1;
 
 export interface FaceRatingActions {
   /** Saves a new rating (SQLite first, then state) and returns it. */
@@ -21,7 +17,6 @@ export interface FaceRatingActions {
 }
 
 export const FaceRatingStateContext = createContext<FaceRatingState | null>(null);
-export const FaceRatingDispatchContext = createContext<Dispatch<FaceRatingAction> | null>(null);
 export const FaceRatingActionsContext = createContext<FaceRatingActions | null>(null);
 
 /** AI ratings (docs/face-rating.md): read once from SQLite, then every change is written and dispatched. */
@@ -30,14 +25,10 @@ export function FaceRatingProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Storage unavailable: start empty, never block the app.
-    Promise.all([listRatings().catch(() => []), load<{ used: number }>(STORAGE_KEYS.faceRatings, VERSION)]).then(([ratings, saved]) =>
-      dispatch(hydrateFaceRatings(ratings, saved?.used ?? 0)),
-    );
+    listRatings()
+      .catch(() => [])
+      .then((ratings) => dispatch(hydrateFaceRatings(ratings)));
   }, []);
-
-  useEffect(() => {
-    if (state.hydrated) save(STORAGE_KEYS.faceRatings, VERSION, { used: state.used }).catch(() => {});
-  }, [state.hydrated, state.used]);
 
   const actions = useMemo<FaceRatingActions>(
     () => ({
@@ -60,9 +51,7 @@ export function FaceRatingProvider({ children }: { children: ReactNode }) {
 
   return (
     <FaceRatingStateContext.Provider value={state}>
-      <FaceRatingDispatchContext.Provider value={dispatch}>
-        <FaceRatingActionsContext.Provider value={actions}>{children}</FaceRatingActionsContext.Provider>
-      </FaceRatingDispatchContext.Provider>
+      <FaceRatingActionsContext.Provider value={actions}>{children}</FaceRatingActionsContext.Provider>
     </FaceRatingStateContext.Provider>
   );
 }

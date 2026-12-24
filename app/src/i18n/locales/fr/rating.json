@@ -2,7 +2,6 @@
   "title": "Évaluation IA",
   "intro": {
     "body": "Une photo de ton visage, et une IA donne son estimation : une note sur 10 avec un court résumé.",
-    "free": "Tu as une évaluation avec la note globale et un résumé. Premium ajoute chaque partie, tes priorités et un conseil, avec une nouvelle évaluation chaque jour.",
     "premium": "Premium : chaque partie, tes priorités et un conseil. Une nouvelle évaluation par jour."
   },
   "consent": {
@@ -50,7 +49,7 @@
       "body": "Un problème est survenu de notre côté. Réessaie dans un instant. Cet essai ne compte pas."
     },
     "freeUsed": {
-      "title": "Ton évaluation IA gratuite est utilisée",
+      "title": "L’évaluation IA fait partie de Premium",
       "body": "Premium donne une nouvelle évaluation IA chaque jour, avec chaque partie, tes priorités et un conseil."
     },
     "today": {

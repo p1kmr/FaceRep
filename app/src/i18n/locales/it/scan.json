@@ -6,10 +6,9 @@
     "hold": "Tieni l’iPhone all’altezza degli occhi, a circa un avambraccio di distanza.",
     "private": "I tuoi movimenti vengono letti su questo iPhone e inviati solo per la valutazione IA, se è attiva.",
     "start": "Avvia la scansione",
-    "freeLeft_one": "Ti resta {{count}} scansione gratuita",
-    "freeLeft_other": "Ti restano {{count}} scansioni gratuite",
     "note": "La scansione legge il movimento, non la forma del viso né l’aspetto. Non è un test medico."
   },
+  "free": "La tua scansione gratuita mostra un punteggio: da dove iniziare. Premium li mostra tutti.",
   "photo": {
     "askTitle": "Salvare una foto dei progressi?",
     "askBody": "{{app}} può scattare una foto del tuo viso rilassato all’inizio di ogni scansione, così puoi fare un confronto nel tempo. Resta in {{app}} su questo iPhone: mai caricata e non nei backup. Eliminala quando vuoi.",
@@ -117,7 +116,7 @@
     "moves": "Movimenti",
     "sides": "Sin. {{left}} · Des. {{right}}",
     "notRead": "Non letto questa volta",
-    "smallest": "Movimento più piccolo",
+    "start": "Inizia da qui",
     "practice": "Esercizi per questa zona",
     "photo": "Foto salvata su questo iPhone",
     "how": "Come si misura",
@@ -125,19 +124,32 @@
     "done": "Fatto",
     "delete": "Elimina la scansione",
     "deleteTitle": "Eliminare questa scansione?",
-    "deleteBody": "I suoi numeri, la sua foto e la sua valutazione IA vengono eliminati da questo iPhone. Conta comunque come una delle tue scansioni gratuite.",
+    "deleteBody": "I suoi numeri, la sua foto e la sua valutazione IA vengono eliminati da questo iPhone. Senza Premium conta comunque come la tua scansione gratuita.",
     "deleteConfirm": "Elimina",
     "notFound": "Questa scansione è stata eliminata."
   },
+  "locked": {
+    "title": "Altri punteggi",
+    "start": "Il punteggio più basso di questa scansione: un buon punto di partenza.",
+    "body": "Premium mostra tutti i punteggi e il Coach IA pianifica esercizi per questa zona.",
+    "unlock": "Sblocca punteggi e piano"
+  },
+  "plan": {
+    "button": "Pianifica esercizi con il Coach",
+    "question": {
+      "forehead": "Pianifica esercizi per la mia fronte",
+      "eyes": "Pianifica esercizi per i miei occhi",
+      "cheeks": "Pianifica esercizi per le mie guance",
+      "lips": "Pianifica esercizi per le mie labbra"
+    }
+  },
   "card": {
     "emptyTitle": "Scansione del viso",
-    "emptyBody": "30 secondi, 6 movimenti: scopri quanto si muove il tuo viso e se i due lati si muovono allo stesso modo. Aggiungi una valutazione IA, se vuoi.",
+    "emptyBody": "30 secondi, 6 movimenti: scopri quanto si muove il tuo viso e se i due lati si muovono allo stesso modo. Con Premium puoi aggiungere una valutazione IA.",
     "start": "Avvia la prima scansione",
     "new": "Nuova scansione",
     "unlock": "Scansioni illimitate con Premium",
     "last": "Ultima scansione: {{date}}",
-    "freeLeft_one": "Ti resta {{count}} scansione gratuita",
-    "freeLeft_other": "Ti restano {{count}} scansioni gratuite",
     "photos": "Foto dei progressi",
     "photosCount_one": "{{count}} foto",
     "photosCount_other": "{{count}} foto",

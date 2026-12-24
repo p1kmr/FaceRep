@@ -16,10 +16,8 @@
     "deleteBody": "This can't be undone."
   },
   "thinking": "Coach is typing",
-  "freeLeft_one": "{{count}} free answer left this month",
-  "freeLeft_other": "{{count}} free answers left this month",
-  "freeRefill": "Free answers refill on {{date}}",
-  "unlock": "Unlimited answers with Premium",
+  "premium": "The AI Coach is part of Premium.",
+  "seePremium": "See Premium",
   "aiNote": "AI answers can be wrong. Not medical advice. Long-press an answer to report it.",
   "reportHint": "Long-press to report this answer",
   "reportSubject": "Report an AI Coach answer",
@@ -71,7 +69,7 @@
     "notConfigured": "The Coach isn't set up in this build yet.",
     "offline": "You seem to be offline. Check your connection and try again.",
     "rateLimited": "That's a lot of questions for one day. Try again tomorrow.",
-    "freeUsed": "You've used this month's free answers.",
+    "freeUsed": "The AI Coach is part of Premium. Already subscribed? Tap Restore purchases in Settings.",
     "device": "We couldn't verify this iPhone. Please update the app and try again.",
     "server": "The Coach couldn't answer right now. Try again in a moment.",
     "retry": "Try again"

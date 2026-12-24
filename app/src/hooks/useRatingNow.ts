@@ -13,7 +13,7 @@ const RETRY: RatingError[] = ['noFace', 'manyFaces', 'unclear', 'offline', 'serv
 
 /**
  * "AI rating now" in the face scan's choice (docs/face-rating.md): the relaxed face's photo alone is sent (no scan is
- * saved) and the rating gets its own id; then its result (rate-result), the paywall when the free rating is used, or an
+ * saved) and the rating gets its own id; then its result (rate-result), the paywall when the server doesn't see Premium, or an
  * alert with another try (`onRetry`: the scan from the start).
  */
 export function useRatingNow({ takePhoto, onRetry }: { takePhoto: () => Promise<string | null>; onRetry: () => void }) {

@@ -15,7 +15,7 @@ import { makeStyles } from '@/theme/makeStyles';
 
 /**
  * The AI rating in this scan (docs/face-rating.md): 'on' / 'off' (a switch: turning it on the first time opens its
- * consent), 'tomorrow' (Premium's rating for today is done) or 'premium' (the free rating is used).
+ * consent), 'tomorrow' (Premium's rating for today is done) or 'premium' (it needs Premium: opens the paywall).
  */
 export interface ScanRatingOption {
   state: 'on' | 'off' | 'tomorrow' | 'premium';
@@ -28,8 +28,8 @@ interface ScanIntroProps {
   photos: boolean | null;
   onPhotos: (on: boolean) => void;
   rating: ScanRatingOption;
-  /** Free scans left (Infinity with Premium). */
-  freeLeft: number;
+  /** Without Premium: says before the scan that the result shows one score. */
+  free: boolean;
   onStart: () => void;
   onClose: () => void;
 }
@@ -45,7 +45,7 @@ const TIPS: { key: 'light' | 'hold' | 'private'; icon: SymbolViewProps['name'] }
  * AI rating. The photo is asked once with its own buttons (nothing is taken until the user says yes); after that it's
  * a switch. The AI rating is a switch too, off until its consent is given.
  */
-export function ScanIntro({ photos, onPhotos, rating, freeLeft, onStart, onClose }: ScanIntroProps) {
+export function ScanIntro({ photos, onPhotos, rating, free, onStart, onClose }: ScanIntroProps) {
   const { t } = useTranslation(['scan', 'rating']);
   const styles = useStyles();
   const { colors } = useTheme();
@@ -112,9 +112,9 @@ export function ScanIntro({ photos, onPhotos, rating, freeLeft, onStart, onClose
       </ScrollView>
       <View style={styles.footer}>
         <Button title={t('intro.start')} size="large" icon="play.fill" fullWidth onPress={onStart} />
-        {Number.isFinite(freeLeft) ? (
-          <AppText variant="footnote" muted center>
-            {t('intro.freeLeft', { count: freeLeft })}
+        {free ? (
+          <AppText variant="footnote" center>
+            {t('free')}
           </AppText>
         ) : null}
       </View>

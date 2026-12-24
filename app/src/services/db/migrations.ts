@@ -73,4 +73,9 @@ export const MIGRATIONS: string[] = [
   `
   ALTER TABLE face_ratings ADD COLUMN scan_note TEXT NOT NULL DEFAULT '';
   `,
+  // 7: whether a face scan shows every score without Premium. The scans saved so far do (1); from now on a scan does when
+  // it was made with Premium, and a free one shows only its lowest score (docs/face-scan.md "Free and Premium").
+  `
+  ALTER TABLE face_scans ADD COLUMN open INTEGER NOT NULL DEFAULT 1;
+  `,
 ];

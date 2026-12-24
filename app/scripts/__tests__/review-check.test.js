@@ -1,4 +1,4 @@
-const { check, findClaims, trackingPackages, CLAIMS, RATING_CLAIMS } = require('../review-check');
+const { check, findClaims, trackingPackages, offersFreeAi, CLAIMS, RATING_CLAIMS, FREE_AI } = require('../review-check');
 const { SUPPORTED_LANGUAGES } = require('../../src/constants/i18n');
 const { FREE_LIMITS } = require('../../src/constants/limits');
 
@@ -10,6 +10,7 @@ describe('App Review check (docs/app-review.md)', () => {
   it('has claim words for every app language', () => {
     expect(Object.keys(CLAIMS).sort()).toEqual([...SUPPORTED_LANGUAGES].sort());
     expect(Object.keys(RATING_CLAIMS).sort()).toEqual([...SUPPORTED_LANGUAGES].sort());
+    expect(Object.keys(FREE_AI).sort()).toEqual([...SUPPORTED_LANGUAGES].sort());
   });
 
   it.each([
@@ -46,8 +47,31 @@ describe('App Review check (docs/app-review.md)', () => {
     expect(findClaims('en', 'Hot towels and a precise routine')).toEqual([]);
   });
 
-  it('the free allowance it checks is the app constant', () => {
-    expect(FREE_LIMITS.aiPerMonth).toBeGreaterThan(0);
+  it('the only free limit kept in the app is the face scan: AI has no free use', () => {
+    expect(FREE_LIMITS).toEqual({ scans: 1 });
+  });
+
+  it.each([
+    ['en', '3 free answers a month'],
+    ['en', '1 AI rating is free'],
+    ['es', '3 respuestas gratis al mes'],
+    ['pt-BR', 'Uma avaliação com IA grátis'],
+    ['de', '3 kostenlose Antworten im Monat'],
+    ['fr', '3 réponses gratuites par mois'],
+    ['it', '1 valutazione IA gratuita'],
+    ['ja', 'AIコーチの無料回答は月3回'],
+    ['ko', '매달 무료 답변 3개'],
+  ])('catches a free AI offer (%s): %s', (lang, text) => {
+    expect(offersFreeAi(lang, text)).not.toBeNull();
+  });
+
+  it.each([
+    ['en', 'Days 1 to 3 are free. AI Coach with Premium.'],
+    ['en', 'Your free scan shows its lowest score.'],
+    ['de', 'Tag 1–3 gratis. KI-Coach mit Premium.'],
+    ['ja', '1日目から3日目は無料。AIコーチはプレミアム。'],
+  ])('leaves an honest free text alone (%s): %s', (lang, text) => {
+    expect(offersFreeAi(lang, text)).toBeNull();
   });
 
   it.each([

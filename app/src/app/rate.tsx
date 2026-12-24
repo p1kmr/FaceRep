@@ -35,8 +35,8 @@ const RETRY: RatingError[] = ['noFace', 'manyFaces', 'unclear', 'offline', 'serv
  * The AI rating's own camera (docs/face-rating.md), opened from a face scan's result when the scan has no rating: "Get
  * your AI rating", or another try after an error. The consent first if it wasn't given, then the front camera takes one
  * photo when the face is straight and close enough; it's sent with the scan's numbers to our Worker (Google Gemini rates
- * it), deleted, and the rating is saved under the scan's id, so the result shows it. ?scan=<scan id>. Without a rating left: the paywall,
- * or a note when Premium's for today is done.
+ * it), deleted, and the rating is saved under the scan's id, so the result shows it. ?scan=<scan id>. Without Premium: the paywall; a
+ * note when today's rating is done.
  */
 export default function RateScreen() {
   const { scan } = useLocalSearchParams<{ scan?: string }>();
@@ -49,7 +49,7 @@ export default function RateScreen() {
   const settings = useSettings();
   const dispatch = useSettingsDispatch();
   const [permission, requestPermission] = useCameraPermissions();
-  // Decided when the screen opens: this rating may use the free one.
+  // Decided when the screen opens: this rating is today's.
   const [allowed] = useState(!!scan && ratings.canRate);
   // paused: the camera is off while an alert asks what next.
   const [phase, setPhase] = useState<'consent' | 'camera' | 'paused' | 'sending'>(settings.ratingConsent === true ? 'camera' : 'consent');
@@ -119,7 +119,7 @@ export default function RateScreen() {
     },
   });
 
-  // Opened without a rating left: Premium's for today is done (a note), else the paywall.
+  // Opened without a rating to make: Premium's for today is done (a note), else the paywall.
   useEffect(() => {
     if (allowed) return;
     if (!scan || !ratings.available) router.replace('/');
@@ -155,7 +155,7 @@ export default function RateScreen() {
 
   if (!allowed) return <View style={styles.root} />;
 
-  if (phase === 'consent') return <RatingConsent isPremium={ratings.isPremium} onConsent={agree} onClose={close} />;
+  if (phase === 'consent') return <RatingConsent onConsent={agree} onClose={close} />;
 
   const sending = phase === 'sending';
   const tone = sending || !capture.issue ? 'good' : capture.issue === 'find' ? 'none' : 'warn';

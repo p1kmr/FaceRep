@@ -174,7 +174,10 @@ test('pages: privacy, terms and support render with the app name; unknown paths 
   assert.match(privacy, /Only for a face scan with the AI rating turned on/);
   const terms = await renderPage('/terms', env).text();
   assert.match(terms, /unlimited\s+AI Coach answers for personal use/);
-  assert.match(terms, /3 face scans are free/);
+  assert.match(terms, /and 1\s+face scan are free/);
+  assert.match(terms, /The AI Coach and the AI rating are part of Premium only/);
+  // The same page serves 1.0.1 and earlier, which keep the free amounts they were released with.
+  assert.match(terms, /1\.0\.1 and earlier: 3 face scans with every score, 3 AI Coach\s+answers a month and 1 AI rating/);
   assert.match(terms, /automated or abusive use/);
   // The fair-use ceiling is never advertised.
   assert.doesNotMatch(terms, new RegExp(`${LIMITS.perUser}\\s+(AI Coach\\s+)?(answers|questions)|${LIMITS.perUser}\\s+(a|per)\\s+day`, 'i'));

@@ -20,14 +20,14 @@ export function useFaceScanActions() {
 }
 
 /**
- * The face scans with their numbers, and whether a new one can start: `available` (this iPhone can scan: face
+ * The face scans with the numbers this user may see (a free scan: only its lowest score), and whether a new one can start: `available` (this iPhone can scan: face
  * tracking, or the Simulator's pretend face), `freeLeft` (Infinity with Premium), `canScan`, `due` (none in a week).
  */
 export function useFaceScans() {
   const state = useFaceScanState();
   const { isPremium } = usePremium();
   const today = useToday();
-  const scans = useMemo(() => selectScoredScans(state), [state]);
+  const scans = useMemo(() => selectScoredScans(state, isPremium), [state, isPremium]);
   const photos = useMemo(() => selectPhotoScans(state), [state]);
   const freeLeft = selectFreeScansLeft(state, isPremium);
   return {

@@ -32,9 +32,10 @@ import { createId } from '@/utils/ids';
 
 /**
  * The face scan (docs/face-scan.md): the intro (tips, the progress photo question, the AI rating switch), then about
- * 35 seconds in front of the camera, one move at a time (each can be skipped), then the results (scan-result). Free
- * users get FREE_LIMITS.scans in all; with none left this opens the paywall instead. Leaving the app or closing the
- * scan stops it, saves nothing and sends nothing. A face that never moved (a picture) gives no scan.
+ * 35 seconds in front of the camera, one move at a time (each can be skipped), then the results (scan-result). Without
+ * Premium there are FREE_LIMITS.scans in all, showing the lowest score (the intro says so); with none left this opens
+ * the paywall. Leaving the app or closing the scan stops it, saves nothing and sends nothing. A face that never moved
+ * (a picture) gives no scan.
  * With the AI rating on (docs/face-rating.md: its consent first, and a rating left) one photo is taken during the
  * relaxed face, then the scan asks: the AI rating now (the photo alone, no scan saved: rate-result), or the moves first
  * (the photo and the scan's numbers are sent once the scan is saved; the rating is saved under the scan's id).
@@ -86,7 +87,7 @@ export default function ScanScreen() {
     setPhase('saving');
     haptics.success();
     cues.done();
-    await actions.save({ id, moves: readings, photo });
+    await actions.save({ id, moves: readings, photo, open: scans.isPremium });
     // The AI rating: its photo and the scan's numbers are sent only now that the scan is saved. Without a photo (the
     // face never passed the rating's checks) the result offers another try ('timeout').
     let rating: string | null = null;
@@ -165,7 +166,6 @@ export default function ScanScreen() {
   if (phase === 'consent') {
     return (
       <RatingConsent
-        isPremium={ratings.isPremium}
         onConsent={() => {
           dispatch(setRatingConsent(true));
           setRatingWanted(true);
@@ -187,7 +187,7 @@ export default function ScanScreen() {
         photos={settings.scanPhotos}
         onPhotos={(on) => dispatch(setScanPhotos(on))}
         rating={rating}
-        freeLeft={scans.freeLeft}
+        free={!scans.isPremium}
         onStart={start}
         onClose={close}
       />
