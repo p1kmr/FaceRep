@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend a secret about their own face on TikTok: quick, sure and a little amazed, never spooky or sad. 'You've never seen your real face.' is a flat, confident reveal. 'Every morning. Your whole life.' gets slower and heavier. 'So photos look wrong to you.' is like a penny dropping. 'So you don't look bad in photos.' is warm and kind, a real friend. The last question has a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You've never seen your real face." },
+    { "id": "n-2", "who": "narrator", "text": "The mirror flips it. Every morning. Your whole life." },
+    { "id": "n-3", "who": "narrator", "text": "Photos don't. So photos look wrong to you." },
+    { "id": "n-4", "who": "narrator", "text": "But that's the face everyone else knows." },
+    { "id": "n-5", "who": "narrator", "text": "In one study, people picked their mirror face. Their friends picked the real one." },
+    { "id": "n-6", "who": "narrator", "text": "So you don't look bad in photos. You're just not used to you." },
+    { "id": "n-7", "who": "narrator", "text": "Training that face? That's FaceRep. Mirror you, or photo you?" }
+  ]
+}

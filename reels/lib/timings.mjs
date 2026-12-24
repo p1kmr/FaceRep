@@ -39,7 +39,7 @@ export function findPauses(pcm, rate) {
 // How long a word takes to say, compared with other words: its letters and its beats (vowel groups).
 // These numbers gave the smallest error against Edge TTS's real word times (see plan/phase1.md).
 // A number is said as words ("2" is "do", "20" is "bees"), so its digits count like a short word.
-function weightOf(word) {
+export function weightOf(word) {
   const letters = word.replace(/[^\p{L}\p{N}]/gu, '');
   const beats = (letters.match(/[aeiouy]+/gi) || []).length;
   const digits = (letters.match(/\p{N}/gu) || []).length;
