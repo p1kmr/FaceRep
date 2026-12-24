@@ -31,7 +31,8 @@ export function backdrop(c, pic) {
 // The camera of a card at [x, y, w, h]: picture point (fx, fy) in its middle.
 export const cardCam = ([x, y, w, h], { k, fx = 433, fy }) => ({ fx, fy, sx: x + w / 2, sy: y + h / 2, k });
 // A picture in a rounded card. glow 0 to 1 lights the ring up, dim 0 to 1 darkens the card.
-export function card(c, pic, box, at, { ring = WHITE, r = 44, line = 8, glow = 0, dim = 0 } = {}) {
+// filter: a picture's own grade instead of the reels' dark one.
+export function card(c, pic, box, at, { ring = WHITE, r = 44, line = 8, glow = 0, dim = 0, filter } = {}) {
   c.save();
   c.shadowColor = 'rgba(0, 0, 0, 0.6)';
   c.shadowBlur = 50;
@@ -42,7 +43,7 @@ export function card(c, pic, box, at, { ring = WHITE, r = 44, line = 8, glow = 0
   c.fill();
   c.shadowColor = 'transparent';
   c.clip();
-  picture(c, pic, cardCam(box, at));
+  picture(c, pic, cardCam(box, at), filter);
   c.fillStyle = `rgba(5, 8, 14, ${0.62 * dim})`;
   c.fillRect(...box);
   c.restore();
