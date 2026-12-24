@@ -1,11 +1,11 @@
-// "You can see your nose right now" (script.md), about 22 s with the voice: a light on his nose, then the view through your own
+// "You can see your nose right now" (script.md), 23.7 s: a light on his nose, then the view through your own
 // eyes, with the side of your nose, blurred, at the edge of it. Your brain wipes it away, it comes back, and it won't leave (sorry). Then
 // the same trick with your tongue and your jaw: muscles you never think about. FaceRep only in the last line.
 // The explainer guy in 034's pictures: 01-front, 02-straight and 04-real-smile; his brows and eyes never lift. Your nose is
 // page/kit/pov.js; the mouth X-ray is 035's (page/kit/mouth.js), the chewing muscle 036's.
 // Render on the Mac: node reels/render.mjs reels/040-see-your-nose --stills
 // Check here: node reels/check.mjs reels/040-see-your-nose
-// Voice: voice.json (Gemini Puck). WORDS below are a guess until the voice is made: node reels/words.mjs <this folder> --write
+// Voice: voice.json (Gemini Puck). in voice/. WORDS are measured by reels/words.mjs; n-5's were set by hand at its pauses
 
 import { flash } from '/page/draw.js';
 import { CYAN, RED_LINE, YELLOW, caption, captions, clamp, endAtCuts, fontsReady, scanLine, toScreen } from '/page/explain.js';
@@ -29,13 +29,13 @@ await fontsReady();
 
 // ---- Timing (measured from the voice by reels/words.mjs) --------------------------------------------------------------
 const WORDS = {
-  'n-1': [["You",0.04,0.21],["can",0.21,0.39],["see",0.39,0.56],["your",0.56,0.77],["nose",0.77,1.06],["right",1.06,1.29],["now.",1.29,1.46]],
-  'n-2': [["You",0.04,0.21],["always",0.21,0.56],["could.",0.56,0.79],["Your",1.21,1.42],["brain",1.42,1.65],["just",1.65,1.85],["hides",1.85,2.17],["it.",2.17,2.32]],
-  'n-3': [["Now",0.04,0.21],["you",0.21,0.39],["can't",0.39,0.59],["stop",0.59,0.79],["seeing",0.79,1.06],["it.",1.06,1.2],["Sorry.",1.62,1.94]],
-  'n-4': [["And",0.04,0.21],["your",0.21,0.42],["tongue?",0.42,0.77],["Now",1.19,1.36],["you",1.36,1.53],["can",1.53,1.71],["feel",1.71,1.91],["it",1.91,2.05],["too.",2.05,2.23]],
-  'n-5': [["Put",0.04,0.21],["the",0.21,0.39],["tip",0.39,0.56],["where",0.56,0.88],["you",0.88,1.06],["say",1.06,1.23],["N.",1.23,1.26],["Better.",1.68,2.03]],
-  'n-6': [["And",0.04,0.21],["your",0.21,0.42],["jaw:",0.42,0.59],["were",0.59,0.88],["you",0.88,1.06],["clenching?",1.06,1.49],["Let",1.91,2.08],["your",2.08,2.29],["teeth",2.29,2.52],["part.",2.52,2.72]],
-  'n-7': [["You",0.04,0.21],["never",0.21,0.53],["think",0.53,0.77],["about",0.77,1.08],["those",1.08,1.4],["muscles.",1.4,1.78],["FaceRep",2.2,2.66],["does.",2.66,2.87],["Which",3.29,3.52],["one",3.52,3.78],["got",3.78,3.95],["you?",3.95,4.13]],
+  'n-1': [["You",0.03,0.24],["can",0.24,0.46],["see",0.46,0.67],["your",0.67,0.92],["nose",0.92,1.27],["right",1.27,1.56],["now.",1.56,1.77]],
+  'n-2': [["You",0.06,0.22],["always",0.22,0.53],["could.",0.53,0.74],["Your",1.19,1.44],["brain",1.44,1.72],["just",1.72,2.18],["hides",2.18,2.57],["it.",2.57,2.75]],
+  'n-3': [["Now",0.06,0.32],["you",0.32,0.59],["can't",0.59,0.89],["stop",0.89,1.2],["seeing",1.2,1.59],["it.",1.59,1.81],["Sorry.",2.44,2.93]],
+  'n-4': [["And",0.06,0.2],["your",0.2,0.36],["tongue?",0.36,0.63],["Now",1.08,1.27],["you",1.27,1.46],["can",1.46,1.66],["feel",1.66,1.88],["it",1.88,2.04],["too.",2.04,2.23]],
+  'n-5': [["Put",0.06,0.19],["the",0.19,0.27],["tip",0.27,0.44],["where",0.44,0.61],["you",0.61,0.74],["say",0.74,0.96],["N.",1.24,1.49],["Better.",2.12,2.36]],
+  'n-6': [["And",0.06,0.25],["your",0.25,0.46],["jaw:",0.46,0.65],["were",1.1,1.31],["you",1.31,1.43],["clenching?",1.43,1.74],["Let",2.19,2.33],["your",2.33,2.49],["teeth",2.49,2.68],["part.",2.68,2.84]],
+  'n-7': [["You",0.06,0.23],["never",0.23,0.53],["think",0.53,0.75],["about",0.75,1.05],["those",1.05,1.35],["muscles.",1.35,1.71],["FaceRep",2.16,2.64],["does.",2.64,2.85],["Which",3.3,3.47],["one",3.47,3.66],["got",3.66,3.79],["you?",3.79,3.92]],
 };
 const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-1': 0.25, 'n-2': 0.4, 'n-3': 0.55, 'n-4': 0.3, 'n-5': 0.35, 'n-6': 0.5 }, hold: 1.3 });
 const LOOP = 0.3;

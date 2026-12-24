@@ -1,7 +1,12 @@
 # 040 · You can see your nose right now
 
-Hook type: "you" and a trick on the viewer (the owner, 22 Dec 2026: content first, the promo last; approved 24 Dec). 61 words, about
-22 s, 1080 x 1920, the phonk beat, narrator Puck. Drive name when made: `49 See your nose`.
+Hook type: "you" and a trick on the viewer (the owner, 22 Dec 2026: content first, the promo last; approved 24 Dec). 61 words, 23.7 s,
+1080 x 1920, the phonk beat, narrator Puck. The voice is recorded. Drive name when made: `49 See your nose`.
+
+**Voice and render, 24 Dec 2026:** one Gemini request, every clip and the finished sound checked with whisper. voice.mjs cut the lines in
+the wrong places, so they were cut again from the same take (`voice/narrator-take.wav`) at the right pauses, with 0.65 s before "Sorry.".
+n-5's word times were set by hand, so the tongue moves on "N": `words.mjs --write` would move it off. "Better." goes up a little at the
+end, like a question.
 
 The viewer notices their nose and can't stop. Then the same trick with their tongue and their jaw, which is where the app fits: muscles
 nobody thinks about.
