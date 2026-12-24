@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, on TikTok, calling out a friend with a smile in his voice: quick, sure, a little cheeky, never angry or sad. 'You already judged me.' is flat and confident, like he caught you. 'Mad? Cold?' are two quick guesses with a small beat between them, 'Maybe you don't trust me.' is mock hurt. 'Now look again.' is slower and softer. 'Same guy. Same bones. One smile.' is three clear hits. 'Before you say a word.' lands quietly. 'You can train those.' is warm and sure. The last question is really curious" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You already judged me. It took a tenth of a second." },
+    { "id": "n-2", "who": "narrator", "text": "Mad? Cold? Maybe you don't trust me." },
+    { "id": "n-3", "who": "narrator", "text": "Now look again." },
+    { "id": "n-4", "who": "narrator", "text": "Same guy. Same bones. One smile." },
+    { "id": "n-5", "who": "narrator", "text": "People do that to you too, before you say a word." },
+    { "id": "n-6", "who": "narrator", "text": "You can't pick your bones. But the muscles that smile? You can train those." },
+    { "id": "n-7", "who": "narrator", "text": "That's FaceRep. What did you think of me first?" }
+  ]
+}

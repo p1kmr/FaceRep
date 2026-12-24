@@ -1,11 +1,12 @@
-// YOU: the viewer as a simple line face in a card (038), so nobody has to be shown. It only ever smiles; it never rates or
+// YOU: the viewer as a simple line face in a card (038), and the people around them (039), so nobody has to be shown. It only ever smiles; it never rates or
 // changes a face.
 
 import { CYAN, clamp } from '/page/explain.js';
 import { INK, WHITE, eb, mix } from '/page/kit/base.js';
 
 // The face in the box [x, y, w, h] at time t: k 0 is a flat mouth, 1 a smile. It blinks now and then, the eyes never change size.
-export function lineFace(c, [x, y, w, h], t, k = 0, { color = CYAN, r = 44, line = 8, glow = 0 } = {}) {
+// hair: 'short' or 'long'.
+export function lineFace(c, [x, y, w, h], t, k = 0, { color = CYAN, r = 44, line = 8, glow = 0, hair = 'short' } = {}) {
   const cx = x + w / 2, cy = y + h * 0.53, s = w / 494;
   c.save();
   c.beginPath();
@@ -41,12 +42,20 @@ export function lineFace(c, [x, y, w, h], t, k = 0, { color = CYAN, r = 44, line
   c.bezierCurveTo(-164, 116, -172, 60, -172, -30);
   c.fill();
   c.stroke();
+  if (hair === 'long') { // down to the shoulders on both sides
+    c.beginPath();
+    for (const m of [-1, 1]) {
+      c.moveTo(m * 176, 214);
+      c.bezierCurveTo(m * 232, 60, m * 226, -226, 0, -214);
+    }
+    c.stroke();
+  }
   c.beginPath(); // the hair: one line across the forehead
   c.moveTo(-166, -76);
   c.quadraticCurveTo(-60, -96, 24, -146);
   c.quadraticCurveTo(80, -92, 166, -76);
   c.stroke();
-  for (const m of [-1, 1]) { // the ears
+  for (const m of hair === 'long' ? [] : [-1, 1]) { // the ears
     c.beginPath();
     c.moveTo(m * 175, -30);
     c.bezierCurveTo(m * 214, -52, m * 212, 54, m * 170, 56);
