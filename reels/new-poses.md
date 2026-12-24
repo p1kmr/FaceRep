@@ -1,4 +1,4 @@
-# Six real pictures wanted: 031 to 034 (and 038, 039, 041 if they are made)
+# New pictures of him: how they are made, and the six for 031 to 034
 
 The owner, 22 Dec 2026: the smiles, smirks and raised brows in 031 to 034 still don't look good. They were blended in code from
 028's *smiling fish* picture, whose lips are pushed forward, so they never looked like a normal smile. These six replace them.
@@ -6,9 +6,21 @@ The owner, 22 Dec 2026: the smiles, smirks and raised brows in 031 to 034 still 
 Each picture is an **edit of `017-hunter-eyes/art/01-front.png`**, never made from words (words give another man). Always start
 from that photo again, never from the last answer, or his face drifts. "Left" and "right" are the sides of the picture.
 
-**Done on 24 Dec 2026: pictures 1 and 2**, with Gemini Nano Banana 2.1 in Weave (7 credits each); 032, 033 and 034 use them. **Still
-wanted: 3 to 6, for 031.** Weave's free plan allows two runs from here, so the other four are ready in the owner's own Weave
-canvas "FaceRep reels: four expressions" to run there.
+**Where it stands, 24 Dec 2026: nothing is missing.** Pictures 1 and 2 are made (Gemini Nano Banana 2.1); 032, 033 and 034 use them.
+3 and 4, the smirks, are one side of picture 1 (`blend.py`) and look natural. 5 and 6, the raised brows, aren't wanted any more: 031
+was cut without them. **No paid tools** (the owner): Weave's free plan stops after two runs, so the next picture is made on the Mac.
+
+## A new picture, on the Mac with agy
+
+From the repo root. `pose.sh` adds the "keep the same man" text itself and saves 864 x 1536; one picture per run:
+
+```bash
+reels/pose.sh reels/017-hunter-eyes/art/01-front.png reels/NNN-name/art/03-real-smile.png same \
+  "A warm, natural closed-lip smile: both mouth corners go up and out, the lips stretch a little wider and thinner, not pushed forward, the cheeks lift softly, and small natural crinkles show beside the eyes. The eyebrows don't move. No teeth."
+```
+
+To replace 031's smirks with their own pictures, run it with the words of rows 3 and 4 below and the file names beside them. Then check
+the picture (the list at the end), read its mouth corners, and render the reel again.
 
 ## The prompt: this part every time, then one line from the table
 

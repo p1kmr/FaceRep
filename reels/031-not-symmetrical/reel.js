@@ -1,9 +1,9 @@
-// "Your face isn't symmetrical" (script.md), about 21.1 s with the voice: nobody's is. The viewer tries each move on
-// their own face along with him (left brow only, right brow only, smirk left, smirk right) and learns that one side being
-// easier is normal. FaceRep's face scan, which checks how evenly both sides move, only from shot 6.
+// "Your face isn't symmetrical" (script.md), about 17.6 s with the voice: nobody's is. The viewer tries each smirk on
+// their own face along with him (left, then right, a second of quiet after each) and learns that one side being easier is
+// normal. FaceRep's face scan, which checks how evenly both sides move, only from shot 5. No eyebrow moves (24 Dec).
 // Screen left is LEFT (his picture is the viewer's mirror): cyan is always left, yellow always right.
-// The explainer guy: in art/: 01-front, 02-straight, and real pictures of him for each brow, each smirk and the uneven cover
-// (reels/blend.py). The look, every position, size, colour and camera is target/layout.js (the approved stills in target/);
+// The explainer guy: in art/: 01-front, 02-straight, and one picture for each smirk (reels/blend.py: one side of 034's
+// real smile); the right one is the cover. The look, every position, size, colour and camera is target/layout.js (the approved stills in target/);
 // this file adds the motion in build.md.
 // Render on the Mac: node reels/render.mjs reels/031-not-symmetrical --stills
 // Check here: node reels/check.mjs reels/031-not-symmetrical
@@ -16,7 +16,7 @@ import { timing } from '/page/kit/timing.js';
 import { picture, view, vignette } from '/page/kit/camera.js';
 import { slamWords } from '/page/kit/titles.js';
 import { movedBy } from '/page/kit/bumped.js';
-import { BROW_UP, SMIRK, flip, posed } from '/page/kit/posed.js';
+import { SMIRK, flip, posed } from '/page/kit/posed.js';
 import { dial } from '/page/kit/dial.js';
 import { FRONT_SPOTS, PROFILE_SPOTS, faceBoxes } from '/page/kit/spots.js';
 import { endCard } from '/page/kit/endcard.js';
@@ -27,23 +27,22 @@ await fontsReady();
 // ---- Timing (measured from the voice by reels/words.mjs) --------------------------------------------------------------
 const WORDS = {
   'n-1': [["Your", 0.06, 0.25], ["face", 0.25, 0.65], ["isn't", 0.65, 1.02], ["symmetrical.", 1.02, 1.74], ["Nobody's", 2.2, 2.71], ["is.", 2.71, 3.02]],
-  'n-2': [["Try", 0.08, 0.35], ["it.", 0.35, 0.41], ["Raise", 0.87, 1.31], ["just", 1.31, 1.66], ["your", 1.66, 1.79], ["left", 1.79, 2.67], ["eyebrow.", 2.67, 3.0]],
-  'n-3': [["Now", 0.07, 0.33], ["just", 0.33, 0.56], ["your", 0.56, 0.66], ["right.", 0.66, 0.79]],
-  'n-4': [["Now", 0.08, 0.42], ["smirk", 0.42, 0.99], ["left.", 0.99, 1.43], ["Smirk", 1.9, 2.56], ["right.", 2.56, 2.77]],
+  'n-2': [["Try", 0.1, 0.27], ["it.", 0.27, 0.43]],
+  'n-3': [["Smirk", 0.05, 0.6], ["left.", 0.6, 1.07]],
+  'n-4': [["Smirk", 0.05, 0.64], ["right.", 0.64, 0.95]],
   'n-5': [["One", 0.06, 0.21], ["side's", 0.21, 0.43], ["easier,", 0.43, 0.74], ["right?", 0.74, 0.95], ["That's", 1.37, 1.55], ["normal.", 1.55, 1.86]],
   'n-6': [["FaceRep's", 0.18, 0.73], ["face", 0.73, 1.08], ["scan", 1.08, 1.43], ["checks", 1.43, 1.94], ["that:", 1.94, 2.14], ["how", 2.56, 2.82], ["evenly", 2.82, 3.31], ["both", 3.31, 3.53], ["sides", 3.53, 3.82], ["move.", 3.82, 4.06]],
   'n-7': [["Which", 0.07, 0.25], ["side", 0.25, 0.46], ["won:", 0.46, 0.66], ["left", 1.13, 1.4], ["or", 1.4, 1.48], ["right?", 1.48, 1.69]],
 };
-const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-2': 0.7, 'n-3': 0.7 }, hold: 1.3 });
+const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-2': 0.2, 'n-3': 0.9, 'n-4': 0.9 }, hold: 1.3 });
 const LOOP = 0.3;
 
 // ---- Pictures, moves, cameras and marks (target/layout.js) -------------------------------------------------------------
 // The expressions are pictures of him (art/, made by reels/blend.py); posed() glides from 01-front to them. The lists say how
 // far each side travels and are made once, one per picture (kit/posed.js). Screen left = LEFT.
-const BROW_L = [...BROW_UP], BROW_R = flip(BROW_UP), SMIRK_L = [...SMIRK], SMIRK_R = flip(SMIRK);
-const BOTH_R = [...BROW_R, ...SMIRK_R]; // the cover: his right side higher
-// 01-front is 864 x 1536 (k = 1.25 x zoom). brows() centres on his brows, mouth() on his mouth.
-const front = (z) => view(864, 1536, 433, 700, z), brows = (z = 1.5) => view(864, 1536, 433, 640, z), mouth = (z = 1.45) => view(864, 1536, 433, 760, z);
+const SMIRK_L = [...SMIRK], SMIRK_R = flip(SMIRK);
+// 01-front is 864 x 1536 (k = 1.25 x zoom). mouth() centres on his mouth.
+const front = (z) => view(864, 1536, 433, 700, z), mouth = (z = 1.45) => view(864, 1536, 433, 760, z);
 // A push from z0 to z1 over the shot (t0 its start, d its length), easing out.
 const pushZ = (t, t0, d, z0, z1) => mix(z0, z1, eo((t - t0) / d));
 function stroke(c, pts, color, width, dash = []) {
@@ -90,39 +89,32 @@ function row(c, s, sy, y, k = 1) {
 }
 
 // ---- Shots ----------------------------------------------------------------------------------------------------------
-// The smirks are two shots: a hard cut with a flash on the second "Smirk".
-const SMIRK_R_AT = W('n-4', 3);
-const SHOTS = [[0, hook], [V['n-2'], leftBrow], [V['n-3'], rightBrow], [V['n-4'], smirkLeft], [SMIRK_R_AT, smirkRight],
-  [V['n-5'], normal], [V['n-6'], scan], [V['n-7'], card]];
+const SHOTS = [[0, hook], [V['n-2'], smirkLeft], [V['n-4'], smirkRight], [V['n-5'], normal], [V['n-6'], scan], [V['n-7'], card]];
 const shotAt = (t) => SHOTS.findLastIndex(([at]) => t >= at);
 const shotEnd = (i) => SHOTS[i + 1]?.[0] ?? REEL_SECONDS;
 const len = (i) => shotEnd(i) - SHOTS[i][0];
 
-// The camera of each shot at t (also for check()). The smirk camera runs over both smirk shots.
+// The camera of each shot at t (also for check()). 
 const hookCam = (t) => front(pushZ(t, 0, len(0), 1.08, 1.16));
-const leftCam = (t) => brows(pushZ(t, V['n-2'], len(1), 1.45, 1.52));
-const rightCam = (t) => brows(pushZ(t, V['n-3'], len(2), 1.45, 1.52));
-const smirkCam = (t) => mouth(pushZ(t, V['n-4'], V['n-5'] - V['n-4'], 1.42, 1.48));
-const normalCam = (t) => front(pushZ(t, V['n-5'], len(5), 1.0, 1.06));
-const scanCam = (t) => front(pushZ(t, V['n-6'], len(6), 1.08, 1.14));
-// Each move: 0 to 1 with smooth, and then held.
-const browL = (t) => smooth(t, W('n-2', 5), W('n-2', 5) + 0.25), browR = (t) => smooth(t, W('n-3', 1), W('n-3', 1) + 0.25);
-const smirkL = (t) => smooth(t, W('n-4', 1), W('n-4', 1) + 0.3), smirkR = (t) => smooth(t, SMIRK_R_AT, SMIRK_R_AT + 0.3);
+const leftCam = (t) => mouth(pushZ(t, V['n-2'], len(1), 1.34, 1.46)), rightCam = (t) => mouth(pushZ(t, V['n-4'], len(2), 1.4, 1.48));
+const normalCam = (t) => front(pushZ(t, V['n-5'], len(3), 1.0, 1.06));
+const scanCam = (t) => front(pushZ(t, V['n-6'], len(4), 1.08, 1.14));
+// Each smirk: 0 to 1 in 0.3 s from its word, and then held.
+const smirkL = (t) => smooth(t, W('n-3', 0), W('n-3', 0) + 0.3), smirkR = (t) => smooth(t, W('n-4', 0), W('n-4', 0) + 0.3);
 
-// 1. The cover and hook: his right brow and mouth corner already up; the dashed middle line and the four level lines there
-// from frame 1. The lines go at 0.2 s and draw on again from the middle out (brows on "isn't", mouth on "symmetrical.");
-// NOBODY'S IS slams a second time on its word, and from then the lines pulse.
+// 1. The cover and hook: his right mouth corner already up; the dashed middle line and a level line at each mouth corner
+// there from frame 1. The lines go at 0.2 s and draw on again from the middle out on "symmetrical."; NOBODY'S IS slams a
+// second time on its word, and from then the lines pulse.
 const NOBODY = W('n-1', 4);
 function hook(c, img, t) {
   const cam = hookCam(t);
-  const on = (at) => (t < 0.2 ? 1 : eo((t - at) / 0.35)), fb = on(W('n-1', 2)), fm = on(W('n-1', 3));
-  picture(c, img['07-uneven'], cam);
+  const f = t < 0.2 ? 1 : eo((t - W('n-1', 3)) / 0.35);
+  picture(c, img['06-smirk-right'], cam);
   vignette(c);
   c.save();
   c.globalAlpha = t >= NOBODY ? 0.8 + 0.2 * Math.cos((t - NOBODY) * 2 * Math.PI * 1.5) : 1;
   stroke(c, [[433, 440], [433, 1010]].map((p) => toScreen(p, cam)), CYAN, 6, [22, 16]);
-  level(c, cam, [205, 410], 488, CYAN, fb); level(c, cam, [456, 661], 456, YELLOW, fb);
-  level(c, cam, [215, 312], 842, CYAN, fm); level(c, cam, [578, 675], 806, YELLOW, fm);
+  level(c, cam, [195, 318], 840, CYAN, f); level(c, cam, [570, 693], 812, YELLOW, f);
   c.restore();
   // layout.js has y 300 and 452: 32 px down so the cover passes the 3:4 crop check
   slamWords(c, "YOUR FACE ISN'T", t, -1, { y: 332, size: 104 });
@@ -130,62 +122,37 @@ function hook(c, img, t) {
   slamWords(c, "NOBODY'S IS", t, t >= NOBODY ? NOBODY : -1, { y: 1410, size: 92, box: CYAN });
 }
 
-// The raised brow's line rides on top of the brow (picture y 485 to 461) with the arrow above it, bobbing 10 px; the
-// round timer empties from 1 to 0 over the viewer's turn.
-function browShot(c, img, t, { cam, to: pose, bumps, k, x, line, color, timer, from, until, startT }) {
-  picture(c, posed(img['01-front'], img[pose], bumps, k), cam);
-  vignette(c);
-  if (t >= startT) {
-    const y = mix(485, 461, k), [sx, sy] = toScreen([x, 440 + (y - 461)], cam), bob = 10 * Math.sin((t - startT) * 2 * Math.PI * 1.3);
-    c.save();
-    c.globalAlpha = clamp((t - startT) / 0.15);
-    up(c, sx, sy - 90 + bob, 90, color);
-    level(c, cam, line, y, color);
-    c.restore();
-  }
-  if (t >= from) dial(c, t, { x: timer, y: 560, r: 96, big: 'YOU', small: 'NOW', fill: 1 - clamp((t - from) / (until - from)), color, at: from });
-}
-
-// 2. Left brow: his face neutral, TRY IT then LEFT BROW ONLY; from "left" his left brow goes up and stays up; the timer
-// comes in just before the voice stops and empties through the viewer's turn.
-function leftBrow(c, img, t) {
-  browShot(c, img, t, { cam: leftCam(t), to: '03-brow-left', bumps: BROW_L, k: browL(t), x: 308, line: [205, 410], color: CYAN, timer: 885,
-    from: END('n-2') - 0.5, until: V['n-3'], startT: W('n-2', 5) });
-  if (t < W('n-2', 2)) slamWords(c, 'TRY IT', t, W('n-2', 0), { y: 300, size: 136 });
-  else slamWords(c, 'LEFT BROW ONLY', t, W('n-2', 2), { y: 300, size: 118 });
-}
-
-// 3. Right brow: a hard cut, the left brow down; his right brow up on "just", the yellow line and arrow, the timer on the
-// left; the chip BOTH MOVE? ALSO NORMAL early, so there is time to read it.
-function rightBrow(c, img, t) {
-  browShot(c, img, t, { cam: rightCam(t), to: '04-brow-right', bumps: BROW_R, k: browR(t), x: 558, line: [456, 661], color: YELLOW, timer: 195,
-    from: END('n-3'), until: V['n-4'], startT: W('n-3', 1) });
-  slamWords(c, 'RIGHT BROW ONLY', t, W('n-3', 0), { y: 300, size: 118, box: WHITE });
-  // layout.js has y 1440: 22 px down, clear of his mouth at the end of the push
-  chip(c, t, [[W('n-3', 1), 'BOTH MOVE? ALSO NORMAL']], { x: 500, y: 1462, size: 36 });
-}
-
-// 4. The smirks: SMIRK LEFT with his left mouth corner up and the cyan arrow; a hard cut to SMIRK RIGHT, the yellow arrow.
-function smirk(c, img, t, { to, k, bumps, x, color }) {
-  const cam = smirkCam(t);
+// A smirk: his mouth corner goes up on its word with an arrow beside it, bobbing 10 px; when the voice stops, the round
+// timer YOU NOW empties through the viewer's turn (from, until).
+function smirk(c, img, t, { cam, to, k, bumps, at, x, color, from, until }) {
   picture(c, posed(img['01-front'], img[to], bumps, k), cam);
   vignette(c);
-  const [sx, sy] = toScreen([x, 812], cam);
-  c.save();
-  c.globalAlpha = clamp(k * 3);
-  up(c, sx, sy - 130 + 20 * (1 - k), 90, color);
-  c.restore();
-}
-function smirkLeft(c, img, t) {
-  smirk(c, img, t, { to: '05-smirk-left', k: smirkL(t), bumps: SMIRK_L, x: 230, color: CYAN });
-  slamWords(c, 'SMIRK LEFT', t, W('n-4', 1), { y: 300, size: 124 });
-}
-function smirkRight(c, img, t) {
-  smirk(c, img, t, { to: '06-smirk-right', k: smirkR(t), bumps: SMIRK_R, x: 636, color: YELLOW });
-  slamWords(c, 'SMIRK RIGHT', t, SMIRK_R_AT, { y: 300, size: 124, box: WHITE });
+  if (t >= at) {
+    const [sx, sy] = toScreen([x, 812], cam), bob = 10 * Math.sin((t - at) * 2 * Math.PI * 1.3);
+    c.save();
+    c.globalAlpha = clamp((t - at) / 0.12);
+    up(c, sx, sy - 130 + 20 * (1 - k) + bob, 90, color);
+    c.restore();
+  }
+  if (t >= from) dial(c, t, { x: 540, y: 1368, r: 104, big: 'YOU', small: 'NOW', fill: 1 - clamp((t - from) / (until - from)), color, at: from });
 }
 
-// 5. Normal: his face relaxed; LEFT? and RIGHT? come in on their words, then bounce in turn (14 px) like a vote; the safety
+// 2. TRY IT on his neutral face, then SMIRK LEFT: his left mouth corner up, the cyan arrow, the viewer's turn.
+function smirkLeft(c, img, t) {
+  const at = W('n-3', 0);
+  smirk(c, img, t, { cam: leftCam(t), to: '05-smirk-left', k: smirkL(t), bumps: SMIRK_L, at, x: 230, color: CYAN, from: END('n-3') - 0.15, until: V['n-4'] });
+  if (t < at) slamWords(c, 'TRY IT', t, W('n-2', 0), { y: 300, size: 136 });
+  else slamWords(c, 'SMIRK LEFT', t, at, { y: 300, size: 124 });
+}
+
+// 3. SMIRK RIGHT: a hard cut, his face neutral again, then the right corner up, the yellow arrow, the viewer's turn.
+function smirkRight(c, img, t) {
+  const at = W('n-4', 0);
+  smirk(c, img, t, { cam: rightCam(t), to: '06-smirk-right', k: smirkR(t), bumps: SMIRK_R, at, x: 636, color: YELLOW, from: END('n-4') - 0.15, until: V['n-5'] });
+  slamWords(c, 'SMIRK RIGHT', t, at, { y: 300, size: 124, box: WHITE });
+}
+
+// 4. Normal: his face relaxed; LEFT? and RIGHT? come in on their words, then bounce in turn (14 px) like a vote; the safety
 // chip from the start of the shot; THAT'S NORMAL.
 function normal(c, img, t) {
   const vote = t >= W('n-5', 2) ? Math.sin((t - W('n-5', 2)) * 2 * Math.PI * 1.5) : 0;
@@ -198,7 +165,7 @@ function normal(c, img, t) {
   chip(c, t, [[V['n-5'] + 0.2, 'SUDDEN DROOP ON ONE SIDE? GET HELP FAST']], { x: 516, y: 1450, size: 30 });
 }
 
-// 6. The scan, the first time the app is seen: the blurred picture and two rows of the app's real scan result (only these
+// 5. The scan, the first time the app is seen: the blurred picture and two rows of the app's real scan result (only these
 // two, cropped as in layout.js), popping in on "face" and "checks"; the two chips; HOW EVENLY / BOTH SIDES MOVE.
 function scan(c, img, t) {
   picture(c, img['01-front'], scanCam(t), `${GRADE} blur(14px)`);
@@ -211,7 +178,7 @@ function scan(c, img, t) {
   chip(c, t, [[W('n-6', 3), 'NOT A MEDICAL TEST']], { x: 510, y: 1330, size: 36 });
 }
 
-// 7. The App Store card (021's).
+// 6. The App Store card (021's).
 function card(c, img, t) {
   endCard(c, t, img.icon, img['02-straight'], { cardAt: W('n-7', 1), wordsAt: V['n-7'] + 0.1 });
   slamWords(c, 'LEFT OR RIGHT?', t, W('n-7', 3), { y: 300, size: 110 });
@@ -220,9 +187,9 @@ function card(c, img, t) {
 // ---- Captions: 2-3 words, *keyword* in yellow, on the words' own times; each ends at the next cut ---------------------
 const CAPS = endAtCuts(captions({
   'n-1': ["Your face *isn't*", '*symmetrical.*', "*Nobody's* is."],
-  'n-2': ['*Try* it.', 'Raise just your', '*left* eyebrow.'], // build.md's 'your left eyebrow.' ran into the Reels buttons
-  'n-3': ['Now just', 'your *right.*'],
-  'n-4': ['Now *smirk left.*', '*Smirk right.*'],
+  'n-2': ['*Try* it.'],
+  'n-3': ['*Smirk left.*'],
+  'n-4': ['*Smirk right.*'],
   'n-5': ["One side's", '*easier,* right?', "That's *normal.*"],
   'n-6': ["FaceRep's", '*face scan*', 'checks that:', 'how *evenly*', 'both sides *move.*'],
   'n-7': ['Which side won:', '*left* or *right?*'],
@@ -245,11 +212,9 @@ const moved = (bumps, k) => Object.fromEntries(Object.entries(FRONT_SPOTS).map((
 function check(t) {
   const i = shotAt(t), [start, shot] = SHOTS[i], end = shotEnd(i);
   const face = {
-    hook: () => faceBoxes(hookCam(t), moved(BOTH_R, 1)),
-    leftBrow: () => faceBoxes(leftCam(t), moved(BROW_L, browL(t))),
-    rightBrow: () => faceBoxes(rightCam(t), moved(BROW_R, browR(t))),
-    smirkLeft: () => faceBoxes(smirkCam(t), moved(SMIRK_L, smirkL(t))),
-    smirkRight: () => faceBoxes(smirkCam(t), moved(SMIRK_R, smirkR(t))),
+    hook: () => faceBoxes(hookCam(t), moved(SMIRK_R, 1)),
+    smirkLeft: () => faceBoxes(leftCam(t), moved(SMIRK_L, smirkL(t))),
+    smirkRight: () => faceBoxes(rightCam(t), moved(SMIRK_R, smirkR(t))),
     normal: () => faceBoxes(normalCam(t), FRONT_SPOTS),
     scan: () => ({}), // a panel shot: his face is blurred behind the rows
     card: () => faceBoxes({ fx: 0, fy: 0, sx: (1080 - 670) / 2, sy: 230, k: 670 / 720 }, PROFILE_SPOTS), // endCard's picture
@@ -261,12 +226,12 @@ export const REEL = {
   seconds: REEL_SECONDS,
   bpm: 120,
   screens: ['scan-result'],
-  art: ['01-front', '02-straight', '03-brow-left', '04-brow-right', '05-smirk-left', '06-smirk-right', '07-uneven'],
-  stills: [0, 1.0, 2.7, 3.7, 6.6, 7.0, 8.7, 10.3, 11.6, 12.4, 13.6, 14.8, 17.6, 20.4].map(round2),
-  // For page/sound.js: a hit on the cover and on each cut (the second smirk included), with a whoosh into each cut; dings
+  art: ['01-front', '02-straight', '05-smirk-left', '06-smirk-right'],
+  stills: [0, 1.0, 2.7, 3.7, 4.4, 5.6, 6.5, 7.6, 8.9, 10.0, 11.5, 14.0, 16.8].map(round2),
+  // For page/sound.js: a hit on the cover and on each cut and on "Smirk left", with a whoosh into each cut; dings
   // on "normal." and the App Store card.
   cues: {
-    hits: SHOTS.map(([at]) => at),
+    hits: [...SHOTS.map(([at]) => at), W('n-3', 0)].sort((a, b) => a - b),
     cuts: SHOTS.slice(1).map(([at]) => at),
     dings: [W('n-5', 4), W('n-7', 1)],
     end: END('n-7') + 0.6,

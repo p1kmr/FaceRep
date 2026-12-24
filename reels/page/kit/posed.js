@@ -1,6 +1,6 @@
 // From one picture of him to another (same framing): a real expression, not a pushed one. Made for 031-034 (the owner,
 // 22 Dec 2026: smirks moved by code don't look natural). His two smiles are generated pictures (reels/new-poses.md); 031's
-// brows and smirks still come from reels/blend.py.
+// smirks are one side of the real one (reels/blend.py).
 
 import { clamp } from '/page/explain.js';
 import { bumped } from '/page/kit/bumped.js';
@@ -26,12 +26,11 @@ export function posed(from, to, bumps, k, steps = 12) {
   return cache.get(step);
 }
 
-// How far his face travels to each picture, from 01-front (picture px, screen left; flip() for the other side). BROW_UP and
-// SMIRK: blend.py's pictures (031). SMILE: 04-real-smile. MOUTH_SMILE: 03-mouth-smile, the cheeks still. SMILE_TO_REAL: from
+// How far his face travels to each picture, from 01-front (picture px, screen left; flip() for the other side). SMIRK:
+// 031's 05-smirk-left. SMILE: 04-real-smile. MOUTH_SMILE: 03-mouth-smile, the cheeks still. SMILE_TO_REAL: from
 // 03-mouth-smile on to 04-real-smile. Read off the mouth corners, the lower lip, the cheeks and the lower lids; the brows stay.
 export const flip = (b) => b.map(([x, y, rx, ry, ux, uy]) => [866 - x, y, rx, ry, -ux, uy]);
-export const BROW_UP = [[305, 497, 118, 42, 0, 21], [309, 556, 62, 20, 0, 6]];
-export const SMIRK = [[331, 838, 60, 44, 5, 25], [300, 715, 105, 80, 0, 10]];
+export const SMIRK = [[337, 838, 97, 50, 23, 24], [300, 715, 105, 80, 0, 10]];
 const LIDS = [[310, 604, 58, 24, 0, 3], [556, 604, 58, 24, 0, 3]], CHEEKS = [[300, 715, 105, 80, 0, 10], [566, 715, 105, 80, 0, 10]];
 export const SMILE = [[337, 838, 97, 50, 23, 24], [532, 838, 97, 50, -22, 24], [434, 878, 70, 30, 0, 6], ...CHEEKS, ...LIDS];
 export const MOUTH_SMILE = [[337, 838, 97, 50, 17, 13], [532, 838, 97, 50, -20, 18], [434, 878, 70, 30, 0, 5]];

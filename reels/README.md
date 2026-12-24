@@ -35,7 +35,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `preview/` | a rough preview MP4 without Chrome (cloud sessions where Chrome can't be installed): `record.mjs` runs a reel's draw calls in node and writes them out, `replay.py` draws them again with cairo (cairocffi, numpy, the Anton and Inter fonts), `beat.py` is a numpy copy of `page/sound.js`; no voice, and fonts, shadows and the beat are close to Chrome's, not the same. See `preview/README.md` |
 | `words.mjs` | prints when each word is said in each voice clip, for captions timed to the voice |
 | `new-poses.md` | his smiles, smirks and brows as generated edits of `01-front.png`: the prompts, how each is checked and lined up, and which are done (24 Dec) |
-| `blend.py` | expressions blended from the pictures of the guy we already have (031's brows and smirks until the generated ones come, 032's fish face with his normal eyes), free and always the same man; `page/kit/posed.js` glides from one picture to the next (22 Dec) |
+| `blend.py` | expressions blended from the pictures of the guy we already have (031's smirks: one side of his generated smile; 032's fish face with his normal eyes), free and always the same man; `page/kit/posed.js` glides from one picture to the next |
 | `pose.sh` | a new pose of the guy, made on the Mac as an edit of `art/01-front.png` with Antigravity's image tool (agy), never from words alone, so he stays the same man (14 Dec); 864 x 1536 png |
 | `screens.mjs` | copies FaceRep's store capture (real screens) into `reels/screens/`, optionally taking them first |
 | `assets/` | the Anton font with its licence, and the app icon (copied from FaceRep's `app/assets/`) |

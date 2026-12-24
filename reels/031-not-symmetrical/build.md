@@ -1,7 +1,7 @@
 # 031 · Your face isn't symmetrical: how to build it
 
-**Changed on 22 Dec, after the first build:** his brows and smirks are now real pictures (`../blend.py`, `kit/posed.js`), not pixels moved with
-`bumped()` or `lifted()`. Where this guide or `target/` shows the old way, `reel.js` is right.
+**This guide is the first version (22 Dec). On 24 Dec the two eyebrow shots were cut** and the smirks became one side of his generated
+smile. `reel.js` and `script.md` are right; the scan, normal and card shots below still hold.
 
 Read `../DUET.md` first. **The idea:** the viewer tries each move on their own face, along with him, and learns that uneven is
 normal. Screen left is LEFT: his picture works as the viewer's mirror. Cyan is always left, yellow is always right.

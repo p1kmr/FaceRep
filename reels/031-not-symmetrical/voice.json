@@ -1,12 +1,12 @@
 {
   "cast": {
-    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, daring a friend to try something on TikTok: playful, quick, a grin in the voice. 'Nobody's is.' is a relaxed shrug. The commands ('Raise just your left eyebrow', 'Now just your right', 'Smirk left. Smirk right.') are crisp and teasing. 'That's normal.' is warm and sure. The FaceRep line is light and factual, not a sales voice. The last question is a challenge" }
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, daring a friend to try something on TikTok: playful, quick, a grin in the voice. 'Nobody's is.' is a relaxed shrug. The commands ('Smirk left. Smirk right.') are crisp and teasing. 'That's normal.' is warm and sure. The FaceRep line is light and factual, not a sales voice. The last question is a challenge" }
   },
   "lines": [
     { "id": "n-1", "who": "narrator", "text": "Your face isn't symmetrical. Nobody's is." },
-    { "id": "n-2", "who": "narrator", "text": "Try it. Raise just your left eyebrow." },
-    { "id": "n-3", "who": "narrator", "text": "Now just your right." },
-    { "id": "n-4", "who": "narrator", "text": "Now smirk left. Smirk right." },
+    { "id": "n-2", "who": "narrator", "text": "Try it." },
+    { "id": "n-3", "who": "narrator", "text": "Smirk left." },
+    { "id": "n-4", "who": "narrator", "text": "Smirk right." },
     { "id": "n-5", "who": "narrator", "text": "One side's easier, right? That's normal." },
     { "id": "n-6", "who": "narrator", "text": "FaceRep's face scan checks that: how evenly both sides move." },
     { "id": "n-7", "who": "narrator", "text": "Which side won: left or right?" }
