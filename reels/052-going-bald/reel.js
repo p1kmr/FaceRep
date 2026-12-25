@@ -93,8 +93,8 @@ function blame(c, img, t) {
   him(c, img, freed ? '05-soft-smile-cut' : '01-front-cut', LINEUP(t), { up: () => hair(c, freed ? { mood: 'shock', arms: [1.9, 1.9], tall: 1 + 0.08 * ring(t, NOT) } : { mood: 'sad', arms: [0.35, 1.2 + 0.1 * Math.sin(t * 20)], look: [0.3, 1], lean: 62 }) });
   const shake = freed ? 0 : 3 * Math.sin(t * 52);
   cap(c, 620 + shake, mix(1900, 1372, in_) - hop, { k: 0.72, rot: freed ? 0.06 * Math.sin(s * 9) : 0, mood: freed ? 'happy' : 'scared', look: freed ? [0, 0] : [-0.9, -0.5], arms: freed ? [2.3 + 0.3 * Math.sin(t * 16), 2.3 - 0.3 * Math.sin(t * 16)] : [0.28, 0.28] });
-  if (freed) board(c, 620, 1452 + 10 * ring(t, NOT), 'PROBABLY', 'INNOCENT', { rot: -0.03 + 0.05 * ring(t, NOT), color: '#1F7A4B' });
-  else if (in_ > 0) board(c, 620 + shake, mix(1980, 1452, in_), 'SUSPECT', 'THE HAT', { rot: 0.012 * Math.sin(t * 50) });
+  if (freed) board(c, 620, 1436 + 10 * ring(t, NOT), 'PROBABLY', 'INNOCENT', { rot: -0.03 + 0.05 * ring(t, NOT), color: '#1F7A4B' });
+  else if (in_ > 0) board(c, 620 + shake, mix(1980, 1436, in_), 'SUSPECT', 'THE HAT', { rot: 0.012 * Math.sin(t * 50) });
   if (!freed) hand(c, 'point', mix(-420, 26, eo((t - BLAME - 0.18) / 0.22)) + 12 * Math.sin(t * 13), 1330, { rot: 1.42, k: 0.82 });
   if (!freed) slamWords(c, "IT'S THE HAT", t, W('n-1', 5), { y: 298, size: 132, box: RED_LINE, color: WHITE });
   else if (s < 0.3) { slamWords(c, "IT'S THE HAT", t, 0, { y: 298, size: 132, box: RED_LINE, color: WHITE }); cross(c, 540, 298, s / 0.18, 96); }

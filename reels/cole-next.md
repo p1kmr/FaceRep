@@ -7,22 +7,22 @@ Written 26 Dec 2026. Read this before you touch 048 to 062. The words are in `co
 
 | Reels | State |
 |---|---|
-| 048 to 057 (Drive 57 to 66) | Built: captions carry every word, the phonk beat with comic sound effects, no voice yet. `check.mjs` runs them without errors. **They were rendered without Chrome** (a canvas in node), so no one has seen them in this repo's own `render.mjs` yet |
+| 048 to 057 (Drive 57 to 66) | Built: captions carry every word, the phonk beat with comic sound effects, no voice yet (the owner: none unless asked). First made without Chrome; **all ten rendered in Chrome on the Mac on 26 Dec** and looked at, two frames a second |
 | 058 to 062 (Drive 67 to 71) | Scripts only |
 
 `check.mjs` gives 0 box warnings, except 050 (2: the label on the balm stick) and 057 (16: looked at one by one, listed in its `script.md`).
 The MP4s are not in git, as always (`out/` is ignored). Each reel's post text is in its `post.txt`.
 
-## First, on the Mac: try 048 in Chrome
+## Tried in Chrome on the Mac, 26 Dec 2026
 
-    node reels/check.mjs reels/048-quit-in-january
-    node reels/render.mjs reels/048-quit-in-january --stills      look at every still
-    node reels/render.mjs reels/048-quit-in-january               look at frames of the MP4, listen to the whole of it
+All ten: `check.mjs`, `--stills` and the MP4. Captions, chips and the store card sit where they should. Two things were off and are fixed:
 
-What can differ from the first render: captions are Avenir Next in Chrome (they were Inter), chips are Menlo, the store card uses Apple's font, so
-words can be a few pixels wider; and the sound is Chrome's own, where the first one followed its formulas. Nobody has listened to these ten while
-making them: the levels were only measured. If 048 is right, the other nine use the same shared code. If something is off in `page/cole/` or
-`page/comic/`, fix it there once, then look at all ten again.
+- The lettering on bubbles, boards and signs sat 0.11 of its size too high, because Chrome's `textBaseline = 'middle'` puts Anton's capitals higher
+  than the first renderer did. `letters()` in `page/cole/ink.js` now sets them by the baseline. The titles (`slamWords`) sit a little high in their
+  boxes too, as in 047 and the reels before it; that is their shared look, so it stays.
+- 052: the caption touched PROBABLY INNOCENT, so the hat's board is 16 px higher.
+
+Nobody has listened to the ten yet: the levels were only measured.
 
 ## Puck's voice
 
@@ -52,6 +52,13 @@ Rules on top of README's: Cole's face stays as in his pictures (brows never up, 
 spots or dirt on his skin unless the reel is about it. Nothing gross: no fluids, no blood, no real-looking skin. No medicine or brand named. The
 wrong claim gets its red cross within half a second. A joke that fits the words, and one or two more: someone who doesn't care about the app should
 still want to send it to a friend. New pictures only as edits of `01-front` (`pose.sh`).
+
+**From 058 on, no loose hands** (the owner, 26 Dec: "try to generate full character"): when a shot needs his hands or his body, it gets a generated
+picture of the whole Cole, not `page/cole/hand.js` beside his bust. The `scene` framing of `pose.sh` allows hands
+(it is only in the owner's newer, uncommitted copy in the main checkout: run that one by its path). Tried on 26 Dec with a standing Cole and a
+yawning one, and both were clearly him. LOOK for `pose.sh`: "hair (thick dark brown messy textured hair, voluminous on top with a few strands on his
+forehead, and a skin fade on the sides), blue eyes, plain black crew-neck t-shirt, the same clean flat 2D cartoon style with bold even dark-brown
+outlines and flat cel colours with one soft shadow tone". Say "his eyebrows flat and low" in every change text: the yawn lifted them a little.
 
 ## Ready to use
 

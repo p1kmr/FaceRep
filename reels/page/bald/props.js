@@ -22,8 +22,8 @@ export function lineup(c) {
 export function board(c, x, y, a, b, { rot = 0, k = 1, color = '#23262B' } = {}) {
   at(c, x, y, { k, rot }, () => {
     ink(c, 'M-218,-62 H218 V62 H-218 Z', { fill: color, inside: () => paint(c, 'M-218,-62 H-190 V62 H-218 Z', 'rgba(255, 255, 255, 0.12)') });
-    letters(c, a, 0, b ? -29 : 0, b ? 40 : 62, b ? '#FFD233' : '#FFFFFF');
-    if (b) letters(c, b, 0, 23, 60, '#FFFFFF');
+    letters(c, a, 0, b ? -33 : 0, b ? 40 : 62, b ? '#FFD233' : '#FFFFFF');
+    if (b) letters(c, b, 0, 18, 58, '#FFFFFF');
   });
 }
 export function confetti(c, t, start, x, y, { n = 34, r = 520 } = {}) {

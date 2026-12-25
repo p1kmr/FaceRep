@@ -39,13 +39,13 @@ export function at(c, x, y, { k = 1, kx = k, ky = k, rot = 0 } = {}, fn) {
 }
 /** A number from 0 to 1 that is always the same for the same n: scattered things, never a random frame. */
 export const rnd = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-/** Anton words flat on a thing (no box), centred. */
+/** Anton words flat on a thing (no box), their capitals centred on (x, y). Set by the baseline: Chrome's 'middle' puts Anton 0.15 of its size too high. */
 export function letters(c, str, x, y, size, color, { maxW } = {}) {
   c.save();
   c.font = `${size}px Anton`;
   c.textAlign = 'center';
-  c.textBaseline = 'middle';
+  c.textBaseline = 'alphabetic';
   c.fillStyle = color;
-  c.fillText(str, x, y + size * 0.04, maxW);
+  c.fillText(str, x, y + size * 0.43, maxW); // half of Anton's capitals (0.86 of the size)
   c.restore();
 }
