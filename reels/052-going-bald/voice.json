@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'You're going bald.' is a flat, blunt statement, then a small beat; 'And you're blaming your hat.' is amused, like he caught him. 'It's probably not the hat.' is light, a verdict. 'Mostly, it runs in the family.' is a little sorry and a little cheeky, with a tiny smile on 'runs'. The tight hat line is quick and practical, 'loosen it' is a relief. 'Losing a lot?' is kinder and honest, 'not the comments' is dry. 'FaceRep can't grow hair.' is a plain admission, 'It trains your face.' is sure of itself. The last question is a friendly dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You're going bald. And you're blaming your hat." },
+    { "id": "n-2", "who": "narrator", "text": "It's probably not the hat." },
+    { "id": "n-3", "who": "narrator", "text": "Mostly, it runs in the family." },
+    { "id": "n-4", "who": "narrator", "text": "A really tight hat can pull on your hair, so loosen it." },
+    { "id": "n-5", "who": "narrator", "text": "Losing a lot? See a skin doctor, not the comments." },
+    { "id": "n-6", "who": "narrator", "text": "FaceRep can't grow hair. It trains your face." },
+    { "id": "n-7", "who": "narrator", "text": "Hat or no hat?" }
+  ]
+}
