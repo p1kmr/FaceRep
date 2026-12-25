@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'Shaving won't give you a beard.' is flat and blunt, 'Stop trying.' is dry. 'It grows back thicker.' is a quote in a know-it-all voice; 'No.' is short, 'It doesn't.' is calm. 'Same thickness. Same color. Same speed.' is a steady count of three. 'That's all.' is a shrug. 'That's not a beard. That's stubble.' is teasing. 'FaceRep won't grow one either.' is honest and light. The last question is friendly" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Shaving won't give you a beard. Stop trying." },
+    { "id": "n-2", "who": "narrator", "text": "\"It grows back thicker.\" No. It doesn't." },
+    { "id": "n-3", "who": "narrator", "text": "Same thickness. Same color. Same speed." },
+    { "id": "n-4", "who": "narrator", "text": "The razor leaves a flat tip, so it feels rough. That's all." },
+    { "id": "n-5", "who": "narrator", "text": "That's not a beard. That's stubble." },
+    { "id": "n-6", "who": "narrator", "text": "FaceRep won't grow one either. It trains the muscles." },
+    { "id": "n-7", "who": "narrator", "text": "Beard or no beard?" }
+  ]
+}

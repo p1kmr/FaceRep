@@ -693,3 +693,29 @@ export function siren(s, t, { len = 0.8, level = 1 } = {}) {
 export function tiptoe(s, t, { n = 4, gap = 0.16 } = {}) {
   for (let i = 0; i < n; i++) { tone(s, t + i * gap, { type: 'triangle', freq: [392, 466, 440, 523][i % 4], peak: 0.62, attack: 0.003, decay: 0.09, pan: -0.5 + i * 0.12 }); hiss(s, t + i * gap, { freq: 1800, q: 2, peak: 0.24, decay: 0.03, pan: -0.5 }); }
 }
+/** A Viking blows his horn: one low note that swells, then a fifth up. (060) */
+export function horn(s, t, { len = 0.9, level = 1 } = {}) {
+  const f = s.ctx.createBiquadFilter(), g = s.ctx.createGain(), a = len * 0.55;
+  f.type = 'lowpass'; f.Q.value = 2.5;
+  f.frequency.setValueAtTime(380, t); f.frequency.linearRampToValueAtTime(1500, t + a * 0.6); f.frequency.linearRampToValueAtTime(1900, t + len);
+  env(g.gain, t, 0.95 * level, 0.07, len - 0.07);
+  for (const m of [1, 1.006, 2.003]) {
+    const o = s.ctx.createOscillator(), v = s.ctx.createGain();
+    o.type = 'sawtooth'; v.gain.value = m > 2 ? 0.16 : 0.36;
+    o.frequency.setValueAtTime(139 * m, t); o.frequency.linearRampToValueAtTime(147 * m, t + 0.09); o.frequency.setValueAtTime(147 * m, t + a); o.frequency.exponentialRampToValueAtTime(220 * m, t + a + 0.05);
+    o.connect(v).connect(f); o.start(t); o.stop(t + len + 0.05);
+  }
+  f.connect(g).connect(s.out);
+}
+/** Something pumped up loses its air: a long wet flutter that sinks. (060) */
+export function deflate(s, t, { len = 0.5 } = {}) {
+  const o = s.ctx.createOscillator(), b = s.ctx.createBiquadFilter(), g = s.ctx.createGain(), n = Math.round(len * 34);
+  o.type = 'sawtooth'; b.type = 'bandpass'; b.Q.value = 1.1;
+  o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(95, t + len);
+  b.frequency.setValueAtTime(1500, t); b.frequency.exponentialRampToValueAtTime(520, t + len);
+  g.gain.setValueAtTime(0.0001, t);
+  for (let i = 0; i < n; i++) { const x = t + (i / n) ** 0.9 * len; g.gain.linearRampToValueAtTime(1.1 * (1 - 0.45 * (i / n)), x + 0.006); g.gain.linearRampToValueAtTime(0.12, x + 0.02); }
+  g.gain.linearRampToValueAtTime(0.0001, t + len + 0.03);
+  o.connect(b).connect(g).connect(s.out); o.start(t); o.stop(t + len + 0.05);
+  hiss(s, t, { freq: 2600, to: 900, glide: len, q: 0.8, peak: 0.42, attack: 0.01, decay: len });
+}
