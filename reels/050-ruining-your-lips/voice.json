@@ -1,0 +1,15 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'You're ruining your lips.' is a flat, blunt statement, then a small beat; 'You just licked them.' is quieter and sly, like he caught you. 'It feels good for a second.' is dreamy and relaxed. 'Then the spit dries, and they get even drier.' slows down and gets dry and flat, like in an old western. 'Stop licking. Stop biting. Stop picking.' are three short orders, evenly spaced, like a crossing guard. The balm line is plain and helpful, '30' is clear. 'Now push them forward, like a kiss.' is an easy coach. 'Hold.' is one calm word. The last question is a sly, friendly dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You're ruining your lips. You just licked them." },
+    { "id": "n-2", "who": "narrator", "text": "It feels good for a second." },
+    { "id": "n-3", "who": "narrator", "text": "Then the spit dries, and they get even drier." },
+    { "id": "n-4", "who": "narrator", "text": "Stop licking. Stop biting. Stop picking." },
+    { "id": "n-5", "who": "narrator", "text": "Plain balm, a few times a day. SPF 30 outside." },
+    { "id": "n-6", "who": "narrator", "text": "Now push them forward, like a kiss." },
+    { "id": "n-7", "who": "narrator", "text": "Hold." },
+    { "id": "n-8", "who": "narrator", "text": "That's Pout, in FaceRep. Did you lick them just now?" }
+  ]
+}
