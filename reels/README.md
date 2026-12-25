@@ -11,7 +11,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 | `NNN-name/script.md` | the shots, the words and the post text, for the owner's OK |
 | `cole-next.md` | Cole's reels 048 to 062: where they stand, how to add the voice, how to make the next ones, what is ready to use. Read it before you touch them |
 | `cole-scripts.md`, `cole-scripts-048-057.md` | the approved words of 042 to 047, and of 048 to 057 |
-| `cole-scripts-058-062.md` | the next five Cole reels: words not yet approved by the owner |
+| `cole-scripts-058-062.md` | the words of the Cole reels 058 to 062, approved 26 Dec 2026 |
 | `DUET.md`, `NNN-name/build.md`, `NNN-name/target/` | how someone else builds a finished design (031 to 036): the shared rules, each reel's guide, and its approved stills with the code that drew them |
 | `NNN-name/reel.js` | the same reel as code: one function per shot, cut on the beat |
 | `030-three-mistakes/` | the tips countdown (3 looksmax mistakes, #1 matters most): no AI pictures, the owner's call (14 Dec); the person is Brody, 004's code-drawn bust, always at k 0 so his face's shape never changes, each mistake a WRONG beat snapping to RIGHT; only the app icon is a picture |

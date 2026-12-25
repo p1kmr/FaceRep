@@ -1,7 +1,7 @@
 # Cole's next five reels, 058 to 062: scripts
 
 **Approved by the owner on 26 Dec 2026**, with two lines changed after a look at the sources (061: "muscles", not "little muscles"; 062: "Most people sleep
-on their side"). Don't change a word without asking. Next Drive number: 67.
+on their side"). Don't change a word without asking. All five are built (Drive 67 to 71).
 
 Same rules as 048 to 057 (`cole-scripts-048-057.md`, `cole-next.md`): a harsh "you" hook, the wrong idea first with the red cross, then the fact with
 its source small on screen, about 50 to 60 words, FaceRep only in the last line, a question at the end. No result promised, no before and after, no
