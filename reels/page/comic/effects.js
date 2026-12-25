@@ -684,3 +684,12 @@ export function yawn(s, t, { len = 0.8, pitch = 1, pan = 0, level = 1 } = {}) {
   o.stop(a + d + 0.05);
   hiss(s, a + d * 0.4, { freq: 1100, to: 500, glide: d * 0.5, q: 0.9, peak: 0.28 * level, attack: d * 0.1, decay: d * 0.45, pan });
 }
+/** An alarm: two notes, over and over. (059) */
+export function siren(s, t, { len = 0.8, level = 1 } = {}) {
+  const n = Math.max(2, Math.round(len / 0.17));
+  for (let i = 0; i < n; i++) for (const [m, q] of [[1, 0.26], [1.007, 0.2], [2, 0.08]]) tone(s, t + i * 0.17, { type: 'square', freq: (i % 2 ? 622 : 830) * m, peak: q * level, attack: 0.008, decay: 0.16, pan: i % 2 ? 0.4 : -0.4 });
+}
+/** Somebody on tiptoe: n small high plucks, two by two. (059) */
+export function tiptoe(s, t, { n = 4, gap = 0.16 } = {}) {
+  for (let i = 0; i < n; i++) { tone(s, t + i * gap, { type: 'triangle', freq: [392, 466, 440, 523][i % 4], peak: 0.62, attack: 0.003, decay: 0.09, pan: -0.5 + i * 0.12 }); hiss(s, t + i * gap, { freq: 1800, q: 2, peak: 0.24, decay: 0.03, pan: -0.5 }); }
+}

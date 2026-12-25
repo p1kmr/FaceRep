@@ -11,7 +11,7 @@ the yawn in while a dog, a statue, the moon and his phone yawn. At the end he gi
 |---|---|---|
 | hook | The cover: a park at night, Cole with his teeth clenched, the dog in the middle of a yawn. YOU'RE ABOUT / TO YAWN. Then the moon. | You're about to yawn. |
 | hold | Closer, his cheeks full. The statue (AWAKE SINCE 200 BC) and the phone go. TRY TO / STOP IT. | Try to stop it. |
-| bored | Arms crossed, a snail walks over his shirt. BORED?, crossed out on "not". | You think you're bored. You're not. |
+| bored | Arms crossed, a snail walks over his shirt. BORED?, crossed out at once. | You think you're bored. You're not. |
 | chain | The beat stops. One yawn, a small cloud, goes from the dog to the phone, the statue, behind his head to the moon, and to him. YOU / CAUGHT IT. | You caught it. |
 | study | Three Coles watch the dog on a screen: two yawn, the third smiles, then strains. 2 OUT OF 3 / YAWNED. Small: 222 OF 328 PEOPLE. DUKE STUDY, 2014. | In one study, two out of three people yawned just from watching yawns on video. |
 | video | He points at you; a player's bar shows the reel's own time, YOU ARE HERE. THIS IS / A VIDEO. | This is a video. |

@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'You just touched your face.' is quick, like catching somebody; 'You didn't even notice.' is lower and amused. 'I never do that.' is said in a proud, offended voice, as a quote; 'You do.' is flat and instant. '23 times' is stressed. 'With those hands.' is dry and slow. 'So wash them.' is simple and kind. 'How many?' is a dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You just touched your face. You didn't even notice." },
+    { "id": "n-2", "who": "narrator", "text": "\"I never do that.\" You do." },
+    { "id": "n-3", "who": "narrator", "text": "In one study, medical students did it 23 times an hour." },
+    { "id": "n-4", "who": "narrator", "text": "Almost half went to the mouth, nose or eyes." },
+    { "id": "n-5", "who": "narrator", "text": "With those hands. The ones on your phone all day." },
+    { "id": "n-6", "who": "narrator", "text": "So wash them. Then train your face, don't poke it." },
+    { "id": "n-7", "who": "narrator", "text": "That's FaceRep. Count for one minute. How many?" }
+  ]
+}

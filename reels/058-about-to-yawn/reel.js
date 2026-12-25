@@ -37,7 +37,7 @@ const { V, W, END, seconds: REEL_SECONDS } = timing(WORDS, { after: { 'n-1': 0.2
 const LOOP = 0.3;
 
 // ---- Shots ------------------------------------------------------------------------------------------------------------
-const TRY = W('n-1', 4), STOP = W('n-1', 6), NOT = W('n-2', 5), CAUGHT = W('n-2', 6), TWO = W('n-3', 3), DID = W('n-3', 8);
+const TRY = W('n-1', 4), STOP = W('n-1', 6), XED = W('n-2', 3) + 0.44, CAUGHT = W('n-2', 6), TWO = W('n-3', 3), DID = W('n-3', 8);
 const NOW = W('n-6', 3), REAL = W('n-6', 6), ASK = W('n-7', 2), GIVES = END('n-7') + 0.22;
 const SHOTS = [[0, hook], [TRY - 0.05, hold], [V['n-2'], bored], [CAUGHT - 0.04, chain], [V['n-3'], study], [V['n-4'], video], [V['n-5'], nobody], [V['n-6'], jaw], [NOW - 0.05, reps], [V['n-7'], end]];
 const FLASHED = [hold, bored, chain, study, video, nobody, jaw, reps, end];
@@ -72,13 +72,13 @@ function hold(c, img, t) {
   slamWords(c, 'STOP IT', t, STOP, { y: 446, size: 134, box: YELLOW });
 }
 
-// 3. Bored? A snail has the stage. The red cross lands on "not".
+// 3. Bored? A snail has the stage. The red cross lands in the pause, half a second later.
 const BORE = { ...whole('arms', { eyes: 812, k: 1.42 }) };
 function bored(c, img, t) {
   blueSky(c);
   body(c, img['13-arms-cut'], BORE);
   snail(c, t, mix(-60, 330, (t - V['n-2']) / (CAUGHT - V['n-2'])), 1474, 1.15);
-  wrong(c, 'BORED?', t, W('n-2', 3) - 0.12, NOT, { y: 330, size: 152 });
+  wrong(c, 'BORED?', t, W('n-2', 3) - 0.02, XED, { y: 330, size: 152 });
 }
 
 // 4. You caught it: one yawn goes round. Dog, phone, statue, behind his head to the moon, him.
@@ -212,10 +212,10 @@ export const REEL = {
   bpm: 120,
   screens: [],
   art: ['01-front-cut', '02-stiff-cut', '04-strain-cut', '05-fish-cut', '05-soft-smile-cut', '06-puff-cut', '10-yawn-cut', '11-point-cut', '12-shrug-cut', '13-arms-cut'],
-  stills: [0, W('n-1', 3) + 0.2, TRY + 0.25, STOP + 0.4, W('n-2', 3) + 0.2, NOT + 0.25, HOPS[0] + 0.14, HOPS[1] + 0.14, HOPS[2] + 0.14, HOPS[3] + 0.18, LANDS + 0.15, TWO + 0.5, DID + 0.5, END('n-3') - 0.05, W('n-4', 3) + 0.3,
+  stills: [0, W('n-1', 3) + 0.2, TRY + 0.25, STOP + 0.4, W('n-2', 3) + 0.2, XED + 0.25, HOPS[0] + 0.14, HOPS[1] + 0.14, HOPS[2] + 0.14, HOPS[3] + 0.18, LANDS + 0.15, TWO + 0.5, DID + 0.5, END('n-3') - 0.05, W('n-4', 3) + 0.3,
     W('n-5', 3), W('n-5', 7) + 0.3, W('n-6', 2) + 0.2, REAL, REAL + 0.4, W('n-7', 1) + 0.4, W('n-7', 6) + 0.1, GIVES + 0.12, GIVES + 0.6, REEL_SECONDS - 0.4].map(round2),
   cues: { // for page/sound.js: the beat, the hits, the whooshes. It stops while the yawn goes round, and when he gives in.
-    hits: [0, W('n-1', 2), STOP, NOT, TWO, DID, W('n-4', 2), W('n-5', 1), W('n-6', 2), REAL, V['n-7'], ASK],
+    hits: [0, W('n-1', 2), STOP, XED, TWO, DID, W('n-4', 2), W('n-5', 1), W('n-6', 2), REAL, V['n-7'], ASK],
     cuts: [TRY - 0.05, V['n-2'], V['n-3'], V['n-4'], V['n-5'], V['n-6'], NOW - 0.05, V['n-7']],
     dings: [DID],
     ticks: [],
@@ -227,7 +227,7 @@ export const REEL = {
     list: [
       ['yawn', 0.02, { len: 0.7, pitch: 1.7, pan: 0.4, level: 0.5 }], ['yawn', MOON1[0], { len: 0.75, pitch: 0.8, pan: 0.5, level: 0.5 }],
       ['yawn', STAT1[0], { len: 0.7, pitch: 0.6, pan: -0.5, level: 0.6 }], ['yawn', PHONE1[0], { len: 0.7, pitch: 2.3, pan: -0.2, level: 0.5 }], ['stretch', TRY + 0.05], ['mmph', STOP + 0.2, { n: 3, gap: 0.12 }],
-      ['ticking', V['n-2'] + 0.1, { len: 0.8 }], ['buzzer', NOT],
+      ['ticking', V['n-2'] + 0.1, { len: 0.8 }], ['buzzer', XED],
       ['yawn', HOPS[0], { len: 0.6, pitch: 1.7, pan: 0.4 }], ['yawn', HOPS[1], { len: 0.6, pitch: 2.3, pan: -0.2 }], ['yawn', HOPS[2], { len: 0.65, pitch: 0.62, pan: -0.5 }], ['yawn', HOPS[3], { len: 0.7, pitch: 0.85, pan: 0.5 }],
       ...HOPS.map((x) => ['swish', x]), ['boing', LANDS], ['mmph', LANDS + 0.12, { n: 2, gap: 0.13, up: true }],
       ['yawn', UP.l, { len: 0.8, pitch: 1.05, pan: -0.5, level: 0.7 }], ['yawn', UP.r, { len: 0.8, pitch: 0.95, pan: 0.5, level: 0.7 }],
