@@ -18,7 +18,8 @@ Files and commands in detail: [store-screenshots/README.md](../store-screenshots
   same pictures the app uses (the camera's stand-in pictures are cut from the app's welcome picture, §4).
 - **A free user** (2.3.2). Every screen shows what a free user gets: free exercises only (Cheek Lift, Chin Lift, Brow
   Lift; never a Premium one). Three slides show something Premium and say so in their label: the scan's numbers (3), the
-  scan chart (4) and the Coach (9). Never a hidden Premium or test switch in the app (2.3.1).
+  scan chart (4) and the Coach (9), whose routine may name Premium exercises. Never a hidden Premium or test switch in
+  the app (2.3.1).
 - **One idea per slide.** A short label line, then a headline of 2–3 short lines (about 12 letters a line) with
   **one** highlighted word. The phone is the proof of the headline.
 - **The first three slides sell.** App Store search shows only slides 1–3, so their label lines carry the search
@@ -171,7 +172,8 @@ About 3 minutes a language (`xcrun simctl list devices` shows the UDID; `booted`
 
 **5. Read what you got.** Look at every screen, and at the Coach's answers the script prints: keep a Coach screen
 only when its answers are honest in that language (§1). The script asks for cards (a routine, a reminder) rather than
-technique: the Coach's own words vary from run to run. The timed screens (workouts, scan) can miss by half a second on
+technique: the Coach's own words vary from run to run. An answer that talks about results or weeks isn't kept, not even
+a careful one: take that language again. The timed screens (workouts, scan) can miss by half a second on
 a slow Mac: run that screen again with `--only`.
 
 **6. Frame and cut,** then continue with §6:
@@ -196,7 +198,8 @@ CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" nod
 - **The Coach is Premium** (from 1.0.2). The script takes it last, for every language: it prints the Simulator's app ID
   and waits. In RevenueCat → FaceRep → Customers, open that ID and grant the entitlement `premium` for one day, then
   press Enter. The Worker asks RevenueCat too, and Premium needs no DeviceCheck (which the Simulator doesn't have), so
-  `DEVICECHECK_KEY` stays on. The app keeps showing the real Coach; nothing in it is switched.
+  `DEVICECHECK_KEY` stays on. The app keeps showing the real Coach; nothing in it is switched. To take a language again,
+  add `--only coach --keep-id`: it goes on with the same ID, so the grant still counts.
 
 After the capture, `xcrun simctl status_bar booted clear` gives the Simulator its own clock back.
 
@@ -249,8 +252,7 @@ deck.js` tries another look without changing the file.
 - **One language only:** put `LANGS=en` in front of any step.
 - **Japanese and Korean** are built on their own (`LANGS=ja,ko` in front of `deck.js` and `export.js`; `deck.js` leaves
   out a slide whose screen is missing), then `LANGS=en,es,pt-BR,de,fr,it node deck.js` puts the editor's deck back.
-  Their Coach slide (2026-12-11) needed DeviceCheck off for the capture (§4). Their status bar has the green charging
-  battery (owner: fine), so capture them with `--batteryState charged` to match.
+  Their status bar has the green charging battery (owner: fine), so capture them with `--batteryState charged` to match.
 - **Upload:** export writes `export/<lang>/01–09.jpg`. `git status store-screenshots/export` shows which slides
   changed: replace only those, in every App Store locale that uses that folder (`asc` in `copy.js`: Spanish goes to es-MX and
   es-ES, English to en-US, en-GB, en-AU and en-CA, French to fr-FR and fr-CA).
@@ -266,7 +268,7 @@ deck.js` tries another look without changing the file.
       developer overlay, error, keyboard or half-loaded screen.
 - [ ] Premium content is labelled, and there are no prices anywhere.
 - [ ] Simulator Coach answers were read and are honest in every language.
-- [ ] Only free exercises in the phones; the scan slide shows a face in the oval and no "pretend face" caption.
+- [ ] Only free exercises in the phones (but the Coach's routine, on the slide that says Premium); the scan slide shows a face in the oval and no "pretend face" caption.
 - [ ] A lifted card covers its place in the phone in every language (nothing shows twice).
 - [ ] Web captures only: compare with the real app. They use look-alike icons and Inter instead of SF Pro, so small
       differences are fine, but different screens are not.
@@ -281,6 +283,8 @@ deck.js` tries another look without changing the file.
   `kill $(pgrep -f "[e]xpo start")` and `kill $(pgrep -f "[n]ext dev")`.
 - **The Coach's technique answers vary** and didn't always match the app's own steps (2026-10-19: "push your lower
   jaw forward" for the Chin Lift). The Coach slide shows cards instead; never put an answer on a slide unread.
+- **A big upload stops the Coach:** while an EAS build uploaded, the app said "You seem to be offline" and the capture
+  stopped (2026-12-25). Upload first, then capture.
 - **Anton is wide:** "VOIS COMMENT" (12 letters) wrapped to a fourth line. Count wide letters (M, W, O) extra.
 - **Anton's lines sit close:** the cedilla of "MEÇA." touched the highlighted line under it. Keep letters that reach
   below the line (Ç, Q, J) off a line above another.

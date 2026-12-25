@@ -9,6 +9,8 @@
 // (app/src/i18n/locales/<lang>/*.json). The first three slides show in App Store search, so their labels carry the
 // search words of each language's name and keywords.
 // `asc`: the App Store Connect locales that get this language's screenshots.
+// `chat.routine`, `chat.ask2`: the questions sim-capture.js asks the real Coach (slide 9). `chat.before` is asked first and
+// scrolls out of the picture: after one card the Coach answers with the next card alone, without a word about results.
 // `scanChip`: slide 3's chip, the scan's on-device line. It was the first sentence of scan.json `intro.private` until
 // 1.0.1 made that one long sentence (it now also names the AI rating), so the chip's words are kept here (art.js).
 
@@ -52,7 +54,7 @@ export const COPY = {
       ['COACH CON IA · PREMIUM', '¿Dudas?\nPregunta al\n*Coach*'],
     ],
     chat: {
-      routine: 'Dame una rutina facial rápida',
+      routine: 'Dame 5 minutos para mi cara',
       ask1: '¿Cómo hago bien el Apretón de mandíbula?',
       reply1: 'Aprieta suavemente con las muelas y mantén durante la cuenta. Deja los labios relajados y los hombros abajo. Debes notar que se tensa el músculo delante de las orejas, nunca dolor. Si la mandíbula te cruje o te duele, sáltalo y haz la Relajación de mandíbula.',
       ask2: 'Recuérdame revisar mi postura a las 15:00 entre semana',
@@ -165,6 +167,7 @@ export const COPY = {
       ['AIコーチ・プレミアム', '質問は\n*コーチ*に'],
     ],
     chat: {
+      before: '毎朝8時にワークアウトのリマインダーを設定して',
       routine: 'すぐできる顔のルーティンを組んで',
       ask2: '平日の15時に姿勢のリマインダーを設定して',
     },
@@ -184,6 +187,7 @@ export const COPY = {
       ['AI 코치 · 프리미엄', '궁금하면\n*코치*에게\n물어봐요'],
     ],
     chat: {
+      before: '토요일 오전 10시에 운동 알림을 추가해 줘',
       routine: '빠르게 할 수 있는 얼굴 루틴을 짜 줘',
       ask2: '평일 오후 3시에 자세 점검 알림을 설정해 줘',
     },

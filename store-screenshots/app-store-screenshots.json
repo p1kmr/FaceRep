@@ -580,8 +580,8 @@
             "src": "/art/{locale}/pop-card.png",
             "fit": "contain",
             "transform": {
-              "x": 206,
-              "y": 2113,
+              "x": 203,
+              "y": 2178,
               "width": 1044,
               "height": 450,
               "rotation": -1,

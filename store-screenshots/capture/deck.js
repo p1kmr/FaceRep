@@ -139,10 +139,10 @@ const slides = [
     ],
   }),
   // 9 The Coach: a routine and a reminder it prepared (the real Coach, sim-capture.js); the reminder card lifted out of
-  // the screen. Its place differs by up to 16 pt between languages (597–613): the 16% bigger card covers it in each.
+  // the screen. With Premium it sits in the same place in every language (sim/<lang>/regions.json `card`).
   slide(8, {
     shot: 'coach', device: COACH,
-    images: [lifted('card', '{locale}/pop-card.png', COACH, [17, 605, 406, 155], { pop: 1.16, tilt: -4 })],
+    images: [lifted('card', '{locale}/pop-card.png', COACH, [17, 637, 406, 155], { pop: 1.16, tilt: -4 })],
   }),
 ];
 

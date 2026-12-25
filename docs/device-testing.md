@@ -44,6 +44,9 @@ the right FaceRep values are in `eas.json`.)
 npx eas-cli@latest build --profile production --platform ios
 npx eas-cli@latest submit --platform ios --latest
 ```
+`.easignore` in the repo's root keeps the upload to `app/` (26 MB, about a minute). EAS builds the files on your disk, also
+uncommitted ones in `app/`, so commit first. `npx eas-cli@latest build:inspect --platform ios --profile production --stage
+archive --output <folder>` shows what would go up.
 In App Store Connect → TestFlight, add yourself as an internal tester and install with the TestFlight app. Purchases
 there use the **sandbox** (Settings → App Store → Sandbox Account on the iPhone): nothing is charged, and a monthly
 subscription renews every few minutes.

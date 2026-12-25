@@ -7,7 +7,8 @@
 //        node sim-capture.js [lang …] --regions   (only measures the cards again from the saved screens)
 // Before: build the app into an iPhone 17 Pro Max Simulator and open it once (§4 steps 1–2), then `node camera.js`.
 // The Coach goes last, after every language's other screens: it's Premium, so the script shows the Simulator's app ID
-// and waits until you gave it Premium in RevenueCat (docs/screenshots.md §4).
+// and waits until you gave it Premium in RevenueCat (docs/screenshots.md §4). `--only coach --keep-id` takes it again with
+// the last run's ID, while that still has Premium: no new grant, no waiting.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +24,8 @@ const args = process.argv.slice(2);
 const opt = (name) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : null);
 const DEVICE = opt('device') ?? 'booted';
 const ONLY = opt('only')?.split(',') ?? null;
+const KEEP_ID = args.includes('--keep-id');
+if (KEEP_ID && ONLY?.join() !== 'coach') throw new Error('--keep-id is for --only coach: the other screens show a free user');
 const langs = args.filter((a, i) => !a.startsWith('--') && !['--only', '--device'].includes(args[i - 1]));
 const LOCALES = { en: 'en_US', es: 'es_ES', 'pt-BR': 'pt_BR', de: 'de_DE', fr: 'fr_FR', it: 'it_IT', ja: 'ja_JP', ko: 'ko_KR' };
 
@@ -178,7 +181,8 @@ async function measure(lang) {
 async function coach(lang, out) {
   await launch(lang);
   await sleep(6); // the app asks RevenueCat again at each launch
-  const questions = [COPY[lang].chat.routine, COPY[lang].chat.ask2];
+  const { chat } = COPY[lang];
+  const questions = [chat.before, chat.routine, chat.ask2].filter(Boolean);
   for (const q of questions) {
     const before = Number(sql("SELECT COUNT(*) FROM chat_messages WHERE role = 'assistant'"));
     simctl('openurl', DEVICE, `facerep://coach?q=${encodeURIComponent(q)}&send=1`);
@@ -210,8 +214,10 @@ if (args.includes('--regions')) {
 }
 
 // Every screen but the Coach shows a free user (docs/screenshots.md §1): start from a new app ID, never one with Premium.
-seed(['--new-id']);
-simctl('keychain', DEVICE, 'reset');
+if (!KEEP_ID) {
+  seed(['--new-id']);
+  simctl('keychain', DEVICE, 'reset');
+}
 
 const wanted = SCREENS.filter((s) => !ONLY || ONLY.includes(s.name));
 const runLangs = langs.length ? langs : LANGS;
@@ -232,9 +238,11 @@ for (const lang of runLangs) {
 }
 const coachScreen = wanted.find((s) => s.coach);
 if (coachScreen) {
-  seed(coachScreen.seed);
-  await launch(runLangs[0]); // makes the app ID when this run started with a new one
-  await waitForPremium();
+  if (!KEEP_ID) {
+    seed(coachScreen.seed);
+    await launch(runLangs[0]); // makes the app ID when this run started with a new one
+    await waitForPremium();
+  }
   for (const lang of runLangs) {
     seed(coachScreen.seed);
     cameras(coachScreen.camera);

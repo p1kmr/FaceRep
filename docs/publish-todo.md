@@ -100,8 +100,9 @@ Re-check before acting: from the repo root run
   - [ ] A budget alert (Google Cloud → Billing → Budgets & alerts), so a jump in Coach use shows up by email.
   - [x] Deploy the Worker: live since 2026-10-24 at `c36de57`, the latest Worker commit (checked 2026-11-25).
   - The consent screen and paywall texts naming Google ship with the next build (build 13).
-- **Cloudflare Workers Paid ($5 a month)** (optional now). Workers AI is only the backup, so its 10,000 free neurons a
-  day are plenty; Workers Paid still lifts the 100,000 requests a day (docs/premium.md).
+- **Cloudflare Workers Paid ($5 a month)**: recommended before 1.0.2 is submitted. The 10,000 free neurons a day of
+  Workers AI (the Coach's backup) are shared by every Worker of the account. On 2026-12-25 they ran out while Gemini had
+  no credit, and the Coach answered nobody until 00:00 UTC. It also lifts the 100,000 requests a day (docs/premium.md).
 
 ## 1. Build 7 and device test (AI builds, owner tests)
 Build 1.0.0 (7) is attached to version 1.0: built from `63d80f7`. It has the App Review fixes of 2026-10-09
@@ -395,8 +396,7 @@ the regular price. It also loads the plans again each time it opens, and Buy tri
       trial line) is covered only by the unit test.
 - [ ] The subscriptions' review note went in without its new end (docs/launch.md §6). It's true without it; add it
       only if Apple asks about the trial.
-- The 1.0 review videos are in `~/personal/facerep-review-videos`, outside the repo: EAS uploads untracked files with
-  the build.
+- The 1.0 review videos are in `~/personal/facerep-review-videos`, outside the repo.
 
 ## 7. Version 1.0.1: the AI rating (docs/face-rating.md)
 Added 2026-12-10 with the new English name (docs/launch.md §3). One photo, rated by Google Gemini out of 10; free: one
@@ -509,23 +509,32 @@ Done on 2026-12-25:
 - [x] App Store Connect, version 1.0.2 (manual release): What's New and description in all 13 locales and the review
       notes, read back equal to docs/store-listing.md and docs/launch.md §6; the live 1.0.1 page is unchanged. No review
       submission was made: the owner does that on the website.
+- [x] Promotional text of 1.0.2 in all 13 locales, read back equal to docs/store-listing.md.
 - [x] Screenshots 3 and 4 again in eight languages, on the draft in all 13 locales. The other slides still match the app
       (slide 8 shows two onboarding dots; from 1.0.2 there are three).
+- [x] Screenshot 9 (the Coach) again in eight languages, on the draft in all 13 locales: its label says Premium, and no
+      answer on it talks about results. All nine slides read back equal to `store-screenshots/export`.
+- [x] Build 18 (1.0.2) from `2f48782`: EAS `171960ae-7485-435e-965d-0367ab79ff83`, ASC `b72123d8-7a9d-4bb0-b5ca-b04f1c59c506`,
+      VALID and in internal TestFlight testing. Not the one to submit: it can draw a button's label 4 points small (below).
+      Build number 17 was never uploaded. `.easignore` keeps the upload to `app/`.
+- [x] `asc validate`: the one blocking issue is the missing build.
+
+Found on 2026-12-25 while taking screenshot 9, fixed on `claude/scan-first-premium`, waiting for the owner's go-ahead:
+- [ ] **App: a button's label could turn 4 points small.** It depends on where the button sits on the page, in every
+      language, also in 1.0.1. The cause is iOS's own text shrinking (`app/src/utils/fitLine.ts`). Needs a new build (19).
+- [ ] **Worker: the Coach promised results** ("you will start to see changes in muscle tone over several weeks"), and the
+      backup model's hidden mark `<|channel>thought` showed up in the chat. Needs a deploy (rollback: `20766a86`), then the
+      Coach asked for a routine in all eight languages.
 
 Left, in this order:
-- [ ] **The build** (owner's go-ahead): from a clean checkout of `main` that has only `app/` (25 MB instead of 425 MB):
-      `git worktree add --no-checkout --detach ../facerep-build origin/main`, then in it `git sparse-checkout set app` and
-      `git checkout --detach origin/main`, `npm ci` in `app/`, and `npx eas-cli@latest build --profile production
-      --platform ios --auto-submit`. Only the version changed in the native settings since build 16.
-- [ ] Test on an iPhone with that TestFlight build: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2 lines),
+- [ ] **Gemini has no credit** (Google answered "402: Your prepayment credits are depleted" on 2026-12-25): the AI rating
+      can't answer anyone, also in 1.0.1, and the Coach runs on its backup only. The owner adds credit in Google AI Studio
+      to the key's project, or sets a key of a paid project. It must work before the submission: people pay for the AI
+      from 1.0.2 (2.1; the reviewer will try it). A new key, from `worker/`: `npx wrangler secret put GEMINI_API_KEY`. The
+      test: `node scripts/rate-test.mjs photo.jpg`.
+- [ ] The Worker deploy and the new build (above).
+- [ ] Test on an iPhone with the new TestFlight build: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2 lines),
       first as an update over 1.0.1, then as a new install, then a sandbox purchase.
-- [ ] Screenshot 9 (the Coach) again in every language: its label still says 3 free answers a month (2.3.2). It needs
-      Premium for one day in RevenueCat for the Simulator's app ID (docs/screenshots.md §4).
-- [ ] Promotional text of 1.0.2 (docs/store-listing.md). The draft still has 1.0.1's, which names the AI rating without
-      saying that it needs Premium. Each version has its own, so the draft's can change without touching the live page.
-- [ ] **Gemini with billing** (Google AI Studio, the key's project), before the submission: the AI rating uses Gemini only,
-      and from 1.0.2 people pay for it (2.1; the reviewer will try it). From `worker/`: `npx wrangler secret put
-      GEMINI_API_KEY`, then `node scripts/rate-test.mjs photo.jpg`. The Coach has a backup model.
 - [ ] Attach the build, `asc validate`, then the owner submits on the website.
 - [ ] App Privacy: nothing new to declare. The app version goes with each AI request and isn't stored.
 - [ ] A native speaker checks the new lines in `scan.json`, `onboarding.json`, `coach.json` and `paywall.json` (made with
