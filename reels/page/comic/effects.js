@@ -719,3 +719,22 @@ export function deflate(s, t, { len = 0.5 } = {}) {
   o.connect(b).connect(g).connect(s.out); o.start(t); o.stop(t + len + 0.05);
   hiss(s, t, { freq: 2600, to: 900, glide: len, q: 0.8, peak: 0.42, attack: 0.01, decay: len });
 }
+/** Fingers in a bag of chips: dry little cracks, n of them. far: 0 next to you, 1 miles away. (061) */
+export function crinkle(s, t, { len = 0.5, far = 0, pan = 0 } = {}) {
+  const n = Math.round(len * 46);
+  for (let i = 0; i < n; i++) { const r = Math.sin(i * 91.7 + t * 13) * 43758.5, u = r - Math.floor(r); hiss(s, t + (i / n) * len + u * 0.012, { type: far ? 'bandpass' : 'highpass', freq: 2600 + 4200 * u, q: 0.9, peak: (0.35 + 0.75 * u) * (1 - 0.45 * far), attack: 0.001, decay: 0.012 + 0.02 * u, pan: pan + 0.2 * (u - 0.5) }); }
+}
+/** A cat says so. (061) */
+export function meow(s, t, { len = 0.5, level = 1, pan = 0 } = {}) {
+  const o = s.ctx.createOscillator(), g = s.ctx.createGain(), p = s.ctx.createStereoPanner();
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(520, t); o.frequency.linearRampToValueAtTime(860, t + len * 0.35); o.frequency.exponentialRampToValueAtTime(480, t + len);
+  for (const [a, b, z, q, l] of [[700, 1500, 800, 4, 1.4], [2300, 2900, 2100, 6, 0.7]]) { const f = s.ctx.createBiquadFilter(), v = s.ctx.createGain(); f.type = 'bandpass'; f.Q.value = q; v.gain.value = l; f.frequency.setValueAtTime(a, t); f.frequency.linearRampToValueAtTime(b, t + len * 0.4); f.frequency.linearRampToValueAtTime(z, t + len); o.connect(f).connect(v).connect(g); }
+  env(g.gain, t, 1.1 * level, len * 0.18, len * 0.8);
+  p.pan.value = pan; g.connect(p).connect(s.out); o.start(t); o.stop(t + len + 0.05);
+}
+/** A rotor starts up and flies away: beats of air, faster and faster. (061) */
+export function rotor(s, t, { len = 1.2, level = 1 } = {}) {
+  let a = 0, i = 0;
+  while (a < len) { const u = a / len, on = Math.min(1, 0.45 + u * 1.4) * (u > 0.72 ? (1 - u) / 0.28 : 1); hiss(s, t + a, { freq: 420 + 500 * u, to: 180 + 260 * u, glide: 0.05, q: 0.8, peak: 1.15 * on * level + 0.001, attack: 0.006, decay: 0.05, pan: i % 2 ? 0.3 : -0.3 }); tone(s, t + a, { type: 'triangle', freq: 92 + 70 * u, to: 60 + 50 * u, glide: 0.04, peak: 0.5 * on * level + 0.001, decay: 0.05 }); a += 0.13 - 0.075 * Math.min(1, u * 1.6); i++; }
+}

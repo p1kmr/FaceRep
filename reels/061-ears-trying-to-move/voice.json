@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'Your ears are trying to move.' is low and secret, like a strange fact at night. 'They don't.' is instant. 'Like a cat's.' is amused. '25 million years ago' is slow and impressed. 'Still switched on' is the surprise: brighter. 'FaceRep trains those.' is sure and light. The last question is a playful dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Your ears are trying to move." },
+    { "id": "n-2", "who": "narrator", "text": "You think they just hang there. They don't." },
+    { "id": "n-3", "who": "narrator", "text": "You have muscles around them. Long ago, they turned our ancestors' ears, like a cat's." },
+    { "id": "n-4", "who": "narrator", "text": "We lost that about 25 million years ago." },
+    { "id": "n-5", "who": "narrator", "text": "But when people listened hard in a study, those muscles still switched on." },
+    { "id": "n-6", "who": "narrator", "text": "Your face has more muscles you never think about. FaceRep trains those." },
+    { "id": "n-7", "who": "narrator", "text": "Can you wiggle your ears?" }
+  ]
+}

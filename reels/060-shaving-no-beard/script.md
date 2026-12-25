@@ -34,7 +34,7 @@ frames a second, and the zoom and the razor's cut at 15 to 20. Not listened to b
 
 ## Facts and rules
 
-- Mayo Clinic (Lawrence E. Gibson, M.D.): "Shaving hair doesn't change its thickness, color or rate of growth." Shaving gives the hair a blunt tip,
+- Mayo Clinic: "Shaving hair doesn't change its thickness, color or rate of growth." Shaving gives the hair a blunt tip,
   which can feel coarse for a while. Source: mayoclinic.org, hair removal, faq-20058427.
 - "IT GROWS BACK THICKER" is only ever shown in red with its cross. Never cut a clip or a cover from there.
 - The app promises nothing about hair, and the reel says so. No result, no face rating, no price, nothing about free.
