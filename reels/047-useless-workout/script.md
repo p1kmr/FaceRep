@@ -2,7 +2,7 @@
 
 Hook type: "you", harsh, then useful, the wrong way first and the fact right after it (the owner, 25 Dec 2026; words approved the same day in
 `reels/cole-scripts.md`). 59 words, 22.5 s, 1080 x 1920, the phonk beat, narrator Puck. The voice is recorded. Drive name when made:
-`56 Useless workout`.
+`56 Useless face workout`.
 
 The last of the six with **Cole**, the 2D cartoon guy. Every mistake gets a red title and a red cross; the fix then takes the same place.
 
