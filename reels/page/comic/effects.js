@@ -663,3 +663,24 @@ export function nope(s, t) {
     tone(s, t + d, { freq: a, to: b, glide: len, peak: 0.4, attack: 0.018, decay: len });
   }
 }
+/** A yawn: a breath in, then a long "aaah" that rises a little and falls. pitch: 1 is a man; a dog is higher, a statue lower. (058) */
+export function yawn(s, t, { len = 0.8, pitch = 1, pan = 0, level = 1 } = {}) {
+  hiss(s, t, { freq: 700, to: 1900, glide: len * 0.28, q: 1.1, peak: 0.4 * level, attack: len * 0.18, decay: len * 0.14, pan });
+  const a = t + len * 0.2, d = len * 0.8, o = s.ctx.createOscillator(), g = s.ctx.createGain(), p = s.ctx.createStereoPanner(), f0 = 205 * pitch;
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(f0 * 0.86, a);
+  o.frequency.exponentialRampToValueAtTime(f0 * 1.22, a + d * 0.3);
+  o.frequency.exponentialRampToValueAtTime(f0 * 0.5, a + d);
+  for (const [x, y, z, q, l] of [[420, 860, 380, 3, 1.5], [900, 1320, 760, 4, 0.8], [2500, 2700, 2200, 6, 0.2]]) {
+    const b = s.ctx.createBiquadFilter(), v = s.ctx.createGain(), w = pitch ** 0.4;
+    b.type = 'bandpass'; b.Q.value = q; v.gain.value = l;
+    b.frequency.setValueAtTime(x * w, a); b.frequency.linearRampToValueAtTime(y * w, a + d * 0.32); b.frequency.linearRampToValueAtTime(z * w, a + d);
+    o.connect(b).connect(v).connect(g);
+  }
+  env(g.gain, a, 1.25 * level, d * 0.22, d * 0.76);
+  p.pan.value = pan;
+  g.connect(p).connect(s.out);
+  o.start(a);
+  o.stop(a + d + 0.05);
+  hiss(s, a + d * 0.4, { freq: 1100, to: 500, glide: d * 0.5, q: 0.9, peak: 0.28 * level, attack: d * 0.1, decay: d * 0.45, pan });
+}

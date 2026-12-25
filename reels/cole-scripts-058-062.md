@@ -1,6 +1,7 @@
 # Cole's next five reels, 058 to 062: scripts
 
-**NOT YET APPROVED BY THE OWNER.** Show the owner these words first and build a reel only after a yes to its words. Next Drive number: 67.
+**Approved by the owner on 26 Dec 2026**, with two lines changed after a look at the sources (061: "muscles", not "little muscles"; 062: "Most people sleep
+on their side"). Don't change a word without asking. Next Drive number: 67.
 
 Same rules as 048 to 057 (`cole-scripts-048-057.md`, `cole-next.md`): a harsh "you" hook, the wrong idea first with the red cross, then the fact with
 its source small on screen, about 50 to 60 words, FaceRep only in the last line, a question at the end. No result promised, no before and after, no
@@ -33,7 +34,7 @@ Source: mayoclinic.org hair-removal faq-20058427 ("shaving hair doesn't change i
 Borrow the foam, the razor and the bathroom from 054.
 
 4. 061 YOUR EARS ARE TRYING TO MOVE
-Your ears are trying to move. / You think they just hang there. They don't. / You have little muscles around them. Long ago, they turned
+Your ears are trying to move. / You think they just hang there. They don't. / You have muscles around them. Long ago, they turned
 our ancestors' ears, like a cat's. / We lost that about 25 million years ago. / But when people listened hard in a study, those muscles
 still switched on. / Your face has more muscles you never think about. FaceRep trains those. / Can you wiggle your ears?
 Joke: far away, somebody opens a bag of chips. His ears turn like satellite dishes, then spin and lift him off the ground.
@@ -42,7 +43,7 @@ too small to help hearing, so never say that it does). The ears are cut from his
 
 5. 062 YOU'RE SLEEPING ON YOUR FACE
 You're sleeping on your face. Every night. / "It's just a pillow line. It goes away." For now. / Squish it the same way for years, and
-some lines can stay. / About two out of three people sleep on their side. / So try your back. You'll still roll around 20 times a night.
+some lines can stay. / Most people sleep on their side. / So try your back. You'll still roll around 20 times a night.
 That's normal. / Eight hours of squish. Give your face a few minutes of work. / That's FaceRep. Back, side or stomach?
 Joke: the pillow is a wrestler who pins him for the count of three. In the morning the TV remote is printed on his cheek.
 Source: theaestheticsociety.org press release on Sleep Wrinkles, Aesthetic Surgery Journal 2016 (65 percent side sleepers, about 20
