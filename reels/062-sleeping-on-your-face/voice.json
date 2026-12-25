@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'You're sleeping on your face.' is blunt, 'Every night.' is lower. 'It's just a pillow line. It goes away.' is a quote in a relaxed, careless voice; 'For now.' is dry and dark. 'Some lines can stay' is plain, not scary. 'So try your back.' is kind. 'That's normal.' is warm. 'Eight hours of squish.' is amused. The last question is friendly" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You're sleeping on your face. Every night." },
+    { "id": "n-2", "who": "narrator", "text": "\"It's just a pillow line. It goes away.\" For now." },
+    { "id": "n-3", "who": "narrator", "text": "Squish it the same way for years, and some lines can stay." },
+    { "id": "n-4", "who": "narrator", "text": "Most people sleep on their side." },
+    { "id": "n-5", "who": "narrator", "text": "So try your back. You'll still roll around 20 times a night. That's normal." },
+    { "id": "n-6", "who": "narrator", "text": "Eight hours of squish. Give your face a few minutes of work." },
+    { "id": "n-7", "who": "narrator", "text": "That's FaceRep. Back, side or stomach?" }
+  ]
+}
