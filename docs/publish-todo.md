@@ -526,15 +526,17 @@ Found on 2026-12-25 while taking screenshot 9, fixed on `main` (`38f933f`):
       `6cb4398e-d01f-487d-9c33-0c8ce54c49c3`, VALID and in internal TestFlight testing. **This is the build to test and submit.**
 - [x] Worker: the Coach promised results ("you will start to see changes in muscle tone over several weeks"), and the backup
       model's hidden mark `<|channel>thought` showed up in the chat. Deployed.
-- [ ] Ask the live Coach for a routine in all eight languages, once Gemini or the backup answers again: no answer may talk
-      about results.
+- [ ] Ask the live Coach for a routine in all eight languages, once the Gemini key is set: no answer may talk about
+      results.
 
 Left, in this order:
-- [ ] **Gemini has no credit** (Google answered "402: Your prepayment credits are depleted" on 2026-12-25): the AI rating
-      can't answer anyone, also in 1.0.1, and the Coach runs on its backup only. The owner adds credit in Google AI Studio
-      to the key's project, or sets a key of a paid project. It must work before the submission: people pay for the AI
-      from 1.0.2 (2.1; the reviewer will try it). A new key, from `worker/`: `npx wrangler secret put GEMINI_API_KEY`. The
-      test: `node scripts/rate-test.mjs photo.jpg`.
+- [ ] **Set a paid Gemini key.** The Worker has no `GEMINI_API_KEY`: the secret was removed on 2026-12-25 at 19:34 IST
+      (live version `5846168e-e2e4-4a97-8089-14c55eb72623`, the same code as `5872b9e1`), after Google had answered "402:
+      Your prepayment credits are depleted". So the AI rating can't answer anyone, also in 1.0.1, and the Coach has only
+      its backup, which stops when the Cloudflare account's free daily amount is used up (it starts again at 05:30 IST).
+      The owner sets the key of a project with billing and credit, from `worker/`:
+      `npx wrangler secret put GEMINI_API_KEY`. The test: `node scripts/rate-test.mjs photo.jpg`. It must work before the
+      submission: people pay for the AI from 1.0.2 (2.1; the reviewer will try it).
 - [ ] Test build 19 from TestFlight on an iPhone: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2 lines),
       first as an update over 1.0.1, then as a new install, then a sandbox purchase.
 - [ ] The owner chooses build 19 on the 1.0.2 page and submits, both on the website (an API step shows as "API" there). The
