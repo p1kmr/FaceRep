@@ -26,7 +26,7 @@ Re-check before acting: from the repo root run
 | What | Value |
 |---|---|
 | ASC app / bundle ID | `6820638812` / `com.p1kmr.facerep` |
-| ASC version 1.0.2 | `f32e9fc4-83e8-4466-87ec-482719f8822f` (Prepare for Submission, manual release; made 2026-12-25; review detail `290388b1-0877-44e3-964e-7d8a3a918d4e`) |
+| ASC version 1.0.2 | `f32e9fc4-83e8-4466-87ec-482719f8822f` (Prepare for Submission, manual release; made 2026-12-25; for build 19, which the owner chooses on the website; review detail `290388b1-0877-44e3-964e-7d8a3a918d4e`) |
 | ASC version 1.0.1 | `bfff0f9a-fa50-46b4-840c-d69ae16ec708` (build 16; Ready for Distribution since 2026-12-11) |
 | ASC version 1.0 | `7edc84f2-a25e-4553-a918-45a254d06399` (build 15; WAITING_FOR_REVIEW since 2026-11-07, submission `52452456-62d6-4379-9d07-e32a0d9f8921`; phased release configured) |
 | Version 1.0 localizations | en-US `07839324-ea48-4b9a-9229-0af73cccfde4`, es-MX `0a068905-8d81-473f-9453-bdf9c9d00b70`, es-ES `0a5145c4-eb36-4461-a655-3a0a4d662852`, pt-BR `20db9926-93f5-4fc8-9559-87e8847cc262`, de-DE `f3cbd978-3363-45c8-b877-110196d94a88`, fr-FR `c06b0f6f-9b5a-4fde-aa7e-3936b1a6b3b0`, it `73135207-7e51-4577-b8ba-21ff32ffb9e2` |
@@ -503,7 +503,7 @@ everything else, and all the AI.
 
 Done on 2026-12-25:
 - [x] The branch is merged into `main` (fast-forward).
-- [x] Worker deployed: live version `20766a86-213e-4aab-8f82-f92156225805` (the one before it: `f699f671`). Checked live:
+- [x] Worker deployed: live version `5872b9e1-fb07-434d-a726-ac82e0396021` (rollback: `20766a86`). Checked live:
       `/terms` and `/privacy` show December 25, 2026; a request from 1.0.2 without Premium gets 402 from the Coach and the
       AI rating; one without a version (1.0.1) still goes to the free path. No database change.
 - [x] App Store Connect, version 1.0.2 (manual release): What's New and description in all 13 locales and the review
@@ -519,12 +519,15 @@ Done on 2026-12-25:
       Build number 17 was never uploaded. `.easignore` keeps the upload to `app/`.
 - [x] `asc validate`: the one blocking issue is the missing build.
 
-Found on 2026-12-25 while taking screenshot 9, fixed on `claude/scan-first-premium`, waiting for the owner's go-ahead:
-- [ ] **App: a button's label could turn 4 points small.** It depends on where the button sits on the page, in every
-      language, also in 1.0.1. The cause is iOS's own text shrinking (`app/src/utils/fitLine.ts`). Needs a new build (19).
-- [ ] **Worker: the Coach promised results** ("you will start to see changes in muscle tone over several weeks"), and the
-      backup model's hidden mark `<|channel>thought` showed up in the chat. Needs a deploy (rollback: `20766a86`), then the
-      Coach asked for a routine in all eight languages.
+Found on 2026-12-25 while taking screenshot 9, fixed on `main` (`38f933f`):
+- [x] App: a button's label could turn 4 points small, depending on where the button sits on the page, in every language,
+      also in 1.0.1. The cause is iOS's own text shrinking (`app/src/utils/fitLine.ts`).
+- [x] **Build 19 (1.0.2)** from `38f933f` has that fix: EAS `2a5061c1-9112-4863-83ff-4badc87ae151`, ASC
+      `6cb4398e-d01f-487d-9c33-0c8ce54c49c3`, VALID and in internal TestFlight testing. **This is the build to test and submit.**
+- [x] Worker: the Coach promised results ("you will start to see changes in muscle tone over several weeks"), and the backup
+      model's hidden mark `<|channel>thought` showed up in the chat. Deployed.
+- [ ] Ask the live Coach for a routine in all eight languages, once Gemini or the backup answers again: no answer may talk
+      about results.
 
 Left, in this order:
 - [ ] **Gemini has no credit** (Google answered "402: Your prepayment credits are depleted" on 2026-12-25): the AI rating
@@ -532,10 +535,10 @@ Left, in this order:
       to the key's project, or sets a key of a paid project. It must work before the submission: people pay for the AI
       from 1.0.2 (2.1; the reviewer will try it). A new key, from `worker/`: `npx wrangler secret put GEMINI_API_KEY`. The
       test: `node scripts/rate-test.mjs photo.jpg`.
-- [ ] The Worker deploy and the new build (above).
-- [ ] Test on an iPhone with the new TestFlight build: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2 lines),
+- [ ] Test build 19 from TestFlight on an iPhone: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2 lines),
       first as an update over 1.0.1, then as a new install, then a sandbox purchase.
-- [ ] Attach the build, `asc validate`, then the owner submits on the website.
+- [ ] The owner chooses build 19 on the 1.0.2 page and submits, both on the website (an API step shows as "API" there). The
+      three subscriptions are approved and need nothing.
 - [ ] App Privacy: nothing new to declare. The app version goes with each AI request and isn't stored.
 - [ ] A native speaker checks the new lines in `scan.json`, `onboarding.json`, `coach.json` and `paywall.json` (made with
       AI, like the rest).
