@@ -1,0 +1,20 @@
+{
+  "cast": {
+    "narrator": {
+      "voice": "Puck",
+      "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'You're washing your face wrong.' is a flat, blunt statement, then a small beat; 'You're scrubbing it like a pan.' is amazed, as if he can't believe what he sees, 'pan' is stressed. 'Too hot.' and 'Too rough.' are short verdicts, like a judge on a cooking show; the tip after each is calm and clear. 'Morning, night, and after you sweat.' is an easy list. 'Don't rub it dry.' is a quick order. 'Pat it.' is suddenly soft, almost a whisper. 'Clean face?' is pleased, 'Now train it.' is a coach. 'Be honest: hand soap?' is a sly, friendly dare, with a tiny pause after the colon"
+    }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "You're washing your face wrong. You're scrubbing it like a pan." },
+    { "id": "n-2", "who": "narrator", "text": "Too hot." },
+    { "id": "n-3", "who": "narrator", "text": "Use lukewarm water." },
+    { "id": "n-4", "who": "narrator", "text": "Too rough." },
+    { "id": "n-5", "who": "narrator", "text": "Fingertips, not a washcloth." },
+    { "id": "n-6", "who": "narrator", "text": "Morning, night, and after you sweat." },
+    { "id": "n-7", "who": "narrator", "text": "Don't rub it dry." },
+    { "id": "n-8", "who": "narrator", "text": "Pat it." },
+    { "id": "n-9", "who": "narrator", "text": "Clean face? Now train it." },
+    { "id": "n-10", "who": "narrator", "text": "That's FaceRep. Be honest: hand soap?" }
+  ]
+}
