@@ -87,8 +87,8 @@ The rule-by-rule status, the checklist for every new feature and the automatic c
 **App Privacy labels:** User ID (not linked to identity), Purchases (App Functionality), Other User Content (Coach questions and the reminder names/times sent with them, processed but not stored; declare to be safe), Fitness (the streak and workouts in the last 7 days sent with each Coach question; same reason), Photos or Videos (from 1.0.1: the AI rating's photo, passed to Google Gemini, which keeps API requests for a limited time against abuse). All Not linked, App Functionality. Workout history and reminders stay on device → not "collected". The mirror's camera picture is shown live and never stored or sent → not "collected". No tracking.
 
 **Review notes** (App Store Connect → the version → App Review Information → Notes; ready to paste, 3,993
-characters of the 4,000 allowed). This is the version 1.0.2 text; App Store Connect has the 1.0.1 text until the new
-version is made there (docs/publish-todo.md §8):
+characters of the 4,000 allowed). This is the version 1.0.2 text, on its page in App Store Connect since
+2026-12-25 (docs/publish-todo.md §8):
 
 > FaceRep is a facial exercise app with no account. It follows the iPhone's language (eight languages); Settings >
 > Language opens the per-app language page.

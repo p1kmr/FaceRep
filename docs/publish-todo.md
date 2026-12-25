@@ -26,6 +26,8 @@ Re-check before acting: from the repo root run
 | What | Value |
 |---|---|
 | ASC app / bundle ID | `6820638812` / `com.p1kmr.facerep` |
+| ASC version 1.0.2 | `f32e9fc4-83e8-4466-87ec-482719f8822f` (Prepare for Submission, manual release; made 2026-12-25; review detail `290388b1-0877-44e3-964e-7d8a3a918d4e`) |
+| ASC version 1.0.1 | `bfff0f9a-fa50-46b4-840c-d69ae16ec708` (build 16; Ready for Distribution since 2026-12-11) |
 | ASC version 1.0 | `7edc84f2-a25e-4553-a918-45a254d06399` (build 15; WAITING_FOR_REVIEW since 2026-11-07, submission `52452456-62d6-4379-9d07-e32a0d9f8921`; phased release configured) |
 | Version 1.0 localizations | en-US `07839324-ea48-4b9a-9229-0af73cccfde4`, es-MX `0a068905-8d81-473f-9453-bdf9c9d00b70`, es-ES `0a5145c4-eb36-4461-a655-3a0a4d662852`, pt-BR `20db9926-93f5-4fc8-9559-87e8847cc262`, de-DE `f3cbd978-3363-45c8-b877-110196d94a88`, fr-FR `c06b0f6f-9b5a-4fde-aa7e-3936b1a6b3b0`, it `73135207-7e51-4577-b8ba-21ff32ffb9e2` |
 | App info | `124df349-ee60-4ba4-b8f6-7e1ad6e1f720` |
@@ -36,7 +38,7 @@ Re-check before acting: from the repo root run
 | TestFlight internal group | "FaceRep Internal" `d5f868e2-03ee-4425-a73a-4164ab2e5a5b` |
 | Expo project | `@p1kmr/facerep`, `b4548307-778f-43c8-bcaa-8ddb0df42673` |
 | RevenueCat | project `proj88dfbdbb`, App Store app `appe9482ca317`, entitlement `premium`, offering `default` |
-| Worker | `facerep-api`, https://facerep-api.elowa-app.workers.dev (`/privacy`, `/terms`, `/support`, `/chat`, `/content` from the next deploy; `/plan` only until then) |
+| Worker | `facerep-api`, https://facerep-api.elowa-app.workers.dev (`/privacy`, `/terms`, `/support`, `/chat`, `/content`, `/rate`) |
 | Apple team | `Z43K3DU9C9` |
 
 ## Already done (verified 2026-10-09)
@@ -486,7 +488,7 @@ rating with the overall score and summary; Premium: every part, the focus and a 
       and their 18+ rule (the app asks no age: the owner's choice for now).
 
 ## 8. Version 1.0.2: the first scan, and the AI only with Premium
-Made 2026-12-25 on the branch `claude/scan-first-premium`. What it changes and why: docs/premium.md §2, docs/face-scan.md
+Made 2026-12-25, on `main` since the same day. What it changes and why: docs/premium.md §2, docs/face-scan.md
 "Free and Premium". Free: a set of exercises, days 1 to 3, reminders, one face scan with its lowest score. Premium:
 everything else, and all the AI.
 - [x] App: the onboarding's last step offers the first scan; a free scan's result shows its lowest score, the others
@@ -499,26 +501,35 @@ everything else, and all the AI.
 - [x] Store text for 1.0.2 (docs/store-listing.md: promotional text, What's New, description in eight languages) and the
       review notes (docs/launch.md §6).
 
-In this order (the owner):
-- [ ] **Gemini billing** (Google AI Studio, the key's project): the AI rating uses Gemini only, so without billing it
-      fails, and from 1.0.2 people pay for it. Must work before the submission (2.1; the reviewer will try it). Check it
-      from `worker/`: `node scripts/rate-test.mjs photo.jpg`. The Coach has a backup model.
-- [ ] Merge the branch into `main`.
-- [ ] Set the date at the top of `worker/src/pages.js` (`UPDATED`) to the day you deploy, then `npm test` and
-      `npm run deploy` in `worker/`. No database change. Safe before 1.0.2 is out: 1.0.1 sends no version and keeps its
-      limits. Must be live before the review, because the Terms and the free limits of 1.0.2 come from it.
-- [ ] Test on an iPhone with a development or TestFlight build: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2
-      lines), once as a new install and once as an update from 1.0.1.
-- [ ] Screenshots 3, 4 and 9 again in every language (their labels still say 3 free scans and 3 free answers a month,
-      which isn't true any more: 2.3.2). On the Mac, docs/screenshots.md §4 to §6; the Coach step now asks for a one-day
-      Premium grant instead of turning DeviceCheck off. New labels are in `capture/copy.js`; upload only those three.
-- [ ] App Store Connect, version 1.0.2: promotional text, What's New and description in every locale (English copies for
-      en-GB, en-AU and en-CA, French for fr-CA), and the review notes. The promotional text can change without a review:
-      change it only when 1.0.2 is released, or 1.0.1's page would promise less than 1.0.1 gives.
+Done on 2026-12-25:
+- [x] The branch is merged into `main` (fast-forward).
+- [x] Worker deployed: live version `20766a86-213e-4aab-8f82-f92156225805` (the one before it: `f699f671`). Checked live:
+      `/terms` and `/privacy` show December 25, 2026; a request from 1.0.2 without Premium gets 402 from the Coach and the
+      AI rating; one without a version (1.0.1) still goes to the free path. No database change.
+- [x] App Store Connect, version 1.0.2 (manual release): What's New and description in all 13 locales and the review
+      notes, read back equal to docs/store-listing.md and docs/launch.md §6; the live 1.0.1 page is unchanged. No review
+      submission was made: the owner does that on the website.
+- [x] Screenshots 3 and 4 again in eight languages, on the draft in all 13 locales. The other slides still match the app
+      (slide 8 shows two onboarding dots; from 1.0.2 there are three).
+
+Left, in this order:
+- [ ] **The build** (owner's go-ahead): from a clean checkout of `main` that has only `app/` (25 MB instead of 425 MB):
+      `git worktree add --no-checkout --detach ../facerep-build origin/main`, then in it `git sparse-checkout set app` and
+      `git checkout --detach origin/main`, `npm ci` in `app/`, and `npx eas-cli@latest build --profile production
+      --platform ios --auto-submit`. Only the version changed in the native settings since build 16.
+- [ ] Test on an iPhone with that TestFlight build: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2 lines),
+      first as an update over 1.0.1, then as a new install, then a sandbox purchase.
+- [ ] Screenshot 9 (the Coach) again in every language: its label still says 3 free answers a month (2.3.2). It needs
+      Premium for one day in RevenueCat for the Simulator's app ID (docs/screenshots.md §4).
+- [ ] Promotional text of 1.0.2 (docs/store-listing.md). The draft still has 1.0.1's, which names the AI rating without
+      saying that it needs Premium. Each version has its own, so the draft's can change without touching the live page.
+- [ ] **Gemini with billing** (Google AI Studio, the key's project), before the submission: the AI rating uses Gemini only,
+      and from 1.0.2 people pay for it (2.1; the reviewer will try it). From `worker/`: `npx wrangler secret put
+      GEMINI_API_KEY`, then `node scripts/rate-test.mjs photo.jpg`. The Coach has a backup model.
+- [ ] Attach the build, `asc validate`, then the owner submits on the website.
 - [ ] App Privacy: nothing new to declare. The app version goes with each AI request and isn't stored.
 - [ ] A native speaker checks the new lines in `scan.json`, `onboarding.json`, `coach.json` and `paywall.json` (made with
       AI, like the rest).
-- [ ] The build (EAS) and the submission.
 - [ ] Later, when hardly anyone has 1.0.1 any more: remove `worker/src/lib/freeLimits.js`, its lines in the Terms and the
       privacy page, and the DeviceCheck step for free users.
 

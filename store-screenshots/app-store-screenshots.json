@@ -211,10 +211,10 @@
             "src": "/art/{locale}/scan-private.png",
             "fit": "contain",
             "transform": {
-              "x": 100,
-              "y": 1057,
-              "width": 1033,
-              "height": 177,
+              "x": 64,
+              "y": 1059,
+              "width": 1007,
+              "height": 172,
               "rotation": -1,
               "zIndex": 8
             }

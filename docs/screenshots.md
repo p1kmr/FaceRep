@@ -24,7 +24,8 @@ Files and commands in detail: [store-screenshots/README.md](../store-screenshots
 - **The first three slides sell.** App Store search shows only slides 1–3, so their label lines carry the search
   words of each language ("FACE YOGA & JAWLINE", "FACE EXERCISES", "FACE SCAN").
 - **Say what is free and what is Premium** (2.3.2). "1 free · more with Premium" (the scan), "Days 1–3 free", "AI Coach ·
-  Premium". `npm run review:check` keeps the scan, chart and Coach labels true in every language.
+  Premium". In words, in the label line: Apple wants it clearly indicated, a star or a crown alone doesn't say it, and a
+  star looks like a rating. `npm run review:check` keeps the scan, chart and Coach labels true in every language.
 - **The face scan measures movement** (1.4.1, docs/face-scan.md). Never looks, face shape, attractiveness or
   "symmetry" on a slide, and never a promise that the numbers rise: the demo scans go up and down a little.
 - **The AI rating** (docs/face-rating.md), if a slide ever shows it: labelled an AI estimate, Premium parts labelled,
@@ -76,7 +77,7 @@ no text smaller than the label, and no screenshot without the frame.
 |---|---|---|---|
 | 1 | Face yoga & jawline · Train your *face* like your body | Workout player, her Cheek Lift mid-squeeze (`workout`) | Timer ring magnified |
 | 2 | Face exercises · See the *muscle* you train | Chin Lift page, man pictures (`exercise-man`) | Neck muscle magnified |
-| 3 | Face scan · 1 free · more with Premium · Scan. Measure. *Compare.* | The face scan, his face in the oval while it's measured (`scan`) | The results' two rings with the change since the last scan rising from the bottom (`scan-result`); chip "The scan runs on this iPhone" over the screen's top buttons |
+| 3 | Face scan · 1 free · more with Premium · Scan. Measure. *Compare.* | The face scan, his face in the oval while it's measured (`scan`) | The results' two rings with the change since the last scan rising from the bottom (`scan-result`); chip "The scan runs on this iPhone" over the screen's top left button, short of the speaker button on the right |
 | 4 | Streak · scan chart with Premium · Track your *progress* | Progress: 30-day streak, totals, the face scan card (`progress`) | The scan chart lifted out |
 | 5 | Daily workout · Days 1–3 free · A workout *every* day | Today on day 3 (`today`) | – |
 | 6 | Voice cues · Just *listen* and follow | Workout player, his Brow Lift (`workout-man`) | Three speech bubbles |
@@ -120,6 +121,11 @@ xcrun simctl ui booted appearance light
 ```
 ```
 xcrun simctl privacy booted grant camera com.p1kmr.facerep
+```
+A new Simulator asks "Open in FaceRep?" at every deep link, and the question ends up in the pictures. Approve the links
+once, then restart the Simulator:
+```
+xcrun simctl spawn booted defaults write com.apple.launchservices.schemeapproval "com.apple.CoreSimulator.CoreSimulatorBridge-->facerep" -string com.p1kmr.facerep
 ```
 
 **3. Install the tools once** (from the public npm registry; Playwright drives your installed Chrome, no download):
