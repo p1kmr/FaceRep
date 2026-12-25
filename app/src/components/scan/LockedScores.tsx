@@ -1,6 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { Badge } from '@/components/ui/Badge';
@@ -20,34 +20,58 @@ interface LockedScoresProps {
   onUnlock: () => void;
 }
 
+/** Below this height (iPhone SE, the iPhone window on an iPad) the ring sits beside its text instead of above it. */
+const SHORT_SCREEN = 700;
+
 /**
  * A free scan's result: its lowest score as the place to start, then the button to the paywall (above the list, so it shows
- * without scrolling) and the names of the other scores with a lock.
+ * without scrolling, on a short screen too) and the names of the other scores with a lock.
  */
 export function LockedScores({ lowest, hidden, onUnlock }: LockedScoresProps) {
   const { t } = useTranslation(['scan', 'common']);
   const styles = useStyles();
   const { colors } = useTheme();
+  const short = useWindowDimensions().height < SHORT_SCREEN;
   const nameOf = (part: ScanPart) => (part === 'movement' || part === 'balance' ? t(`scan:result.${part}`) : t(`scan:moves.${part}`));
   const name = nameOf(lowest.id);
+  const ring = (
+    <View accessible accessibilityLabel={`${t('scan:result.start')}. ${name}: ${lowest.score} / 100`}>
+      <ProgressRing progress={lowest.score / 100} size={short ? 96 : 124} stroke={short ? 8 : 10} gradient>
+        <AppText variant="brand" style={[styles.number, short && styles.numberShort]}>
+          {lowest.score}
+        </AppText>
+      </ProgressRing>
+    </View>
+  );
+  const badge = <Badge label={t('scan:result.start')} tone="primary" />;
+  const words = (
+    <>
+      {/* The ring's label says the name for VoiceOver. */}
+      <AppText variant="headline" center={!short} accessible={false}>
+        {name}
+      </AppText>
+      <AppText variant="footnote" muted center={!short}>
+        {t('scan:locked.start')}
+      </AppText>
+    </>
+  );
   return (
     <>
-      <Card style={styles.start}>
-        <Badge label={t('scan:result.start')} tone="primary" />
-        <View style={styles.ring} accessible accessibilityLabel={`${t('scan:result.start')}. ${name}: ${lowest.score} / 100`}>
-          <ProgressRing progress={lowest.score / 100} size={124} stroke={10} gradient>
-            <AppText variant="brand" style={styles.number}>
-              {lowest.score}
-            </AppText>
-          </ProgressRing>
-          <AppText variant="headline" center>
-            {name}
-          </AppText>
-        </View>
-        <AppText variant="footnote" muted center>
-          {t('scan:locked.start')}
-        </AppText>
-      </Card>
+      {short ? (
+        <Card style={styles.startShort}>
+          {ring}
+          <View style={styles.beside}>
+            {badge}
+            {words}
+          </View>
+        </Card>
+      ) : (
+        <Card style={styles.start}>
+          {badge}
+          {ring}
+          {words}
+        </Card>
+      )}
 
       <SectionHeader title={t('scan:locked.title')} />
       <Card>
@@ -69,10 +93,12 @@ export function LockedScores({ lowest, hidden, onUnlock }: LockedScoresProps) {
 }
 
 const useStyles = makeStyles(({ colors, tokens }) => ({
-  // Tight on purpose: on the smallest iPhone with Face ID the unlock button still shows whole, above the footer.
+  // Tight on purpose: on every iPhone the unlock button shows whole, above the footer.
   start: { alignItems: 'center', gap: tokens.space.sm, padding: tokens.space.lg },
-  ring: { alignItems: 'center', gap: tokens.space.sm },
+  startShort: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.lg, padding: tokens.space.lg },
+  beside: { flex: 1, gap: tokens.space.xs },
   number: { fontSize: 44, lineHeight: 52 },
+  numberShort: { fontSize: 34, lineHeight: 40 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -34,6 +34,8 @@ updated by Apple on **October 16, 2026**, checked against FaceRep on 2026-10-18.
 - Before the buy button the paywall shows: plan name, length, billed price (the biggest price on the screen), trial
   length and what is charged after it, the auto-renew sentence, Restore, Terms (Apple's EULA), Privacy and a close
   button. `PaywallView` has all of them. Never remove one.
+- The plans and their prices come right under the title and show without scrolling. Nobody should think Yearly is the
+  only plan: don't put the list of benefits or a bigger photo above them.
 - Say exactly what Premium gives. A limit people can really reach must be stated; a fair-use ceiling nobody reaches
   goes in the Terms only.
 - Weekly shows only its billed price. "Save X%" compares yearly with monthly, never with weekly.

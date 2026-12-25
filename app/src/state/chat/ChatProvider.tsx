@@ -3,6 +3,7 @@ import { createContext, useCallback, useEffect, useReducer, useRef, type ReactNo
 import { useTranslation } from 'react-i18next';
 
 import { CHAT_LIMITS } from '@/constants/limits';
+import { paywallFor } from '@/constants/paywall';
 import { ratingAvailable } from '@/hooks/useFaceRatings';
 import { usePremium } from '@/hooks/usePremium';
 import { useReminders } from '@/hooks/useReminders';
@@ -99,7 +100,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       if (!text || thinking || !appUserId || !state.hydrated) return false;
       // The Coach is Premium. The paywall comes first: nobody is asked to allow what they can't use yet.
       if (!isPremium) {
-        router.push('/paywall');
+        router.push(paywallFor('coach'));
         return false;
       }
       if (!aiConsent) {

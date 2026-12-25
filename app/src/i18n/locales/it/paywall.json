@@ -1,6 +1,22 @@
 {
-  "headline": "Sblocca tutti gli esercizi",
-  "subhead": "I giorni da 1 a {{free}} degli allenamenti settimanali sono gratis, con una selezione di esercizi. Premium sblocca tutti i giorni successivi, tutti gli esercizi, tutti i punteggi della scansione del viso, il Coach IA e la valutazione IA.",
+  "topics": {
+    "exercises": {
+      "headline": "Sblocca tutti gli esercizi",
+      "subhead": "I giorni da 1 a {{free}} degli allenamenti settimanali sono gratis. Premium sblocca tutti i giorni successivi e tutti gli esercizi."
+    },
+    "scan": {
+      "headline": "Sblocca punteggi e piano",
+      "subhead": "Vedi tutti i punteggi della scansione del viso e lascia che il Coach IA pianifichi esercizi per te."
+    },
+    "coach": {
+      "headline": "Sblocca il Coach IA",
+      "subhead": "Risponde alle tue domande e pianifica esercizi per la zona che chiedi."
+    },
+    "rating": {
+      "headline": "Sblocca la valutazione IA",
+      "subhead": "Una nuova valutazione ogni giorno, con ogni parte, le tue priorità e un consiglio."
+    }
+  },
   "benefits": {
     "exercises": "Tutta la libreria di esercizi, per ogni zona del viso",
     "weeks": "Tutti i tuoi allenamenti settimanali, un mix nuovo ogni giorno",

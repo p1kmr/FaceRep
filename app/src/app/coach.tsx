@@ -16,6 +16,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { SheetHeader } from '@/components/ui/SheetHeader';
 import { COACH_SUGGESTIONS } from '@/constants/coach';
 import { LINKS } from '@/constants/links';
+import { paywallFor } from '@/constants/paywall';
 import { useChat } from '@/hooks/useChat';
 import { useGuide } from '@/hooks/useGuide';
 import { usePremium } from '@/hooks/usePremium';
@@ -109,7 +110,7 @@ export default function CoachScreen() {
             <View style={styles.error}>
               <AppText>{t(`errors.${chat.error}`)}</AppText>
               {chat.error === 'freeUsed' ? (
-                <Button title={t('seePremium')} onPress={() => router.push('/paywall')} />
+                <Button title={t('seePremium')} onPress={() => router.push(paywallFor('coach'))} />
               ) : chat.error !== 'notConfigured' ? (
                 <Button title={t('errors.retry')} variant="secondary" onPress={chat.retry} />
               ) : null}
@@ -118,7 +119,7 @@ export default function CoachScreen() {
         </ScrollView>
         <View style={styles.footer}>
           {!isPremium ? (
-            <Pressable onPress={() => router.push('/paywall')} accessibilityRole="button">
+            <Pressable onPress={() => router.push(paywallFor('coach'))} accessibilityRole="button">
               <AppText variant="caption" muted center>
                 {t('premium')} <AppText variant="caption" style={styles.link}>{t('seePremium')}</AppText>
               </AppText>

@@ -173,7 +173,8 @@ change then needs no new build. Otherwise use TestFlight.
 - [ ] New install, free: the onboarding ends with "Get your face scan score". Start scan opens the scan's intro over Today
       (once; not again after a restart); Not now goes to Today, whose card offers the scan.
 - [ ] Free result: one ring with the lowest score and "Start here", the others as names with a lock (VoiceOver reads no
-      number for them), "Unlock all scores and plan" opens the paywall. Progress shows the same one score, no chart.
+      number for them), "Unlock all scores and plan" opens the paywall with the same title. Progress shows the same one
+      score, no chart.
 - [ ] "Plan exercises with the Coach": the Coach opens with "Plan exercises for my …" filled in; Send opens the paywall
       and the question is still there after closing it. With Premium: the consent first, then a routine card.
 - [ ] Close the result: a moment later the tip next to the Coach button shows the same lowest score, two questions about that

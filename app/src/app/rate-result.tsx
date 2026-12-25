@@ -13,6 +13,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SheetHeader } from '@/components/ui/SheetHeader';
 import type { FaceArea } from '@/constants/faceMap';
+import { paywallFor } from '@/constants/paywall';
 import { useFaceRatingActions, useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScans } from '@/hooks/useFaceScans';
 import { useTheme } from '@/hooks/useTheme';
@@ -97,7 +98,7 @@ export default function RateResultScreen() {
             <AppText variant="footnote" muted center>
               {t('rating:result.locked')}
             </AppText>
-            <Button title={t('rating:result.unlock')} icon="lock.fill" fullWidth onPress={() => router.push('/paywall')} />
+            <Button title={t('rating:result.unlock')} icon="lock.fill" fullWidth onPress={() => router.push(paywallFor('rating'))} />
           </Card>
         )}
 

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, type AlertButton } from 'react-native';
 
+import { paywallFor } from '@/constants/paywall';
 import type { RatingError } from '@/services/faceRating/types';
 import { haptics } from '@/services/haptics';
 import { createId } from '@/utils/ids';
@@ -31,7 +32,7 @@ export function useRatingNow({ takePhoto, onRetry }: { takePhoto: () => Promise<
     }
     haptics.warning();
     if (error === 'freeUsed') {
-      router.replace('/paywall');
+      router.replace(paywallFor('rating'));
       return;
     }
     const key = error === 'notConfigured' ? 'server' : error;

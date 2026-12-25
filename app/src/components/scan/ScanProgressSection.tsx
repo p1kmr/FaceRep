@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/Card';
 import { Gradient } from '@/components/ui/Gradient';
 import { ListRow } from '@/components/ui/ListRow';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { paywallFor } from '@/constants/paywall';
 import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScans } from '@/hooks/useFaceScans';
 import { useTheme } from '@/hooks/useTheme';
@@ -41,7 +42,7 @@ export function ScanProgressSection() {
 
   const lang = i18n.language;
   const { latest } = scans;
-  const open = () => router.push(scans.canScan ? '/scan' : '/paywall');
+  const open = () => router.push(scans.canScan ? '/scan' : paywallFor('scan'));
   const history = scanHistory(scans.scans, ratings);
   const rows = all ? history : history.slice(0, HISTORY_ROWS);
   const rowSubtitle = ({ id, score, lowest, locked }: ScoredScan) => {
@@ -61,7 +62,7 @@ export function ScanProgressSection() {
     <>
       <SectionHeader title={t('title')} />
       {latest ? (
-        <LatestScanCard scans={scans} latest={latest} onScan={open} onUnlock={() => router.push('/paywall')} />
+        <LatestScanCard scans={scans} latest={latest} onScan={open} onUnlock={() => router.push(paywallFor('scan'))} />
       ) : (
         <Card style={styles.card}>
           <View style={styles.emptyHead}>

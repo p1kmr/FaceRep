@@ -1,6 +1,22 @@
 {
-  "headline": "Desbloquea todos los ejercicios",
-  "subhead": "Los días 1 a {{free}} de los entrenamientos semanales son gratis, con una selección de ejercicios. Premium desbloquea todos los días siguientes, todos los ejercicios, todas las puntuaciones del escaneo facial, el Coach con IA y la valoración con IA.",
+  "topics": {
+    "exercises": {
+      "headline": "Desbloquea todos los ejercicios",
+      "subhead": "Los días 1 a {{free}} de los entrenamientos semanales son gratis. Premium desbloquea todos los siguientes y todos los ejercicios."
+    },
+    "scan": {
+      "headline": "Desbloquea puntuaciones y plan",
+      "subhead": "Mira todas las puntuaciones de tu escaneo facial y deja que el Coach con IA te planifique ejercicios."
+    },
+    "coach": {
+      "headline": "Desbloquea el Coach con IA",
+      "subhead": "Responde a tus preguntas y planifica ejercicios para la zona que pidas."
+    },
+    "rating": {
+      "headline": "Desbloquea la valoración con IA",
+      "subhead": "Una valoración nueva cada día, con cada parte, tu enfoque y un consejo."
+    }
+  },
   "benefits": {
     "exercises": "Toda la biblioteca de ejercicios, para cada zona de la cara",
     "weeks": "Todos los días de tus entrenamientos semanales, una combinación nueva cada día",

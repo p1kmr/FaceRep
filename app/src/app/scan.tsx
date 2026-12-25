@@ -12,6 +12,7 @@ import { ScanIntro, type ScanRatingOption } from '@/components/scan/ScanIntro';
 import { ScanPanel } from '@/components/scan/ScanPanel';
 import { ScanTopBar } from '@/components/scan/ScanTopBar';
 import { LightStatusBar } from '@/components/ui/LightStatusBar';
+import { paywallFor } from '@/constants/paywall';
 import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScanActions, useFaceScans } from '@/hooks/useFaceScans';
 import { useRatingNow } from '@/hooks/useRatingNow';
@@ -119,7 +120,7 @@ export default function ScanScreen() {
 
   // Opened without a free scan left (or on an iPhone that can't scan): the paywall instead.
   useEffect(() => {
-    if (!allowed) router.replace(scans.available ? '/paywall' : '/');
+    if (!allowed) router.replace(scans.available ? paywallFor('scan') : '/');
   }, [allowed, scans.available]);
 
   useScanSession(scanning, () => {
@@ -181,7 +182,7 @@ export default function ScanScreen() {
     const rating: ScanRatingOption = {
       state: ratings.canRate ? (ratingOn ? 'on' : 'off') : ratings.isPremium ? 'tomorrow' : 'premium',
       onChange: (on) => (on && settings.ratingConsent !== true ? setPhase('consent') : setRatingWanted(on)),
-      onPremium: () => router.push('/paywall'),
+      onPremium: () => router.push(paywallFor('rating')),
     };
     return (
       <ScanIntro

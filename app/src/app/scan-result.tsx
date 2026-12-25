@@ -16,6 +16,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SheetHeader } from '@/components/ui/SheetHeader';
 import type { FaceArea } from '@/constants/faceMap';
+import { paywallFor } from '@/constants/paywall';
 import { useFaceRatingActions, useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScanActions, useFaceScans } from '@/hooks/useFaceScans';
 import { usePlanQuestion } from '@/hooks/usePlanQuestion';
@@ -93,7 +94,7 @@ export default function ScanResultScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <AppText muted>{`${formatDay(scan.day, lang)} · ${formatTimeOf(scan.takenAt, lang)}`}</AppText>
         {locked && lowest ? (
-          <LockedScores lowest={lowest} hidden={scan.hidden} onUnlock={() => router.push('/paywall')} />
+          <LockedScores lowest={lowest} hidden={scan.hidden} onUnlock={() => router.push(paywallFor('scan'))} />
         ) : (
           <ScoreRings
             movement={score.movement}

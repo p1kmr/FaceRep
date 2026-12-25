@@ -39,7 +39,8 @@ iPhone app ── purchase/restore (react-native-purchases, public appl_ key) �
 | `state/premium/*` | Reducer: `ready`, `isPremium`, `plans`, `appUserId`. Tests in `__tests__/reducer.test.ts`. |
 | `state/premium/PremiumProvider.tsx` | Single-flight init. **Always ends with `ready`**, even offline; failures leave the user on Free. |
 | `hooks/usePremium.ts`, `hooks/usePaywall.ts` | What screens read; plan cards, buy, restore, double-tap guard. The paywall loads the plans again each time it opens (the one load at launch can fail), and Buy tries once more before saying "not available". |
-| `components/paywall/PaywallView.tsx` | Price, period, trial and auto-renew text next to the button; Restore, Terms (Apple EULA via our page) and Privacy links. |
+| `components/paywall/PaywallView.tsx` | From top to bottom: a low photo, the title, the three plans, then everything Premium gives. All three prices show without scrolling on every iPhone size (the photo gets lower on a small one, a long title gets smaller). Price, period, trial and auto-renew text next to the button; Restore, Terms (Apple EULA via our page) and Privacy links. |
+| `constants/paywall.ts` | What the paywall is about. The title and the first benefit repeat what was tapped: `router.push(paywallFor('scan'))` (also `'coach'`, `'rating'`); plain `/paywall` is about the exercises. Every topic lists all of Premium. |
 
 Rules
 - `isPremium` is only written from RevenueCat results.

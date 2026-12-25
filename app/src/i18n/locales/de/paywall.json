@@ -1,6 +1,22 @@
 {
-  "headline": "Alle Übungen freischalten",
-  "subhead": "Tag 1 bis {{free}} des Wochentrainings sind mit einer Auswahl an Übungen kostenlos. Premium schaltet alle Tage danach frei, dazu alle Übungen, alle Werte des Gesichtsscans, den KI-Coach und die KI-Bewertung.",
+  "topics": {
+    "exercises": {
+      "headline": "Alle Übungen freischalten",
+      "subhead": "Tag 1 bis {{free}} des Wochentrainings sind kostenlos. Premium schaltet alle Tage danach und alle Übungen frei."
+    },
+    "scan": {
+      "headline": "Alle Werte und Plan freischalten",
+      "subhead": "Sieh alle Werte deines Gesichtsscans und lass den KI-Coach Übungen für dich planen."
+    },
+    "coach": {
+      "headline": "KI-Coach freischalten",
+      "subhead": "Er beantwortet deine Fragen und plant Übungen für den Bereich, nach dem du fragst."
+    },
+    "rating": {
+      "headline": "KI-Bewertung freischalten",
+      "subhead": "Jeden Tag eine neue Bewertung, mit jedem Bereich, deinem Fokus und einem Tipp."
+    }
+  },
   "benefits": {
     "exercises": "Die ganze Übungsbibliothek, für jeden Bereich des Gesichts",
     "weeks": "Jeder Tag deines Wochentrainings, jeden Tag neu gemischt",

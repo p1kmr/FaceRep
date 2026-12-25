@@ -151,7 +151,8 @@ nothing else changed. The thumbnail was cut again (`npm run images`) and the cli
 
 **Heroes** (photorealistic, same features, plain black crew-neck t-shirt, near-black low-key studio background):
 home 1536×1024, three-quarter view facing left, in the right third with the left two thirds empty for text (then cut to
-1200×675 keeping the hair); paywall 1024×1536, three-quarter view facing right, head and shoulders.
+1200×675 keeping the hair); paywall 1024×1536, three-quarter view facing right, head and shoulders (the app shows only a
+low strip of it, eyebrows to mouth: `HERO_POSITION` in `PaywallView.tsx`).
 
 ## AI images
 Purely AI-generated images have little or no copyright protection and must not imitate a real person (docs/launch.md §9).

@@ -12,6 +12,7 @@ import { FaceGuide } from '@/components/scan/FaceGuide';
 import { ScanCamera } from '@/components/scan/ScanCamera';
 import { IconButton } from '@/components/ui/IconButton';
 import { LightStatusBar } from '@/components/ui/LightStatusBar';
+import { paywallFor } from '@/constants/paywall';
 import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScans } from '@/hooks/useFaceScans';
 import { useRatingCapture } from '@/hooks/useRatingCapture';
@@ -65,7 +66,7 @@ export default function RateScreen() {
   const fail = (kind: RatingError) => {
     haptics.warning();
     if (kind === 'freeUsed') {
-      router.replace('/paywall');
+      router.replace(paywallFor('rating'));
       return;
     }
     const key = kind === 'notConfigured' ? 'server' : kind;
@@ -125,7 +126,7 @@ export default function RateScreen() {
     if (allowed) return;
     if (!scan || !ratings.available) router.replace('/');
     else if (ratings.isPremium) Alert.alert(t('rating:error.today.title'), t('rating:error.today.body'), [{ text: t('rating:error.close'), onPress: close }]);
-    else router.replace('/paywall');
+    else router.replace(paywallFor('rating'));
     // Only when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

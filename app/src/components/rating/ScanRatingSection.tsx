@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Gradient } from '@/components/ui/Gradient';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { paywallFor } from '@/constants/paywall';
 import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useTheme } from '@/hooks/useTheme';
 import { formatScore } from '@/services/faceRating/parse';
@@ -91,7 +92,7 @@ export function ScanRatingSection({ scanId, fresh, error }: ScanRatingSectionPro
         <AppText variant="footnote" muted>
           {t('error.freeUsed.body')}
         </AppText>
-        <Button title={t('scan.seePremium')} icon="lock.fill" fullWidth onPress={() => router.push('/paywall')} />
+        <Button title={t('scan.seePremium')} icon="lock.fill" fullWidth onPress={() => router.push(paywallFor('rating'))} />
       </Card>
     );
   }

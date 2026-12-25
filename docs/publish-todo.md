@@ -493,6 +493,7 @@ everything else, and all the AI.
       locked; "Plan exercises with the Coach" fills in the question, and so does the tip next to the Coach button (two
       questions about the lowest score's area); Send without Premium opens the paywall; no free AI rating. Eight
       languages, tests, `review:check` (`app/scripts/review-premium.js`). Version 1.0.2 in `app.json`.
+- [x] Paywall: all three prices show without scrolling, and the title says what was tapped (docs/premium.md §2).
 - [x] Worker: no free Coach answers and no free AI rating for apps that send their version (1.0.2 on); 1.0.1 keeps its
       free uses (`worker/src/lib/freeLimits.js`). Terms and privacy page describe both.
 - [x] Store text for 1.0.2 (docs/store-listing.md: promotional text, What's New, description in eight languages) and the
