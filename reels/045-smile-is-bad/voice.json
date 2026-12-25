@@ -1,0 +1,13 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'Your smile is bad.' is a flat, blunt statement. 'You're forcing it.' comes after a small beat, the reveal. The numbered steps are clear and calm, one at a time, like a coach. 'Five seconds, twelve times.' is firm. The last question is a friendly dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Your smile is bad. You're forcing it." },
+    { "id": "n-2", "who": "narrator", "text": "One: stop biting down. Leave a tiny gap between your teeth." },
+    { "id": "n-3", "who": "narrator", "text": "Two: tongue behind your top teeth, so the grin doesn't go too big." },
+    { "id": "n-4", "who": "narrator", "text": "Three: push your cheeks up toward your eyes." },
+    { "id": "n-5", "who": "narrator", "text": "Now close your lips and hold. Five seconds, twelve times." },
+    { "id": "n-6", "who": "narrator", "text": "That's Cheek Lift, in FaceRep. Teeth or no teeth?" }
+  ]
+}
