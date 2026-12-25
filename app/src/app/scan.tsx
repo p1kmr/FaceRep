@@ -11,6 +11,7 @@ import { ScanCamera } from '@/components/scan/ScanCamera';
 import { ScanIntro, type ScanRatingOption } from '@/components/scan/ScanIntro';
 import { ScanPanel } from '@/components/scan/ScanPanel';
 import { ScanTopBar } from '@/components/scan/ScanTopBar';
+import { LightStatusBar } from '@/components/ui/LightStatusBar';
 import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScanActions, useFaceScans } from '@/hooks/useFaceScans';
 import { useRatingNow } from '@/hooks/useRatingNow';
@@ -197,6 +198,7 @@ export default function ScanScreen() {
   const tone = view.issue && view.stage !== 'find' ? 'warn' : view.stage === 'find' ? 'none' : 'good';
   return (
     <View style={styles.root}>
+      <LightStatusBar />
       {/* A new native view (and ARKit session) for each run, so "Try again" after a failure starts the camera fresh. */}
       <ScanCamera key={id} active={scanning} onFace={run.onFace} />
       <FaceGuide

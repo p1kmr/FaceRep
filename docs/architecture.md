@@ -266,8 +266,12 @@ from their exercise (`services/progress/sessionRows.ts`, tested); the hold isn't
 `components/coach/AskBubble.tsx`, rendered once in the root layout over every main screen (hidden on the Coach itself,
 the workout player and the modals). Tap opens the Coach sheet; drag moves it, it snaps to the nearest side and the spot is
 remembered (`settings.askButton`: visible, side, y as a 0–1 fraction so it fits any screen). On the first 3 app opens it
-wiggles and shows `AskHint` with shortcuts that open the Coach with a question ready. The Coach is Premium (docs/premium.md):
-without it the sheet opens and says so, and Send opens the paywall with the question kept in the box. Settings → Coach button hides it.
+wiggles and shows `AskHint` with shortcuts that open the Coach with a question ready (`hooks/useAskHint.ts`: when it shows;
+once more after a new face scan, 3 times in all, never again once it was used or closed). **After a face scan** the tip shows
+the scan's lowest score ("Start here · Eye squint 78") and its first two shortcuts are about that area ("Plan exercises for my
+eyes", "How do I train around my eyes?"); without a scan they are general (`services/chat/askHint.ts`, pure, tested). The Coach
+is Premium (docs/premium.md): without it the tip says so, the sheet opens and says so, and Send opens the paywall with the
+question kept in the box. Settings → Coach button hides it.
 `Screen` keeps `ASK_BUTTON_ROOM` free at the bottom so it never covers the last row. There is no Coach tab: one way in, as in Elowa.
 
 ## Reminders

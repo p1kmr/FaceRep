@@ -141,6 +141,12 @@
       "eyes": "Plan exercises for my eyes",
       "cheeks": "Plan exercises for my cheeks",
       "lips": "Plan exercises for my lips"
+    },
+    "train": {
+      "forehead": "How do I train my forehead?",
+      "eyes": "How do I train around my eyes?",
+      "cheeks": "How do I train my cheeks?",
+      "lips": "How do I train my lips?"
     }
   },
   "card": {

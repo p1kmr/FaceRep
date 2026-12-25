@@ -37,6 +37,15 @@ describe('i18n check', () => {
     }
   });
 
+  it('reports an ordinary space before French punctuation (the "?" could land alone on the next line)', () => {
+    const root = locales({
+      en: { common: { a: 'Ready?', b: 'Done!' } },
+      fr: { common: { a: 'Prêt ?', b: 'Fini\u00a0!' } },
+      es: { common: { a: '¿Listo ?', b: '¡Hecho!' } },
+    });
+    expect(check(root)).toEqual(['fr/common.json "a" needs a no-break space at its punctuation']);
+  });
+
   it('reports missing, extra and empty keys and different placeholders', () => {
     const root = locales({
       en: { common: { hi: 'Hi {{name}}', steps: ['one', 'two'], gone: 'x' } },

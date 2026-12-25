@@ -1,13 +1,13 @@
 import { router, usePathname } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ASK_HINT } from '@/constants/limits';
+import { useAskHint } from '@/hooks/useAskHint';
 import { useSettings, useSettingsDispatch } from '@/hooks/useSettings';
 import { useTheme } from '@/hooks/useTheme';
 import { haptics } from '@/services/haptics';
@@ -16,7 +16,7 @@ import { makeStyles } from '@/theme/makeStyles';
 
 import { AppText } from '../ui/AppText';
 import { Gradient } from '../ui/Gradient';
-import { AskHint, type AskHintChoice } from './AskHint';
+import { AskHint } from './AskHint';
 
 const SIZE = 56;
 const MARGIN = 12;
@@ -25,8 +25,6 @@ const TAB_BAR = 64;
 /** Screens where the button would be in the way (or is the Coach itself). */
 const HIDDEN = ['/coach', '/coach-history', '/workout', '/scan', '/scan-result', '/paywall', '/ai-consent', '/onboarding', '/safety', '/reminder'];
 const spring = { damping: 18, stiffness: 220 };
-/** The first-time hint shows at most once per app launch. */
-let hintShownThisLaunch = false;
 
 /**
  * Floating Coach button on every main screen (same as Elowa's Ask button): tap to open the Coach,
@@ -56,35 +54,15 @@ export function AskBubble() {
   const startY = useSharedValue(0);
   const lifted = useSharedValue(1);
   const wave = useSharedValue(0);
-  const [hint, setHint] = useState(false);
   // Exact screen or its sub-screens: '/reminder' (the editor) hides it, '/reminders' (the list) doesn't.
   const hidden = !askButton.visible || HIDDEN.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
-  // First app opens: the button wiggles and a speech bubble says what the Coach can do.
-  // Counted per launch, up to ASK_HINT.maxShows.
-  const canHint = !hidden && askButton.hintShows < ASK_HINT.maxShows;
-  useEffect(() => {
-    if (!canHint || hintShownThisLaunch) return;
-    const timer = setTimeout(() => {
-      hintShownThisLaunch = true;
-      setHint(true);
-      wave.set(withSequence(...[-12, 10, -6, 0].map((deg) => withTiming(deg, { duration: 140 }))));
-      dispatch(setAskButton({ hintShows: askButton.hintShows + 1 }));
-    }, ASK_HINT.delayMs);
-    return () => clearTimeout(timer);
-  }, [canHint, askButton.hintShows, dispatch, wave]);
+  const hint = useAskHint(!hidden);
 
+  // The button wiggles as its first-time tip opens.
   useEffect(() => {
-    if (!hint) return;
-    const timer = setTimeout(() => setHint(false), ASK_HINT.visibleMs);
-    return () => clearTimeout(timer);
-  }, [hint]);
-
-  /** The user got it (used the button or a shortcut): never show the hint again. */
-  const hintDone = () => {
-    setHint(false);
-    if (askButton.hintShows < ASK_HINT.maxShows) dispatch(setAskButton({ hintShows: ASK_HINT.maxShows }));
-  };
+    if (hint.open) wave.set(withSequence(...[-12, 10, -6, 0].map((deg) => withTiming(deg, { duration: 140 }))));
+  }, [hint.open, wave]);
 
   // Follow screen size changes and restored settings.
   useEffect(() => {
@@ -94,19 +72,19 @@ export function AskBubble() {
 
   const openCoach = () => {
     haptics.tap();
-    hintDone();
+    hint.done();
     router.push('/coach');
   };
 
-  const choose = (choice: AskHintChoice) => {
+  const choose = (question: string | null) => {
     haptics.tap();
-    hintDone();
-    router.push(choice === 'ask' ? '/coach' : { pathname: '/coach', params: { q: t(`hint.${choice}Prompt`) } });
+    hint.done();
+    router.push(question ? { pathname: '/coach', params: { q: question } } : '/coach');
   };
 
   const save = (side: 'left' | 'right', newY: number) => {
     haptics.tap();
-    setHint(false);
+    hint.hide();
     dispatch(setAskButton({ side, y: maxY > minY ? (newY - minY) / (maxY - minY) : 1 }));
   };
 
@@ -141,6 +119,7 @@ export function AskBubble() {
   // The hint opens toward the middle of the screen: above the button in the lower half.
   const below = restY < height / 2;
   const hintPosition = {
+    maxWidth: width - 2 * MARGIN,
     ...(askButton.side === 'right' ? { right: MARGIN } : { left: MARGIN }),
     ...(below ? { top: restY + SIZE + 8 } : { bottom: height - restY + 8 }),
   };
@@ -171,7 +150,16 @@ export function AskBubble() {
           </View>
         </Animated.View>
       </GestureDetector>
-      {hint ? <AskHint position={hintPosition} side={askButton.side} onChoose={choose} onClose={hintDone} /> : null}
+      {hint.open ? (
+        <AskHint
+          position={hintPosition}
+          side={askButton.side}
+          lowest={hint.lowest}
+          isPremium={hint.isPremium}
+          onChoose={choose}
+          onClose={hint.done}
+        />
+      ) : null}
     </View>
   );
 }

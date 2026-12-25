@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ONBOARDING_STEPS } from '@/components/onboarding/OnboardingStep';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
+import { LightStatusBar } from '@/components/ui/LightStatusBar';
 import { WELCOME_IMAGE } from '@/constants/exerciseImages';
 import { makeStyles } from '@/theme/makeStyles';
 
@@ -16,6 +17,7 @@ export default function WelcomeScreen() {
   const styles = useStyles();
   return (
     <View style={styles.root}>
+      <LightStatusBar />
       <Image source={WELCOME_IMAGE} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" />
       <SafeAreaView edges={['bottom']} style={styles.bottom}>
         <AppText variant="display" style={styles.title} accessibilityRole="header">

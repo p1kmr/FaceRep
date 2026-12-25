@@ -141,6 +141,12 @@
       "eyes": "Plane Übungen für meine Augen",
       "cheeks": "Plane Übungen für meine Wangen",
       "lips": "Plane Übungen für meine Lippen"
+    },
+    "train": {
+      "forehead": "Wie trainiere ich meine Stirn?",
+      "eyes": "Wie trainiere ich die Augenpartie?",
+      "cheeks": "Wie trainiere ich meine Wangen?",
+      "lips": "Wie trainiere ich meine Lippen?"
     }
   },
   "card": {

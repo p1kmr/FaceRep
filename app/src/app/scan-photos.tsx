@@ -9,6 +9,7 @@ import { ToggleRow } from '@/components/settings/ToggleRow';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { LightStatusBar } from '@/components/ui/LightStatusBar';
 import { SheetHeader } from '@/components/ui/SheetHeader';
 import { useFaceScanActions, useFaceScans } from '@/hooks/useFaceScans';
 import { useScanPhotosSetting } from '@/hooks/useScanPhotosSetting';
@@ -104,6 +105,7 @@ export default function ScanPhotosScreen() {
         <SafeAreaView style={styles.viewer} edges={['top', 'bottom']}>
           {open ? (
             <>
+              <LightStatusBar />
               <Image source={{ uri: uri(open) }} style={styles.flex} contentFit="contain" accessibilityIgnoresInvertColors />
               <AppText center style={styles.viewerText}>
                 {formatDayMonth(open.day, lang)}

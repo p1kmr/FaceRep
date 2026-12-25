@@ -33,6 +33,8 @@ with the scan's numbers.
   Premium in 1.0.2 is locked. Someone who made a scan in 1.0.1 has used the free one.
 - **The Coach's question** (`usePlanQuestion`) names the area of the lowest move only (`SCAN_MOVES[id].area`: forehead,
   eyes, cheeks or lips), never a score. It's filled in, not sent: the user reads it and taps Send.
+- **The tip next to the Coach button** (`AskHint`) picks the scan up on the next main screen: it shows the lowest score and
+  offers two questions about its area, filled in the same way (docs/architecture.md "Floating Coach button").
 
 ## 1. What it measures, and why these numbers
 
@@ -174,6 +176,8 @@ change then needs no new build. Otherwise use TestFlight.
       number for them), "Unlock all scores and plan" opens the paywall. Progress shows the same one score, no chart.
 - [ ] "Plan exercises with the Coach": the Coach opens with "Plan exercises for my …" filled in; Send opens the paywall
       and the question is still there after closing it. With Premium: the consent first, then a routine card.
+- [ ] Close the result: a moment later the tip next to the Coach button shows the same lowest score, two questions about that
+      area and "The AI Coach is part of Premium." A tap opens the Coach with the question filled in; Send opens the paywall.
 - [ ] Buy Premium (sandbox) from the free result: it shows every score as soon as the paywall closes.
 - [ ] Update from 1.0.1 with scans: they still show every score and the chart; New scan opens the paywall.
 - [ ] Premium results: Movement and Balance, every move with a bar, "Start here" with its exercises link, How it's measured.
@@ -215,7 +219,8 @@ These are JavaScript changes. Run `npm test` after.
 - `services/faceTracking.ts` (still the only import of the module: `faceScanMode`, photo functions).
 - `constants/faceScan.ts`, `services/faceScan/` (engine, readings, score, history, simulatedFace, scansRepo: all pure
   but the repo, with tests), `state/faceScan/`, `hooks/useFaceScans.ts`, `useScanRun.ts`, `useScanCues.ts`,
-  `useScanFailure.ts`, `useScanSession.ts`, `useScanPhotosSetting.ts`, `useFirstScan.ts`, `usePlanQuestion.ts`.
+  `useScanFailure.ts`, `useScanSession.ts`, `useScanPhotosSetting.ts`, `useFirstScan.ts`, `usePlanQuestion.ts`,
+  `useAskHint.ts` (the tip next to the Coach button).
 - Screens: `app/onboarding/scan.tsx`, `app/scan.tsx`, `scan-result.tsx`, `scan-photos.tsx`; `components/scan/`; the Today card, the Progress
   section, Settings → Training → Face scan photos, the paywall benefit.
 - Texts: `i18n/locales/<lang>/scan.json` (every app language), camera purpose string (`locales-native`, `app.json`).

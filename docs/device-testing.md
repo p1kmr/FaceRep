@@ -88,7 +88,8 @@ Delete the app first so onboarding and permissions start fresh.
 - [ ] **First face scan (1.0.2, a new install without Premium):** the onboarding ends with "Get your face scan score"; both
       buttons work. The result shows one score ("Start here"), the others with a lock, and the paywall button; "Plan
       exercises with the Coach" opens the Coach with the question filled in, and Send opens the paywall (nothing sent,
-      the question still there). The full list is in docs/face-scan.md §5.
+      the question still there). Back on Today, the tip next to the Coach button shows the same lowest score and two
+      questions about its area. The full list is in docs/face-scan.md §5.
 - [ ] **Update from 1.0.1 without deleting the app:** its scans keep every score, its AI rating and Coach chats still
       open, New scan and Send open the paywall.
 - [ ] **Coach (Premium, sandbox purchase):** consent screen first; a reminder proposal only applies after Confirm. Ask "Move my

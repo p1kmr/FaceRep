@@ -490,8 +490,9 @@ Made 2026-12-25 on the branch `claude/scan-first-premium`. What it changes and w
 "Free and Premium". Free: a set of exercises, days 1 to 3, reminders, one face scan with its lowest score. Premium:
 everything else, and all the AI.
 - [x] App: the onboarding's last step offers the first scan; a free scan's result shows its lowest score, the others
-      locked; "Plan exercises with the Coach" fills in the question; Send without Premium opens the paywall; no free AI
-      rating. Eight languages, tests, `review:check` (`app/scripts/review-premium.js`). Version 1.0.2 in `app.json`.
+      locked; "Plan exercises with the Coach" fills in the question, and so does the tip next to the Coach button (two
+      questions about the lowest score's area); Send without Premium opens the paywall; no free AI rating. Eight
+      languages, tests, `review:check` (`app/scripts/review-premium.js`). Version 1.0.2 in `app.json`.
 - [x] Worker: no free Coach answers and no free AI rating for apps that send their version (1.0.2 on); 1.0.1 keeps its
       free uses (`worker/src/lib/freeLimits.js`). Terms and privacy page describe both.
 - [x] Store text for 1.0.2 (docs/store-listing.md: promotional text, What's New, description in eight languages) and the

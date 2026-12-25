@@ -141,6 +141,12 @@
       "eyes": "Planifica ejercicios para mis ojos",
       "cheeks": "Planifica ejercicios para mis mejillas",
       "lips": "Planifica ejercicios para mis labios"
+    },
+    "train": {
+      "forehead": "¿Cómo entreno la frente?",
+      "eyes": "¿Cómo entreno el contorno de ojos?",
+      "cheeks": "¿Cómo entreno las mejillas?",
+      "lips": "¿Cómo entreno los labios?"
     }
   },
   "card": {

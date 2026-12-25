@@ -11,6 +11,7 @@ import { RatingConsent } from '@/components/rating/RatingConsent';
 import { FaceGuide } from '@/components/scan/FaceGuide';
 import { ScanCamera } from '@/components/scan/ScanCamera';
 import { IconButton } from '@/components/ui/IconButton';
+import { LightStatusBar } from '@/components/ui/LightStatusBar';
 import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScans } from '@/hooks/useFaceScans';
 import { useRatingCapture } from '@/hooks/useRatingCapture';
@@ -161,6 +162,7 @@ export default function RateScreen() {
   const tone = sending || !capture.issue ? 'good' : capture.issue === 'find' ? 'none' : 'warn';
   return (
     <View style={styles.root}>
+      <LightStatusBar />
       {/* A new camera view for each try, like the face scan. */}
       <ScanCamera key={id} active={phase === 'camera'} onFace={capture.onFace} />
       <FaceGuide

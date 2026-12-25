@@ -139,8 +139,14 @@
     "question": {
       "forehead": "Planeje exercícios para minha testa",
       "eyes": "Planeje exercícios para meus olhos",
-      "cheeks": "Planeje exercícios para minhas bochechas",
+      "cheeks": "Planeje exercícios para as bochechas",
       "lips": "Planeje exercícios para meus lábios"
+    },
+    "train": {
+      "forehead": "Como treino a testa?",
+      "eyes": "Como treino a área dos olhos?",
+      "cheeks": "Como treino as bochechas?",
+      "lips": "Como treino os lábios?"
     }
   },
   "card": {
