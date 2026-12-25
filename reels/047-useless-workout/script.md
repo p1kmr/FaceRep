@@ -22,7 +22,8 @@ words right, except "And no" as "then know" in the clip alone; in the finished s
 
 - `01-front`, `02-smile` and `03-soft-smile` are 042's `01-front`, `04-smile` and `05-soft-smile`.
 - `04-strain`, `05-fish`, `06-puff` and `07-squeeze` are his own exercise pictures from "3 face challenges" (`cole-strain`, `cole-fish`,
-  `cole-puff`, `cole-squeeze`), only scaled to 864 x 1536. No new picture was made.
+  `cole-puff`, `cole-squeeze`), only scaled to 864 x 1536. `05-fish` was cross-eyed, so its eyes are
+  `01-front`'s, laid over it at the same spot (not warped). No new picture was made.
 - Hard cuts between them, at most three a second (one every 0.36 s in the rush): nothing is warped or faded.
 
 ## Facts and rules
