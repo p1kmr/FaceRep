@@ -35,7 +35,7 @@ Hook type: "you", harsh, then wrong first and the fact after it (words approved 
 Instagram (Reel):
 Your face is the worst at 7 AM ⏰ It's not fat. It's water. Are you puffy in the morning? 👇
 #looksmaxxing #puffyface #morningface #faceworkout #facerep
-Turn the AI label on (AI pictures and AI voice). Pin a comment: "Puffy or not? Be honest 👇"
+Turn the AI label on (AI pictures and AI voice). Pin a comment: "Losing weight overall can slim your face. Face exercises alone won't. Puffy in the morning? Yes or no 👇"
 
 YouTube (Short):
 Your face is the worst at 7 AM (it's not fat) ⏰ #shorts
