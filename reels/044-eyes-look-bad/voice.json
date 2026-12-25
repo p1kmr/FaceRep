@@ -1,0 +1,14 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'Your eyes look bad.' is a flat, blunt statement. 'Your phone is part of it.' comes after a small beat, like a reveal. The tips are clear and calm, like a coach. 'Do it now.' is a short friendly order. The last question is a friendly dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Your eyes look bad. Your phone is part of it." },
+    { "id": "n-2", "who": "narrator", "text": "You blink less at a screen, so they can go dry and red." },
+    { "id": "n-3", "who": "narrator", "text": "Blink slowly, ten times. Do it now." },
+    { "id": "n-4", "who": "narrator", "text": "Every twenty minutes, look far away for twenty seconds." },
+    { "id": "n-5", "who": "narrator", "text": "And stop rubbing them." },
+    { "id": "n-6", "who": "narrator", "text": "Then slow circles on your temples. Light pressure." },
+    { "id": "n-7", "who": "narrator", "text": "That's Temple Circles, in FaceRep. How many hours today?" }
+  ]
+}
