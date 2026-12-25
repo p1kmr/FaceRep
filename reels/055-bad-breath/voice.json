@@ -1,0 +1,17 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'Your breath is bad.' is flat and blunt, with a small stop after it. 'And nobody's going to tell you.' is quieter, like a secret. 'Mouthwash can hide it for a while.' is almost friendly; 'Not fix it.' is dry, a beat later. 'Brush twice a day.', 'Floss, because food gets stuck in there.' and 'Clean your tongue too.' are quick and helpful, like a coach. 'Still bad?' is a real question, 'See your dentist.' is serious and kind. The FaceRep line is easy and sure. The last question is a friendly dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Your breath is bad." },
+    { "id": "n-2", "who": "narrator", "text": "And nobody's going to tell you." },
+    { "id": "n-3", "who": "narrator", "text": "Mouthwash can hide it for a while." },
+    { "id": "n-4", "who": "narrator", "text": "Not fix it." },
+    { "id": "n-5", "who": "narrator", "text": "Brush twice a day." },
+    { "id": "n-6", "who": "narrator", "text": "Floss, because food gets stuck in there." },
+    { "id": "n-7", "who": "narrator", "text": "Clean your tongue too." },
+    { "id": "n-8", "who": "narrator", "text": "Still bad? See your dentist." },
+    { "id": "n-9", "who": "narrator", "text": "FaceRep trains the muscles around that mouth." },
+    { "id": "n-10", "who": "narrator", "text": "Would you tell a friend?" }
+  ]
+}
