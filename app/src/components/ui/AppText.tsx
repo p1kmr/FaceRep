@@ -1,6 +1,7 @@
 import { StyleSheet, Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
 
 import { makeStyles } from '@/theme/makeStyles';
+import { fitLineHeight } from '@/utils/fitLine';
 
 /** brand: Anton capitals (headlines, big numbers); size it with `style`. */
 type Variant = 'brand' | 'display' | 'title' | 'headline' | 'body' | 'footnote' | 'caption';
@@ -31,14 +32,21 @@ function brandRoom(style: StyleProp<TextStyle>): TextStyle | null {
   };
 }
 
+/** A text iOS may shrink (adjustsFontSizeToFit) gets a line that always fits its box, or iOS shrinks it to 4 points. */
+function fitLine(style: StyleProp<TextStyle>): TextStyle | null {
+  const { lineHeight } = StyleSheet.flatten(style);
+  return lineHeight ? { lineHeight: fitLineHeight(lineHeight) } : null;
+}
+
 /** All text goes through this (theme colors, type scale, Dynamic Type capped so layouts hold). */
 export function AppText({ variant = 'body', muted, center, style, ...rest }: AppTextProps) {
   const styles = useStyles();
   const all = [styles[variant], muted && styles.muted, center && styles.center, style];
   const room = variant === 'brand' ? brandRoom(all) : null;
+  const fit = rest.adjustsFontSizeToFit ? fitLine(all) : null;
   return (
     <Text
-      style={room ? [all, room] : all}
+      style={room || fit ? [all, room, fit] : all}
       maxFontSizeMultiplier={1.6}
       // The room above reaches over whatever sits there; it mustn't take its taps.
       {...(room && !rest.onPress ? { pointerEvents: 'none' as const } : null)}
