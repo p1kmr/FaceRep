@@ -1,0 +1,17 @@
+{
+  "cast": {
+    "narrator": { "voice": "Puck", "style": "A young American guy, about 24, telling a friend the hard truth on TikTok, then helping him: sure, quick, a little cocky, on his side. 'Take the tape off your mouth.' is a flat, blunt order, like he can't believe he has to say it. 'Better sleep?' and 'Better jaw?' are two short, doubting questions. 'That's what they told you.' is dry, he isn't buying it. 'Doctors looked at ten studies.' is quick and neutral, 'Little proof it helps.' is light, almost a shrug. The blocked nose line is serious and slower, with no joke in it at all. 'Snore a lot?' is kinder, 'Ask a doctor' is plain advice, 'not your feed' is dry. 'Train your face while you're awake.' is upbeat and sure, 'That's FaceRep.' is short and proud. The last question is a friendly dare" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Take the tape off your mouth." },
+    { "id": "n-2", "who": "narrator", "text": "Better sleep?" },
+    { "id": "n-3", "who": "narrator", "text": "Better jaw?" },
+    { "id": "n-4", "who": "narrator", "text": "That's what they told you." },
+    { "id": "n-5", "who": "narrator", "text": "Doctors looked at ten studies." },
+    { "id": "n-6", "who": "narrator", "text": "Little proof it helps." },
+    { "id": "n-7", "who": "narrator", "text": "And if your nose is blocked, it could be dangerous." },
+    { "id": "n-8", "who": "narrator", "text": "Snore a lot? Ask a doctor, not your feed." },
+    { "id": "n-9", "who": "narrator", "text": "Train your face while you're awake. That's FaceRep." },
+    { "id": "n-10", "who": "narrator", "text": "Have you tried it?" }
+  ]
+}
