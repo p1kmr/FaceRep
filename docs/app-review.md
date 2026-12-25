@@ -95,8 +95,9 @@ updated by Apple on **October 16, 2026**, checked against FaceRep on 2026-10-18.
 - No question leaves the iPhone before consent, and the consent screen names who processes it (Google Gemini, with
   Cloudflare Workers AI as a backup), and that Google keeps questions only for a limited time against abuse.
   A new AI provider means updating the consent screen, privacy policy and review notes.
-- The system prompt (`worker/src/lib/prompt.js`) keeps the safety rules: no diagnosis, no result promises, no looks
-  ratings, kind help and a pointer to support when someone sounds distressed.
+- The system prompt (`worker/src/lib/prompt.js`) keeps the safety rules: no diagnosis, no result promises (it talks about
+  results only when the user asks, and then says they vary and take weeks), no looks ratings, kind help and a pointer to
+  support when someone sounds distressed.
 - "AI answers can be wrong. Not medical advice." stays visible, and long-press → report stays.
 - The Coach only proposes: reminder changes (create, change, pause, delete) and a routine to start. Nothing is changed or
   started until the person taps Confirm or Start on its card, and the card shows what will happen.
