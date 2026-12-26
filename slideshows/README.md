@@ -3,6 +3,7 @@
 Tip slideshows for a second account (TikTok and Instagram), in a plain look: pale grey-green background, thin black type, one marble statue
 in the middle, small cut-out objects. No Cole, Brody or other reel characters. The last slide leads into FaceRep.
 Three slides each, the owner's call on 26 Dec 2026: 1 the cover, 2 the full list on one slide, 3 FaceRep.
+The five slideshows with Brody for the first account (25 Dec 2026) are in `brody/`, with their own README.
 
 | | Slideshow | Slide 2 | Video |
 |---|---|---|---|
