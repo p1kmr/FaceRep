@@ -96,7 +96,7 @@ Short films drawn by code, with their own people. Not part of the reel numbers a
 
 | Folder | Title | Length | Made by | MP4 in Duet | MP4 on the Mac | Drive no. | Posted | Note |
 |---|---|---|---|---|---|---|---|---|
-| `cinema/story-01-empty-seat` | The empty seat: nobody sat next to him | 30 s | Duet | `facerep-reels/cinema/story-01-empty-seat/the-empty-seat.mp4` | ? | ? | no | listen once before posting; README says how to render it on the Mac |
+| `cinema/story-01-empty-seat` | The empty seat: nobody sat next to him | 30 s | Duet | `facerep-reels/cinema/story-01-empty-seat/the-empty-seat.mp4` | ? | ? | no | listen once before posting; the MP4 is also in the private medicine-reminder repo, branch `claude/finished-videos`, `facerep-films/story-01-empty-seat.mp4` |
 
 ## Slideshows
 

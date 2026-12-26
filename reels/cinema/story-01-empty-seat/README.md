@@ -11,7 +11,7 @@ Vertical, 1080 x 1920, 30 pictures a second. Every picture and every sound is ma
 | `sound/` | music and effects on their own, to put a voice or another song over |
 | `code/` | the film itself |
 
-The finished MP4 isn't here, because this repo is public and videos stay out of it. `reels/VIDEOS.md` says where it is.
+The finished MP4 isn't here, because this repo is public and videos stay out of it. It is in the private medicine-reminder repo, branch `claude/finished-videos`, as `facerep-films/story-01-empty-seat.mp4`.
 
 ## Make the film on a Mac
 
