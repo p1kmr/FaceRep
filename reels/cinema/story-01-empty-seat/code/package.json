@@ -1,0 +1,14 @@
+{
+  "name": "facerep-cinema-01",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test-picture": "node --no-warnings render/film.mjs --stills=1.6,13,22.6,29 --w=360 --cols=4 --clean --out=out --name=test.png",
+    "sound": "node sound/make.mjs --out=out",
+    "pictures": "python3 render/chunks.py out/parts",
+    "finish": "node --no-warnings render/finish.mjs out/parts out/sound.wav out/the-empty-seat.mp4",
+    "film": "npm run sound && npm run pictures && npm run finish",
+    "cover": "node --no-warnings render/film.mjs --test=cover --stills=0 --w=1080 --clean --q=2 --out=out --name=drawn.png && node --no-warnings render/cover.mjs out/drawn.png out/cover.png"
+  },
+  "dependencies": { "@napi-rs/canvas": "0.1.100" }
+}

@@ -90,6 +90,14 @@ Of 048 to 057, post the Mac's file: the lettering on signs and bubbles was fixed
 | `061-ears-trying-to-move` | Your ears are trying to move | 24.9 s | Mac | no | `70 Your ears are trying to move.mp4` | 70 | ? |  |
 | `062-sleeping-on-your-face` | You're sleeping on your face | 24.4 s | Mac | no | `71 You're sleeping on your face.mp4` | 71 | ? |  |
 
+### Cinema (`reels/cinema/`)
+
+Short films drawn by code, with their own people. Not part of the reel numbers above.
+
+| Folder | Title | Length | Made by | MP4 in Duet | MP4 on the Mac | Drive no. | Posted | Note |
+|---|---|---|---|---|---|---|---|---|
+| `cinema/story-01-empty-seat` | The empty seat: nobody sat next to him | 30 s | Duet | `facerep-reels/cinema/story-01-empty-seat/the-empty-seat.mp4` | ? | ? | no | listen once before posting; README says how to render it on the Mac |
+
 ## Slideshows
 
 ### Statue, for the second account (`slideshows/`)
