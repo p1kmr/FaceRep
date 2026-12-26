@@ -62,9 +62,9 @@ The hook, one per slide (slide 3 keeps the scan's privacy chip as well):
   place it came from, 12–16% bigger and tilted a few degrees more than the phone, so it looks lifted out of the screen
   and nothing shows twice (`lifted()` in `deck.js`). It has 40 px rounded corners and a big soft shadow. A card whose
   place differs between languages by more than the extra size can't be lifted this way: use a chip instead.
-- **Rising card:** a card from the screen that comes next (the scan's results: the two rings and the change since the
-  last scan) over the lower part of the phone, running off the bottom of the slide like the sheet it comes from, tilted
-  the other way. `art.js` makes it the same height in every language, the screen's own grey below the words.
+- **The next screen's card:** a card from the screen that comes next (the scan's result: his face with a score on each
+  area) over the lower right of the phone, about three quarters of its size and tilted the other way. The slide tells
+  "scan, then see" without a second phone. It never covers the words of the phone behind it halfway.
 - **Chips and bubbles:** white pills with the app's own words and an icon. Bold text about 54 px, a deep shadow, and
   a red variant for the key word. Use them for the voice cues ("Squeeze", "Relax") or the scan's privacy line
   ("The scan runs on this iPhone").
@@ -78,8 +78,8 @@ no text smaller than the label, and no screenshot without the frame.
 |---|---|---|---|
 | 1 | Face yoga & jawline · Train your *face* like your body | Workout player, her Cheek Lift mid-squeeze (`workout`) | Timer ring magnified |
 | 2 | Face exercises · See the *muscle* you train | Chin Lift page, man pictures (`exercise-man`) | Neck muscle magnified |
-| 3 | Face scan · 1 free · more with Premium · Scan. Measure. *Compare.* | The face scan, his face in the oval while it's measured (`scan`) | The results' two rings with the change since the last scan rising from the bottom (`scan-result`); chip "The scan runs on this iPhone" over the screen's top left button, short of the speaker button on the right |
-| 4 | Streak · scan chart with Premium · Track your *progress* | Progress: 30-day streak, totals, the face scan card (`progress`) | The scan chart lifted out |
+| 3 | Face scan · 1 free · more with Premium · Scan. Measure. *Compare.* | The face scan, the light halfway down his face (`scan`) | The result's card, a score on each area of his face (`scan-result`), over the phone's lower right; chip "The scan runs on this iPhone" at the bottom, under the card's last line |
+| 4 | Streak · scan chart with Premium · Track your *progress* | Progress: 30-day streak, totals, the last scan on his face (`progress`) | The scan chart lifted out (`progress-chart`: the same page, scrolled) |
 | 5 | Daily workout · Days 1–3 free · A workout *every* day | Today on day 3 (`today`) | – |
 | 6 | Voice cues · Just *listen* and follow | Workout player, his Brow Lift (`workout-man`) | Three speech bubbles |
 | 7 | Camera mirror · Nothing recorded · Check your form in the *mirror* | Her and his player with the mirror on (`workout-mirror`, `workout-mirror-man`) | Two phones |
@@ -92,10 +92,10 @@ The set of 2026-10-09 (eight slides from the web capture, with the 28-day plan a
 
 ## 4. Capture from the iOS Simulator (on a Mac)
 The Simulator shows the real iOS look: SF Pro, SF Symbols, the real tab bar and sheets. `capture/sim-capture.js` takes
-every screen in every language **without a tap**: it writes the demo data into the app's database (`sim-seed.js`),
-opens each screen with a deep link, and uses two links that work only in a Simulator build: `scan?start=1` starts the
-face scan, `coach?q=…&send=1` sends a Coach question. Run the commands from the repository root unless they say
-otherwise.
+every screen in every language **without a tap** (only `progress-chart` needs a scroll by hand): it writes the demo
+data into the app's database (`sim-seed.js`), opens each screen with a deep link, and uses two links that work only in
+a Simulator build: `scan?start=1` starts the face scan, `coach?q=…&send=1` sends a Coach question. Run the commands
+from the repository root unless they say otherwise.
 
 **1. Build the app into the Simulator** (Release, so there are no developer overlays). It uses FaceRep's public
 values from `app/eas.json`, so Elowa's values in your shell never get in.
@@ -163,9 +163,10 @@ About 3 minutes a language (`xcrun simctl list devices` shows the UDID; `booted`
 |---|---|---|
 | `workout` | Her Cheek Lift, the second squeeze (14.2 s after the link) | 1 |
 | `exercise-man` | His Chin Lift page | 2 |
-| `scan` | The face scan with his face, the relaxed face's hold about three quarters measured (6.9 s) | 3 |
-| `scan-result` | The newest demo scan's results: its two rings and the change since the last scan (box measured in each language: a meaning on two lines pushes the green line down) | 3 |
-| `progress` | 30-day streak, totals and the face scan card with three scans | 4 |
+| `scan` | The face scan with his face, the light on his cheeks (from 5.4 s; the light passes in two seconds, so the script looks where it is and runs the scan again until it fits) | 3 |
+| `scan-result` | The newest demo scan's result: his photo with a score on each area, Movement and Balance (the dark card's box is measured in each language) | 3 |
+| `progress` | 30-day streak, totals and the last scan on his face | 4 |
+| `progress-chart` | The same page scrolled to the chart. `simctl` can't scroll: the script waits until you did and pressed Enter | 4 |
 | `today` | Today on day 3 (a free day), the face scan card under it | 5 |
 | `workout-man` | His Brow Lift, the second squeeze (10.3 s) | 6 |
 | `workout-mirror`, `workout-mirror-man` | Her and his Cheek Lift with the mirror on (the stand-in selfies) | 7 |
@@ -194,7 +195,7 @@ CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" nod
 - **The face scan:** the Simulator's pretend face does the moves (docs/face-scan.md §5); behind the stand-in picture
   the "pretend face" caption is left out.
 - **Premium:** only for the Coach (below). Every other screen shows a free user (§1). The demo scans are saved with every
-  score open, as scans made with Premium are, so the rings and the chart show. The script starts from a new app ID, so a Simulator that has
+  score open, as scans made with Premium are, so the scores and the chart show. The script starts from a new app ID, so a Simulator that has
   Premium (a promotional entitlement for testing) loses it: write its old ID back into kv `facerep.appUserId` after
   `xcrun simctl keychain booted reset` to get it back.
 - **The Coach is Premium** (from 1.0.2). The script takes it last, for every language: it prints the Simulator's app ID
@@ -255,6 +256,7 @@ deck.js` tries another look without changing the file.
 - **Japanese and Korean** are built on their own (`LANGS=ja,ko` in front of `deck.js` and `export.js`; `deck.js` leaves
   out a slide whose screen is missing), then `LANGS=en,es,pt-BR,de,fr,it node deck.js` puts the editor's deck back.
   Their status bar has the green charging battery (owner: fine), so capture them with `--batteryState charged` to match.
+  Only `deck.js` and `export.js` run on their own: run `art.js --sim` for all eight languages at once (no `LANGS`).
 - **Upload:** export writes `export/<lang>/01–09.jpg`. `git status store-screenshots/export` shows which slides
   changed: replace only those, in every App Store locale that uses that folder (`asc` in `copy.js`: Spanish goes to es-MX and
   es-ES, English to en-US, en-GB, en-AU and en-CA, French to fr-FR and fr-CA).
@@ -301,6 +303,10 @@ deck.js` tries another look without changing the file.
   the cache whenever it swaps the pictures (2026-12-10). On 2026-12-11 his screen was captured again in the six
   languages and only slide 7 was replaced in the 11 store locales of 1.0.1 (version 1.0 keeps the old one: a released
   version's screenshots can't change).
+- **Cutting the chips for some languages only gives them another size:** `art.js` pads each chip to the widest one of its
+  run. With `LANGS=ja,ko` the Japanese and Korean chips sat 80 px further right on slides 3 and 6 (2026-12-26).
+- **A chip over a card can change what it says:** it hid the first digit of "12月17日", which then read 17 February
+  (slide 3, 2026-12-26). Look at the small text next to every chip at full size, in every language.
 - **Exporting again re-renders slides 3 and 6 a few pixels differently** (the caption chip and the voice bubbles: their
   art was made again when Japanese and Korean were added). When only one slide changes, keep the other files from git
   and upload only that slide.

@@ -26,7 +26,7 @@ Re-check before acting: from the repo root run
 | What | Value |
 |---|---|
 | ASC app / bundle ID | `6820638812` / `com.p1kmr.facerep` |
-| ASC version 1.0.2 | `f32e9fc4-83e8-4466-87ec-482719f8822f` (Prepare for Submission, manual release; made 2026-12-25; for build 19, which the owner chooses on the website; review detail `290388b1-0877-44e3-964e-7d8a3a918d4e`) |
+| ASC version 1.0.2 | `f32e9fc4-83e8-4466-87ec-482719f8822f` (Prepare for Submission, manual release; made 2026-12-25; for build 20, which the owner chooses on the website; review detail `290388b1-0877-44e3-964e-7d8a3a918d4e`) |
 | ASC version 1.0.1 | `bfff0f9a-fa50-46b4-840c-d69ae16ec708` (build 16; Ready for Distribution since 2026-12-11) |
 | ASC version 1.0 | `7edc84f2-a25e-4553-a918-45a254d06399` (build 15; WAITING_FOR_REVIEW since 2026-11-07, submission `52452456-62d6-4379-9d07-e32a0d9f8921`; phased release configured) |
 | Version 1.0 localizations | en-US `07839324-ea48-4b9a-9229-0af73cccfde4`, es-MX `0a068905-8d81-473f-9453-bdf9c9d00b70`, es-ES `0a5145c4-eb36-4461-a655-3a0a4d662852`, pt-BR `20db9926-93f5-4fc8-9559-87e8847cc262`, de-DE `f3cbd978-3363-45c8-b877-110196d94a88`, fr-FR `c06b0f6f-9b5a-4fde-aa7e-3936b1a6b3b0`, it `73135207-7e51-4577-b8ba-21ff32ffb9e2` |
@@ -523,23 +523,23 @@ Found on 2026-12-25 while taking screenshot 9, fixed on `main` (`38f933f`):
 - [x] App: a button's label could turn 4 points small, depending on where the button sits on the page, in every language,
       also in 1.0.1. The cause is iOS's own text shrinking (`app/src/utils/fitLine.ts`).
 - [x] **Build 19 (1.0.2)** from `38f933f` has that fix: EAS `2a5061c1-9112-4863-83ff-4badc87ae151`, ASC
-      `6cb4398e-d01f-487d-9c33-0c8ce54c49c3`, VALID and in internal TestFlight testing. **This is the build to test and submit.**
+      `6cb4398e-d01f-487d-9c33-0c8ce54c49c3`, VALID and in internal TestFlight testing. Not the one to submit: build 20 has the
+      face scan's new look too (§9).
 - [x] Worker: the Coach promised results ("you will start to see changes in muscle tone over several weeks"), and the backup
       model's hidden mark `<|channel>thought` showed up in the chat. Deployed.
 - [ ] Ask the live Coach for a routine in all eight languages, once the Gemini key is set: no answer may talk about
       results.
 
 Left, in this order:
-- [ ] **Set a paid Gemini key.** The Worker has no `GEMINI_API_KEY`: the secret was removed on 2026-12-25 at 19:34 IST
-      (live version `5846168e-e2e4-4a97-8089-14c55eb72623`, the same code as `5872b9e1`), after Google had answered "402:
-      Your prepayment credits are depleted". So the AI rating can't answer anyone, also in 1.0.1, and the Coach has only
-      its backup, which stops when the Cloudflare account's free daily amount is used up (it starts again at 05:30 IST).
-      The owner sets the key of a project with billing and credit, from `worker/`:
+- [ ] **Set a paid Gemini key.** The Worker has no `GEMINI_API_KEY`: the secret was removed on 2026-12-25 at 19:34 IST,
+      after Google had answered "402: Your prepayment credits are depleted". So the AI rating can't answer anyone, also in
+      1.0.1, and the Coach has only its backup, which stops when the Cloudflare account's free daily amount is used up (it
+      starts again at 05:30 IST). The owner sets the key of a project with billing and credit, from `worker/`:
       `npx wrangler secret put GEMINI_API_KEY`. The test: `node scripts/rate-test.mjs photo.jpg`. It must work before the
       submission: people pay for the AI from 1.0.2 (2.1; the reviewer will try it).
-- [ ] Test build 19 from TestFlight on an iPhone: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2 lines),
+- [ ] Test build 20 from TestFlight on an iPhone: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2 lines),
       first as an update over 1.0.1, then as a new install, then a sandbox purchase.
-- [ ] The owner chooses build 19 on the 1.0.2 page and submits, both on the website (an API step shows as "API" there). The
+- [ ] The owner chooses build 20 on the 1.0.2 page and submits, both on the website (an API step shows as "API" there). The
       three subscriptions are approved and need nothing.
 - [ ] App Privacy: nothing new to declare. The app version goes with each AI request and isn't stored.
 - [ ] A native speaker checks the new lines in `scan.json`, `onboarding.json`, `coach.json` and `paywall.json` (made with
@@ -560,11 +560,21 @@ into 1.0.2 with a new build, which replaces build 19.
       photo only to draw the result on it, never saved or sent.
 - [x] What's New (docs/store-listing.md) and the review notes (docs/launch.md §6) name the look.
 
+- [x] Worker deployed with that privacy page: live version `11fd7679-9afb-4f3a-8a21-abba9c43c974` (rollback:
+      `5846168e-e2e4-4a97-8089-14c55eb72623`). `/privacy` shows December 26, 2026.
+- [x] What's New and description in 13 locales and the review notes, on the draft, read back equal to
+      docs/store-listing.md and docs/launch.md §6; the live 1.0.1 page is unchanged.
+- [x] Looked at again before the build, in the Release app and all eight languages: the start page, a free user's locked
+      result and the onboarding step.
+
+- [x] **Build 20 (1.0.2)** from `15306d5`: EAS `45f53182-3fdf-43d7-a044-7efbdf2475ab`, ASC
+      `6d08d10a-dc6e-43d6-96b5-323b81cace08`, VALID and in internal TestFlight testing since 2026-12-26. **This is the build
+      to test and submit.** It isn't attached to the version: the owner chooses it on the website.
+- [x] Store screenshots 3 and 4 again in eight languages, on the draft in all 13 locales, read back equal to
+      `store-screenshots/export` (nine slides each, in order). The other seven slides are the same files as before.
+- [x] `asc validate` (2026-12-26): the one blocking issue is the missing build.
+
 Left:
-- [ ] Worker deploy with that privacy page.
-- [ ] A new production build, in internal TestFlight testing.
-- [ ] Store screenshots 3 and 4 again in eight languages, on the draft in all 13 locales.
-- [ ] What's New in 13 locales and the review notes, on the draft.
 - [ ] docs/device-testing.md and docs/face-scan.md §5 on an iPhone whose Face ID works: Apple's Vision finds the face there,
       in the Simulator it doesn't.
 

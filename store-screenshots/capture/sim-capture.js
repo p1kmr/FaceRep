@@ -6,6 +6,7 @@
 // Usage: node sim-capture.js [lang …] [--only today,scan,…] [--device <udid>]
 //        node sim-capture.js [lang …] --regions   (only measures the cards again from the saved screens)
 // Before: build the app into an iPhone 17 Pro Max Simulator and open it once (§4 steps 1–2), then `node camera.js`.
+// progress-chart is the one screen that needs a hand: the script waits until you scrolled the page (simctl can't).
 // The Coach goes last, after every language's other screens: it's Premium, so the script shows the Simulator's app ID
 // and waits until you gave it Premium in RevenueCat (docs/screenshots.md §4). `--only coach --keep-id` takes it again with
 // the last run's ID, while that still has Premium: no new grant, no waiting.
@@ -38,7 +39,13 @@ const BROWS = workout(['09-brow-lift', '06-cheek-lift', '07-fish-face', '19-pout
 const CHEEK_SQUEEZE = 14.2;
 const BROW_SQUEEZE = 10.3;
 
-/** The screens in capture order. `seed`: sim-seed.js options; `camera`: stand-in pictures; `at`: seconds to wait. */
+/** Three scans with every score, as with Premium (the chart's points), each with its photo, and a month of workouts. */
+const SCANS = { seed: ['--done', '30', '--scans', '3', '--photos'], camera: { scan: 'scan' }, photos: 3 };
+
+/**
+ * The screens in capture order. `seed`: sim-seed.js options; `camera`: stand-in pictures; `photos`: how many demo scans
+ * get the scan's stand-in as their photo; `at`: seconds to wait; `light`: see lightAt; `hand`: what to do by hand first.
+ */
 const SCREENS = [
   { name: 'today', seed: ['--done', '2'] },
   { name: 'exercise-man', seed: ['--guide', 'man', '--done', '2'], url: 'facerep://exercise/02-chin-lift' },
@@ -46,11 +53,11 @@ const SCREENS = [
   { name: 'workout-man', seed: ['--guide', 'man', '--done', '2'], url: BROWS, at: BROW_SQUEEZE },
   { name: 'workout-mirror', seed: ['--done', '2', '--mirror'], camera: { mirror: 'mirror-woman' }, url: CHEEKS, at: CHEEK_SQUEEZE },
   { name: 'workout-mirror-man', seed: ['--guide', 'man', '--done', '2', '--mirror'], camera: { mirror: 'mirror-man' }, url: CHEEKS, at: CHEEK_SQUEEZE },
-  // The relaxed face's hold, about three quarters measured, after "Photo saved on this iPhone" appeared.
-  { name: 'scan', seed: ['--done', '2', '--photos'], camera: { scan: 'scan' }, url: 'facerep://scan?start=1', at: 6.9 },
-  // Three scans with every score, as with Premium (the chart's points; slides 3 and 4 say so), and a month of workouts.
-  { name: 'scan-result', seed: ['--done', '30', '--scans', '3'], url: 'facerep://scan-result?id=demo-scan-3' },
-  { name: 'progress', seed: ['--done', '30', '--scans', '3'], url: 'facerep://progress' },
+  // The relaxed face's hold with the light on his cheeks, after "Photo saved on this iPhone" appeared.
+  { name: 'scan', seed: ['--done', '2', '--photos'], camera: { scan: 'scan' }, url: 'facerep://scan?start=1', at: 5.4, light: [370, 450] },
+  { name: 'scan-result', ...SCANS, url: 'facerep://scan-result?id=demo-scan-3', at: 4 },
+  { name: 'progress', ...SCANS, url: 'facerep://progress', at: 4 },
+  { name: 'progress-chart', ...SCANS, url: 'facerep://progress', at: 4, hand: 'Scroll the page up until the whole card with the chart shows, clear of the tab bar.' },
   { name: 'guide', seed: ['--onboarding'], url: 'facerep://onboarding/guide' },
   { name: 'coach', seed: ['--done', '11'], coach: true },
 ];
@@ -75,7 +82,7 @@ function seed(options) {
   run('sqlite3', [database()], run('node', [path.join(HERE, 'sim-seed.js'), ...options]));
 }
 
-function cameras(pictures = {}) {
+function cameras(pictures = {}, photos = 0) {
   // The app's image cache keys pictures by file address, and every stand-in for the mirror is mirror.jpg: without
   // this, his mirror screen showed her picture from the screen before.
   fs.rmSync(path.join(container(), 'Library/Caches/com.hackemist.SDImageCache'), { recursive: true, force: true });
@@ -89,6 +96,10 @@ function cameras(pictures = {}) {
       if (ext === 'jpg' || fs.existsSync(from)) fs.copyFileSync(from, path.join(dir, `${as}.${ext}`));
     }
   }
+  // The demo scans' photos (sim-seed.js --photos names them), where the app keeps its own.
+  const saved = path.join(container(), 'Library/Application Support/FaceScanPhotos');
+  if (photos) fs.mkdirSync(saved, { recursive: true });
+  for (let n = 1; n <= photos; n++) fs.copyFileSync(path.join(HERE, 'raw/camera/scan.jpg'), path.join(saved, `demo-scan-${n}.jpg`));
 }
 
 async function launch(lang) {
@@ -98,6 +109,47 @@ async function launch(lang) {
 }
 
 const shot = (file) => simctl('io', DEVICE, 'screenshot', '--type=png', file);
+
+/** Where the scan's line of light is, in points from the top: the row with the most near-white pixels over the face. */
+async function lightAt(file) {
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  let best = { y: -1, count: 0 };
+  for (let y = 180 * 3; y < 620 * 3; y++) {
+    let count = 0;
+    for (let x = 60 * 3; x < 380 * 3; x++) {
+      const i = (y * info.width + x) * 3;
+      if (data[i] > 238 && data[i + 1] > 205 && data[i + 2] > 185) count++;
+    }
+    if (count > best.count) best = { y, count };
+  }
+  return best.count > 90 ? Math.round(best.y / 3) : null;
+}
+
+/** The scan with its light between two heights (points): the light passes in two seconds, so it may take a few runs. */
+async function shotOfLight(screen, lang, file) {
+  const [from, to] = screen.light;
+  for (let run = 1; run <= 6; run++) {
+    for (let i = 0; i < 3; i++) {
+      shot(file);
+      const y = await lightAt(file);
+      if (y !== null && y >= from && y <= to) return;
+    }
+    console.log(`  ${lang}: the light wasn't on his cheeks in run ${run}, again`);
+    seed(screen.seed);
+    cameras(screen.camera, screen.photos);
+    await launch(lang);
+    simctl('openurl', DEVICE, screen.url);
+    await sleep(screen.at + run * 0.15);
+  }
+  throw new Error(`${lang}: no picture with the light between ${from} and ${to} points`);
+}
+
+/** Waits until the person at the Mac did something in the Simulator that simctl can't. */
+async function byHand(what) {
+  const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
+  await prompt.question(`${what} Then press Enter. `);
+  prompt.close();
+}
 
 /**
  * The white cards that hold the orange buttons below `fromY` (pixels), last first, in points: [x, y, width, height].
@@ -145,24 +197,29 @@ async function cardsWithButtons(file, fromY) {
 }
 
 /**
- * The scan result's two rings with their names, what they mean and the change since the last scan (the green line),
- * in points: the rings sit in the same place in every language, but a name's meaning on two lines pushes the green line down.
+ * Where a card stands on the page, in points: the longest stretch of `inside` pixels 8 points in from its left edge, and
+ * what its round corners (`corner` points) cut off that stretch.
  */
-async function ringsBox(file) {
+async function cardBox(file, inside, corner) {
   const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  let last = -1;
-  for (let y = 300 * 3; y < 430 * 3; y++) {
-    let green = 0;
-    for (let x = 16 * 3; x < 424 * 3; x++) {
-      const i = (y * info.width + x) * 3;
-      if (data[i + 1] - data[i] > 60 && data[i + 1] - data[i + 2] > 20) green++;
+  const x = (16 + 8) * 3;
+  let best = [0, 0];
+  for (let y = 100 * 3, top = -1; y <= info.height; y++) {
+    const i = (y * info.width + x) * 3;
+    const hit = y < info.height && inside(data[i], data[i + 1], data[i + 2]);
+    if (hit && top < 0) top = y;
+    if (!hit && top >= 0) {
+      if (y - top > best[1] - best[0]) best = [top, y];
+      top = -1;
     }
-    if (green > 3) last = y;
   }
-  // A first scan has no green line: the rings with their names and meanings.
-  const bottom = last < 0 ? 348 : Math.round(last / 3) + 13;
-  return [16, 163, 408, bottom - 163];
+  const [top, bottom] = best.map((v) => Math.round(v / 3));
+  if (bottom - top < 100) throw new Error(`${file}: no card found`);
+  const cut = Math.round(corner - Math.sqrt(corner ** 2 - (corner - 8) ** 2));
+  return [16, top - cut, 408, bottom - top + 2 * cut];
 }
+const dark = (r, g, b) => r < 70 && g < 70 && b < 70;
+const white = (r, g, b) => r >= 252 && g >= 252 && b >= 252;
 
 /** The cards lifted out of this language's screens (art.js --sim), in points of the 440 × 956 screen. */
 async function measure(lang) {
@@ -175,12 +232,8 @@ async function measure(lang) {
     regions.card = card?.box;
     regions.routine = routine?.box;
   }
-  if (has('progress')) {
-    // The face scan card's numbers and chart, without its button.
-    const [chart] = await cardsWithButtons(path.join(dir, 'progress.png'), 1000);
-    if (chart) regions.chart = [chart.box[0], chart.box[1], chart.box[2], chart.buttonTop - chart.box[1] - 6];
-  }
-  if (has('scan-result')) regions.rings = await ringsBox(path.join(dir, 'scan-result.png'));
+  if (has('progress-chart')) regions.chart = await cardBox(path.join(dir, 'progress-chart.png'), white, 20);
+  if (has('scan-result')) regions.stage = await cardBox(path.join(dir, 'scan-result.png'), dark, 28);
   fs.writeFileSync(regionsFile(lang), JSON.stringify(regions) + '\n');
 }
 
@@ -207,9 +260,7 @@ async function coach(lang, out) {
 async function waitForPremium() {
   const id = JSON.parse(sql("SELECT value FROM kv WHERE key = 'facerep.appUserId'")).data;
   console.log(`\nThe Coach needs Premium. In RevenueCat → FaceRep → Customers, open this ID and grant the entitlement "premium" for one day:\n  ${id}`);
-  const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
-  await prompt.question('Press Enter when it is granted. ');
-  prompt.close();
+  await byHand('Granted?');
 }
 
 const regionsFile = (lang) => path.join(HERE, 'sim', lang, 'regions.json');
@@ -232,13 +283,16 @@ for (const lang of runLangs) {
   fs.mkdirSync(dir, { recursive: true });
   for (const screen of wanted.filter((s) => !s.coach)) {
     seed(screen.seed);
-    cameras(screen.camera);
+    cameras(screen.camera, screen.photos);
     await launch(lang);
     if (screen.url) {
       simctl('openurl', DEVICE, screen.url);
       await sleep(screen.at ?? 2.5);
     }
-    shot(path.join(dir, `${screen.name}.png`));
+    const file = path.join(dir, `${screen.name}.png`);
+    if (screen.hand) await byHand(`${lang}: ${screen.hand}`);
+    if (screen.light) await shotOfLight(screen, lang, file);
+    else shot(file);
     console.log(`${lang}: ${screen.name}`);
   }
 }

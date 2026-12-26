@@ -208,8 +208,8 @@
     "h": 747
   },
   "en/pop-chart.png": {
-    "w": 1014,
-    "h": 720
+    "w": 1018,
+    "h": 583
   },
   "en/scan-private.png": {
     "w": 1291,
@@ -244,8 +244,8 @@
     "h": 747
   },
   "es/pop-chart.png": {
-    "w": 1014,
-    "h": 720
+    "w": 1018,
+    "h": 583
   },
   "pt-BR/pop-routine.png": {
     "w": 1014,
@@ -256,8 +256,8 @@
     "h": 747
   },
   "pt-BR/pop-chart.png": {
-    "w": 1014,
-    "h": 720
+    "w": 1018,
+    "h": 583
   },
   "de/pop-routine.png": {
     "w": 1014,
@@ -268,8 +268,8 @@
     "h": 747
   },
   "de/pop-chart.png": {
-    "w": 1014,
-    "h": 720
+    "w": 1018,
+    "h": 583
   },
   "fr/pop-routine.png": {
     "w": 1014,
@@ -280,8 +280,8 @@
     "h": 747
   },
   "fr/pop-chart.png": {
-    "w": 1014,
-    "h": 720
+    "w": 1018,
+    "h": 583
   },
   "it/pop-routine.png": {
     "w": 1014,
@@ -292,8 +292,8 @@
     "h": 747
   },
   "it/pop-chart.png": {
-    "w": 1014,
-    "h": 720
+    "w": 1018,
+    "h": 583
   },
   "ja/streak.png": {
     "w": 805,
@@ -340,16 +340,16 @@
     "h": 747
   },
   "ja/pop-chart.png": {
-    "w": 1014,
-    "h": 720
+    "w": 1018,
+    "h": 583
   },
   "ko/pop-rings.png": {
     "w": 1018,
     "h": 747
   },
   "ko/pop-chart.png": {
-    "w": 1014,
-    "h": 720
+    "w": 1018,
+    "h": 583
   },
   "ja/pop-card.png": {
     "w": 1014,
@@ -366,5 +366,37 @@
   "ko/pop-routine.png": {
     "w": 1014,
     "h": 545
+  },
+  "en/pop-stage.png": {
+    "w": 1018,
+    "h": 1138
+  },
+  "es/pop-stage.png": {
+    "w": 1018,
+    "h": 1138
+  },
+  "pt-BR/pop-stage.png": {
+    "w": 1018,
+    "h": 1138
+  },
+  "de/pop-stage.png": {
+    "w": 1018,
+    "h": 1138
+  },
+  "fr/pop-stage.png": {
+    "w": 1018,
+    "h": 1138
+  },
+  "it/pop-stage.png": {
+    "w": 1018,
+    "h": 1138
+  },
+  "ja/pop-stage.png": {
+    "w": 1018,
+    "h": 1138
+  },
+  "ko/pop-stage.png": {
+    "w": 1018,
+    "h": 1138
   }
 }

@@ -13,8 +13,8 @@ capture) is kept in `export/v1-web/`, the earlier slide 3 (the scan without its 
 |---|---|---|
 | 1 | Train your *face* like your body | Workout player, her Cheek Lift mid-squeeze; timer ring magnified |
 | 2 | See the *muscle* you train | His Chin Lift page; the neck muscle magnified |
-| 3 | Scan. Measure. *Compare.* · "1 free · more with Premium" | The face scan, his face in the oval; the results' rings with the change since the last scan rising from the bottom; chip "The scan runs on this iPhone" |
-| 4 | Track your *progress* · "scan chart with Premium" | Progress: 30-day streak and the face scan chart, the chart lifted out |
+| 3 | Scan. Measure. *Compare.* · "1 free · more with Premium" | The face scan, the light halfway down his face; the result's card with a score on each area over the phone; chip "The scan runs on this iPhone" |
+| 4 | Track your *progress* · "scan chart with Premium" | Progress: 30-day streak and the last scan on his face, the scan chart lifted out |
 | 5 | A workout *every* day · "Days 1–3 free" | Today on day 3 |
 | 6 | Just *listen* and follow | His Brow Lift in the player, the voice cues as speech bubbles |
 | 7 | Check your form in the *mirror* · "Nothing recorded" | Two workout players with the camera mirror on: hers in front, his behind |
@@ -33,14 +33,15 @@ capture/
                camera/<woman|man>-jaw-clench.jpg, AI-generated front-camera pictures, played by Chromium)
   sim-seed.js  the demo person as SQL for the iOS Simulator's app database: workouts, face scans, settings
   camera.js    the Simulator's stand-in camera pictures, cut from the app's welcome picture → raw/camera/
-  sim-capture.js  takes every Simulator screen in every language without a tap (docs/screenshots.md §4)
+  sim-capture.js  takes every Simulator screen in every language without a tap (docs/screenshots.md §4); only the
+               chart on Progress needs a scroll by hand
   sim/         Simulator screenshots, sim/<lang>/<screen>.png, and the lifted cards' boxes in sim/<lang>/regions.json
   frame.js     adds the iPhone parts (9:41 status bar, Dynamic Island, iOS 26 tab bar, back button, Coach sheet,
                home bar) → public/screenshots/apple/iphone/<lang>/; with --sim, Simulator shots get only the island
   art.js       portraits (the app's own hero photos), the per-language chips and voice bubbles, and the cards cut
                from the screens → public/art/ (--sim: where sim/<lang>/regions.json says)
   mockup.js    the dark titanium iPhone frame → public/mockup.png
-  deck.js      writes app-store-screenshots.json (the 8 slides, positions, theme, font)
+  deck.js      writes app-store-screenshots.json (the 9 slides, positions, theme, font)
   export.js    clicks the editor's Export bundle and writes export/<lang>/NN.jpg + export/strip-<lang>.jpg
 ```
 
@@ -76,8 +77,6 @@ The framed screens (`public/screenshots/`), the chips and cut-outs (`public/art/
 - Slides say what is free and what needs Premium (App Store 2.3.2): slide 3 "1 free · more with Premium", slide 4 "scan
   chart with Premium", slide 5 "Days 1–3 free", slide 9 "Premium". `npm run review:check` in `app/` checks 3, 4 and 9 in
   every language. The other phones show a free user.
-- The files in `export/` are still the 1.0.1 set ("3 free scans", "3 free answers a month"): export 3, 4 and 9 again
-  before 1.0.2 (docs/publish-todo.md §8).
 - Demo data only. The people are AI-generated and fictional: the app's pictures, and in the Simulator's camera (the
   scan, the mirror) pieces of the app's own welcome picture (`camera.js`). `MIRROR=woman|man|both node deck.js` picks
   who is on slide 7 (both by default).

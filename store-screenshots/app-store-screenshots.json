@@ -3,11 +3,6 @@
   "appName": "FaceRep",
   "themeId": "facerep",
   "fontId": "self-hosted",
-  "importedFont": {
-    "src": "/fonts/imported/anton.ttf",
-    "format": "truetype",
-    "name": "Anton"
-  },
   "connectedCanvas": true,
   "locales": [
     "en",
@@ -21,18 +16,6 @@
   "device": "iphone",
   "orientation": "portrait",
   "appIcon": "",
-  "scene": {
-    "backdrop": "gradient",
-    "span": false,
-    "decoration": "none",
-    "shadow": 70,
-    "glow": 40,
-    "tilt": 0,
-    "headlineWeight": 400,
-    "headlineScale": 1.7,
-    "headlineCase": "upper",
-    "captionAlign": "left"
-  },
   "slidesByDevice": {
     "iphone": [
       {
@@ -56,8 +39,7 @@
         },
         "screenshot": "/screenshots/apple/iphone/{locale}/workout.png",
         "typography": {
-          "labelScale": 1.35,
-          "headlineScale": 1
+          "labelScale": 1.35
         },
         "transforms": {
           "caption": {
@@ -114,8 +96,7 @@
         "screenshot": "/screenshots/apple/iphone/{locale}/exercise-man.png",
         "inverted": true,
         "typography": {
-          "labelScale": 1.35,
-          "headlineScale": 1
+          "labelScale": 1.35
         },
         "transforms": {
           "caption": {
@@ -171,8 +152,7 @@
         },
         "screenshot": "/screenshots/apple/iphone/{locale}/scan.png",
         "typography": {
-          "labelScale": 1.35,
-          "headlineScale": 1
+          "labelScale": 1.35
         },
         "transforms": {
           "caption": {
@@ -184,40 +164,40 @@
             "zIndex": 4
           },
           "device": {
-            "x": 150,
-            "y": 930,
-            "width": 1040,
-            "height": 2119,
-            "rotation": 3,
+            "x": 62,
+            "y": 900,
+            "width": 1000,
+            "height": 2037,
+            "rotation": -3,
             "zIndex": 3
           }
         },
         "imageElements": [
           {
-            "id": "rings",
-            "src": "/art/{locale}/pop-rings.png",
-            "fit": "contain",
+            "id": "stage",
+            "src": "/art/{locale}/pop-stage.png",
             "transform": {
-              "x": 49,
-              "y": 2122,
-              "width": 1222,
-              "height": 896,
-              "rotation": -3,
+              "x": 566,
+              "y": 1910,
+              "width": 733,
+              "height": 819,
+              "rotation": 3,
               "zIndex": 7
-            }
+            },
+            "fit": "contain"
           },
           {
             "id": "private",
             "src": "/art/{locale}/scan-private.png",
-            "fit": "contain",
             "transform": {
-              "x": 64,
-              "y": 1059,
-              "width": 1007,
-              "height": 172,
+              "x": 180,
+              "y": 2666,
+              "width": 1059,
+              "height": 181,
               "rotation": -1,
               "zIndex": 8
-            }
+            },
+            "fit": "contain"
           }
         ]
       },
@@ -243,8 +223,7 @@
         "screenshot": "/screenshots/apple/iphone/{locale}/progress.png",
         "inverted": true,
         "typography": {
-          "labelScale": 1.35,
-          "headlineScale": 1
+          "labelScale": 1.35
         },
         "transforms": {
           "caption": {
@@ -256,10 +235,10 @@
             "zIndex": 4
           },
           "device": {
-            "x": 150,
-            "y": 900,
-            "width": 1000,
-            "height": 2037,
+            "x": 215,
+            "y": 885,
+            "width": 900,
+            "height": 1833,
             "rotation": -3,
             "zIndex": 3
           }
@@ -268,15 +247,15 @@
           {
             "id": "chart",
             "src": "/art/{locale}/pop-chart.png",
-            "fit": "contain",
             "transform": {
-              "x": 146,
-              "y": 1718,
-              "width": 1026,
-              "height": 729,
+              "x": 190,
+              "y": 2286,
+              "width": 1018,
+              "height": 583,
               "rotation": -1,
               "zIndex": 7
-            }
+            },
+            "fit": "contain"
           }
         ]
       },
@@ -301,8 +280,7 @@
         },
         "screenshot": "/screenshots/apple/iphone/{locale}/today.png",
         "typography": {
-          "labelScale": 1.35,
-          "headlineScale": 1
+          "labelScale": 1.35
         },
         "transforms": {
           "caption": {
@@ -345,8 +323,7 @@
         "screenshot": "/screenshots/apple/iphone/{locale}/workout-man.png",
         "inverted": true,
         "typography": {
-          "labelScale": 1.35,
-          "headlineScale": 1
+          "labelScale": 1.35
         },
         "transforms": {
           "caption": {
@@ -370,7 +347,6 @@
           {
             "id": "voice-start",
             "src": "/art/{locale}/voice-start.png",
-            "fit": "contain",
             "transform": {
               "x": 30,
               "y": 850,
@@ -378,12 +354,12 @@
               "height": 188,
               "rotation": 0,
               "zIndex": 6
-            }
+            },
+            "fit": "contain"
           },
           {
             "id": "voice-hold",
             "src": "/art/{locale}/voice-hold.png",
-            "fit": "contain",
             "transform": {
               "x": 10,
               "y": 1600,
@@ -391,12 +367,12 @@
               "height": 243,
               "rotation": -4,
               "zIndex": 6
-            }
+            },
+            "fit": "contain"
           },
           {
             "id": "voice-relax",
             "src": "/art/{locale}/voice-relax.png",
-            "fit": "contain",
             "transform": {
               "x": 50,
               "y": 2040,
@@ -404,7 +380,8 @@
               "height": 243,
               "rotation": 3,
               "zIndex": 6
-            }
+            },
+            "fit": "contain"
           }
         ]
       },
@@ -430,8 +407,7 @@
         "screenshot": "/screenshots/apple/iphone/{locale}/workout-mirror.png",
         "screenshotSecondary": "/screenshots/apple/iphone/{locale}/workout-mirror-man.png",
         "typography": {
-          "labelScale": 1.35,
-          "headlineScale": 1
+          "labelScale": 1.35
         },
         "transforms": {
           "caption": {
@@ -482,8 +458,7 @@
         "screenshot": "/screenshots/apple/iphone/{locale}/guide.png",
         "inverted": true,
         "typography": {
-          "labelScale": 1.35,
-          "headlineScale": 1
+          "labelScale": 1.35
         },
         "transforms": {
           "caption": {
@@ -507,7 +482,6 @@
           {
             "id": "man",
             "src": "/art/portrait-man.png",
-            "fit": "contain",
             "transform": {
               "x": 20,
               "y": 820,
@@ -515,12 +489,12 @@
               "height": 403,
               "rotation": -6,
               "zIndex": 6
-            }
+            },
+            "fit": "contain"
           },
           {
             "id": "woman",
             "src": "/art/portrait-woman.png",
-            "fit": "contain",
             "transform": {
               "x": 896,
               "y": 820,
@@ -528,7 +502,8 @@
               "height": 403,
               "rotation": 6,
               "zIndex": 6
-            }
+            },
+            "fit": "contain"
           }
         ]
       },
@@ -553,8 +528,7 @@
         },
         "screenshot": "/screenshots/apple/iphone/{locale}/coach.png",
         "typography": {
-          "labelScale": 1.35,
-          "headlineScale": 1
+          "labelScale": 1.35
         },
         "transforms": {
           "caption": {
@@ -578,7 +552,6 @@
           {
             "id": "card",
             "src": "/art/{locale}/pop-card.png",
-            "fit": "contain",
             "transform": {
               "x": 203,
               "y": 2178,
@@ -586,10 +559,360 @@
               "height": 450,
               "rotation": -1,
               "zIndex": 7
-            }
+            },
+            "fit": "contain"
           }
         ]
       }
+    ],
+    "android": [
+      {
+        "id": "s_my4fm03s_5",
+        "layout": "hero",
+        "label": {
+          "en": "MEET YOUR APP"
+        },
+        "headline": {
+          "en": "Sell one\nidea per slide."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_6",
+        "layout": "device-bottom",
+        "label": {
+          "en": "FEATURE 01"
+        },
+        "headline": {
+          "en": "Your headline\nlives here."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_7",
+        "layout": "two-devices",
+        "label": {
+          "en": "FEATURE 02"
+        },
+        "headline": {
+          "en": "Show two\nscreens at once."
+        },
+        "screenshot": "",
+        "screenshotSecondary": ""
+      },
+      {
+        "id": "s_my4fm03s_8",
+        "layout": "device-top",
+        "label": {
+          "en": "FEATURE 03"
+        },
+        "headline": {
+          "en": "Flip the contrast\nfor visual rhythm."
+        },
+        "screenshot": "",
+        "inverted": true
+      },
+      {
+        "id": "s_my4fm03s_9",
+        "layout": "no-device",
+        "label": {
+          "en": "MORE"
+        },
+        "headline": {
+          "en": "And so\nmuch more."
+        },
+        "screenshot": ""
+      }
+    ],
+    "ipad": [
+      {
+        "id": "s_my4fm03s_a",
+        "layout": "hero",
+        "label": {
+          "en": "MEET YOUR APP"
+        },
+        "headline": {
+          "en": "Made for\nthe big screen."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_b",
+        "layout": "device-bottom",
+        "label": {
+          "en": "FEATURE 01"
+        },
+        "headline": {
+          "en": "Built for\nfocus."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_c",
+        "layout": "device-top",
+        "label": {
+          "en": "FEATURE 02"
+        },
+        "headline": {
+          "en": "Always within reach."
+        },
+        "screenshot": "",
+        "inverted": true
+      }
+    ],
+    "tvos": [
+      {
+        "id": "s_my4fm03s_d",
+        "layout": "hero",
+        "label": {
+          "en": "MEET YOUR APP"
+        },
+        "headline": {
+          "en": "Made for\nthe living room."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_e",
+        "layout": "split-landscape",
+        "label": {
+          "en": "FEATURE 01"
+        },
+        "headline": {
+          "en": "One idea\nper screen."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_f",
+        "layout": "device-top",
+        "label": {
+          "en": "FEATURE 02"
+        },
+        "headline": {
+          "en": "Flip the contrast."
+        },
+        "screenshot": "",
+        "inverted": true
+      },
+      {
+        "id": "s_my4fm03s_g",
+        "layout": "no-device",
+        "label": {
+          "en": "MORE"
+        },
+        "headline": {
+          "en": "And so\nmuch more."
+        },
+        "screenshot": ""
+      }
+    ],
+    "watchos": [
+      {
+        "id": "s_my4fm03s_h",
+        "layout": "hero",
+        "label": {
+          "en": "MEET YOUR APP"
+        },
+        "headline": {
+          "en": "On your\nwrist."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_i",
+        "layout": "device-bottom",
+        "label": {
+          "en": "FEATURE 01"
+        },
+        "headline": {
+          "en": "One glance.\nDone."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_j",
+        "layout": "device-top",
+        "label": {
+          "en": "FEATURE 02"
+        },
+        "headline": {
+          "en": "Always\nwith you."
+        },
+        "screenshot": "",
+        "inverted": true
+      }
+    ],
+    "carplay": [
+      {
+        "id": "s_my4fm03s_k",
+        "layout": "split-landscape",
+        "label": {
+          "en": "CARPLAY"
+        },
+        "headline": {
+          "en": "Eyes on\nthe road."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_l",
+        "layout": "device-bottom",
+        "label": {
+          "en": "FEATURE 01"
+        },
+        "headline": {
+          "en": "Everything, one tap away."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_m",
+        "layout": "device-top",
+        "label": {
+          "en": "FEATURE 02"
+        },
+        "headline": {
+          "en": "Made for every drive."
+        },
+        "screenshot": "",
+        "inverted": true
+      }
+    ],
+    "mac": [
+      {
+        "id": "s_my4fm03s_n",
+        "layout": "hero",
+        "label": {
+          "en": "MEET YOUR APP"
+        },
+        "headline": {
+          "en": "Made for\nyour Mac."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_o",
+        "layout": "split-landscape",
+        "label": {
+          "en": "FEATURE 01"
+        },
+        "headline": {
+          "en": "Everything in\none window."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_p",
+        "layout": "device-top",
+        "label": {
+          "en": "FEATURE 02"
+        },
+        "headline": {
+          "en": "One shortcut away."
+        },
+        "screenshot": "",
+        "inverted": true
+      },
+      {
+        "id": "s_my4fm03s_q",
+        "layout": "two-devices",
+        "label": {
+          "en": "FEATURE 03"
+        },
+        "headline": {
+          "en": "Work across windows."
+        },
+        "screenshot": "",
+        "screenshotSecondary": ""
+      },
+      {
+        "id": "s_my4fm03s_r",
+        "layout": "no-device",
+        "label": {
+          "en": "MORE"
+        },
+        "headline": {
+          "en": "And so\nmuch more."
+        },
+        "screenshot": ""
+      }
+    ],
+    "android-7": [
+      {
+        "id": "s_my4fm03s_s",
+        "layout": "hero",
+        "label": {
+          "en": "MEET YOUR APP"
+        },
+        "headline": {
+          "en": "Pocket-sized\npower."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_t",
+        "layout": "split-landscape",
+        "label": {
+          "en": "FEATURE 01"
+        },
+        "headline": {
+          "en": "Wide canvas,\nbigger ideas."
+        },
+        "screenshot": ""
+      }
+    ],
+    "android-10": [
+      {
+        "id": "s_my4fm03s_u",
+        "layout": "hero",
+        "label": {
+          "en": "MEET YOUR APP"
+        },
+        "headline": {
+          "en": "Made for\nthe big screen."
+        },
+        "screenshot": ""
+      },
+      {
+        "id": "s_my4fm03s_v",
+        "layout": "split-landscape",
+        "label": {
+          "en": "FEATURE 01"
+        },
+        "headline": {
+          "en": "Wide canvas,\nbigger ideas."
+        },
+        "screenshot": ""
+      }
+    ],
+    "feature-graphic": [
+      {
+        "id": "s_my4fm03s_w",
+        "layout": "feature-graphic",
+        "label": {},
+        "headline": {
+          "en": "Your tagline goes here."
+        },
+        "screenshot": ""
+      }
     ]
+  },
+  "importedFont": {
+    "src": "/fonts/imported/anton.ttf",
+    "format": "truetype",
+    "name": "Anton"
+  },
+  "scene": {
+    "backdrop": "gradient",
+    "span": false,
+    "decoration": "none",
+    "shadow": 70,
+    "glow": 40,
+    "tilt": 0,
+    "headlineWeight": 400,
+    "headlineScale": 1.7,
+    "headlineCase": "upper",
+    "captionAlign": "left"
   }
 }

@@ -95,12 +95,11 @@ for (const lang of LANGS) {
   const sim = useSim ? simRegions(lang) : {};
   // [file, screen, raw top in the framed screen, region, canvas pixels per point, points cut off each side]
   // (the mirror's box has a white rounded border: cut inside it, so only the camera picture is lifted out)
-  // Simulator only: the Coach's routine card, the scan's two rings and the Progress tab's scan chart.
-  // [, points tall]: made this tall in every language with the screen's own colour below, for a card that runs off the
-  // bottom of its slide (the scan's rings, deck.js slide 3).
+  // Simulator only: the Coach's routine card, the scan's result (the face with its scores) and the Progress tab's scan
+  // chart. [, corner]: the card's own corner in points, when it's rounder than the others.
   const cuts = [['pop-card.png', 'coach', 72, 'card', 2.3, 0], ['pop-mirror.png', 'workout-mirror', 62, 'mirror', 3.6, 6], ['pop-mirror-man.png', 'workout-mirror-man', 62, 'mirror-man', 3.6, 6]];
-  if (useSim) cuts.push(['pop-routine.png', 'coach', 0, 'routine', 2.3, 0], ['pop-rings.png', 'scan-result', 0, 'rings', 2.3, 0, 290], ['pop-chart.png', 'progress', 0, 'chart', 2.3, 0]);
-  for (const [name, screen, rawTop, key, scale, inset, tall = 0] of cuts) {
+  if (useSim) cuts.push(['pop-routine.png', 'coach', 0, 'routine', 2.3, 0], ['pop-stage.png', 'scan-result', 0, 'stage', 2.3, 0, 30], ['pop-chart.png', 'progress-chart', 0, 'chart', 2.3, 0, 22]);
+  for (const [name, screen, rawTop, key, scale, inset, corner = 0] of cuts) {
     // A Simulator screen is the whole screen, so its boxes are measured from the top (no offset).
     const fromSim = useSim && simShot(lang, screen);
     if (fromSim && !sim[key]) { console.warn(`  ${lang}: ${screen} is a Simulator shot but sim/${lang}/regions.json has no "${key}" box: ${name} skipped`); continue; }
@@ -108,16 +107,12 @@ for (const lang of LANGS) {
     const top = fromSim ? 0 : rawTop;
     if (!box) { console.warn(`  ${lang}: no "${key}" region yet (run capture.js ${lang}): ${name} skipped`); continue; }
     const [x, y, w, h] = [box[0] + inset, box[1] + inset, box[2] - 2 * inset, box[3] - 2 * inset];
-    let crop = await sharp(path.join(SCREENS, lang, `${screen}.png`))
+    const crop = await sharp(path.join(SCREENS, lang, `${screen}.png`))
       .extract({ left: x * 3, top: (y + top) * 3, width: w * 3, height: h * 3 })
       .png()
       .toBuffer();
-    if (tall > h) {
-      const [r, g, b] = await sharp(crop).removeAlpha().raw().toBuffer();
-      crop = await sharp(crop).extend({ bottom: (tall - h) * 3, background: { r, g, b } }).png().toBuffer();
-    }
     const src = `data:image/png;base64,${crop.toString('base64')}`;
-    await draw(`${lang}/${name}`, `<div class="pop" style="width:${Math.round(w * scale)}px"><img src="${src}"></div>`);
+    await draw(`${lang}/${name}`, `<div class="pop" style="width:${Math.round(w * scale)}px${corner ? `;border-radius:${Math.round(corner * scale)}px` : ''}"><img src="${src}"></div>`);
   }
 }
 
@@ -125,7 +120,7 @@ await browser.close();
 
 // The deck gives each chip one box for every language: pad each language's picture to the widest one
 // (transparent on the right), so the words are the same size in every language and the chip stays left-aligned.
-for (const name of ['streak.png', 'voice-start.png', 'voice-hold.png', 'voice-relax.png', 'scan-private.png', 'pop-card.png', 'pop-mirror.png', 'pop-mirror-man.png', 'pop-routine.png', 'pop-rings.png', 'pop-chart.png']) {
+for (const name of ['streak.png', 'voice-start.png', 'voice-hold.png', 'voice-relax.png', 'scan-private.png', 'pop-card.png', 'pop-mirror.png', 'pop-mirror-man.png', 'pop-routine.png', 'pop-stage.png', 'pop-chart.png']) {
   const have = LANGS.filter((l) => manifest[`${l}/${name}`] && fs.existsSync(path.join(OUT, l, name)));
   if (!have.length) continue;
   const w = Math.max(...have.map((l) => manifest[`${l}/${name}`].w));

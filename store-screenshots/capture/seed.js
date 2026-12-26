@@ -67,7 +67,8 @@ export function settingsFor({ guide = 'woman', goal = 'full', onboarded = true, 
 
 /**
  * SQL that fills a fresh database: settings, the random app ID, 11 finished workouts (one a day) and `scans` weekly
- * face scans (the newest ones of SCAN_SCORES; 0 = none, so a free scan is left for a live one).
+ * face scans (the newest ones of SCAN_SCORES; 0 = none, so a free scan is left for a live one). With `scanPhotos` each
+ * scan has a photo, `<scan id>.jpg` (sim-capture.js puts the files there).
  */
 export function seedSql({ guide, goal = 'full', onboarded = true, sessions = true, mirror = false, theme = 'light', coachButton = false, today = TODAY, done = DONE, scans = 0, scanPhotos = null } = {}) {
   const kv = (key, data) => `INSERT OR REPLACE INTO kv (key, value) VALUES (${q(key)}, ${q(JSON.stringify({ version: 1, data }))});`;
@@ -94,7 +95,7 @@ export function seedSql({ guide, goal = 'full', onboarded = true, sessions = tru
     (scans ? SCAN_SCORES.slice(-scans) : []).forEach(([movement, balance], i, list) => {
       const day = addDays(today, -2 - 7 * (list.length - 1 - i));
       const moves = JSON.stringify(scanReadings(movement, balance));
-      lines.push(`INSERT OR REPLACE INTO face_scans (id, taken_at, day, moves, photo) VALUES (${q(`demo-scan-${i + 1}`)}, ${q(`${day}T08:15:00.000Z`)}, ${q(day)}, ${q(moves)}, NULL);`);
+      lines.push(`INSERT OR REPLACE INTO face_scans (id, taken_at, day, moves, photo) VALUES (${q(`demo-scan-${i + 1}`)}, ${q(`${day}T08:15:00.000Z`)}, ${q(day)}, ${q(moves)}, ${scanPhotos ? q(`demo-scan-${i + 1}.jpg`) : 'NULL'});`);
     });
   }
   return lines.join('\n');

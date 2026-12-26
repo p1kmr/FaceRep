@@ -74,7 +74,7 @@ function slide(i, { layout = 'device-bottom', inverted = false, shot, shot2, dev
   };
 }
 
-const PROGRESS = phone(150, 900, 1000, -3);
+const PROGRESS = phone(215, 885, 900, -3);
 const COACH = phone(250, 900, 1000, 3);
 
 const slides = [
@@ -90,21 +90,23 @@ const slides = [
     callout: { focusX: 0.5, focusY: 0.4, zoom: 2.3, shape: 'circle' },
     calloutRect: { x: 760, y: 1240, width: 540, height: 540, rotation: 0, zIndex: 7 },
   }),
-  // 3 The face scan, then what it gives (Scan. Measure. Compare.): his face in the oval while it's measured, and the
-  // results' two rings with the change since the last scan rising under his chin like the results sheet, off the
-  // bottom of the slide (art.js makes it long enough); the scan's privacy line as a chip over the screen's top left
-  // button, short of the speaker button on the right in every language (Portuguese has the longest line).
+  // 3 The face scan, then what it gives (Scan. Measure. Compare.): the scan's light on his face while it's measured, and
+  // the result next to his chin: the same face with its scores, Movement and Balance with the change since the last scan.
+  // The scan's privacy line as a chip over the phone's foot, clear of the light that comes from the camera at its top:
+  // under the card's last line in every language (it hid a digit of the Japanese date), and over the screen's own small
+  // labels, so none shows half.
   slide(2, {
-    shot: 'scan', device: phone(150, 930, 1040, 3),
+    shot: 'scan', device: phone(62, 900, 1000, -3),
     images: [
-      art('rings', '{locale}/pop-rings.png', 49, 2122, { scale: 1.2, rotation: -3, zIndex: 7 }),
-      art('private', '{locale}/scan-private.png', 64, 1059, { scale: 0.78, rotation: -1, zIndex: 8 }),
+      art('stage', '{locale}/pop-stage.png', 566, 1910, { scale: 0.72, rotation: 3, zIndex: 7 }),
+      art('private', '{locale}/scan-private.png', 180, 2666, { scale: 0.82, rotation: -1, zIndex: 8 }),
     ],
   }),
-  // 4 Progress: the streak and the face scan chart, the chart lifted out of the screen.
+  // 4 Progress: the streak and the latest scan on his face; the scans' chart, which comes under it on that page, laid
+  // over the phone's foot.
   slide(3, {
     inverted: true, shot: 'progress', device: PROGRESS,
-    images: [lifted('chart', '{locale}/pop-chart.png', PROGRESS, [17, 418, 406, 278], { pop: 1.14, tilt: 2 })],
+    images: [art('chart', '{locale}/pop-chart.png', 190, 2286, { scale: 1, rotation: -1, zIndex: 7 })],
   }),
   // 5 Today: today's workout on a free day, and the face scan card under it.
   slide(4, {

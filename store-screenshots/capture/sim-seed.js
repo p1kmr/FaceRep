@@ -4,7 +4,8 @@
 //                         [--scans 0-5] [--photos] [--mirror]
 //        node sim-seed.js --onboarding   (a fresh start: onboarding shows, no workouts)
 //        --scans N writes N weekly face scans (the newest two days ago), with every score open like scans
-//        made with Premium; with none the free scan is left for a live one (scan?start=1). --photos turns scan photos on, --mirror the workout mirror (grant the camera too).
+//        made with Premium; with none the free scan is left for a live one (scan?start=1). --photos turns scan photos on
+//        (each demo scan then names one: sim-capture.js copies the files), --mirror the workout mirror (grant the camera too).
 //        --new-id also forgets the app's random ID (run `xcrun simctl keychain booted reset` too): the next launch
 //        makes a new one, a free user.
 // It clears earlier demo workouts and the Coach chat first. It never writes the web capture's fixed demo ID: in the
