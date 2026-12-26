@@ -58,7 +58,7 @@ const clamp = (v) => Math.max(0, Math.min(1, v));
 const back = (p) => { const q = p - 1; return 1 + 2.1 * q * q * q + 1.1 * q * q; };
 
 export class Slide {
-  constructor({ cover = false, hold = 0 } = {}) { Object.assign(this, { cover, hold, ops: [], boxes: [], words: 0, needs: new Set(['icon']), last: 0 }); }
+  constructor({ cover = false, hold = 0, stay = 0 } = {}) { Object.assign(this, { cover, hold, stay, ops: [], boxes: [], words: 0, needs: new Set(['icon']), last: 0 }); }
   op(step, box, draw, name) { this.ops.push({ step, box, draw }); this.last = Math.max(this.last, step); if (name) this.boxes.push({ name, step, ...box }); return this; }
 
   // Text. y is the first line's baseline. Returns the last baseline.
@@ -97,7 +97,7 @@ export class Slide {
     }
   }
   // Long enough to read it once, slowly.
-  get seconds() { return Math.max(2.4, Math.min(5.4, (this.cover ? 0.9 : 0.7 + this.last * 0.12) + this.words * 0.2)) + this.hold * 0.7; }
+  get seconds() { return this.stay || Math.max(2.4, Math.min(5.4, (this.cover ? 0.9 : 0.7 + this.last * 0.12) + this.words * 0.2)) + this.hold * 0.7; }
   still(t) { return !this.moves && t > FIRST + this.last * STEP + POP + 0.05; }      // nothing changes any more
   pops() { return this.cover ? [] : [...new Set(this.ops.map((o) => o.step))].filter(Boolean).map((s) => FIRST + s * STEP); }
 

@@ -1,16 +1,16 @@
 # Statue slideshows: skincare and looksmaxxing tips
 
 Tip slideshows for a second account (TikTok and Instagram), in a plain look: pale grey-green background, thin black type, one marble statue
-in the middle, small cut-out objects. No Cole, Brody or other reel characters. The last slide always leads into FaceRep.
-The first five, made 26 Dec 2026:
+in the middle, small cut-out objects. No Cole, Brody or other reel characters. The last slide leads into FaceRep.
+Three slides each, the owner's call on 26 Dec 2026: 1 the cover, 2 the full list on one slide, 3 FaceRep.
 
-| | Slideshow | Format | Slides | Video |
-|---|---|---|---|---|
-| 01 | tier list of Looksmaxxing things | tier list | 7 | 35 s |
-| 02 | iceberg of Acne things | iceberg, four depths | 7 | 34 s |
-| 03 | Skincare lies vs what skin doctors say | wrong / right | 7 | 30 s |
-| 04 | why is your face SHINY by noon? | why, then the fix | 7 | 34 s |
-| 05 | 6 things in your bathroom messing with your face | countdown, then what can stay | 6 | 29 s |
+| | Slideshow | Slide 2 | Video |
+|---|---|---|---|
+| 01 | tier list of Looksmaxxing things | S, A, B and F, three things each | 15 s |
+| 02 | iceberg of Acne things | the iceberg with eight things round it | 16 s |
+| 03 | Skincare lies vs what skin doctors say | five lies and the truth beside them | 17 s |
+| 04 | why is your face SHINY by noon? | four causes, six fixes | 17 s |
+| 05 | 6 things in your bathroom messing with your face | the six, with what to do | 17 s |
 
 Each folder has the finished slides (1080 x 1920) and `script.md` with the words and the source of every fact. `post-texts.txt` has the
 captions, hashtags and settings. The videos (MP4) are not in the repo: `node render.mjs video` makes them again.
@@ -32,7 +32,7 @@ Needs `@napi-rs/canvas` (in `/opt/node-tools` in cloud sessions; on a Mac: `npm 
 | `kit.mjs` | the look: colours, type, pictures, tier tiles, marks, arrows, the phone, and how long a slide stays |
 | `render.mjs` | the checks, the pictures and the video |
 | `sound.py` | the music and the small pops, made note by note, so there is nothing to license |
-| `art/` | the cut-out pictures. `cut.py` cut them from their flat background |
+| `art/` | the cut-out pictures, some not used at the moment. `cut.py` cut them from their flat background |
 | `fonts/` | Inter Display (SIL Open Font License) |
 
 The phone on the last slide shows the app's own screens from `reels/screens/`.
@@ -41,7 +41,8 @@ The phone on the last slide shows the app's own screens from `reels/screens/`.
 
 - Every fact is read at a dermatology body, a clinic, a health service or the study itself, and noted in `script.md`. Weak proof is called weak on the slide.
 - Nothing harmful: no hitting the face, no crash diets, steroids or peptides, no doses, no cure, no invented numbers or reviews.
-- FaceRep only on the last slide. It trains face muscles: never promise a result, a shape, or that it helps skin. No price, and never the word "free".
+- FaceRep is slide 3, never later. It trains face muscles: never promise a result, a shape, or that it helps skin, and never suggest that skin doctors back it. No price, and never the word "free".
+- Slide 2 is small pictures with tiny labels, 38 px or more. If it doesn't fit, cut words or things, don't shrink the text.
 - The statue is an invented man, not David or any known sculpture. No real person, known character, logo or packaging.
 - All words stay between y 255 and 1600, and left of x 960 below y 1000 (TikTok's buttons). That is also inside the 3:4 crop of the profile grid.
 

@@ -1,21 +1,23 @@
 # iceberg of Acne things
 
-Every source was opened and read on 26 Dec 2026. AAD is the American Academy of Dermatology.
+Three slides: the cover, the full list, FaceRep. Every source was opened and read on 26 Dec 2026. AAD is the American Academy of Dermatology.
+The deeper, the fewer people know it. The order is ours.
 
-| Slide | Words | Source |
+## Slide 2, the full list
+
+| Words | Source | What it says |
 |---|---|---|
-| 1 | iceberg of Acne things |  |
-| 2 | the tip, everyone knows this. **don’t pop it**: it pushes the stuff deeper | [AAD, Pimple popping](https://www.aad.org/public/diseases/acne/skin-care/popping) |
-| 2 | **wash off sweat**: then pat your face, don’t rub it | [AAD, Is your workout causing your acne?](https://www.aad.org/public/diseases/acne/causes/workouts) |
-| 2 | **makeup off at night**: sleeping in it can cause acne | [AAD, 10 skin care habits that can worsen acne](https://www.aad.org/public/diseases/acne/skin-care/habits-stop) |
-| 3 | under water, some people know this. **don’t scrub**: it irritates skin, and acne can flare up | [AAD, 10 skin care habits that can worsen acne](https://www.aad.org/public/diseases/acne/skin-care/habits-stop) |
-| 3 | **wash your cap** and your pillowcase. hair products leave oil on them | [AAD, Are your hair care products causing breakouts?](https://www.aad.org/hair-care-products) |
-| 3 | **don’t dry it out**: it irritates your skin, and that can make acne worse | [AAD, 10 skin care habits that can worsen acne](https://www.aad.org/public/diseases/acne/skin-care/habits-stop); also https://www.aad.org/public/diseases/acne/skin-care/tips |
-| 4 | deep, few people know this. **it can be your hair**: oil from hair products can clog your forehead | [AAD, Are your hair care products causing breakouts?](https://www.aad.org/hair-care-products) |
-| 4 | **or your chin strap**: heat, sweat and rubbing cause their own kind of acne | [AAD, Is sports equipment causing your acne?](https://www.aad.org/public/diseases/acne/causes/sports-equipment); its name is acne mechanica |
-| 4 | **maybe milk**: some studies link cow’s milk to acne. no one is sure why | [AAD, Can the right diet get rid of acne?](https://www.aad.org/public/diseases/acne-and-rosacea/can-the-right-diet-get-rid-of-acne) |
-| 5 | the bottom, nobody tells you this. **it isn’t dirt**: blackheads are oil and dead skin | [Cleveland Clinic, Blackheads](https://my.clevelandclinic.org/health/diseases/22038-blackheads) |
-| 5 | **it needs 6 to 8 weeks**: one treatment, not a new one every week | [AAD, 10 skin care habits that can worsen acne](https://www.aad.org/public/diseases/acne/skin-care/habits-stop); full clearing takes 3 to 4 months |
-| 5 | **it can run in families**: so stop blaming yourself | [AAD, Acne: who gets and causes](https://www.aad.org/public/diseases/acne/causes/acne-causes) |
-| 6 | so what do you do? wash gently, twice a day / one treatment, 6 to 8 weeks / clean pillowcase / hands off / still there after that? see a skin doctor | [AAD, Acne: tips for managing](https://www.aad.org/public/diseases/acne/skin-care/tips); and the pages above |
-| 7 | under all that skin there’s muscle / FaceRep, face workouts, on the App Store |  |
+| don’t pop it | [AAD, Pimple popping](https://www.aad.org/public/diseases/acne/skin-care/popping) |  |
+| wash off sweat | [AAD, Is your workout causing your acne?](https://www.aad.org/public/diseases/acne/causes/workouts) | pat, don’t rub |
+| don’t scrub | [AAD, 10 skin care habits that can worsen acne](https://www.aad.org/public/diseases/acne/skin-care/habits-stop) |  |
+| wash your cap and pillowcase | [AAD, Are your hair care products causing breakouts?](https://www.aad.org/hair-care-products) | oil from hair products stays on them |
+| hair products can clog pores | [AAD, Are your hair care products causing breakouts?](https://www.aad.org/hair-care-products) | the ones with oil, mostly along the hairline and forehead |
+| chin straps can cause it | [AAD, Is sports equipment causing your acne?](https://www.aad.org/public/diseases/acne/causes/sports-equipment) | acne mechanica: heat, sweat and rubbing |
+| blackheads aren’t dirt | [Cleveland Clinic, Blackheads](https://my.clevelandclinic.org/health/diseases/22038-blackheads) | oil and dead skin |
+| give treatment 6 to 8 weeks | [AAD, 10 skin care habits that can worsen acne](https://www.aad.org/public/diseases/acne/skin-care/habits-stop) | before you change it; full clearing takes 3 to 4 months |
+
+## Slide 3, FaceRep
+
+under all that skin there’s muscle / FaceRep, face workouts, on the App Store
+
+Keep in mind: never say that face workouts help acne.
