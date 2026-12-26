@@ -12,7 +12,8 @@ app/assets/
     man/
       hero/                      home.webp (1200×675), paywall.webp (762×1024)
       map/                       base.webp (≈720×974), areas.json, forehead|temples|eyes|cheeks|lips|jaw|chin|neck.webp
-                                 (the face map, made by videos/tools/facemap.py; see below)
+                                 (the face map, made by videos/tools/facemap.py; see below), scan.webp (the same face for
+                                 the face scan, made by `npm run images`; see "The scan's face")
       exercises/01-jaw-clench/   relaxed.webp, exercise.webp (≈757×1024), thumb.webp (240×240),
                                  clip.mp4 (optional: the exercise's clip, copied in by videos/tools/app.py)
       …
@@ -51,6 +52,23 @@ it (`SOURCES`), moved onto the base face with the face points and drawn as a red
 cut to its box; and `areas.json`, each area's box and tap outline as shares of the picture. Re-run it after replacing a
 drawing it uses, then `npm run images`. The check fails when a layer, the base or an area in `areas.json` is missing
 (the areas are `FACE_AREAS` in `src/constants/faceMap.ts`).
+
+## The scan's face (`map/scan.webp`)
+
+The face scan's look (docs/face-scan.md "The look") shows the guide's face where a scan has no photo: on its start page, in
+the onboarding step and on the cards. It's the face map's grey face (`map/base.webp`) with the white paper made see-through
+and the grey darker, like steel in a dark room: same face, same size, same place, nothing redrawn. `npm run images` makes it
+when it's missing (`app/scripts/scan-face.js`), never by hand and never with AI; the check fails when a guide has none.
+
+Where its brows, eyes, nose, lips and outline are is in `app/src/constants/guideFaces.ts`, as shares of the picture. After
+replacing `map/base.webp`, delete `map/scan.webp`, run `npm run images`, find the points again on a Mac (from the repository
+root) and write them into `guideFaces.ts`, rounded to three places:
+
+```
+node store-screenshots/capture/face-points.js app/assets/guides/man/map/base.webp
+```
+
+Then run `npm test`: the tests check for both guides that every lock, window and tile lies on the right part of the face.
 
 ## How the woman set was made (repeat this for new exercises)
 

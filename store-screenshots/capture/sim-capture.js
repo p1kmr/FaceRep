@@ -82,7 +82,13 @@ function cameras(pictures = {}) {
   const dir = path.join(container(), 'Documents/SimulatorCamera');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  for (const [as, file] of Object.entries(pictures)) fs.copyFileSync(path.join(HERE, 'raw/camera', `${file}.jpg`), path.join(dir, `${as}.jpg`));
+  for (const [as, file] of Object.entries(pictures)) {
+    // The picture, and where the face's parts are in it if camera.js wrote that too.
+    for (const ext of ['jpg', 'json']) {
+      const from = path.join(HERE, 'raw/camera', `${file}.${ext}`);
+      if (ext === 'jpg' || fs.existsSync(from)) fs.copyFileSync(from, path.join(dir, `${as}.${ext}`));
+    }
+  }
 }
 
 async function launch(lang) {

@@ -547,6 +547,27 @@ Left, in this order:
 - [ ] Later, when hardly anyone has 1.0.1 any more: remove `worker/src/lib/freeLimits.js`, its lines in the Terms and the
       privacy page, and the DeviceCheck step for free users.
 
+## 9. The face scan's new look (part of 1.0.2)
+The scan and its scores on the user's own face: docs/face-scan.md "The look". The owner said yes on 2026-12-26: it goes
+into 1.0.2 with a new build, which replaces build 19.
+- [x] Camera, result, start page, onboarding step, Today and Progress cards, AI rating: built, tested (`npm test`), looked
+      at in the Simulator on a big and a small iPhone, light and dark, in English, German, Japanese and Korean.
+- [x] Copies of deleted scan photos: up to build 19 the image library kept one in the app's cache on the iPhone (never
+      sent, never in a backup). The app deletes them once after the update and with every photo deleted.
+- [x] The photo question (`scan:photo.askBody`) also says that the result shows on the photo, and "How it's measured" that
+      the lines are only a drawing; eight languages.
+- [x] Privacy page, "Face data (face scan)", with a test: the iPhone finds the eyes, nose, lips and outline in the progress
+      photo only to draw the result on it, never saved or sent.
+- [x] What's New (docs/store-listing.md) and the review notes (docs/launch.md §6) name the look.
+
+Left:
+- [ ] Worker deploy with that privacy page.
+- [ ] A new production build, in internal TestFlight testing.
+- [ ] Store screenshots 3 and 4 again in eight languages, on the draft in all 13 locales.
+- [ ] What's New in 13 locales and the review notes, on the draft.
+- [ ] docs/device-testing.md and docs/face-scan.md §5 on an iPhone whose Face ID works: Apple's Vision finds the face there,
+      in the Simulator it doesn't.
+
 ## Not needed for 1.0
 - Product Page Optimization tests, Custom Product Pages (the women-focused page in docs/launch.md §3 can come later),
   In-App Events, promo codes, subscription promotional images (warnings only).

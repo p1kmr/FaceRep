@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { RatingCameraPanel } from '@/components/rating/RatingCameraPanel';
 import { RatingConsent } from '@/components/rating/RatingConsent';
-import { FaceGuide } from '@/components/scan/FaceGuide';
+import { CameraGuide } from '@/components/scan/CameraGuide';
 import { ScanCamera } from '@/components/scan/ScanCamera';
 import { IconButton } from '@/components/ui/IconButton';
 import { LightStatusBar } from '@/components/ui/LightStatusBar';
@@ -166,9 +166,10 @@ export default function RateScreen() {
       <LightStatusBar />
       {/* A new camera view for each try, like the face scan. */}
       <ScanCamera key={id} active={phase === 'camera'} onFace={capture.onFace} />
-      <FaceGuide
+      <CameraGuide
         progress={sending ? 1 : capture.progress}
         tone={tone}
+        part={tone === 'none' ? null : 'movement'}
         countdown={null}
         caption={faceScanMode === 'simulated' && !standIn ? t('rating:camera.simulator') : undefined}
       />

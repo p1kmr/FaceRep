@@ -6,6 +6,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { RatingParts } from '@/components/rating/RatingParts';
 import { RatingScore } from '@/components/rating/RatingScore';
+import { RatingHero } from '@/components/scanLook/RatingHero';
+import { RatingPartCards } from '@/components/scanLook/RatingPartCards';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -13,9 +15,11 @@ import { IconButton } from '@/components/ui/IconButton';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SheetHeader } from '@/components/ui/SheetHeader';
 import type { FaceArea } from '@/constants/faceMap';
+import { SCAN_LOOK } from '@/constants/faceScan';
 import { paywallFor } from '@/constants/paywall';
 import { useFaceRatingActions, useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScans } from '@/hooks/useFaceScans';
+import { useScanFace } from '@/hooks/useScanFace';
 import { useTheme } from '@/hooks/useTheme';
 import { makeStyles } from '@/theme/makeStyles';
 import { formatDay, formatTimeOf } from '@/utils/format';
@@ -35,7 +39,8 @@ export default function RateResultScreen() {
   const actions = useFaceRatingActions();
   const { scans } = useFaceScans();
   const rating = ratings.find((r) => r.id === id) ?? null;
-  const ofScan = !!rating && scans.some((s) => s.id === rating.id);
+  const scan = rating ? scans.find((s) => s.id === rating.id) : undefined;
+  const face = useScanFace(scan?.photo ?? null);
   const close = () => (router.canGoBack() ? router.back() : router.replace('/progress'));
   const lang = i18n.language;
 
@@ -68,14 +73,26 @@ export default function RateResultScreen() {
       },
     ]);
 
+  const light = SCAN_LOOK === 'light';
+  const when = `${formatDay(rating.day, lang)} · ${formatTimeOf(rating.takenAt, lang)}`;
+  const parts = { parts: rating.parts, onPractice: practice, onScan: scan ? close : undefined };
   return (
     <SafeAreaView style={styles.root} edges={['top', 'bottom']}>
       <SheetHeader title={t('rating:title')} onClose={close}>
         <IconButton icon="trash" onPress={confirmDelete} accessibilityLabel={t('rating:result.delete')} />
       </SheetHeader>
       <ScrollView contentContainerStyle={styles.content}>
-        <AppText muted>{`${formatDay(rating.day, lang)} · ${formatTimeOf(rating.takenAt, lang)}`}</AppText>
-        <RatingScore rating={rating} />
+        {light ? (
+          <>
+            <RatingHero face={face} rating={rating} when={when} />
+            {rating.summary ? <AppText center>{rating.summary}</AppText> : null}
+          </>
+        ) : (
+          <>
+            <AppText muted>{when}</AppText>
+            <RatingScore rating={rating} />
+          </>
+        )}
         {rating.scanNote ? (
           <Card style={styles.note}>
             <SymbolView name="faceid" size={18} tintColor={colors.info} />
@@ -88,7 +105,7 @@ export default function RateResultScreen() {
 
         <SectionHeader title={t('rating:result.parts')} />
         {/* Symmetry points to the scan's Balance, on the result this opened from (a rating without a scan: no link). */}
-        <RatingParts parts={rating.parts} onPractice={practice} onScan={ofScan ? close : undefined} />
+        {light ? <RatingPartCards face={face} {...parts} /> : <RatingParts {...parts} />}
         {rating.parts ? null : isPremium ? (
           <AppText variant="footnote" muted center>
             {t('rating:result.older')}

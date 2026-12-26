@@ -3,10 +3,12 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { AppText } from '@/components/ui/AppText';
+import { SCAN_OVAL } from '@/constants/faceScan';
 import { useTheme } from '@/hooks/useTheme';
+import { ovalPath, perimeter } from '@/services/scanLook/oval';
 import { makeStyles } from '@/theme/makeStyles';
 
-interface FaceGuideProps {
+export interface FaceGuideProps {
   /** 0–1: the ring around the face fills while a move is measured. */
   progress: number;
   /** good: a face is seen and measured; warn: it can't be measured (turned away, too far); none: no face. */
@@ -17,16 +19,6 @@ interface FaceGuideProps {
   caption?: string;
 }
 
-/** Where the oval sits, as shares of the screen: a little above the middle, so the panel below doesn't cover the chin. */
-const OVAL = { centerY: 0.4, width: 0.72, ratio: 1.32 };
-
-/** The oval as a path that starts at the top and goes clockwise, so the ring fills from the top. */
-const ovalPath = (cx: number, cy: number, rx: number, ry: number) =>
-  `M ${cx} ${cy - ry} A ${rx} ${ry} 0 1 1 ${cx} ${cy + ry} A ${rx} ${ry} 0 1 1 ${cx} ${cy - ry} Z`;
-
-/** Ramanujan's formula for the perimeter of an ellipse. */
-const perimeter = (rx: number, ry: number) => Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
-
 /**
  * The face guide over the camera: the screen dims outside an oval (where the face goes), and the oval's ring fills
  * as each move is measured, like Face ID's setup.
@@ -36,10 +28,10 @@ export function FaceGuide({ progress, tone, countdown, caption }: FaceGuideProps
   const { colors } = useTheme();
   const [size, setSize] = useState({ width: 0, height: 0 });
   const { width, height } = size;
-  const rx = (width * OVAL.width) / 2;
-  const ry = rx * OVAL.ratio;
+  const rx = (width * SCAN_OVAL.width) / 2;
+  const ry = rx * SCAN_OVAL.ratio;
   const cx = width / 2;
-  const cy = height * OVAL.centerY;
+  const cy = height * SCAN_OVAL.centerY;
   const oval = ovalPath(cx, cy, rx, ry);
   const length = perimeter(rx, ry);
   const ring = tone === 'warn' ? colors.warning : colors.onImage;

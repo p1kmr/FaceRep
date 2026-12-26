@@ -58,7 +58,7 @@ say search reads the extra languages too, Apple doesn't say. A language without 
 - **Keywords (98):** `mewing,looksmaxxing,yoga,exercise,lips,cheekbone,jawline,double,chin,facial,rate,men,women,massage`
 - **Promotional text (164):** Guided face workouts for jawline, cheekbones, lips and eyes, with voice cues and a face scan that shows where to start. Days 1 to 3 are free. AI Coach with Premium.
 - **Subscription description (55):** Every day and exercise, unlimited Coach and face scans.
-- **What's New in 1.0.2 (348):** You can now do your first face scan right after setup and see where to start: the free scan shows its lowest score, Premium shows them all. After a scan, the AI Coach (Premium) can plan exercises for that area, with the question ready to send. The AI Coach and the AI rating are now part of Premium. Scans and ratings you already have stay visible.
+- **What's New in 1.0.2 (468):** The face scan has a new look: light moves over your face as it scans, and your result shows on your own progress photo. You can now do your first face scan right after setup and see where to start: the free scan shows its lowest score, Premium shows them all. After a scan, the AI Coach (Premium) can plan exercises for that area, with the question ready to send. The AI Coach and the AI rating are now part of Premium. Scans and ratings you already have stay visible.
 
 **Description**
 
@@ -126,7 +126,7 @@ Privacy Policy: https://facerep-api.elowa-app.workers.dev/privacy
 - **Keywords (99):** `ejercicios,papada,gimnasia,rostro,cara,labios,mejillas,ojos,lengua,postura,masaje,hombre,mujer,piel`
 - **Promotional text (167):** Ejercicios guiados para mandíbula, pómulos, labios y ojos, con voz o pitidos y un escaneo facial que te dice dónde empezar. Días 1 a 3 gratis. Coach con IA en Premium.
 - **Subscription description (50):** Cada día y ejercicio, Coach y escaneos ilimitados.
-- **What's New in 1.0.2 (397):** Ahora puedes hacer tu primer escaneo facial justo después de la configuración y ver por dónde empezar: el escaneo gratis muestra su puntuación más baja, Premium las muestra todas. Después de un escaneo, el Coach con IA (Premium) puede planificar ejercicios para esa zona. El Coach con IA y la valoración con IA ahora son parte de Premium. Los escaneos y valoraciones que ya tienes siguen visibles.
+- **What's New in 1.0.2 (535):** El escaneo facial tiene un nuevo diseño: la luz recorre tu cara mientras escanea y el resultado aparece sobre tu propia foto de progreso. Ahora puedes hacer tu primer escaneo facial justo después de la configuración y ver por dónde empezar: el escaneo gratis muestra su puntuación más baja, Premium las muestra todas. Después de un escaneo, el Coach con IA (Premium) puede planificar ejercicios para esa zona. El Coach con IA y la valoración con IA ahora son parte de Premium. Los escaneos y valoraciones que ya tienes siguen visibles.
 
 **Description**
 
@@ -194,7 +194,7 @@ Política de privacidad: https://facerep-api.elowa-app.workers.dev/privacy
 - **Keywords (97):** `mandíbula,papada,queixo,ginástica,exercício,rosto,maçã,língua,postura,massagem,homem,mulher`
 - **Promotional text (168):** Treinos guiados para mandíbula, bochechas, lábios e olhos, com voz ou bipes e um escaneamento facial que mostra onde começar. Dias 1 a 3 grátis. Coach de IA no Premium.
 - **Subscription description (55):** Todo dia e exercício, Coach e escaneamentos ilimitados.
-- **What's New in 1.0.2 (406):** Agora você pode fazer seu primeiro escaneamento facial logo depois da configuração e ver por onde começar: o escaneamento grátis mostra a pontuação mais baixa, o Premium mostra todas. Depois de um escaneamento, o Coach de IA (Premium) pode planejar exercícios para essa área. O Coach de IA e a avaliação com IA agora fazem parte do Premium. Os escaneamentos e avaliações que você já tem continuam visíveis.
+- **What's New in 1.0.2 (559):** O escaneamento facial está de cara nova: a luz passa pelo seu rosto durante o escaneamento, e o resultado aparece sobre a sua própria foto de progresso. Agora você pode fazer seu primeiro escaneamento facial logo depois da configuração e ver por onde começar: o escaneamento grátis mostra a pontuação mais baixa, o Premium mostra todas. Depois de um escaneamento, o Coach de IA (Premium) pode planejar exercícios para essa área. O Coach de IA e a avaliação com IA agora fazem parte do Premium. Os escaneamentos e avaliações que você já tem continuam visíveis.
 
 **Description**
 
@@ -262,7 +262,7 @@ Política de Privacidade: https://facerep-api.elowa-app.workers.dev/privacy
 - **Keywords (98):** `doppelkinn,kieferlinie,wangenknochen,face,yoga,gesichtsgymnastik,gesicht,kinn,lippen,massage,zunge`
 - **Promotional text (166):** Geführtes Gesichtstraining für Kiefer, Wangen, Lippen und Augen, mit Ansagen oder Tönen. Der Gesichtsscan zeigt, wo du anfängst. Tag 1–3 gratis. KI-Coach mit Premium.
 - **Subscription description (50):** Alle Tage und Übungen, Coach und Scans ohne Limit.
-- **What's New in 1.0.2 (374):** Du kannst deinen ersten Gesichtsscan jetzt direkt nach der Einrichtung machen und sehen, wo du anfängst: Der kostenlose Scan zeigt seinen niedrigsten Wert, Premium zeigt alle. Nach einem Scan kann der KI-Coach (Premium) Übungen für diesen Bereich planen. Der KI-Coach und die KI-Bewertung gehören jetzt zu Premium. Scans und Bewertungen, die du schon hast, bleiben sichtbar.
+- **What's New in 1.0.2 (522):** Der Gesichtsscan hat ein neues Design: Beim Scannen läuft Licht über dein Gesicht, und dein Ergebnis erscheint auf deinem eigenen Fortschrittsfoto. Du kannst deinen ersten Gesichtsscan jetzt direkt nach der Einrichtung machen und sehen, wo du anfängst: Der kostenlose Scan zeigt seinen niedrigsten Wert, Premium zeigt alle. Nach einem Scan kann der KI-Coach (Premium) Übungen für diesen Bereich planen. Der KI-Coach und die KI-Bewertung gehören jetzt zu Premium. Scans und Bewertungen, die du schon hast, bleiben sichtbar.
 
 **Description**
 
@@ -330,7 +330,7 @@ Datenschutzerklärung: https://facerep-api.elowa-app.workers.dev/privacy
 - **Keywords (98):** `double,menton,exercices,joues,yeux,gym,faciale,jawline,massage,langue,posture,cou,homme,femme,face`
 - **Promotional text (170):** Séances guidées pour mâchoire, pommettes, lèvres et yeux, avec voix ou bips et un scan du visage qui montre par où commencer. Jours 1 à 3 gratuits. Coach IA avec Premium.
 - **Subscription description (50):** Chaque jour et exercice, Coach et scans illimités.
-- **What's New in 1.0.2 (384):** Tu peux maintenant faire ton premier scan du visage juste après la configuration et voir par où commencer : le scan gratuit montre son score le plus bas, Premium les montre tous. Après un scan, le Coach IA (Premium) peut préparer des exercices pour cette zone. Le Coach IA et l'évaluation IA font maintenant partie de Premium. Les scans et évaluations que tu as déjà restent visibles.
+- **What's New in 1.0.2 (530):** Le scan du visage a un nouveau design : la lumière parcourt ton visage pendant le scan, et ton résultat s'affiche sur ta propre photo de progrès. Tu peux maintenant faire ton premier scan du visage juste après la configuration et voir par où commencer : le scan gratuit montre son score le plus bas, Premium les montre tous. Après un scan, le Coach IA (Premium) peut préparer des exercices pour cette zone. Le Coach IA et l'évaluation IA font maintenant partie de Premium. Les scans et évaluations que tu as déjà restent visibles.
 
 **Description**
 
@@ -398,7 +398,7 @@ Politique de confidentialité : https://facerep-api.elowa-app.workers.dev/privac
 - **Keywords (97):** `viso,doppio,mento,zigomi,guance,labbra,occhi,jawline,ginnastica,massaggio,postura,uomo,donna,face`
 - **Promotional text (167):** Allenamenti guidati per mascella, zigomi, labbra e occhi, con voce o bip e una scansione del viso che mostra da dove iniziare. Giorni 1–3 gratis. Coach IA con Premium.
 - **Subscription description (55):** Ogni giorno ed esercizio, Coach e scansioni illimitati.
-- **What's New in 1.0.2 (384):** Ora puoi fare la tua prima scansione del viso subito dopo la configurazione e vedere da dove iniziare: la scansione gratuita mostra il punteggio più basso, Premium li mostra tutti. Dopo una scansione, il Coach IA (Premium) può pianificare esercizi per quella zona. Il Coach IA e la valutazione IA ora fanno parte di Premium. Le scansioni e le valutazioni che hai già restano visibili.
+- **What's New in 1.0.2 (528):** La scansione del viso ha un nuovo aspetto: la luce scorre sul tuo viso durante la scansione e il risultato appare sulla tua foto dei progressi. Ora puoi fare la tua prima scansione del viso subito dopo la configurazione e vedere da dove iniziare: la scansione gratuita mostra il punteggio più basso, Premium li mostra tutti. Dopo una scansione, il Coach IA (Premium) può pianificare esercizi per quella zona. Il Coach IA e la valutazione IA ora fanno parte di Premium. Le scansioni e le valutazioni che hai già restano visibili.
 
 **Description**
 
@@ -466,7 +466,7 @@ Informativa sulla privacy: https://facerep-api.elowa-app.workers.dev/privacy
 - **Keywords (99 bytes):** `顔トレ,垢抜け,自分磨き,フェイスライン,ほうれい線,二重あご,マッサージ`
 - **Promotional text (81):** あごのライン、頬骨、唇、目もとのためのガイド付き顔ワークアウト。音声ガイドと、どこから始めるかがわかる顔スキャンつき。1〜3日目は無料。AIコーチはプレミアムで。
 - **Subscription description (29):** 毎日のメニューと全エクササイズ、コーチとスキャンが無制限。
-- **What's New in 1.0.2 (174):** はじめての顔スキャンが、初期設定のすぐあとにできるようになり、どこから始めるかがわかります。無料スキャンではいちばん低いスコアを、プレミアムではすべてのスコアを表示します。スキャンのあとは、AIコーチ（プレミアム）がその部位のエクササイズを組みます。AIコーチとAI評価はプレミアムの機能になりました。これまでのスキャンと評価は引き続き見られます。
+- **What's New in 1.0.2 (229):** 顔スキャンのデザインが新しくなりました。スキャン中は光が顔の上を動き、結果は自分の経過写真の上に表示されます。はじめての顔スキャンが、初期設定のすぐあとにできるようになり、どこから始めるかがわかります。無料スキャンではいちばん低いスコアを、プレミアムではすべてのスコアを表示します。スキャンのあとは、AIコーチ（プレミアム）がその部位のエクササイズを組みます。AIコーチとAI評価はプレミアムの機能になりました。これまでのスキャンと評価は引き続き見られます。
 
 **Description**
 
@@ -534,7 +534,7 @@ AI評価（プレミアム）
 - **Keywords (95 bytes):** `페이스,표정근,분석,룩스맥스,글로우업,이중턱,입꼬리,마사지,자기관리`
 - **Promotional text (92):** 턱선, 광대, 입술, 눈가를 위한 가이드 얼굴 운동. 음성 안내와 어디부터 시작할지 보여 주는 얼굴 스캔이 있어요. 1~3일 차는 무료. AI 코치는 프리미엄이에요.
 - **Subscription description (24):** 모든 날과 모든 동작, 코치와 스캔 무제한.
-- **What's New in 1.0.2 (174):** 이제 설정을 마치면 바로 첫 얼굴 스캔을 하고 어디부터 시작할지 볼 수 있어요. 무료 스캔은 가장 낮은 점수를, 프리미엄은 모든 점수를 보여 줘요. 스캔 후에는 AI 코치(프리미엄)가 그 부위의 동작을 짜 줘요. AI 코치와 AI 평가는 이제 프리미엄 기능이에요. 이미 있는 스캔과 평가는 그대로 볼 수 있어요.
+- **What's New in 1.0.2 (237):** 얼굴 스캔 디자인이 새로워졌어요. 스캔하는 동안 빛이 얼굴 위를 지나가고, 결과는 내 진행 사진 위에 표시돼요. 이제 설정을 마치면 바로 첫 얼굴 스캔을 하고 어디부터 시작할지 볼 수 있어요. 무료 스캔은 가장 낮은 점수를, 프리미엄은 모든 점수를 보여 줘요. 스캔 후에는 AI 코치(프리미엄)가 그 부위의 동작을 짜 줘요. AI 코치와 AI 평가는 이제 프리미엄 기능이에요. 이미 있는 스캔과 평가는 그대로 볼 수 있어요.
 
 **Description**
 

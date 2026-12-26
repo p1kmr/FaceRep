@@ -78,6 +78,9 @@ updated by Apple on **October 16, 2026**, checked against FaceRep on 2026-10-18.
   mining. The one exception is an AI rating the person asks for (below): its photo and, after the moves, the scan's numbers. The move check stores nothing. The face scan stores only its readings (how far each move went, per side) and,
   after a yes, a progress photo, both on the iPhone. The privacy policy's two "Face data" paragraphs, the camera purpose
   string and the review notes say so; keep all of them true when a feature changes.
+- The result is drawn on the scan's progress photo (docs/face-scan.md "The look"): Apple's Vision finds the parts of the
+  face in it, on the iPhone, only to place the lines, locks and scores (5.1.2(vi)). Never saved, sent, measured or
+  compared, and never a number next to a line, distance or angle: that would look like a rating of the face's shape.
 - Face tracking reads movement only (1.4.1, 2.3.1): how far each part moves and how evenly the two sides move. Never
   face shape, looks, attractiveness, age, a "symmetry score" or a promise that the numbers rise (`review:check` has
   the looks words in every app language). "Not a medical test", and the method is explained in the app ("How it's

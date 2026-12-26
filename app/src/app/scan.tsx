@@ -6,7 +6,7 @@ import { Alert, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { RatingConsent } from '@/components/rating/RatingConsent';
-import { FaceGuide } from '@/components/scan/FaceGuide';
+import { CameraGuide } from '@/components/scan/CameraGuide';
 import { ScanCamera } from '@/components/scan/ScanCamera';
 import { ScanIntro, type ScanRatingOption } from '@/components/scan/ScanIntro';
 import { ScanPanel } from '@/components/scan/ScanPanel';
@@ -26,6 +26,7 @@ import { ratingScanOf } from '@/services/faceRating/scanInput';
 import { tooStill, type RawScan } from '@/services/faceScan/score';
 import { deleteScanPhoto, faceScanMode, simulatorCamera } from '@/services/faceTracking';
 import { haptics } from '@/services/haptics';
+import { partInView } from '@/services/scanLook/parts';
 import { openSystemSettings } from '@/services/notifications/reminder';
 import { voice } from '@/services/voice';
 import { setRatingConsent, setScanPhotos } from '@/state/settings/actions';
@@ -202,9 +203,10 @@ export default function ScanScreen() {
       <LightStatusBar />
       {/* A new native view (and ARKit session) for each run, so "Try again" after a failure starts the camera fresh. */}
       <ScanCamera key={id} active={scanning} onFace={run.onFace} />
-      <FaceGuide
+      <CameraGuide
         progress={view.stage === 'hold' ? view.progress : 0}
         tone={tone}
+        part={partInView(view)}
         countdown={view.countdown}
         caption={faceScanMode === 'simulated' && !standIn && view.stage !== 'choice' ? t('simulator') : undefined}
       />

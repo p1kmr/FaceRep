@@ -11,7 +11,7 @@
   "free": "Ton scan gratuit montre un score : par où commencer. Premium les montre tous.",
   "photo": {
     "askTitle": "Enregistrer une photo de progrès ?",
-    "askBody": "{{app}} peut prendre une photo de ton visage détendu au début de chaque scan, pour comparer dans le temps. Elle reste dans {{app}} sur cet iPhone : jamais envoyée, ni dans les sauvegardes. Supprime-la quand tu veux.",
+    "askBody": "{{app}} peut prendre une photo de ton visage détendu au début de chaque scan, pour afficher ton résultat dessus et comparer dans le temps. Elle reste dans {{app}} sur cet iPhone : jamais envoyée, ni dans les sauvegardes. Supprime-la quand tu veux.",
     "yes": "Enregistrer les photos",
     "no": "Non merci",
     "toggle": "Enregistrer une photo de progrès",
@@ -120,7 +120,7 @@
     "practice": "Exercices pour cette zone",
     "photo": "Photo enregistrée sur cet iPhone",
     "how": "Comment c’est mesuré",
-    "howBody": "Le suivi du visage d’Apple sur cet iPhone lit jusqu’où chaque partie de ton visage bouge pendant que tu tiens chaque mouvement, comparé à ton propre visage détendu. 100 correspond à un grand mouvement complet. Mouvement est la moyenne des six mouvements. Équilibre compare ton côté gauche et ton côté droit quand tu lèves les sourcils, plisses les yeux et souris (100 : les deux ont bougé pareil). La lumière, la distance et l’effort changent un peu les chiffres, alors scanne toujours de la même façon. Il lit seulement le mouvement, pas la forme du visage, l’apparence ni l’âge. Ce n’est pas un test médical.",
+    "howBody": "Le suivi du visage d’Apple sur cet iPhone lit jusqu’où chaque partie de ton visage bouge pendant que tu tiens chaque mouvement, comparé à ton propre visage détendu. 100 correspond à un grand mouvement complet. Mouvement est la moyenne des six mouvements. Équilibre compare ton côté gauche et ton côté droit quand tu lèves les sourcils, plisses les yeux et souris (100 : les deux ont bougé pareil). La lumière, la distance et l’effort changent un peu les chiffres, alors scanne toujours de la même façon. Il lit seulement le mouvement, pas la forme du visage, l’apparence ni l’âge. Les lignes sur le visage ne sont qu’un dessin. Ce n’est pas un test médical.",
     "done": "Terminé",
     "delete": "Supprimer le scan",
     "deleteTitle": "Supprimer ce scan ?",

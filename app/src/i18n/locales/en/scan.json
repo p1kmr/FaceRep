@@ -11,7 +11,7 @@
   "free": "Your free scan shows one score: where to start. Premium shows them all.",
   "photo": {
     "askTitle": "Save a progress photo?",
-    "askBody": "{{app}} can take one photo of your relaxed face at the start of each scan, so you can compare over time. It stays in {{app}} on this iPhone: never uploaded and not in backups. Delete it anytime.",
+    "askBody": "{{app}} can take one photo of your relaxed face at the start of each scan, to show your result on it and compare over time. It stays in {{app}} on this iPhone: never uploaded and not in backups. Delete it anytime.",
     "yes": "Save photos",
     "no": "No thanks",
     "toggle": "Save a progress photo",
@@ -120,7 +120,7 @@
     "practice": "Exercises for this area",
     "photo": "Photo saved on this iPhone",
     "how": "How it's measured",
-    "howBody": "Apple's face tracking on this iPhone reads how far each part of your face moves while you hold each move, compared with your own relaxed face. 100 is a big, full move. Movement is the average of the six moves. Balance compares your left and right side in the brow raise, eye squint and smile (100: both moved the same). Light, distance and effort change the numbers a little, so scan the same way each time. It reads movement only, not face shape, looks or age. Not a medical test.",
+    "howBody": "Apple's face tracking on this iPhone reads how far each part of your face moves while you hold each move, compared with your own relaxed face. 100 is a big, full move. Movement is the average of the six moves. Balance compares your left and right side in the brow raise, eye squint and smile (100: both moved the same). Light, distance and effort change the numbers a little, so scan the same way each time. It reads movement only, not face shape, looks or age. The lines on the face are only a drawing. Not a medical test.",
     "done": "Done",
     "delete": "Delete scan",
     "deleteTitle": "Delete this scan?",

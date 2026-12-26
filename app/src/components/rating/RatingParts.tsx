@@ -5,42 +5,30 @@ import { Pressable, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
-import type { FaceArea } from '@/constants/faceMap';
-import { PART_AREA, RATING, RATING_PARTS, type RatingPartId } from '@/constants/faceRating';
+import { RATING, RATING_PARTS } from '@/constants/faceRating';
 import { useTheme } from '@/hooks/useTheme';
-import { focusParts, formatScore } from '@/services/faceRating/parse';
-import type { RatingPart } from '@/services/faceRating/types';
+import { formatScore } from '@/services/faceRating/parse';
 import { makeStyles } from '@/theme/makeStyles';
 
-interface RatingPartsProps {
-  /** Null when the Worker sent no parts (without Premium). */
-  parts: Record<RatingPartId, RatingPart> | null;
-  onPractice: (area: FaceArea) => void;
-  /** Symmetry's link to the face scan's Balance; none for a rating without a scan. */
-  onScan?: () => void;
-}
+import { usePartLinks, type RatingPartsProps } from './usePartLinks';
 
 /**
  * Every part of a Premium rating: its score as a bar and the AI's note. The lowest ones are tagged "Focus", with the
  * exercises for that area (symmetry: the face scan, which shows how evenly both sides move; skin: no exercise).
  * Without parts, the part names with a lock.
  */
-export function RatingParts({ parts, onPractice, onScan }: RatingPartsProps) {
+export function RatingParts(props: RatingPartsProps) {
   const { t, i18n } = useTranslation('rating');
   const styles = useStyles();
   const { colors } = useTheme();
-  const focus = focusParts(parts);
-  const linkFor = (id: RatingPartId) => {
-    const area = PART_AREA[id];
-    if (area) return { text: t('result.practice'), go: () => onPractice(area) };
-    return id === 'symmetry' && onScan ? { text: t('result.scan'), go: onScan } : null;
-  };
+  const { parts } = props;
+  const { focus, linkFor } = usePartLinks(props);
   return (
     <Card>
       {RATING_PARTS.map((id, i) => {
         const part = parts?.[id] ?? null;
         const name = t(`parts.${id}`);
-        const link = focus.includes(id) ? linkFor(id) : null;
+        const link = linkFor(id);
         const a11y = part ? `${name}: ${t('result.score', { score: formatScore(part.score, i18n.language) })}` : `${name}: ${t('result.lockedPart')}`;
         return (
           <View key={id} style={[styles.row, i < RATING_PARTS.length - 1 && styles.divider]}>

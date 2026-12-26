@@ -52,14 +52,16 @@ off the iPhone: its photo and, when the user goes on to the moves, the scan's nu
    (`services/faceRating/client.ts`), **always deletes** the photo from the iPhone afterwards, and saves the rating under
    the **scan's id** (that's the link: no extra column). No photo passed the checks: the result says so ('timeout') with
    Try again. A scan that isn't saved (too few moves, or a face that never moved) sends nothing and deletes both photos.
-6. **Result:** the scan's result (`ScanRatingSection`) shows the score (labelled AI estimate), the summary and the scan
-   note; a tap opens every part, the focus and the tip (`/rate-result`, locked without Premium; the scan note in a card
+6. **Result:** the scan's result (`ScanRatingSection`) shows the score (labelled AI estimate), a close-up of each part
+   with its score, the summary and the scan note; a tap opens every part, the focus and the tip (`/rate-result`, locked without Premium; the scan note in a card
    of its own). Right after a scan without a rating it offers **Get your AI rating** or, after an error, **Try again**:
    both open `/rate?scan=<id>`, the rating's own camera (consent first if needed, then `useRatingCapture` with
    `RATING.holdMs`, `RATING.timeoutMs`; in the Simulator the stand-in picture after `RATING.simulatorReadyMs`), which
    sends that scan's numbers too, saves under that scan's id and goes back to the result. Saved in SQLite
    (`face_ratings`, migration 5; the scan note in `scan_note`, migration 6). Deleting the scan deletes its rating;
-   deleting never gives a rating back (`used` counts every rating made).
+   deleting never gives a rating back (`used` counts every rating made). The face on these pages (docs/face-scan.md "The
+   look") is the scan's own progress photo, else the guide's drawing, never the rating's photo: that one is deleted after
+   sending. It never has the scan's fine lines, so an AI estimate doesn't look like a measurement.
 
 Errors (on the scan's result, or an alert in `/rate`): no face / more than one face / unclear photo / offline / server →
 Try again (none of them is counted). No Premium (402) → the paywall. Premium's rating for today done (429

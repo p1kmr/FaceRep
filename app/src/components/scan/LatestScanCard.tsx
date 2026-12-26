@@ -38,7 +38,7 @@ function Score({ label, value, delta, tint }: { label: string; value: number | n
   );
 }
 
-interface LatestScanCardProps {
+export interface LatestScanCardProps {
   scans: ReturnType<typeof useFaceScans>;
   latest: ScoredScan;
   /** A new scan, or the paywall when no free one is left. */

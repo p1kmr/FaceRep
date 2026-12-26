@@ -4,6 +4,7 @@ import { STORAGE_KEYS } from '@/constants/storageKeys';
 import { clearScanPhoto, deleteScanRow, insertScan, listScans, type FaceScan } from '@/services/faceScan/scansRepo';
 import type { RawScan } from '@/services/faceScan/score';
 import { deleteAllScanPhotos, deleteScanPhoto } from '@/services/faceTracking';
+import { deleteOldPhotoCopies, deletePhotoCopies } from '@/services/photoCopies';
 import { load, save } from '@/services/storage/kv';
 import { todayISO } from '@/utils/dates';
 
@@ -24,6 +25,10 @@ export interface FaceScanActions {
   reset: () => Promise<void>;
 }
 
+/** The file and any copy of it. A photo that can't be deleted never keeps its scan. */
+const deletePhoto = (name: string) => Promise.all([deleteScanPhoto(name).catch(() => {}), deletePhotoCopies()]);
+const deletePhotos = () => Promise.all([deleteAllScanPhotos().catch(() => {}), deletePhotoCopies()]);
+
 export const FaceScanStateContext = createContext<FaceScanState | null>(null);
 export const FaceScanDispatchContext = createContext<Dispatch<FaceScanAction> | null>(null);
 export const FaceScanActionsContext = createContext<FaceScanActions | null>(null);
@@ -37,6 +42,7 @@ export function FaceScanProvider({ children }: { children: ReactNode }) {
     Promise.all([listScans().catch(() => []), load<{ used: number }>(STORAGE_KEYS.faceScans, VERSION)]).then(([scans, saved]) =>
       dispatch(hydrateFaceScans(scans, saved?.used ?? 0)),
     );
+    deleteOldPhotoCopies();
   }, []);
 
   useEffect(() => {
@@ -54,22 +60,22 @@ export function FaceScanProvider({ children }: { children: ReactNode }) {
         return scan;
       },
       remove: async (scan) => {
-        if (scan.photo) await deleteScanPhoto(scan.photo).catch(() => {});
+        if (scan.photo) await deletePhoto(scan.photo);
         await deleteScanRow(scan.id).catch(() => {});
         dispatch(scanDeleted(scan.id));
       },
       removePhoto: async (scan) => {
-        if (scan.photo) await deleteScanPhoto(scan.photo).catch(() => {});
+        if (scan.photo) await deletePhoto(scan.photo);
         await clearScanPhoto(scan.id).catch(() => {});
         dispatch(scanPhotoRemoved(scan.id));
       },
       removeAllPhotos: async () => {
-        await deleteAllScanPhotos().catch(() => {});
+        await deletePhotos();
         await clearScanPhoto(null).catch(() => {});
         dispatch(scanPhotoRemoved(null));
       },
       reset: async () => {
-        await deleteAllScanPhotos().catch(() => {});
+        await deletePhotos();
         dispatch(resetFaceScans());
       },
     }),

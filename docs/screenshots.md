@@ -139,7 +139,9 @@ npm --prefix store-screenshots/capture install
 
 **4. Make the camera's stand-in pictures, then capture.** The Simulator has no camera. `camera.js` cuts stand-ins
 from the app's own welcome picture (`app/assets/brand/welcome.webp`, the app's AI-generated man and woman): his face
-sized to the scan's oval, and a 3:4 selfie of each for the workout mirror (into `capture/raw/camera/`).
+sized to the scan's oval, and a 3:4 selfie of each for the workout mirror (into `capture/raw/camera/`). It also writes
+`scan.json`, where the parts of his face are: on an iPhone the app finds them itself, but in the Simulator Apple's Vision
+puts them in the wrong places, so `face-points.js` finds them on the Mac with the app's own code (it needs Xcode's `swiftc`).
 `sim-capture.js` copies the one a screen needs into the app's `Documents/SimulatorCamera/`, where only a Simulator
 build looks for it (`services/faceTracking.ts` `simulatorCamera`; the scan's photo uses it too). On an iPhone the code
 never runs.

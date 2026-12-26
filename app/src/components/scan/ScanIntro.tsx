@@ -10,6 +10,8 @@ import { Card } from '@/components/ui/Card';
 import { Gradient } from '@/components/ui/Gradient';
 import { ListRow } from '@/components/ui/ListRow';
 import { SheetHeader } from '@/components/ui/SheetHeader';
+import { IntroHero } from '@/components/scanLook/IntroHero';
+import { SCAN_LOOK } from '@/constants/faceScan';
 import { useTheme } from '@/hooks/useTheme';
 import { makeStyles } from '@/theme/makeStyles';
 
@@ -51,28 +53,37 @@ export function ScanIntro({ photos, onPhotos, rating, free, onStart, onClose }: 
   const { colors } = useTheme();
   // Insets from the app root: inside a full-screen modal SafeAreaView gave no top inset on notch iPhones (as in workout).
   const insets = useSafeAreaInsets();
+  const light = SCAN_LOOK === 'light';
+  const tips = (
+    <Card>
+      {TIPS.map((tip, i) => (
+        <View key={tip.key} style={[styles.tip, i < TIPS.length - 1 && styles.divider]}>
+          <SymbolView name={tip.icon} size={20} tintColor={colors.primary} />
+          <AppText style={styles.tipText}>{t(`intro.${tip.key}`)}</AppText>
+        </View>
+      ))}
+    </Card>
+  );
   return (
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
       <SheetHeader title={t('title')} onClose={onClose} />
       <ScrollView contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="never">
-        <View style={styles.hero}>
-          <View style={styles.badge}>
-            <Gradient colors={[colors.primaryEnd, colors.primary]} />
-            <SymbolView name="faceid" size={44} tintColor={colors.onPrimary} />
-          </View>
-          <AppText variant="headline" center>
-            {t('intro.body')}
-          </AppText>
-        </View>
-
-        <Card>
-          {TIPS.map((tip, i) => (
-            <View key={tip.key} style={[styles.tip, i < TIPS.length - 1 && styles.divider]}>
-              <SymbolView name={tip.icon} size={20} tintColor={colors.primary} />
-              <AppText style={styles.tipText}>{t(`intro.${tip.key}`)}</AppText>
+        {light ? (
+          <IntroHero text={t('intro.body')} />
+        ) : (
+          <View style={styles.hero}>
+            <View style={styles.badge}>
+              <Gradient colors={[colors.primaryEnd, colors.primary]} />
+              <SymbolView name="faceid" size={44} tintColor={colors.onPrimary} />
             </View>
-          ))}
-        </Card>
+            <AppText variant="headline" center>
+              {t('intro.body')}
+            </AppText>
+          </View>
+        )}
+
+        {/* In the new look the photo comes first: the result shows the scores on it. */}
+        {light && photos === null ? null : tips}
 
         {photos === null ? (
           <Card style={styles.ask}>
@@ -95,6 +106,7 @@ export function ScanIntro({ photos, onPhotos, rating, free, onStart, onClose }: 
             <ToggleRow title={t('photo.toggle')} subtitle={t('photo.toggleHint')} value={photos} onValueChange={onPhotos} />
           </Card>
         )}
+        {light && photos === null ? tips : null}
 
         <Card>
           {rating.state === 'on' || rating.state === 'off' ? (

@@ -53,6 +53,7 @@ const fullSet = (guide, ids) => ({
   [`${guide}/hero/home.webp`]: fakeWebp(1200, 675),
   [`${guide}/hero/paywall.webp`]: fakeWebp(762, 1024),
   [`${guide}/map/base.webp`]: fakeWebp(720, 974),
+  [`${guide}/map/scan.webp`]: fakeWebp(720, 974),
   [`${guide}/map/areas.json`]: layout(),
   ...Object.fromEntries(AREAS.map((a) => [`${guide}/map/${a}.webp`, fakeWebp(120, 80)])),
   ...Object.fromEntries(
@@ -91,11 +92,24 @@ describe('guide images (npm run images)', () => {
     expect(result.guides.woman).toEqual({ complete: false, missing: ['woman/map/lips.webp'] });
     expect(result.problems).toEqual([
       'assets/guides/man/map/areas.json: no lips',
-      'assets/guides/woman/map/nose.webp: unexpected file (expected base.webp, areas.json, jaw.webp, lips.webp; run npm run images to convert PNG/JPG)',
+      'assets/guides/woman/map/nose.webp: unexpected file (expected base.webp, scan.webp, areas.json, jaw.webp, lips.webp; run npm run images to convert PNG/JPG)',
     ]);
     const out = render({ ...result, guides: { man: { complete: true }, woman: { complete: false } } });
     expect(out).toContain("layout: require('@/assets/guides/man/map/areas.json')");
     expect(out).toContain("lips: require('@/assets/guides/man/map/lips.webp')");
+  });
+
+  it('the face scan: the same face on its dark stage, as big as the face map (its lines are drawn for that size)', () => {
+    const ids = ['01-a'];
+    const man = fullSet('man', ids);
+    const woman = fullSet('woman', ids);
+    delete woman['woman/map/scan.webp'];
+    const result = scan(project(ids, { ...man, ...woman }));
+    expect(result.problems).toEqual([]);
+    expect(result.guides.woman).toEqual({ complete: false, missing: ['woman/map/scan.webp'] });
+    expect(render(result)).toContain("scan: require('@/assets/guides/man/map/scan.webp')");
+    man['man/map/scan.webp'] = fakeWebp(500, 974);
+    expect(scan(project(ids, man)).problems).toEqual([expect.stringContaining('assets/guides/man/map/scan.webp: 500×974')]);
   });
 
   it('lists clips where they are; a clip that is not an MP4 or too big is a problem', () => {

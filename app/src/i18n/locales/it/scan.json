@@ -11,7 +11,7 @@
   "free": "La tua scansione gratuita mostra un punteggio: da dove iniziare. Premium li mostra tutti.",
   "photo": {
     "askTitle": "Salvare una foto dei progressi?",
-    "askBody": "{{app}} può scattare una foto del tuo viso rilassato all’inizio di ogni scansione, così puoi fare un confronto nel tempo. Resta in {{app}} su questo iPhone: mai caricata e non nei backup. Eliminala quando vuoi.",
+    "askBody": "{{app}} può scattare una foto del tuo viso rilassato all’inizio di ogni scansione, per mostrarti il risultato sulla foto e fare un confronto nel tempo. Resta in {{app}} su questo iPhone: mai caricata e non nei backup. Eliminala quando vuoi.",
     "yes": "Salva le foto",
     "no": "No, grazie",
     "toggle": "Salva una foto dei progressi",
@@ -120,7 +120,7 @@
     "practice": "Esercizi per questa zona",
     "photo": "Foto salvata su questo iPhone",
     "how": "Come si misura",
-    "howBody": "Il tracciamento del viso di Apple su questo iPhone legge quanto si muove ogni parte del tuo viso mentre mantieni ogni movimento, rispetto al tuo viso rilassato. 100 è un movimento ampio e completo. Movimento è la media dei sei movimenti. Equilibrio confronta il lato sinistro e destro quando alzi le sopracciglia, stringi gli occhi e sorridi (100: si sono mossi allo stesso modo). Luce, distanza e impegno cambiano un po’ i numeri, quindi fai la scansione sempre allo stesso modo. Legge solo il movimento, non la forma del viso, l’aspetto o l’età. Non è un test medico.",
+    "howBody": "Il tracciamento del viso di Apple su questo iPhone legge quanto si muove ogni parte del tuo viso mentre mantieni ogni movimento, rispetto al tuo viso rilassato. 100 è un movimento ampio e completo. Movimento è la media dei sei movimenti. Equilibrio confronta il lato sinistro e destro quando alzi le sopracciglia, stringi gli occhi e sorridi (100: si sono mossi allo stesso modo). Luce, distanza e impegno cambiano un po’ i numeri, quindi fai la scansione sempre allo stesso modo. Legge solo il movimento, non la forma del viso, l’aspetto o l’età. Le linee sul viso sono solo un disegno. Non è un test medico.",
     "done": "Fatto",
     "delete": "Elimina la scansione",
     "deleteTitle": "Eliminare questa scansione?",

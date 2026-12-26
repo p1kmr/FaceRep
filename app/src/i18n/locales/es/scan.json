@@ -11,7 +11,7 @@
   "free": "Tu escaneo gratis muestra una puntuación: por dónde empezar. Premium las muestra todas.",
   "photo": {
     "askTitle": "¿Guardar una foto de progreso?",
-    "askBody": "{{app}} puede tomar una foto de tu cara relajada al empezar cada escaneo, para que compares con el tiempo. Se queda en {{app}} en este iPhone: nunca se sube ni va a las copias de seguridad. Bórrala cuando quieras.",
+    "askBody": "{{app}} puede tomar una foto de tu cara relajada al empezar cada escaneo, para mostrarte el resultado sobre ella y para que compares con el tiempo. Se queda en {{app}} en este iPhone: nunca se sube ni va a las copias de seguridad. Bórrala cuando quieras.",
     "yes": "Guardar fotos",
     "no": "No, gracias",
     "toggle": "Guardar una foto de progreso",
@@ -120,7 +120,7 @@
     "practice": "Ejercicios para esta zona",
     "photo": "Foto guardada en este iPhone",
     "how": "Cómo se mide",
-    "howBody": "El seguimiento facial de Apple en este iPhone lee cuánto se mueve cada parte de tu cara mientras mantienes cada movimiento, comparado con tu propia cara relajada. 100 es un movimiento grande y completo. Movimiento es la media de los seis movimientos. Equilibrio compara tu lado izquierdo y derecho al levantar las cejas, entrecerrar los ojos y sonreír (100: ambos se movieron igual). La luz, la distancia y el esfuerzo cambian un poco los números, así que escanea siempre de la misma forma. Solo lee el movimiento, no la forma de la cara, el aspecto ni la edad. No es una prueba médica.",
+    "howBody": "El seguimiento facial de Apple en este iPhone lee cuánto se mueve cada parte de tu cara mientras mantienes cada movimiento, comparado con tu propia cara relajada. 100 es un movimiento grande y completo. Movimiento es la media de los seis movimientos. Equilibrio compara tu lado izquierdo y derecho al levantar las cejas, entrecerrar los ojos y sonreír (100: ambos se movieron igual). La luz, la distancia y el esfuerzo cambian un poco los números, así que escanea siempre de la misma forma. Solo lee el movimiento, no la forma de la cara, el aspecto ni la edad. Las líneas sobre la cara son solo un dibujo. No es una prueba médica.",
     "done": "Hecho",
     "delete": "Eliminar escaneo",
     "deleteTitle": "¿Eliminar este escaneo?",

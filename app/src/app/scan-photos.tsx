@@ -1,10 +1,10 @@
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Modal, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ScanPhoto } from '@/components/scan/ScanPhoto';
 import { ToggleRow } from '@/components/settings/ToggleRow';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
@@ -14,7 +14,6 @@ import { SheetHeader } from '@/components/ui/SheetHeader';
 import { useFaceScanActions, useFaceScans } from '@/hooks/useFaceScans';
 import { useScanPhotosSetting } from '@/hooks/useScanPhotosSetting';
 import type { FaceScan } from '@/services/faceScan/scansRepo';
-import { scanPhotoUri } from '@/services/faceTracking';
 import { makeStyles } from '@/theme/makeStyles';
 import { formatDayMonth } from '@/utils/format';
 
@@ -37,7 +36,6 @@ export default function ScanPhotosScreen() {
   const cell = (width - 32 - 8 * (COLUMNS - 1)) / COLUMNS;
   const first = photos[photos.length - 1];
   const latest = photos[0];
-  const uri = (scan: FaceScan) => (scan.photo ? (scanPhotoUri(scan.photo) ?? undefined) : undefined);
 
   const deleteAll = () =>
     Alert.alert(t('scan:photos.deleteAllTitle'), t('scan:photos.deleteAllBody'), [
@@ -58,7 +56,7 @@ export default function ScanPhotosScreen() {
           <View style={styles.compare}>
             {[first, latest].map((scan, i) => (
               <Pressable key={scan.id} style={styles.flex} onPress={() => setOpen(scan)} accessibilityRole="imagebutton">
-                <Image source={{ uri: uri(scan) }} style={styles.big} contentFit="cover" accessibilityIgnoresInvertColors />
+                <ScanPhoto name={scan.photo} style={styles.big} />
                 <AppText variant="footnote" muted center>
                   {`${i === 0 ? t('scan:photos.first') : t('scan:photos.latest')} · ${formatDayMonth(scan.day, lang)}`}
                 </AppText>
@@ -77,7 +75,7 @@ export default function ScanPhotosScreen() {
                 accessibilityLabel={formatDayMonth(scan.day, lang)}
                 style={{ width: cell }}
               >
-                <Image source={{ uri: uri(scan) }} style={[styles.small, { width: cell, height: cell * 1.33 }]} contentFit="cover" />
+                <ScanPhoto name={scan.photo} style={[styles.small, { width: cell, height: cell * 1.33 }]} />
                 <AppText variant="caption" muted center>
                   {formatDayMonth(scan.day, lang)}
                 </AppText>
@@ -106,7 +104,7 @@ export default function ScanPhotosScreen() {
           {open ? (
             <>
               <LightStatusBar />
-              <Image source={{ uri: uri(open) }} style={styles.flex} contentFit="contain" accessibilityIgnoresInvertColors />
+              <ScanPhoto name={open.photo} style={styles.flex} contentFit="contain" />
               <AppText center style={styles.viewerText}>
                 {formatDayMonth(open.day, lang)}
               </AppText>

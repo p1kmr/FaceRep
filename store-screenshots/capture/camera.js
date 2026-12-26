@@ -3,6 +3,7 @@
 // capture copies them into the app's Documents/SimulatorCamera/ (docs/screenshots.md §4), where only a Simulator build
 // looks for them (services/faceTracking.ts simulatorCamera):
 //   scan.jpg          the face scan's full screen (1320 × 2868), his face filling the oval as on an iPhone;
+//   scan.json         where his face's parts are in it (face-points.js): the Simulator can't find them itself;
 //   mirror-woman.jpg  the workout mirror's front camera (3:4), her face;
 //   mirror-man.jpg    the same, his face.
 // Usage: node camera.js → raw/camera/
@@ -10,6 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+
+import { facePoints } from './face-points.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE = path.join(HERE, '../../app/assets/brand/welcome.webp');
@@ -66,5 +69,6 @@ async function mirror(name, { left, top }) {
 
 fs.mkdirSync(OUT, { recursive: true });
 await scan();
+fs.writeFileSync(path.join(OUT, 'scan.json'), JSON.stringify(facePoints(path.join(OUT, 'scan.jpg'))));
 for (const [name, crop] of Object.entries(MIRRORS)) await mirror(name, crop);
-console.log(`raw/camera: scan.jpg, ${Object.keys(MIRRORS).map((n) => `${n}.jpg`).join(', ')}`);
+console.log(`raw/camera: scan.jpg, scan.json, ${Object.keys(MIRRORS).map((n) => `${n}.jpg`).join(', ')}`);

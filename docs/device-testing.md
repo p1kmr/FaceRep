@@ -93,6 +93,10 @@ Delete the app first so onboarding and permissions start fresh.
       exercises with the Coach" opens the Coach with the question filled in, and Send opens the paywall (nothing sent,
       the question still there). Back on Today, the tip next to the Coach button shows the same lowest score and two
       questions about its area. The full list is in docs/face-scan.md §5.
+- [ ] **The scan's look (1.0.2, build 20 on; an iPhone whose Face ID works):** the light and the brackets sit on your face
+      in the oval. With Save photos on, the result shows on your own photo: the lines, locks and brackets sit on your
+      brows, eyes, lips, cheeks and chin. With No thanks: the guide's grey face. The Simulator can't test this part (Apple's
+      Vision puts the points in the wrong places there). The full list is in docs/face-scan.md §5.
 - [ ] **Paywall:** all three prices show without scrolling (also on an iPhone SE), and the title fits what you tapped:
       the scan result ("Unlock all scores and plan"), Send in the Coach ("Unlock the AI Coach"), AI rating in the scan's
       intro ("Unlock the AI rating"), a locked exercise or Settings → Get Premium ("Unlock every exercise").

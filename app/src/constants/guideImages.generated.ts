@@ -23,6 +23,7 @@ export const GUIDE_IMAGES = {
         neck: require('@/assets/guides/man/map/neck.webp'),
       },
     },
+    scan: require('@/assets/guides/man/map/scan.webp'),
     exercises: {
       '02-chin-lift': {
         relaxed: require('@/assets/guides/man/exercises/02-chin-lift/relaxed.webp'),
@@ -86,6 +87,7 @@ export const GUIDE_IMAGES = {
         neck: require('@/assets/guides/woman/map/neck.webp'),
       },
     },
+    scan: require('@/assets/guides/woman/map/scan.webp'),
     exercises: {
       '02-chin-lift': {
         relaxed: require('@/assets/guides/woman/exercises/02-chin-lift/relaxed.webp'),

@@ -90,8 +90,8 @@ Today card (none in 7 days) ┤
 Progress → Face scan        ├─► /scan  intro: tips, the photo question (once), Start
 Paywall when no free scan  ─┘          camera: find face → 3-2-1 → relax (photo) → [AI rating on: AI rating now → /rate-result,
                                        or the moves] → 6 moves (prepare 1.2 s → hold 2.5 s → relax 1 s; Skip)
-                                       → save → /scan-result (rings, change, moves, how it's measured; free: the lowest
-                                       score, the others locked) → the Coach with a question filled in
+                                       → save → /scan-result (the scores on the user's face, change, moves, how it's
+                                       measured; free: the lowest score, the others locked) → the Coach with a question filled in
 Progress → Face scan: latest numbers, chart (last 12), New scan, Progress photos (/scan-photos), the scans
 ```
 
@@ -107,14 +107,58 @@ Progress → Face scan: latest numbers, chart (last 12), New scan, Progress phot
 - Fewer than 4 moves read: "Not enough moves read"; a face that never moved: "We couldn't see your face move". Nothing
   is saved, both photos are deleted, and it doesn't count as a used scan.
 
+## The look
+
+The scan happens in a dark room, in light and dark mode: the user's face is the picture, the scan's orange light falls
+on it, and the scores lie on the parts they are about. `SCAN_LOOK` in `constants/faceScan.ts` is the switch: `'light'` is
+this look (`components/scanLook/`), `'classic'` the plain one with rings and lists (`ClassicResult`, `FaceGuide`,
+`LockedScores`, `MoveList`). Both read the same scans.
+
+| Where | What it shows |
+|---|---|
+| Onboarding step, the scan's start page (`IntroHero`, `FaceShow`) | the chosen guide's face in steel grey; the light passes down it once and leaves the fine lines and the brackets |
+| Camera (`ScanGuide`, also the AI rating's own camera) | the screen dims outside the oval. While a step is measured, rays fan out from the iPhone's camera, a line of light sweeps down the face, and the oval's edge fills. The brackets glide to the part that moves next (both cheeks for the puff) |
+| Free result (`ResultHero`) | the user's face blurred under the lines, the part with the lowest score sharp in brackets, a lock on each other part, the number and "Start here" at the foot; under it the unlock button and a blurred tile with a lock for each hidden score |
+| Full result (`TotalsHero`, `ScoreTiles`) | every move's score on its part of the face, Movement and Balance in big numbers; a close-up tile with both sides for each move |
+| Today card, Progress card (`ScanBanner`, `LatestScanLook`) | the same face, smaller |
+| AI rating (`RatingHero`, `RatingStrip`, `RatingPartCards`) | the user's face sharp and without the lines, a close-up for each part, always "AI estimate" |
+
+- **Whose face** (`useScanFace`): the scan's own progress photo, if there is one and the iPhone finds a face in it. Else
+  (photos off, photo deleted, no face found) the guide's face, `map/scan.webp` (docs/images.md "The scan's face"). The look
+  asks for nothing new: without a yes to the photo question no photo is taken.
+- **Where the parts are** (`modules/face-tracking/ios/FacePoints.swift`): Apple's Vision finds the brows, eyes, nose, lips
+  and the edge of the face in that one photo, on the iPhone. It's used only to draw the lines, locks and scores in the
+  right places. It's found again after each app start, kept in memory, and never saved, sent, measured or compared.
+  `readFacePoints` checks it; anything that isn't one whole face, the right way up, falls back to the guide's face.
+- **The lines are a drawing, not a measurement.** They are the same net on every face, no number is ever next to a
+  distance or an angle, and the AI rating has no lines, so nothing looks as if the app measured the face's shape
+  (1.4.1, 2.3.1). Keep it so: no "symmetry" lines with numbers, no golden ratio, no degrees.
+- **A lock is only a lock.** The stage gets `score: null` for a locked part; its number never leaves the selector.
+- **One pass of light, no loops.** `useReveal` runs it once: on a result that is new (`fresh`), and on the start page.
+  Opened later, a result stands still at once. The camera's light moves only while a step is measured, with the hold's own
+  progress. With Reduce Motion everything is there at once and the camera shows only the oval filling.
+- **Where things sit** (`services/scanLook/`, pure and tested): `marks.ts` turns the found points into named places
+  (`constants/faceMarks.ts`) with the face upright; `parts.ts` has each move's window, tile and lock place; `place.ts` puts
+  a face on a stage. A photo narrower than its stage fades into the dark at its sides; a lock never lies half under the
+  sharp window or outside the stage. Small iPhones get smaller locks and numbers.
+- **Colors:** `scanBeam`, `scanShade`, `scanDeep` and the rest are theme tokens (`theme/themes/forge.ts`). Big names and numbers
+  use Anton; Japanese and Korean names use the heavy system font, because Anton has no such letters (`utils/brandText.ts`).
+- **User photos leave no copies** (`ScanPhoto`, `FacePicture`): expo-image keeps copies of pictures on the disk unless told
+  not to, so every scan photo is shown with `cachePolicy="memory"`. Up to build 19 it wasn't, and a copy stayed in the
+  app's Caches folder (on the iPhone, never sent, never in a backup) after the photo was deleted. The app empties that folder
+  once after the update and with every scan, photo or "all data" deleted (`services/photoCopies.ts`). Never show a scan photo with
+  a plain `Image`.
+
 ## 3. Privacy and storage
 
 | What | Where | Leaves the iPhone? |
 |---|---|---|
 | Blend shapes, head angle, distance | read 15×/s, then discarded | never |
 | Scan readings (date + a few numbers) | SQLite `face_scans` (migration 4) | no (it's in the user's own iPhone backup, like workouts); with the AI rating on, after the moves, the scores shown on the result (Movement, Balance, each move) go with the rating's photo (docs/face-rating.md) |
+| Where the parts of the face are in the progress photo (points, to draw the result on it) | memory, while the app runs; found again after each start | never |
 | Progress photo (only if the user said yes) | `Library/Application Support/FaceScanPhotos/<scan id>.jpg`, JPEG ≤ 1440 px | never: **excluded from iCloud and computer backups**, complete file protection, not in the photo library |
 | Free scans used | kv `facerep.faceScans` | never |
+| Copies of scan photos made by versions up to build 19 | the image library's cache in Caches; emptied once after the update (`deleteOldPhotoCopies`, kv `facerep.photoCopiesGone`) and with every photo deleted | never |
 
 - **Photo consent:** asked once on the intro with its own buttons (Save photos / No thanks). Nothing is taken until the
   user says yes. Settings → Training → "Face scan photos" and the photos screen turn it on (showing the same text first)
@@ -140,6 +184,10 @@ Progress → Face scan: latest numbers, chart (last 12), New scan, Progress phot
   movement…", so it never seems to cover the rating. "Not a medical test" on the intro and in "How it's measured", which also explains the method (Apple's
   face tracking, the relaxed-face baseline, what 100 means, that light, distance and effort change the numbers).
   `npm run review:check` now fails on looks-rating words in every app language (attractive, golden ratio, beauty score…).
+- **The look draws, it doesn't measure (1.4.1, 2.3.1):** the lines over the face are the same net on every face, with no
+  distances, angles or "symmetry" numbers, and the points found in the photo are used only to place the drawing ("The
+  look"). The blurred face hides nothing that is sold as something else: the free scan says before it starts that it shows
+  one score, and "Unlock all scores and plan" is the only offer on the page (3.1.2).
 - **Safety:** the mouth move says "as wide as is comfortable. Don't force it." and its score tops out early. No jaw
   jut, no clench.
 - **5.1.1, 5.1.2(vi):** face data is used only for the user's own scan, on the device (and, with the AI rating's
@@ -172,8 +220,14 @@ change then needs no new build. Otherwise use TestFlight.
       If it's reversed, swap `left`/`right` in `SCAN_MOVES` (a JS change).
 - [ ] New install, free: the onboarding ends with "Get your face scan score". Start scan opens the scan's intro over Today
       (once; not again after a restart); Not now goes to Today, whose card offers the scan.
-- [ ] Free result: one ring with the lowest score and "Start here", the others as names with a lock (VoiceOver reads no
-      number for them), "Unlock all scores and plan" opens the paywall with the same title. Progress shows the same one
+- [ ] The camera: the rays start at the iPhone's front camera, the light sweeps down once in each step, the brackets glide
+      to the brows, eyes, mouth and cheeks and sit about right on your face. The photo has none of it.
+- [ ] Result with a photo: the light passes down your face once, then the lines, locks and brackets sit on your own brows,
+      eyes, lips, cheeks and chin (also with glasses, a beard, hair over the forehead, the head a little tilted). Opened again
+      later it stands still. With photos off, or the photo deleted: the guide's grey face.
+- [ ] Settings → Accessibility → Motion → Reduce Motion: no rays and no passing light; everything shows at once.
+- [ ] Free result: your face blurred, the lowest score's part sharp, the number and "Start here", the others as tiles with
+      a lock (VoiceOver reads no number for them), "Unlock all scores and plan" opens the paywall with the same title. Progress shows the same one
       score, no chart.
 - [ ] "Plan exercises with the Coach": the Coach opens with "Plan exercises for my …" filled in; Send opens the paywall
       and the question is still there after closing it. With Premium: the consent first, then a routine card.
@@ -181,7 +235,8 @@ change then needs no new build. Otherwise use TestFlight.
       area and "The AI Coach is part of Premium." A tap opens the Coach with the question filled in; Send opens the paywall.
 - [ ] Buy Premium (sandbox) from the free result: it shows every score as soon as the paywall closes.
 - [ ] Update from 1.0.1 with scans: they still show every score and the chart; New scan opens the paywall.
-- [ ] Premium results: Movement and Balance, every move with a bar, "Start here" with its exercises link, How it's measured.
+- [ ] Premium results: every move's score on its part of the face, Movement and Balance, a tile for each move with left and
+      right, "Start here" with its exercises link, How it's measured.
 - [ ] A second scan (Premium): the change shows ("+3 since …"), the chart has two points, Today hides its card for 7 days.
 - [ ] Leave the app mid-scan: back to the intro, nothing saved. Pull down Control Center mid-scan: the scan pauses and
       goes on after. Settings → Delete all data removes scans and photos.
@@ -215,13 +270,16 @@ These are JavaScript changes. Run `npm test` after.
 ## 7. Files
 
 - `modules/face-tracking/ios/`: `FaceTrackingView.swift` (adds `turn`, `distance`, `snapshot`),
-  `FaceRepFaceTrackingModule.swift` (`isSimulator`, `photosDirectory`, `takePhoto`, `deletePhoto`, `deleteAllPhotos`),
-  `ScanPhotos.swift` (the folder, excluded from backups).
+  `FaceRepFaceTrackingModule.swift` (`isSimulator`, `photosDirectory`, `takePhoto`, `deletePhoto`, `deleteAllPhotos`,
+  `facePoints`), `ScanPhotos.swift` (the folder, excluded from backups), `FacePoints.swift` (the parts of a face in a photo).
 - `services/faceTracking.ts` (still the only import of the module: `faceScanMode`, photo functions).
 - `constants/faceScan.ts`, `services/faceScan/` (engine, readings, score, history, simulatedFace, scansRepo: all pure
   but the repo, with tests), `state/faceScan/`, `hooks/useFaceScans.ts`, `useScanRun.ts`, `useScanCues.ts`,
   `useScanFailure.ts`, `useScanSession.ts`, `useScanPhotosSetting.ts`, `useFirstScan.ts`, `usePlanQuestion.ts`,
   `useAskHint.ts` (the tip next to the Coach button).
+- The look: `components/scanLook/` (one part each: `FaceStage` puts them together), `services/scanLook/` (pure: where
+  everything sits), `constants/faceMarks.ts`, `constants/guideFaces.ts`, `hooks/useScanFace.ts` (whose face), `useReveal.ts`,
+  `useScanLight.ts`, `useCountUp.ts`, `services/photoCopies.ts`; times in `constants/motion.ts`.
 - Screens: `app/onboarding/scan.tsx`, `app/scan.tsx`, `scan-result.tsx`, `scan-photos.tsx`; `components/scan/`; the Today card, the Progress
   section, Settings → Training → Face scan photos, the paywall benefit.
 - Texts: `i18n/locales/<lang>/scan.json` (every app language), camera purpose string (`locales-native`, `app.json`).

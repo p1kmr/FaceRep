@@ -3,8 +3,8 @@ import ExpoModulesCore
 
 /// Apple's face tracking (ARKit) for the workout mirror and the face scan: whether this iPhone has it, the camera view
 /// that reports the face's movements to JavaScript (docs/face-tracking.md), and the face scan's progress photos, which
-/// stay in the app on the iPhone (docs/face-scan.md). Nothing is sent from here; only the app sends the AI rating's
-/// photo, after the user agreed (docs/face-rating.md).
+/// stay in the app on the iPhone (docs/face-scan.md), with the places of the face's parts in them, for drawing on them.
+/// Nothing is sent from here; only the app sends the AI rating's photo, after the user agreed (docs/face-rating.md).
 public class FaceRepFaceTrackingModule: Module {
   public func definition() -> ModuleDefinition {
     Name("FaceRepFaceTracking")
@@ -58,6 +58,12 @@ public class FaceRepFaceTrackingModule: Module {
         }
       }
     }.runOnQueue(.main)
+
+    // Where the parts of the face are in a saved photo, to draw the scan's lines and scores on it (FacePoints). Nil when
+    // there is no face to find.
+    AsyncFunction("facePoints") { (name: String) throws -> [String: Any]? in
+      try FacePoints.find(in: ScanPhotos.file(name))
+    }
 
     AsyncFunction("deletePhoto") { (name: String) throws in
       try ScanPhotos.delete(name)

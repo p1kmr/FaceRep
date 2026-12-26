@@ -3,14 +3,15 @@
  *
  *   assets/guides/<man|woman>/hero/home.webp, paywall.webp
  *   assets/guides/<man|woman>/map/base.webp, areas.json, <area>.webp   (the face map, made by videos/tools/facemap.py)
+ *   assets/guides/<man|woman>/map/scan.webp   (the same face on the dark stage of the face scan, made by scripts/scan-face.js)
  *   assets/guides/<man|woman>/exercises/<exercise id>/relaxed.webp, exercise.webp, thumb.webp[, clip.mp4]
  *
  * clip.mp4 is optional: the exercise's clip, copied in by videos/tools/app.py (docs/videos.md). Without one the
  * exercise keeps the crossfade of its two frames.
  *
  * npm run images        Converts new pictures (PNG/JPG, or WebP of another size) to WebP at the app's
- *                       size, cuts missing thumbnails from the exercise frame, then writes
- *                       src/constants/guideImages.generated.ts. Metro only bundles static require()
+ *                       size, cuts missing thumbnails from the exercise frame, makes a missing scan face
+ *                       from the face map's, then writes src/constants/guideImages.generated.ts. Metro only bundles static require()
  *                       paths, so the list of files has to be written out; this script does it.
  * npm run images:check  Changes nothing. Fails when a picture is missing from the default guide, has
  *                       the wrong size or name, or the generated list is out of date. (Also a test.)
@@ -24,6 +25,8 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+
+const { makeScanFace } = require('./scan-face');
 
 const ROOT = path.resolve(__dirname, '..');
 const GUIDES_DIR = 'assets/guides';
@@ -53,6 +56,8 @@ const THUMB_TOP = 62 / 1024;
 const SOURCE_EXTS = ['.webp', '.png', '.jpg', '.jpeg'];
 /** The face map's grey face; its area layers are cut to their boxes, so any size. */
 const MAP_BASE = { width: 720, height: 974, minWidth: 700, maxWidth: 760 };
+/** The same face for the face scan's dark stage (scripts/scan-face.js). */
+const SCAN_FACE = 'scan.webp';
 const WEBP = { quality: 82, effort: 6 };
 
 const listDir = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => !n.startsWith('.')).sort() : []);
@@ -185,6 +190,7 @@ function scan(root = ROOT) {
 
     const mapDir = path.join(dir, 'map');
     expect(path.join(mapDir, 'base.webp'), MAP_BASE, missing);
+    expect(path.join(mapDir, SCAN_FACE), MAP_BASE, missing);
     for (const area of areas) {
       const file = path.join(mapDir, `${area}.webp`);
       if (!fs.existsSync(file)) missing.push(rel(base, file));
@@ -193,7 +199,7 @@ function scan(root = ROOT) {
     const layout = path.join(mapDir, 'areas.json');
     if (!fs.existsSync(layout)) missing.push(rel(base, layout));
     else for (const p of layoutProblems(layout, areas)) problems.push(`${rel(root, layout)}: ${p}`);
-    extras(mapDir, ['base.webp', 'areas.json', ...areas.map((a) => `${a}.webp`)]);
+    extras(mapDir, ['base.webp', SCAN_FACE, 'areas.json', ...areas.map((a) => `${a}.webp`)]);
 
     const exDir = path.join(dir, 'exercises');
     for (const id of ids) {
@@ -237,7 +243,7 @@ function render({ ids, free = [], areas = [], guides, clips = {} }) {
     for (const hero of HEROES) lines.push(`      ${hero}: ${req(guide, `hero/${hero}.webp`)},`);
     lines.push('    },', '    map: {', `      base: ${req(guide, 'map/base.webp')},`, `      layout: ${req(guide, 'map/areas.json')},`, '      areas: {');
     for (const area of areas) lines.push(`        ${area}: ${req(guide, `map/${area}.webp`)},`);
-    lines.push('      },', '    },', '    exercises: {');
+    lines.push('      },', '    },', `    scan: ${req(guide, `map/${SCAN_FACE}`)},`, '    exercises: {');
     for (const id of ids.filter((x) => free.includes(x))) {
       lines.push(`      '${id}': {`);
       for (const frame of EXERCISE_FILES) lines.push(`        ${frame}: ${req(guide, `exercises/${id}/${frame}.webp`)},`);
@@ -275,6 +281,12 @@ async function prepare(root = ROOT, log = console.log) {
     if (!fs.existsSync(dir)) continue;
     const heroDir = path.join(dir, 'hero');
     for (const hero of HEROES) await normalize(sharp, root, heroDir, hero, SIZES[hero], hero === 'home' ? 'centre' : 'north', log);
+    const base = path.join(dir, 'map', 'base.webp');
+    const scanFace = path.join(dir, 'map', SCAN_FACE);
+    if (fs.existsSync(base) && !fs.existsSync(scanFace)) {
+      await makeScanFace(sharp, base, scanFace);
+      log(`made ${rel(root, scanFace)} from base.webp`);
+    }
     const exDir = path.join(dir, 'exercises');
     for (const id of listDir(exDir)) {
       const folder = path.join(exDir, id);

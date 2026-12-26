@@ -1,28 +1,30 @@
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { FaceShow } from '@/components/scanLook/FaceShow';
+import { LatestScanLook } from '@/components/scanLook/LatestScanLook';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Gradient } from '@/components/ui/Gradient';
 import { ListRow } from '@/components/ui/ListRow';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { SCAN_LOOK } from '@/constants/faceScan';
 import { paywallFor } from '@/constants/paywall';
 import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScans } from '@/hooks/useFaceScans';
 import { useTheme } from '@/hooks/useTheme';
 import { formatScore } from '@/services/faceRating/parse';
 import { scanHistory } from '@/services/faceScan/history';
-import { scanPhotoUri } from '@/services/faceTracking';
 import { makeStyles } from '@/theme/makeStyles';
 import type { ScoredScan } from '@/state/faceScan/selectors';
 import { formatDay } from '@/utils/format';
 
 import { LatestScanCard } from './LatestScanCard';
+import { ScanPhoto } from './ScanPhoto';
 
 const HISTORY_ROWS = 5;
 
@@ -57,23 +59,29 @@ export function ScanProgressSection() {
       .join(' · ');
   };
   const firstPhoto = scans.photos[0]?.photo;
+  const light = SCAN_LOOK === 'light';
+  const Latest = light ? LatestScanLook : LatestScanCard;
 
   return (
     <>
       <SectionHeader title={t('title')} />
       {latest ? (
-        <LatestScanCard scans={scans} latest={latest} onScan={open} onUnlock={() => router.push(paywallFor('scan'))} />
+        <Latest scans={scans} latest={latest} onScan={open} onUnlock={() => router.push(paywallFor('scan'))} />
       ) : (
         <Card style={styles.card}>
-          <View style={styles.emptyHead}>
-            <View style={styles.badge}>
-              <Gradient colors={[colors.primaryEnd, colors.primary]} />
-              <SymbolView name="faceid" size={28} tintColor={colors.onPrimary} />
+          {light ? (
+            <FaceShow height={200} light="held" />
+          ) : (
+            <View style={styles.emptyHead}>
+              <View style={styles.badge}>
+                <Gradient colors={[colors.primaryEnd, colors.primary]} />
+                <SymbolView name="faceid" size={28} tintColor={colors.onPrimary} />
+              </View>
+              <AppText variant="headline" style={styles.flex}>
+                {t('card.emptyTitle')}
+              </AppText>
             </View>
-            <AppText variant="headline" style={styles.flex}>
-              {t('card.emptyTitle')}
-            </AppText>
-          </View>
+          )}
           <AppText muted>{t('card.emptyBody')}</AppText>
           <Button title={t('card.start')} icon="faceid" fullWidth onPress={open} />
           {scans.isPremium || !scans.canScan ? null : (
@@ -90,7 +98,7 @@ export function ScanProgressSection() {
             <ListRow
               title={t('card.photos')}
               subtitle={t('card.photosCount', { count: scans.photos.length })}
-              left={firstPhoto ? <Image source={{ uri: scanPhotoUri(firstPhoto) ?? undefined }} style={styles.thumb} contentFit="cover" /> : null}
+              left={firstPhoto ? <ScanPhoto name={firstPhoto} style={styles.thumb} /> : null}
               onPress={() => router.push('/scan-photos')}
               chevron
               divider

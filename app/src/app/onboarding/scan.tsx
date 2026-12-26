@@ -1,10 +1,12 @@
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { OnboardingStep } from '@/components/onboarding/OnboardingStep';
+import { FaceShow } from '@/components/scanLook/FaceShow';
 import { AppText } from '@/components/ui/AppText';
 import { Card } from '@/components/ui/Card';
+import { SCAN_LOOK } from '@/constants/faceScan';
 import { openScanAfterOnboarding } from '@/hooks/useFirstScan';
 import { usePremium } from '@/hooks/usePremium';
 import { useSettingsDispatch } from '@/hooks/useSettings';
@@ -28,6 +30,7 @@ export default function ScanStepScreen() {
   const { colors } = useTheme();
   const styles = useStyles();
   const { isPremium } = usePremium();
+  const screen = useWindowDimensions().height;
   const dispatch = useSettingsDispatch();
   const finish = () => dispatch(completeOnboarding(todayISO()));
   const start = () => {
@@ -42,6 +45,7 @@ export default function ScanStepScreen() {
       primary={{ title: t('scan:intro.start'), onPress: start }}
       secondary={{ title: t('onboarding:scan.skip'), onPress: finish }}
     >
+      {SCAN_LOOK === 'light' ? <FaceShow height={Math.round(Math.min(300, Math.max(180, screen * 0.3)))} focus="movement" light="play" /> : null}
       <Card>
         {isPremium ? null : (
           <View style={[styles.point, styles.divider]}>

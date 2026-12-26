@@ -14,7 +14,7 @@ export const FREE_SCANS = 1;
 /** What 1.0.1 and earlier give for free: the pages are shared by every version still in use (lib/freeLimits.js). */
 const LEGACY_SCANS = 3;
 
-const UPDATED = { privacy: 'December 25, 2026', terms: 'December 25, 2026' };
+const UPDATED = { privacy: 'December 26, 2026', terms: 'December 25, 2026' };
 
 const escape = (text) =>
   String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -97,7 +97,9 @@ your face compared with your relaxed face (a few numbers), so you can follow the
 shape of your face, never rates looks, and is not used to identify you. If you turn on progress photos, ${c.app} also takes
 one photo of your relaxed face at the start of each scan and saves it in its own storage on your iPhone: not in your photo
 library, excluded from iCloud and computer backups (so it does not move to a new iPhone), and readable only while your
-iPhone is unlocked. You can delete one photo, all photos or a scan in the app at any time; Delete all data and deleting the
+iPhone is unlocked. To show a scan's result on that photo, your iPhone finds where your eyebrows, eyes, nose, lips and the
+outline of your face are in it (with Apple's Vision). This happens on your iPhone; the places are used only to draw the
+result, and are never saved, sent to anyone or used to identify you. You can delete one photo, all photos or a scan in the app at any time; Delete all data and deleting the
 app delete them too. Progress photos are never sent to us or anyone else. The scan's numbers stay on your iPhone too,
 except with the AI rating turned on: then a scan sends its separate photo and, if you go on to the moves, its numbers for
 the rating (below). None of this is ever used for advertising, marketing or data mining.</p>

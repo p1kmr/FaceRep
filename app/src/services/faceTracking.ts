@@ -15,6 +15,7 @@ interface FaceRepFaceTracking {
   takePhoto?(name: string): Promise<{ name: string; width: number; height: number }>;
   deletePhoto?(name: string): Promise<void>;
   deleteAllPhotos?(): Promise<void>;
+  facePoints?(name: string): Promise<unknown>;
 }
 
 /** About 15 times a second while a face may be in view: ARKit's blend shapes and the head's rotation. */
@@ -111,4 +112,12 @@ export async function deleteScanPhoto(name: string): Promise<void> {
 
 export async function deleteAllScanPhotos(): Promise<void> {
   await native?.deleteAllPhotos?.();
+}
+
+/**
+ * Where the parts of the face are in a saved scan photo, to draw the scan's look on it (docs/face-scan.md "The look"): found by
+ * Apple's Vision on this iPhone each time, never saved or sent. Null without a face; services/scanLook/facePoints.ts checks it.
+ */
+export async function findFacePoints(name: string): Promise<unknown> {
+  return (await native?.facePoints?.(name)) ?? null;
 }

@@ -6,6 +6,15 @@
 import type { FaceArea } from './faceMap';
 import type { BlendShape } from './moves';
 
+/**
+ * How the face scan looks (docs/face-scan.md "The look"): 'light' puts the scan's light and the scores on the face;
+ * 'classic' is the plain look before it (rings and lists). Both read the same scans.
+ */
+export const SCAN_LOOK: 'light' | 'classic' = 'light';
+
+/** The oval the face goes in, as shares of the screen: a little above the middle, so the panel below doesn't cover the chin. */
+export const SCAN_OVAL = { centerY: 0.4, width: 0.72, ratio: 1.32 } as const;
+
 export const SCAN_MOVE_IDS = ['browRaise', 'eyeSquint', 'smile', 'lipPucker', 'mouthOpen', 'cheekPuff'] as const;
 export type ScanMoveId = (typeof SCAN_MOVE_IDS)[number];
 

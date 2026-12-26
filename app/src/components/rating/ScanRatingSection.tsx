@@ -3,6 +3,7 @@ import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
+import { RatingStrip } from '@/components/scanLook/RatingStrip';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -10,6 +11,7 @@ import { Gradient } from '@/components/ui/Gradient';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { paywallFor } from '@/constants/paywall';
 import { useFaceRatings } from '@/hooks/useFaceRatings';
+import type { ScanFace } from '@/hooks/useScanFace';
 import { useTheme } from '@/hooks/useTheme';
 import { formatScore } from '@/services/faceRating/parse';
 import { makeStyles } from '@/theme/makeStyles';
@@ -26,6 +28,8 @@ interface ScanRatingSectionProps {
   fresh: boolean;
   /** Why the scan's rating didn't come (a RatingError, or 'timeout': no clear photo during the scan). */
   error?: string;
+  /** The scan's face: the rating's parts show on it. Without one, only the overall score (the classic look). */
+  face?: ScanFace | null;
 }
 
 /**
@@ -33,7 +37,7 @@ interface ScanRatingSectionProps {
  * AI's note on the scan's numbers; a tap opens every part (rate-result). Right after a scan without one: why, with another try, or "Get your AI
  * rating" (its own camera, rate.tsx). Older scans without a rating show nothing.
  */
-export function ScanRatingSection({ scanId, fresh, error }: ScanRatingSectionProps) {
+export function ScanRatingSection({ scanId, fresh, error, face }: ScanRatingSectionProps) {
   const { t, i18n } = useTranslation('rating');
   const styles = useStyles();
   const { colors } = useTheme();
@@ -61,6 +65,7 @@ export function ScanRatingSection({ scanId, fresh, error }: ScanRatingSectionPro
                 {`${t('result.outOf')} · ${t('result.estimate')}`}
               </AppText>
             </View>
+            {face && rating.parts ? <RatingStrip face={face} parts={rating.parts} /> : null}
             {rating.summary ? <AppText>{rating.summary}</AppText> : null}
             {rating.scanNote ? (
               <View style={styles.scanNote}>

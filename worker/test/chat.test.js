@@ -181,6 +181,9 @@ test('pages: privacy, terms and support render with the app name; unknown paths 
   assert.match(privacy, /Face data \(face scan\)/);
   assert.match(privacy, /excluded from iCloud and computer backups/);
   assert.match(privacy, /Progress photos are never sent to us or anyone else/);
+  // The result is drawn on that photo: what the iPhone finds in it, and that nobody else gets it.
+  assert.match(privacy, /finds where your eyebrows, eyes, nose, lips and the\s+outline of your face are/);
+  assert.match(privacy, /never saved, sent to anyone or used to identify you/);
   // The AI rating is part of the face scan: its separate photo, and after the moves the scan's numbers, are sent only
   // with the rating turned on (docs/face-rating.md).
   assert.match(privacy, /The scan's numbers stay on your iPhone too,\s+except with the AI rating turned on/);

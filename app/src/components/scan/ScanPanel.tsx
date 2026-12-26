@@ -38,8 +38,9 @@ function statusKey(view: ScanRunView, saving: boolean): string {
 
 /**
  * The bottom of the scan screen: the move in big letters, how to do it, and a status line (what the scan is waiting
- * for, or "Hold it"; at the end "Rating your photo…" with the AI rating on), with Skip while a move can be skipped.
- * After the relaxed face with the AI rating on, the choice instead (ScanChoice). Read out by VoiceOver as it changes.
+ * for, or "Hold it"; at the end "Rating your photo…" with the AI rating on). Skip at its top while a move can be
+ * skipped. After the relaxed face with the AI rating on, the choice instead (ScanChoice). Read out by VoiceOver as it
+ * changes.
  */
 export function ScanPanel({ view, photoSaved, ratingTaken, saving, rating, onSkip, onRatingNow, onMoves }: ScanPanelProps) {
   const { t } = useTranslation(['scan', 'rating']);
@@ -55,9 +56,25 @@ export function ScanPanel({ view, photoSaved, ratingTaken, saving, rating, onSki
   return (
     <View style={styles.panel}>
       {choosing ? null : (
-        <AppText variant="caption" style={styles.stepOf}>
-          {t('stepOf', { step: step + 1, count: SCAN_STEPS.length })}
-        </AppText>
+        <View style={styles.top}>
+          <AppText variant="caption" style={styles.stepOf}>
+            {t('stepOf', { step: step + 1, count: SCAN_STEPS.length })}
+          </AppText>
+          {view.canSkip && !saving && !rating ? (
+            <Pressable
+              onPress={onSkip}
+              accessibilityRole="button"
+              accessibilityLabel={t('skipA11y')}
+              hitSlop={10}
+              style={({ pressed }) => [styles.status, pressed && styles.pressed]}
+            >
+              <AppText variant="footnote" style={styles.statusText}>
+                {t('skip')}
+              </AppText>
+              <SymbolView name="forward.fill" size={12} tintColor={colors.onImage} />
+            </Pressable>
+          ) : null}
+        </View>
       )}
       <AppText
         variant="brand"
@@ -97,20 +114,6 @@ export function ScanPanel({ view, photoSaved, ratingTaken, saving, rating, onSki
             </AppText>
           </View>
         ) : null}
-        {view.canSkip && !saving && !rating ? (
-          <Pressable
-            onPress={onSkip}
-            accessibilityRole="button"
-            accessibilityLabel={t('skipA11y')}
-            hitSlop={8}
-            style={({ pressed }) => [styles.status, styles.skip, pressed && styles.pressed]}
-          >
-            <AppText variant="footnote" style={styles.statusText}>
-              {t('skip')}
-            </AppText>
-            <SymbolView name="forward.fill" size={12} tintColor={colors.onImage} />
-          </Pressable>
-        ) : null}
       </View>
       {choosing ? <ScanChoice ready={ratingTaken} onNow={onRatingNow} onMoves={onMoves} /> : null}
     </View>
@@ -125,7 +128,9 @@ const useStyles = makeStyles(({ colors, tokens }) => ({
     borderRadius: tokens.radius.xl,
     backgroundColor: colors.overlay,
   },
-  stepOf: { color: colors.onImage, opacity: 0.75, fontWeight: tokens.font.weight.semibold },
+  // As high as Skip, which comes and goes: the panel never jumps.
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: tokens.space.md, minHeight: 32 },
+  stepOf: { flexShrink: 1, color: colors.onImage, opacity: 0.75, fontWeight: tokens.font.weight.semibold },
   title: { fontSize: 34, lineHeight: 40, color: colors.onImage },
   hint: { color: colors.onImage, opacity: 0.85 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: tokens.space.sm, marginTop: tokens.space.sm },
@@ -139,6 +144,5 @@ const useStyles = makeStyles(({ colors, tokens }) => ({
     backgroundColor: colors.onImageSoft,
   },
   statusText: { color: colors.onImage, fontWeight: tokens.font.weight.semibold },
-  skip: { marginLeft: 'auto' },
   pressed: { opacity: 0.7 },
 }));

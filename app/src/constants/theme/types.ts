@@ -39,6 +39,20 @@ export interface Palette {
   heroBackground: string;
   onImage: string;
   onImageSoft: string;
+  /**
+   * The face scan's look (same in both themes: it lies over a dark picture): its light (beam, rays, brackets), the same
+   * half and fully see-through, the lines and dots over the face, the pins on it, the shade over a blurred face, and the
+   * dark the numbers stand on with its see-through start.
+   */
+  scanBeam: string;
+  scanBeamSoft: string;
+  scanBeamFade: string;
+  scanLine: string;
+  scanDot: string;
+  scanPin: string;
+  scanShade: string;
+  scanDeep: string;
+  scanDeepFade: string;
   success: string;
   warning: string;
   danger: string;

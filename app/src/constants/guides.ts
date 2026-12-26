@@ -35,11 +35,12 @@ export interface FaceMapImages {
 }
 
 /**
- * One guide's set: the hero photos, the face map and the exercises the app can show: in the app the free ones, plus,
+ * One guide's set: the hero photos, the face map, its face on the face scan's dark stage (`scan`) and the exercises the app can show: in the app the free ones, plus,
  * with Premium, the Premium ones once they're on the iPhone (hooks/useGuide.ts useGuideImages).
  */
 export interface GuideImages {
   hero: { home: ImageSourcePropType; paywall: ImageSourcePropType };
   map: FaceMapImages;
+  scan: ImageSourcePropType;
   exercises: Partial<Record<ExerciseId, ExerciseImages>>;
 }

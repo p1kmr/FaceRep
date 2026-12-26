@@ -4,4 +4,6 @@ export const STORAGE_KEYS = {
   appUserId: 'facerep.appUserId',
   /** Face scans finished on this iPhone: { used } only (the scans themselves are in the face_scans table). */
   faceScans: 'facerep.faceScans',
+  /** True once the copies of scan photos from older versions are gone (services/photoCopies.ts). */
+  photoCopiesGone: 'facerep.photoCopiesGone',
 } as const;

@@ -86,12 +86,11 @@ The rule-by-rule status, the checklist for every new feature and the automatic c
 
 **App Privacy labels:** User ID (not linked to identity), Purchases (App Functionality), Other User Content (Coach questions and the reminder names/times sent with them, processed but not stored; declare to be safe), Fitness (the streak and workouts in the last 7 days sent with each Coach question; same reason), Photos or Videos (from 1.0.1: the AI rating's photo, passed to Google Gemini, which keeps API requests for a limited time against abuse). All Not linked, App Functionality. Workout history and reminders stay on device → not "collected". The mirror's camera picture is shown live and never stored or sent → not "collected". No tracking.
 
-**Review notes** (App Store Connect → the version → App Review Information → Notes; ready to paste, 3,993
+**Review notes** (App Store Connect → the version → App Review Information → Notes; ready to paste, 3,995
 characters of the 4,000 allowed). This is the version 1.0.2 text, on its page in App Store Connect since
-2026-12-25 (docs/publish-todo.md §8):
+2026-12-26 (docs/publish-todo.md §9):
 
-> FaceRep is a facial exercise app with no account. It follows the iPhone's language (eight languages); Settings >
-> Language opens the per-app language page.
+> FaceRep is a facial exercise app with no account, in eight languages (Settings > Language).
 >
 > FREE AND PREMIUM (new in 1.0.2): a set of exercises, days 1 to 3 of the weekly workouts, reminders and 1 face scan
 > that shows its lowest score are free. Premium (weekly, monthly or yearly; monthly has a 3-day and yearly a 1-week
@@ -101,9 +100,9 @@ characters of the 4,000 allowed). This is the version 1.0.2 text, on its page in
 > rating switch and when a Coach question is sent. After a purchase the Premium
 > exercises download from our server. Restore is on the paywall and in Settings.
 >
-> FIRST SCAN (new in 1.0.2, iPhones with face tracking): the onboarding ends with an offer to do the first face scan;
-> "Not now" skips it. Before the scan the app says that the free scan shows one score. After it, "Plan exercises with
-> the Coach" opens the Coach with a question filled in; the user sends it.
+> FIRST SCAN (new in 1.0.2, iPhones with face tracking): the onboarding ends by offering the first face scan ("Not now"
+> skips it). The app says first that the free scan shows one score. After it, "Plan exercises with the Coach" fills in a
+> question; the user sends it.
 >
 > AI COACH (Premium): answers come from the Google Gemini API, with Cloudflare Workers AI as a backup. A consent screen names
 > both before the first question; Settings > Allow AI Coach turns it off. No account, name or IP address goes to the
@@ -117,25 +116,27 @@ characters of the 4,000 allowed). This is the version 1.0.2 text, on its page in
 > the scan's numbers; Settings > AI rating photos withdraws it. The app deletes the photo after sending, our server
 > stores neither, and the rating stays on the iPhone. It is shown as an AI estimate, not a measurement.
 >
-> CAMERA (front camera; iOS asks when the user first opens the workout mirror or a face scan):
-> - Workout mirror: the person button in the workout player shows the camera next to the exercise drawing.
+> CAMERA (front camera; iOS asks when the workout mirror or a face scan first opens):
+> - Workout mirror: the person button in the workout player shows the camera next to the drawing.
 > - Move check: on iPhones with face tracking, the mirror uses ARKit on the device to show whether it sees the
 >   exercise's movement (try Brow Lift). Face data is processed in real time and discarded.
 > - Face scan (Progress > Face scan, or the card on Today): about 30 seconds of ARKit face tracking on the device. It
 >   measures how far six facial movements go and how evenly both sides move, compared with the user's own relaxed
 >   face; not face shape, looks or age, and not a medical test ("How it's measured"). Only these numbers are saved, on
 >   the iPhone. An optional progress photo (asked once) is saved in the app's storage on the iPhone, not in backups.
+>   The result is drawn on it (new in 1.0.2): Apple's Vision finds the parts of the face on the device, only to place the
+>   scores, never saved or sent. The lines are a drawing, not a measurement.
 >   Scans and photos can be deleted; Settings > Delete all data deletes everything. Raw face data (ARKit blend shapes,
->   head angle and distance) is never sent anywhere, never used to identify anyone, and never used for advertising,
+>   head angle and distance) is never sent anywhere, and never used to identify anyone or for advertising,
 >   marketing or data mining. Only the AI rating sends anything, after its consent: its photo and, after the moves,
 >   the scan's scores, only for that rating. FaceRep is not an AR app: ARKit only reads movement.
 >
-> SOUND: Settings > Sound cues switches between voice, beeps and off, only while the app is open. FaceRep never asks
+> SOUND: Settings > Sound cues: voice, beeps or off, only while the app is open. FaceRep never asks
 > for the microphone: its purpose string is there only because the camera and audio libraries can record sound.
 >
-> OTHER: the face map is the app's own drawing. Exercise videos are made from the drawings. Reminders are local
-> notifications (permission is asked when one is turned on). The Coach can propose a reminder change or a short
-> routine; nothing changes or starts until the user taps Confirm or Start.
+> OTHER: the face map and the exercise videos are the app's own drawings. Reminders are local notifications (asked for
+> when one is turned on). The Coach only proposes reminder changes and routines; nothing happens until the user
+> taps Confirm or Start.
 
 **Subscription review note** (the same on Weekly, Monthly and Yearly: App Store Connect → Subscriptions → each plan →
 Review Information). App Store Connect still has the text approved on 2026-11-07 (before the AI rating, and "only

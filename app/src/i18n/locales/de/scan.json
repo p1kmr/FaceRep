@@ -11,7 +11,7 @@
   "free": "Dein kostenloser Scan zeigt einen Wert: wo du anfangen kannst. Premium zeigt alle.",
   "photo": {
     "askTitle": "Ein Fortschrittsfoto speichern?",
-    "askBody": "{{app}} kann zu Beginn jedes Scans ein Foto deines entspannten Gesichts machen, damit du über die Zeit vergleichen kannst. Es bleibt in {{app}} auf diesem iPhone: Es wird nie hochgeladen und ist nicht in Backups. Du kannst es jederzeit löschen.",
+    "askBody": "{{app}} kann zu Beginn jedes Scans ein Foto deines entspannten Gesichts machen. Darauf siehst du dein Ergebnis und kannst über die Zeit vergleichen. Das Foto bleibt in {{app}} auf diesem iPhone: Es wird nie hochgeladen und ist nicht in Backups. Du kannst es jederzeit löschen.",
     "yes": "Fotos speichern",
     "no": "Nein, danke",
     "toggle": "Ein Fortschrittsfoto speichern",
@@ -120,7 +120,7 @@
     "practice": "Übungen für diesen Bereich",
     "photo": "Foto auf diesem iPhone gespeichert",
     "how": "So wird gemessen",
-    "howBody": "Apples Face Tracking auf diesem iPhone misst, wie weit sich jeder Teil deines Gesichts bewegt, während du jede Bewegung hältst, im Vergleich zu deinem eigenen entspannten Gesicht. 100 ist eine große, volle Bewegung. Bewegung ist der Durchschnitt der sechs Bewegungen. Balance vergleicht deine linke und rechte Seite beim Brauenheben, Augenzusammenkneifen und Lächeln (100: beide haben sich gleich bewegt). Licht, Abstand und Einsatz verändern die Zahlen ein wenig, also scanne jedes Mal gleich. Gemessen wird nur Bewegung, nicht Gesichtsform, Aussehen oder Alter. Kein medizinischer Test.",
+    "howBody": "Apples Face Tracking auf diesem iPhone misst, wie weit sich jeder Teil deines Gesichts bewegt, während du jede Bewegung hältst, im Vergleich zu deinem eigenen entspannten Gesicht. 100 ist eine große, volle Bewegung. Bewegung ist der Durchschnitt der sechs Bewegungen. Balance vergleicht deine linke und rechte Seite beim Brauenheben, Augenzusammenkneifen und Lächeln (100: beide haben sich gleich bewegt). Licht, Abstand und Einsatz verändern die Zahlen ein wenig, also scanne jedes Mal gleich. Gemessen wird nur Bewegung, nicht Gesichtsform, Aussehen oder Alter. Die Linien auf dem Gesicht sind nur eine Zeichnung. Kein medizinischer Test.",
     "done": "Fertig",
     "delete": "Scan löschen",
     "deleteTitle": "Diesen Scan löschen?",

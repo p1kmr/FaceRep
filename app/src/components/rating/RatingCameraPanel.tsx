@@ -41,5 +41,5 @@ const useStyles = makeStyles(({ colors, tokens }) => ({
     alignItems: 'center',
   },
   text: { color: colors.onImage },
-  note: { color: colors.onImageSoft },
+  note: { color: colors.onImage, opacity: 0.8 },
 }));
