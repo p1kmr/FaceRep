@@ -3,6 +3,8 @@ import { test } from 'node:test';
 
 import { createAccessCheck, createFreeUsage, createPremiumCheck, FREE_PER_MONTH, pruneFreeUsage } from '../src/lib/access.js';
 import { createDeviceCheck, deviceCheckJwt } from '../src/lib/devicecheck.js';
+import { freeLimitsFor, LEGACY_FREE } from '../src/lib/freeLimits.js';
+import { FREE_RATINGS } from '../src/lib/ratingAccess.js';
 
 const NOW = new Date('2026-10-06T10:00:00Z');
 const ID = '0f8fad5b-d9cb-469f-a165-70867728950e';
@@ -41,8 +43,11 @@ function fakeDevice({ bit0 = false, month = null, valid = true } = {}) {
   };
 }
 
+/** Apps up to 1.0.1: they keep the free answers they were released with. */
+const LEGACY = { freePerMonth: LEGACY_FREE.answersPerMonth };
+
 async function useAll(check, input) {
-  for (let i = 0; i < FREE_PER_MONTH; i++) {
+  for (let i = 0; i < LEGACY.freePerMonth; i++) {
     const r = await check(input, NOW);
     assert.equal(r.ok, true, `answer ${i + 1}`);
     await r.commit();
@@ -61,23 +66,41 @@ test('premium passes; RevenueCat down → 503', async () => {
   assert.deepEqual([down.status, down.body.error], [503, 'unavailable']);
 });
 
-test('free: monthly allowance per app ID, refills next month', async () => {
-  const check = createAccessCheck({ isPremium: async () => false, freeUsage: createFreeUsage(fakeDb()) });
+test('from 1.0.2 the Coach is Premium: no free answer, without asking Apple or counting anything', async () => {
+  assert.equal(FREE_PER_MONTH, 0);
+  assert.equal(FREE_RATINGS, 0);
+  const db = fakeDb();
+  const asked = [];
+  const deviceCheck = { query: async (token) => asked.push(token) };
+  const free = createAccessCheck({ isPremium: async () => false, freeUsage: createFreeUsage(db), deviceCheck });
+  const blocked = await free({ appUserId: ID }, NOW);
+  assert.deepEqual([blocked.ok, blocked.status, blocked.body.error], [false, 402, 'freeUsed']);
+  assert.deepEqual([asked.length, db.rows.size], [0, 0]);
+  assert.equal((await createAccessCheck({ isPremium: async () => true, freeUsage: createFreeUsage(db) })({ appUserId: ID }, NOW)).premium, true);
+});
+
+test('the free limits follow the app that asks: none from 1.0.2, the old ones without a version (up to 1.0.1)', () => {
+  assert.deepEqual(freeLimitsFor('1.0.2'), { answersPerMonth: 0, ratings: 0 });
+  assert.deepEqual(freeLimitsFor(null), { answersPerMonth: 3, ratings: 1 });
+});
+
+test('1.0.1 and earlier: monthly allowance per app ID, refills next month', async () => {
+  const check = createAccessCheck({ isPremium: async () => false, freeUsage: createFreeUsage(fakeDb()), ...LEGACY });
   await useAll(check, { appUserId: ID });
   const blocked = await check({ appUserId: ID }, NOW);
   assert.deepEqual([blocked.status, blocked.body.error], [402, 'freeUsed']);
   assert.equal((await check({ appUserId: ID }, new Date('2026-11-01T00:00:00Z'))).ok, true);
 });
 
-test('free with DeviceCheck: needs a valid token; the shared per-team bits are never read or written', async () => {
+test('1.0.1 and earlier with DeviceCheck: needs a valid token; the shared per-team bits are never read or written', async () => {
   const device = fakeDevice({ bit0: true, month: '2026-10' }); // e.g. Elowa marked this iPhone this month
-  const check = createAccessCheck({ isPremium: async () => false, freeUsage: createFreeUsage(fakeDb()), deviceCheck: device });
+  const check = createAccessCheck({ isPremium: async () => false, freeUsage: createFreeUsage(fakeDb()), deviceCheck: device, ...LEGACY });
   assert.equal((await check({ appUserId: ID }, NOW)).status, 403, 'no token');
   await useAll(check, { appUserId: ID, deviceToken: 'tok' });
   assert.equal(device.state.updates, 0, 'FaceRep never writes the bits');
   const blocked = await check({ appUserId: ID, deviceToken: 'tok' }, NOW);
   assert.deepEqual([blocked.status, blocked.body.error], [402, 'freeUsed']);
-  const bad = createAccessCheck({ isPremium: async () => false, freeUsage: createFreeUsage(fakeDb()), deviceCheck: fakeDevice({ valid: false }) });
+  const bad = createAccessCheck({ isPremium: async () => false, freeUsage: createFreeUsage(fakeDb()), deviceCheck: fakeDevice({ valid: false }), ...LEGACY });
   assert.equal((await bad({ appUserId: ID, deviceToken: 'tok' }, NOW)).status, 403);
 });
 

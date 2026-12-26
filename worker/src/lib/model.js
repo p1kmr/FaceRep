@@ -20,10 +20,14 @@ export function extractText(result) {
   return '';
 }
 
-/** Plain text only (the app shows it as-is): no hidden reasoning, no markdown, sane length. */
+/**
+ * Plain text only (the app shows it as-is): no hidden reasoning, no markdown, sane length. With thinking off the fallback
+ * (Gemma 4) can still start with an empty thought, "<|channel>thought <channel|>".
+ */
 export function cleanAnswer(text) {
   return String(text ?? '')
     .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/<\|channel>[\s\S]*?(?:<channel\|>|$)/g, '')
     .replace(/```[\s\S]*?```/g, '')
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/\*\*(.+?)\*\*/g, '$1')

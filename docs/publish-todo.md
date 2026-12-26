@@ -26,6 +26,8 @@ Re-check before acting: from the repo root run
 | What | Value |
 |---|---|
 | ASC app / bundle ID | `6820638812` / `com.p1kmr.facerep` |
+| ASC version 1.0.2 | `f32e9fc4-83e8-4466-87ec-482719f8822f` (Prepare for Submission, manual release; made 2026-12-25; for build 19, which the owner chooses on the website; review detail `290388b1-0877-44e3-964e-7d8a3a918d4e`) |
+| ASC version 1.0.1 | `bfff0f9a-fa50-46b4-840c-d69ae16ec708` (build 16; Ready for Distribution since 2026-12-11) |
 | ASC version 1.0 | `7edc84f2-a25e-4553-a918-45a254d06399` (build 15; WAITING_FOR_REVIEW since 2026-11-07, submission `52452456-62d6-4379-9d07-e32a0d9f8921`; phased release configured) |
 | Version 1.0 localizations | en-US `07839324-ea48-4b9a-9229-0af73cccfde4`, es-MX `0a068905-8d81-473f-9453-bdf9c9d00b70`, es-ES `0a5145c4-eb36-4461-a655-3a0a4d662852`, pt-BR `20db9926-93f5-4fc8-9559-87e8847cc262`, de-DE `f3cbd978-3363-45c8-b877-110196d94a88`, fr-FR `c06b0f6f-9b5a-4fde-aa7e-3936b1a6b3b0`, it `73135207-7e51-4577-b8ba-21ff32ffb9e2` |
 | App info | `124df349-ee60-4ba4-b8f6-7e1ad6e1f720` |
@@ -36,7 +38,7 @@ Re-check before acting: from the repo root run
 | TestFlight internal group | "FaceRep Internal" `d5f868e2-03ee-4425-a73a-4164ab2e5a5b` |
 | Expo project | `@p1kmr/facerep`, `b4548307-778f-43c8-bcaa-8ddb0df42673` |
 | RevenueCat | project `proj88dfbdbb`, App Store app `appe9482ca317`, entitlement `premium`, offering `default` |
-| Worker | `facerep-api`, https://facerep-api.elowa-app.workers.dev (`/privacy`, `/terms`, `/support`, `/chat`, `/content` from the next deploy; `/plan` only until then) |
+| Worker | `facerep-api`, https://facerep-api.elowa-app.workers.dev (`/privacy`, `/terms`, `/support`, `/chat`, `/content`, `/rate`) |
 | Apple team | `Z43K3DU9C9` |
 
 ## Already done (verified 2026-10-09)
@@ -98,8 +100,9 @@ Re-check before acting: from the repo root run
   - [ ] A budget alert (Google Cloud → Billing → Budgets & alerts), so a jump in Coach use shows up by email.
   - [x] Deploy the Worker: live since 2026-10-24 at `c36de57`, the latest Worker commit (checked 2026-11-25).
   - The consent screen and paywall texts naming Google ship with the next build (build 13).
-- **Cloudflare Workers Paid ($5 a month)** (optional now). Workers AI is only the backup, so its 10,000 free neurons a
-  day are plenty; Workers Paid still lifts the 100,000 requests a day (docs/premium.md).
+- **Cloudflare Workers Paid ($5 a month)**: recommended before 1.0.2 is submitted. The 10,000 free neurons a day of
+  Workers AI (the Coach's backup) are shared by every Worker of the account. On 2026-12-25 they ran out while Gemini had
+  no credit, and the Coach answered nobody until 00:00 UTC. It also lifts the 100,000 requests a day (docs/premium.md).
 
 ## 1. Build 7 and device test (AI builds, owner tests)
 Build 1.0.0 (7) is attached to version 1.0: built from `63d80f7`. It has the App Review fixes of 2026-10-09
@@ -393,8 +396,7 @@ the regular price. It also loads the plans again each time it opens, and Buy tri
       trial line) is covered only by the unit test.
 - [ ] The subscriptions' review note went in without its new end (docs/launch.md §6). It's true without it; add it
       only if Apple asks about the trial.
-- The 1.0 review videos are in `~/personal/facerep-review-videos`, outside the repo: EAS uploads untracked files with
-  the build.
+- The 1.0 review videos are in `~/personal/facerep-review-videos`, outside the repo.
 
 ## 7. Version 1.0.1: the AI rating (docs/face-rating.md)
 Added 2026-12-10 with the new English name (docs/launch.md §3). One photo, rated by Google Gemini out of 10; free: one
@@ -484,6 +486,66 @@ rating with the overall score and summary; Premium: every part, the focus and a 
       current slides stay true).
 - [ ] 5 January 2027: re-read Google's Gemini API terms (the updated Prohibited Use Policy takes effect) for the photo
       and their 18+ rule (the app asks no age: the owner's choice for now).
+
+## 8. Version 1.0.2: the first scan, and the AI only with Premium
+Made 2026-12-25, on `main` since the same day. What it changes and why: docs/premium.md §2, docs/face-scan.md
+"Free and Premium". Free: a set of exercises, days 1 to 3, reminders, one face scan with its lowest score. Premium:
+everything else, and all the AI.
+- [x] App: the onboarding's last step offers the first scan; a free scan's result shows its lowest score, the others
+      locked; "Plan exercises with the Coach" fills in the question, and so does the tip next to the Coach button (two
+      questions about the lowest score's area); Send without Premium opens the paywall; no free AI rating. Eight
+      languages, tests, `review:check` (`app/scripts/review-premium.js`). Version 1.0.2 in `app.json`.
+- [x] Paywall: all three prices show without scrolling, and the title says what was tapped (docs/premium.md §2).
+- [x] Worker: no free Coach answers and no free AI rating for apps that send their version (1.0.2 on); 1.0.1 keeps its
+      free uses (`worker/src/lib/freeLimits.js`). Terms and privacy page describe both.
+- [x] Store text for 1.0.2 (docs/store-listing.md: promotional text, What's New, description in eight languages) and the
+      review notes (docs/launch.md §6).
+
+Done on 2026-12-25:
+- [x] The branch is merged into `main` (fast-forward).
+- [x] Worker deployed: live version `5872b9e1-fb07-434d-a726-ac82e0396021` (rollback: `20766a86`). Checked live:
+      `/terms` and `/privacy` show December 25, 2026; a request from 1.0.2 without Premium gets 402 from the Coach and the
+      AI rating; one without a version (1.0.1) still goes to the free path. No database change.
+- [x] App Store Connect, version 1.0.2 (manual release): What's New and description in all 13 locales and the review
+      notes, read back equal to docs/store-listing.md and docs/launch.md §6; the live 1.0.1 page is unchanged. No review
+      submission was made: the owner does that on the website.
+- [x] Promotional text of 1.0.2 in all 13 locales, read back equal to docs/store-listing.md.
+- [x] Screenshots 3 and 4 again in eight languages, on the draft in all 13 locales. The other slides still match the app
+      (slide 8 shows two onboarding dots; from 1.0.2 there are three).
+- [x] Screenshot 9 (the Coach) again in eight languages, on the draft in all 13 locales: its label says Premium, and no
+      answer on it talks about results. All nine slides read back equal to `store-screenshots/export`.
+- [x] Build 18 (1.0.2) from `2f48782`: EAS `171960ae-7485-435e-965d-0367ab79ff83`, ASC `b72123d8-7a9d-4bb0-b5ca-b04f1c59c506`,
+      VALID and in internal TestFlight testing. Not the one to submit: it can draw a button's label 4 points small (below).
+      Build number 17 was never uploaded. `.easignore` keeps the upload to `app/`.
+- [x] `asc validate`: the one blocking issue is the missing build.
+
+Found on 2026-12-25 while taking screenshot 9, fixed on `main` (`38f933f`):
+- [x] App: a button's label could turn 4 points small, depending on where the button sits on the page, in every language,
+      also in 1.0.1. The cause is iOS's own text shrinking (`app/src/utils/fitLine.ts`).
+- [x] **Build 19 (1.0.2)** from `38f933f` has that fix: EAS `2a5061c1-9112-4863-83ff-4badc87ae151`, ASC
+      `6cb4398e-d01f-487d-9c33-0c8ce54c49c3`, VALID and in internal TestFlight testing. **This is the build to test and submit.**
+- [x] Worker: the Coach promised results ("you will start to see changes in muscle tone over several weeks"), and the backup
+      model's hidden mark `<|channel>thought` showed up in the chat. Deployed.
+- [ ] Ask the live Coach for a routine in all eight languages, once the Gemini key is set: no answer may talk about
+      results.
+
+Left, in this order:
+- [ ] **Set a paid Gemini key.** The Worker has no `GEMINI_API_KEY`: the secret was removed on 2026-12-25 at 19:34 IST
+      (live version `5846168e-e2e4-4a97-8089-14c55eb72623`, the same code as `5872b9e1`), after Google had answered "402:
+      Your prepayment credits are depleted". So the AI rating can't answer anyone, also in 1.0.1, and the Coach has only
+      its backup, which stops when the Cloudflare account's free daily amount is used up (it starts again at 05:30 IST).
+      The owner sets the key of a project with billing and credit, from `worker/`:
+      `npx wrangler secret put GEMINI_API_KEY`. The test: `node scripts/rate-test.mjs photo.jpg`. It must work before the
+      submission: people pay for the AI from 1.0.2 (2.1; the reviewer will try it).
+- [ ] Test build 19 from TestFlight on an iPhone: docs/face-scan.md §5 and docs/device-testing.md (the 1.0.2 lines),
+      first as an update over 1.0.1, then as a new install, then a sandbox purchase.
+- [ ] The owner chooses build 19 on the 1.0.2 page and submits, both on the website (an API step shows as "API" there). The
+      three subscriptions are approved and need nothing.
+- [ ] App Privacy: nothing new to declare. The app version goes with each AI request and isn't stored.
+- [ ] A native speaker checks the new lines in `scan.json`, `onboarding.json`, `coach.json` and `paywall.json` (made with
+      AI, like the rest).
+- [ ] Later, when hardly anyone has 1.0.1 any more: remove `worker/src/lib/freeLimits.js`, its lines in the Terms and the
+      privacy page, and the DeviceCheck step for free users.
 
 ## Not needed for 1.0
 - Product Page Optimization tests, Custom Product Pages (the women-focused page in docs/launch.md §3 can come later),

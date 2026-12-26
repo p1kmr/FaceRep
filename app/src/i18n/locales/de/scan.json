@@ -6,10 +6,9 @@
     "hold": "Halte dein iPhone auf Augenhöhe, etwa eine Unterarmlänge entfernt.",
     "private": "Deine Bewegungen werden auf diesem iPhone gelesen und nur für die KI-Bewertung gesendet, wenn sie an ist.",
     "start": "Scan starten",
-    "freeLeft_one": "Noch {{count}} kostenloser Scan",
-    "freeLeft_other": "Noch {{count}} kostenlose Scans",
     "note": "Der Scan misst Bewegung, nicht Gesichtsform oder Aussehen. Kein medizinischer Test."
   },
+  "free": "Dein kostenloser Scan zeigt einen Wert: wo du anfangen kannst. Premium zeigt alle.",
   "photo": {
     "askTitle": "Ein Fortschrittsfoto speichern?",
     "askBody": "{{app}} kann zu Beginn jedes Scans ein Foto deines entspannten Gesichts machen, damit du über die Zeit vergleichen kannst. Es bleibt in {{app}} auf diesem iPhone: Es wird nie hochgeladen und ist nicht in Backups. Du kannst es jederzeit löschen.",
@@ -117,7 +116,7 @@
     "moves": "Bewegungen",
     "sides": "Links {{left}} · Rechts {{right}}",
     "notRead": "Diesmal nicht erkannt",
-    "smallest": "Kleinste Bewegung",
+    "start": "Hier anfangen",
     "practice": "Übungen für diesen Bereich",
     "photo": "Foto auf diesem iPhone gespeichert",
     "how": "So wird gemessen",
@@ -125,19 +124,38 @@
     "done": "Fertig",
     "delete": "Scan löschen",
     "deleteTitle": "Diesen Scan löschen?",
-    "deleteBody": "Seine Zahlen, sein Foto und seine KI-Bewertung werden von diesem iPhone gelöscht. Er zählt weiter als einer deiner kostenlosen Scans.",
+    "deleteBody": "Seine Zahlen, sein Foto und seine KI-Bewertung werden von diesem iPhone gelöscht. Ohne Premium zählt er weiter als dein kostenloser Scan.",
     "deleteConfirm": "Löschen",
     "notFound": "Dieser Scan wurde gelöscht."
   },
+  "locked": {
+    "title": "Weitere Werte",
+    "start": "Der niedrigste Wert dieses Scans, also ein guter Anfang.",
+    "body": "Premium zeigt alle Werte, und der KI-Coach plant Übungen für diesen Bereich.",
+    "unlock": "Alle Werte und Plan freischalten"
+  },
+  "plan": {
+    "button": "Übungen mit dem Coach planen",
+    "question": {
+      "forehead": "Plane Übungen für meine Stirn",
+      "eyes": "Plane Übungen für meine Augen",
+      "cheeks": "Plane Übungen für meine Wangen",
+      "lips": "Plane Übungen für meine Lippen"
+    },
+    "train": {
+      "forehead": "Wie trainiere ich meine Stirn?",
+      "eyes": "Wie trainiere ich die Augenpartie?",
+      "cheeks": "Wie trainiere ich meine Wangen?",
+      "lips": "Wie trainiere ich meine Lippen?"
+    }
+  },
   "card": {
     "emptyTitle": "Gesichtsscan",
-    "emptyBody": "30 Sekunden, 6 Bewegungen: Sieh, wie weit sich dein Gesicht bewegt und wie gleichmäßig beide Seiten mitgehen. Füge auf Wunsch eine KI-Bewertung hinzu.",
+    "emptyBody": "30 Sekunden, 6 Bewegungen: Sieh, wie weit sich dein Gesicht bewegt und wie gleichmäßig beide Seiten mitgehen. Mit Premium kannst du eine KI-Bewertung hinzufügen.",
     "start": "Ersten Scan starten",
     "new": "Neuer Scan",
     "unlock": "Unbegrenzte Scans mit Premium",
     "last": "Letzter Scan: {{date}}",
-    "freeLeft_one": "Noch {{count}} kostenloser Scan",
-    "freeLeft_other": "Noch {{count}} kostenlose Scans",
     "photos": "Fortschrittsfotos",
     "photosCount_one": "{{count}} Foto",
     "photosCount_other": "{{count}} Fotos",

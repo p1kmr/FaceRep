@@ -1,14 +1,15 @@
 /**
  * Who may get an AI rating (docs/face-rating.md), checked on the server like the Coach (access.js):
- * - without Premium: FREE_RATINGS in all per app ID (it lives in the Keychain, so reinstalling keeps the count), only
- *   on a verified iPhone (DeviceCheck), and the answer has the overall score and its summary only;
+ * - without Premium: FREE_RATINGS, so none. Only apps up to 1.0.1 still get their one free rating (freeLimits.js), in
+ *   all per app ID (it lives in the Keychain, so reinstalling keeps the count), only on a verified iPhone (DeviceCheck),
+ *   and the answer has the overall score and its summary only;
  * - Premium (RevenueCat): PREMIUM_PER_DAY a day (UTC), with every part and the tip.
  * A rating counts only once it succeeded (commit): a photo without a face or a failed model call is never counted.
  * Counts only, never the photo or the rating.
  */
 
-/** Same as FREE_LIMITS.ratings in the app and the Terms (npm run review:check compares them). */
-export const FREE_RATINGS = 1;
+/** Free AI ratings: none, as the app says everywhere (npm run review:check). */
+export const FREE_RATINGS = 0;
 /** Premium: a new rating once a day, so nobody re-rates the same face over and over. */
 export const PREMIUM_PER_DAY = 1;
 
@@ -60,6 +61,8 @@ export function createRatingAccess({ isPremium, usage, deviceCheck, freeRatings 
         if ((await usage.get(appUserId, day)) >= perDay) return deny(429, 'today');
         return { ok: true, premium: true, commit };
       }
+      // Nothing free to give: Premium only, so there's no iPhone to check.
+      if (freeRatings <= 0) return deny(402, 'freeUsed');
       if (deviceCheck) {
         if (!deviceToken) return deny(403, 'device');
         const device = await deviceCheck.query(deviceToken);

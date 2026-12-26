@@ -1,15 +1,17 @@
+import { FREE_LIMITS } from '@/constants/limits';
 import type { FaceScan } from '@/services/faceScan/scansRepo';
 
 import { hydrateFaceScans, resetFaceScans, scanAdded, scanDeleted, scanPhotoRemoved } from '../actions';
 import { faceScanReducer, initialFaceScanState } from '../reducer';
 import { selectFreeScansLeft, selectPhotoScans, selectScanDue, selectScoredScans } from '../selectors';
 
-const scan = (id: string, takenAt: string, photo: string | null = null): FaceScan => ({
+const scan = (id: string, takenAt: string, photo: string | null = null, open = true): FaceScan => ({
   id,
   takenAt,
   day: takenAt.slice(0, 10),
   moves: { smile: { l: 0.45, r: 0.36 }, lipPucker: { c: 0.45 }, cheekPuff: { c: 0.35 }, eyeSquint: { l: 0.35, r: 0.35 } },
   photo,
+  open,
 });
 
 describe('faceScanReducer', () => {
@@ -48,8 +50,9 @@ describe('face scan selectors', () => {
   const st = (used: number, scans: FaceScan[] = []) => ({ hydrated: true, scans, used });
 
   it('counts the free scans left; Premium has no limit', () => {
-    expect(selectFreeScansLeft(st(0), false)).toBe(3);
-    expect(selectFreeScansLeft(st(2), false)).toBe(1);
+    expect(FREE_LIMITS.scans).toBe(1);
+    expect(selectFreeScansLeft(st(0), false)).toBe(1);
+    expect(selectFreeScansLeft(st(1), false)).toBe(0);
     expect(selectFreeScansLeft(st(5), false)).toBe(0);
     expect(selectFreeScansLeft(st(5), true)).toBe(Infinity);
   });
@@ -62,8 +65,25 @@ describe('face scan selectors', () => {
   });
 
   it('scores every scan', () => {
-    const [s] = selectScoredScans(st(1, [scan('a', '2026-10-12T10:00:00Z')]));
+    const [s] = selectScoredScans(st(1, [scan('a', '2026-10-12T10:00:00Z')]), true);
     expect(s.score.movement).toBe(49); // (45 + 50 + 50 + 50) / 4
     expect(s.score.balance).toBe(90);
+    expect(s).toMatchObject({ locked: false, hidden: [], lowest: { id: 'smile', score: 45 } });
+  });
+
+  it('gives a free scan without Premium only its lowest score; Premium opens it', () => {
+    const state = st(1, [scan('a', '2026-12-25T10:00:00Z', null, false)]);
+    const [free] = selectScoredScans(state, false);
+    expect(free.locked).toBe(true);
+    expect(free.lowest).toEqual({ id: 'smile', score: 45, left: null, right: null, balance: null });
+    expect(free.score).toEqual({ movement: null, balance: null, moves: [free.lowest] });
+    expect(free.hidden).toEqual(['movement', 'balance', 'eyeSquint', 'lipPucker', 'cheekPuff']);
+    const [premium] = selectScoredScans(state, true);
+    expect(premium).toMatchObject({ locked: false, score: { movement: 49, balance: 90 } });
+  });
+
+  it('keeps every score of an open scan (made with Premium, or before 1.0.2) without Premium', () => {
+    const [s] = selectScoredScans(st(1, [scan('a', '2026-10-12T10:00:00Z')]), false);
+    expect(s).toMatchObject({ locked: false, score: { movement: 49, balance: 90 } });
   });
 });

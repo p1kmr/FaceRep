@@ -16,10 +16,8 @@
     "deleteBody": "Cette action est irréversible."
   },
   "thinking": "Le Coach écrit",
-  "freeLeft_one": "{{count}} réponse gratuite restante ce mois-ci",
-  "freeLeft_other": "{{count}} réponses gratuites restantes ce mois-ci",
-  "freeRefill": "Tes réponses gratuites reviennent le {{date}}",
-  "unlock": "Réponses illimitées avec Premium",
+  "premium": "Le Coach IA fait partie de Premium.",
+  "seePremium": "Voir Premium",
   "aiNote": "Les réponses de l'IA peuvent être fausses. Pas un avis médical. Appuie longuement sur une réponse pour la signaler.",
   "reportHint": "Appuie longuement pour signaler cette réponse",
   "reportSubject": "Signaler une réponse du Coach IA",
@@ -50,7 +48,7 @@
   },
   "hint": {
     "title": "Demande au Coach",
-    "body": "Technique, mewing, posture ou soins du visage : demande-moi ce que tu veux. Je peux aussi te préparer une routine et créer ou modifier tes rappels.",
+    "body": "Technique, mewing, posture ou soins du visage : demande-moi ce que tu veux. Je peux aussi te préparer une routine et créer ou modifier tes rappels.",
     "technique": "Vérifier ma technique",
     "remind": "Créer un rappel",
     "ask": "Poser une question",
@@ -60,7 +58,7 @@
   },
   "suggestions": {
     "jawline": "Que peuvent changer les exercices pour la mâchoire ?",
-    "mewing": "Comment bien faire le mewing ?",
+    "mewing": "Comment bien faire le mewing ?",
     "reminder": "Rappelle-moi de vérifier mon mewing toutes les 2 heures en semaine",
     "skincare": "Une routine simple de soins du visage ?",
     "skincare_man": "Une routine simple de soins du visage pour homme ?",
@@ -71,14 +69,14 @@
     "notConfigured": "Le Coach n'est pas encore configuré dans cette version.",
     "offline": "Tu sembles hors ligne. Vérifie ta connexion et réessaie.",
     "rateLimited": "Ça fait beaucoup de questions pour une journée. Réessaie demain.",
-    "freeUsed": "Tu as utilisé tes réponses gratuites de ce mois-ci.",
+    "freeUsed": "Le Coach IA fait partie de Premium. Tu as déjà un abonnement ? Touche Restaurer les achats dans Réglages.",
     "device": "Impossible de vérifier cet iPhone. Mets l'app à jour et réessaie.",
     "server": "Le Coach ne peut pas répondre pour l'instant. Réessaie dans un moment.",
     "retry": "Réessayer"
   },
   "consent": {
     "title": "Avant de poser ta question au Coach",
-    "what": "Le Coach est une IA. Pour te répondre, ta question est envoyée à notre serveur et traitée par un modèle d'IA : Google Gemini, ou Cloudflare Workers AI quand Gemini n'est pas disponible.",
+    "what": "Le Coach est une IA. Pour te répondre, ta question est envoyée à notre serveur et traitée par un modèle d'IA : Google Gemini, ou Cloudflare Workers AI quand Gemini n'est pas disponible.",
     "sent": "Envoyé : ta question, les derniers messages de cette discussion, ton objectif, ta série en cours, le nombre de séances faites cette semaine, ainsi que les noms et horaires de tes rappels (pour que le Coach puisse proposer des modifications que tu confirmes).",
     "notSent": "Non envoyé : ton nom, tes photos, tes contacts ou ta position. Tu n'as pas de compte chez nous.",
     "storage": "Notre serveur ne conserve pas tes questions. Google les conserve seulement pour une durée limitée afin d'éviter les abus et ne les utilise pas pour améliorer ses produits. L'historique de la discussion reste sur cet iPhone, et tu peux le supprimer à tout moment.",

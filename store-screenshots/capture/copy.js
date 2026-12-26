@@ -3,11 +3,14 @@
 // Coach answers, sim-capture.js) and the web capture's canned chat (ask1, reply1, ask2, reply2).
 // Headlines: "\n" = new line, *word* = highlighted. Keep lines to about 12 letters: the headline font is big. Plain words,
 // one idea per slide, no result or health claims, no prices, no "#1", never looks or "symmetry" (the scan measures
-// movement). Slides showing something with a free limit say what is free (App Store 2.3.2): slide 3 (3 free face scans),
-// slide 5 (Days 1–3 free; the days after them are Premium) and slide 9 (3 free Coach answers a month; unlimited with
-// Premium). Use the app's own words (app/src/i18n/locales/<lang>/*.json). The first three slides show in App Store
-// search, so their labels carry the search words of each language's name and keywords.
+// movement). Slides say what is free and what needs Premium (App Store 2.3.2; from 1.0.2, docs/premium.md): slide 3 (1 free
+// face scan with its lowest score; every score is Premium), slide 4 (the scan chart is Premium), slide 5 (Days 1–3 free;
+// the days after them are Premium) and slide 9 (the Coach is Premium). Use the app's own words
+// (app/src/i18n/locales/<lang>/*.json). The first three slides show in App Store search, so their labels carry the
+// search words of each language's name and keywords.
 // `asc`: the App Store Connect locales that get this language's screenshots.
+// `chat.routine`, `chat.ask2`: the questions sim-capture.js asks the real Coach (slide 9). `chat.before` is asked first and
+// scrolls out of the picture: after one card the Coach answers with the next card alone, without a word about results.
 // `scanChip`: slide 3's chip, the scan's on-device line. It was the first sentence of scan.json `intro.private` until
 // 1.0.1 made that one long sentence (it now also names the AI rating), so the chip's words are kept here (art.js).
 
@@ -20,13 +23,13 @@ export const COPY = {
     slides: [
       ['FACE YOGA & JAWLINE', 'Train your\n*face* like\nyour body'],
       ['FACE EXERCISES', 'See the\n*muscle*\nyou train'],
-      ['FACE SCAN · 3 FREE SCANS', 'Scan.\nMeasure.\n*Compare.*'],
-      ['STREAK & SCAN CHART', 'Track your\n*progress*'],
+      ['FACE SCAN · 1 FREE · MORE WITH PREMIUM', 'Scan.\nMeasure.\n*Compare.*'],
+      ['STREAK · SCAN CHART WITH PREMIUM', 'Track your\n*progress*'],
       ['DAILY WORKOUT · DAYS 1–3 FREE', 'A workout\n*every* day'],
       ['VOICE CUES', 'Just\n*listen*\nand follow'],
       ['CAMERA MIRROR · NOTHING RECORDED', 'Check your\nform in the\n*mirror*'],
       ['FOR MEN & WOMEN', 'For *him*.\nFor *her*.'],
-      ['AI COACH · 3 FREE ANSWERS A MONTH', 'Questions?\nAsk the\n*Coach*'],
+      ['AI COACH · PREMIUM', 'Questions?\nAsk the\n*Coach*'],
     ],
     chat: {
       routine: 'Give me a quick face routine',
@@ -42,16 +45,16 @@ export const COPY = {
     slides: [
       ['YOGA FACIAL Y MANDÍBULA', 'Entrena tu\n*cara* como\ntu cuerpo'],
       ['EJERCICIOS FACIALES', 'Mira el\n*músculo*\nque entrenas'],
-      ['ESCANEO FACIAL · 3 ESCANEOS GRATIS', 'Escanea.\nMide.\n*Compara.*'],
-      ['RACHA Y GRÁFICO DE ESCANEOS', 'Sigue tu\n*progreso*'],
+      ['ESCANEO FACIAL · 1 GRATIS · MÁS: PREMIUM', 'Escanea.\nMide.\n*Compara.*'],
+      ['RACHA · GRÁFICO DE ESCANEOS: PREMIUM', 'Sigue tu\n*progreso*'],
       ['ENTRENAMIENTO DIARIO · DÍAS 1–3 GRATIS', 'Tu rutina,\n*cada* día'],
       ['GUÍA POR VOZ', 'Solo\n*escucha*\ny sigue'],
       ['ESPEJO · NO SE GRABA NADA', 'Mírate\nen el *espejo*'],
       ['HOMBRES Y MUJERES', 'Para *él*.\nPara *ella*.'],
-      ['COACH CON IA · 3 RESPUESTAS GRATIS AL MES', '¿Dudas?\nPregunta al\n*Coach*'],
+      ['COACH CON IA · PREMIUM', '¿Dudas?\nPregunta al\n*Coach*'],
     ],
     chat: {
-      routine: 'Dame una rutina facial rápida',
+      routine: 'Dame 5 minutos para mi cara',
       ask1: '¿Cómo hago bien el Apretón de mandíbula?',
       reply1: 'Aprieta suavemente con las muelas y mantén durante la cuenta. Deja los labios relajados y los hombros abajo. Debes notar que se tensa el músculo delante de las orejas, nunca dolor. Si la mandíbula te cruje o te duele, sáltalo y haz la Relajación de mandíbula.',
       ask2: 'Recuérdame revisar mi postura a las 15:00 entre semana',
@@ -64,13 +67,13 @@ export const COPY = {
     slides: [
       ['YOGA FACIAL E MAXILAR', 'Treine seu\n*rosto* como\no corpo'],
       ['EXERCÍCIOS FACIAIS', 'Veja o\n*músculo* que\nvocê treina'],
-      ['ESCANEAMENTO FACIAL · 3 GRÁTIS', 'Escanear.\nMedir.\n*Comparar.*'],
-      ['SEQUÊNCIA E ESCANEAMENTOS', 'Acompanhe\nseu\n*progresso*'],
+      ['ESCANEAMENTO · 1 GRÁTIS · MAIS: PREMIUM', 'Escanear.\nMedir.\n*Comparar.*'],
+      ['SEQUÊNCIA · ESCANEAMENTOS: PREMIUM', 'Acompanhe\nseu\n*progresso*'],
       ['TREINO DIÁRIO · DIAS 1–3 GRÁTIS', 'Um treino\n*todo* dia'],
       ['GUIADO POR VOZ', 'É só *ouvir*\ne seguir'],
       ['ESPELHO · NADA É GRAVADO', 'Confira tudo\nno *espelho*'],
       ['HOMENS E MULHERES', 'Para *ele*.\nPara *ela*.'],
-      ['COACH COM IA · 3 RESPOSTAS GRÁTIS POR MÊS', 'Dúvidas?\nPergunte ao\n*Coach*'],
+      ['COACH COM IA · PREMIUM', 'Dúvidas?\nPergunte ao\n*Coach*'],
     ],
     chat: {
       routine: 'Monte uma rotina facial rápida',
@@ -86,13 +89,13 @@ export const COPY = {
     slides: [
       ['GESICHTSYOGA & JAWLINE', 'Trainiere\ndein *Gesicht*'],
       ['GESICHTSÜBUNGEN', 'Sieh deinen\n*Muskel*\narbeiten'],
-      ['GESICHTSSCAN · 3 SCANS GRATIS', 'Scannen.\nMessen.\n*Vergleichen.*'],
-      ['SERIE & SCAN-VERLAUF', 'Verfolge\ndeinen\n*Fortschritt*'],
+      ['GESICHTSSCAN · 1 GRATIS · MEHR: PREMIUM', 'Scannen.\nMessen.\n*Vergleichen.*'],
+      ['SERIE · SCAN-VERLAUF: PREMIUM', 'Verfolge\ndeinen\n*Fortschritt*'],
       ['TÄGLICHES TRAINING · TAG 1–3 GRATIS', 'Dein\nTraining für\n*jeden* Tag'],
       ['SPRACHANSAGEN', 'Einfach\n*zuhören* und\nmitmachen'],
       ['SPIEGEL · NICHTS WIRD AUFGENOMMEN', 'Sieh dich\nim *Spiegel*'],
       ['FÜR MÄNNER & FRAUEN', 'Für *ihn*.\nFür *sie*.'],
-      ['KI-COACH · 3 ANTWORTEN IM MONAT GRATIS', 'Fragen?\nFrag den\n*Coach*'],
+      ['KI-COACH · PREMIUM', 'Fragen?\nFrag den\n*Coach*'],
     ],
     chat: {
       routine: 'Stell mir eine kurze Routine fürs Gesicht zusammen',
@@ -108,13 +111,13 @@ export const COPY = {
     slides: [
       ['YOGA DU VISAGE & MÂCHOIRE', 'Entraîne\nton *visage*'],
       ['EXERCICES DU VISAGE', 'Vois ton\n*muscle*\ntravailler'],
-      ['SCAN DU VISAGE · 3 SCANS GRATUITS', 'Scanne.\nMesure.\n*Compare.*'],
-      ['SÉRIE & COURBE DES SCANS', 'Suis tes\n*progrès*'],
+      ['SCAN DU VISAGE · 1 GRATUIT · + PREMIUM', 'Scanne.\nMesure.\n*Compare.*'],
+      ['SÉRIE · COURBE DES SCANS : PREMIUM', 'Suis tes\n*progrès*'],
       ['SÉANCE DU JOUR · JOURS 1 À 3 GRATUITS', 'Une séance\n*chaque*\njour'],
       ['GUIDAGE VOCAL', 'Il suffit\nd’*écouter*'],
       ['MIROIR · RIEN N’EST ENREGISTRÉ', 'Vérifie-toi\ndans le\n*miroir*'],
       ['HOMMES ET FEMMES', 'Pour *lui*.\nPour *elle*.'],
-      ['COACH IA · 3 RÉPONSES GRATUITES PAR MOIS', 'Demande\nau *Coach*'],
+      ['COACH IA · PREMIUM', 'Demande\nau *Coach*'],
     ],
     chat: {
       routine: 'Prépare-moi une routine visage rapide',
@@ -130,13 +133,13 @@ export const COPY = {
     slides: [
       ['YOGA FACCIALE & MASCELLA', 'Allena il\n*viso* come\nil corpo'],
       ['ESERCIZI PER IL VISO', 'Vedi il\n*muscolo*\nche alleni'],
-      ['SCANSIONE DEL VISO · 3 GRATIS', 'Scansiona.\nMisura.\n*Confronta.*'],
-      ['SERIE E GRAFICO DELLE SCANSIONI', 'Segui i tuoi\n*progressi*'],
+      ['SCANSIONE VISO · 1 GRATIS · PIÙ: PREMIUM', 'Scansiona.\nMisura.\n*Confronta.*'],
+      ['SERIE · GRAFICO SCANSIONI: PREMIUM', 'Segui i tuoi\n*progressi*'],
       ['ALLENAMENTO DEL GIORNO · GIORNI 1–3 GRATIS', 'Il tuo\n*allenamento*\nogni giorno'],
       ['GUIDA VOCALE', 'Basta\n*ascoltare*'],
       ['SPECCHIO · NIENTE VIENE REGISTRATO', 'Guardati\nallo *specchio*'],
       ['UOMINI E DONNE', 'Per *lui*.\nPer *lei*.'],
-      ['COACH IA · 3 RISPOSTE GRATIS AL MESE', 'Dubbi?\nChiedi al\n*Coach*'],
+      ['COACH IA · PREMIUM', 'Dubbi?\nChiedi al\n*Coach*'],
     ],
     chat: {
       routine: 'Preparami una routine veloce per il viso',
@@ -155,15 +158,16 @@ export const COPY = {
     slides: [
       ['顔ヨガ・フェイスライン', '体のように\n*顔*も鍛えよう'],
       ['表情筋トレーニング', '鍛える\n*筋肉*が\n見える'],
-      ['顔スキャン・3回無料', 'スキャン。\n測る。\n*比べる。*'],
-      ['連続日数・スキャンのグラフ', '*記録*を\nたどる'],
+      ['顔スキャン・1回無料・続きはプレミアム', 'スキャン。\n測る。\n*比べる。*'],
+      ['連続日数・スキャンのグラフはプレミアム', '*記録*を\nたどる'],
       ['毎日のワークアウト・1〜3日目は無料', '*毎日*の\nワークアウト'],
       ['音声ガイド', '*聞く*だけで\nついていける'],
       ['ミラー・録画はしません', '*ミラー*で\nフォームを\nチェック'],
       ['男性にも女性にも', '*彼*にも。\n*彼女*にも。'],
-      ['AIコーチ・無料回答は月3回', '質問は\n*コーチ*に'],
+      ['AIコーチ・プレミアム', '質問は\n*コーチ*に'],
     ],
     chat: {
+      before: '毎朝8時にワークアウトのリマインダーを設定して',
       routine: 'すぐできる顔のルーティンを組んで',
       ask2: '平日の15時に姿勢のリマインダーを設定して',
     },
@@ -174,15 +178,16 @@ export const COPY = {
     slides: [
       ['얼굴 요가 · 턱선 운동', '몸처럼\n*얼굴*도\n운동해요'],
       ['표정근 운동', '운동하는\n*근육*이\n보여요'],
-      ['얼굴 스캔 · 3회 무료', '스캔.\n측정.\n*비교.*'],
-      ['연속 일수 · 스캔 그래프', '*기록*을\n확인해요'],
+      ['얼굴 스캔 · 1회 무료 · 나머지는 프리미엄', '스캔.\n측정.\n*비교.*'],
+      ['연속 일수 · 스캔 그래프는 프리미엄', '*기록*을\n확인해요'],
       ['매일 운동 · 1~3일 차 무료', '*매일*\n운동해요'],
       ['음성 안내', '*듣고*\n따라 해요'],
       ['거울 · 녹화하지 않아요', '*거울*로\n동작을\n확인해요'],
       ['남성과 여성 모두', '*남성*에게도.\n*여성*에게도.'],
-      ['AI 코치 · 매달 무료 답변 3개', '궁금하면\n*코치*에게\n물어봐요'],
+      ['AI 코치 · 프리미엄', '궁금하면\n*코치*에게\n물어봐요'],
     ],
     chat: {
+      before: '토요일 오전 10시에 운동 알림을 추가해 줘',
       routine: '빠르게 할 수 있는 얼굴 루틴을 짜 줘',
       ask2: '평일 오후 3시에 자세 점검 알림을 설정해 줘',
     },

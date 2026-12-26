@@ -12,7 +12,6 @@ import { useTheme } from '@/hooks/useTheme';
 import { makeStyles } from '@/theme/makeStyles';
 
 interface RatingConsentProps {
-  isPremium: boolean;
   onConsent: () => void;
   onClose: () => void;
 }
@@ -22,7 +21,7 @@ interface RatingConsentProps {
  * rating" on a scan's result): what it is, where the photo goes, that it isn't kept and that the rating is an AI's
  * estimate. Nothing is taken or sent before Agree.
  */
-export function RatingConsent({ isPremium, onConsent, onClose }: RatingConsentProps) {
+export function RatingConsent({ onConsent, onClose }: RatingConsentProps) {
   const { t } = useTranslation('rating');
   const styles = useStyles();
   const { colors } = useTheme();
@@ -59,7 +58,7 @@ export function RatingConsent({ isPremium, onConsent, onClose }: RatingConsentPr
         </Card>
 
         <AppText variant="footnote" muted center>
-          {isPremium ? t('intro.premium') : t('intro.free')}
+          {t('intro.premium')}
         </AppText>
       </ScrollView>
       <View style={styles.footer}>

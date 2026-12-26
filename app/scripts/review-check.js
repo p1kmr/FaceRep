@@ -5,6 +5,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const { premiumProblems, offersFreeAi, FREE_AI } = require('./review-premium');
+
 const APP = path.join(__dirname, '..');
 const REPO = path.join(APP, '..');
 const read = (file) => fs.readFileSync(path.join(REPO, file), 'utf8');
@@ -272,12 +274,7 @@ function check() {
   }
 
   // Numbers the app promises match what the Worker enforces (2.3.1, 3.1.2(c)).
-  const free = number('app/src/constants/limits.ts', /aiPerMonth:\s*(\d+)/);
-  if (free !== number('worker/src/lib/access.js', /FREE_PER_MONTH\s*=\s*(\d+)/)) {
-    problems.push('FREE_LIMITS.aiPerMonth (app) differs from FREE_PER_MONTH (worker/src/lib/access.js)');
-  }
-  const english = storeSections().find((s) => s.lang === 'en')?.text ?? '';
-  if (!english.includes(`${free} free answers a month`)) problems.push(`docs/store-listing.md (English) must say "${free} free answers a month"`);
+  problems.push(...premiumProblems({ number, store: storeSections(), texts: texts(), screenshots: screenshotBlocks() }));
   const perUser = number('worker/src/lib/ratelimit.js', /perUser:\s*(\d+)/);
   const perIp = number('worker/src/lib/ratelimit.js', /perIp:\s*(\d+)/);
   if (!(perUser >= FAIR_USE_FLOOR && perIp > perUser)) {
@@ -287,10 +284,6 @@ function check() {
   for (const { where, text } of texts()) {
     if (ceiling.test(text)) problems.push(`${where}: names the fair-use ceiling (${perUser} a day); the Coach is sold as unlimited, never show the number`);
   }
-  // Screenshots that show something with a free limit say what's free (2.3.2), with the app's numbers.
-  if (!screenshotBlocks().en?.includes(`${free} FREE ANSWERS A MONTH`)) problems.push(`copy.js (en): the Coach slide must say "${free} FREE ANSWERS A MONTH"`);
-  const freeScans = number('app/src/constants/limits.ts', /scans:\s*(\d+)/);
-  if (!screenshotBlocks().en?.includes(`${freeScans} FREE SCANS`)) problems.push(`copy.js (en): the face scan slide must say "${freeScans} FREE SCANS"`);
 
   // The Premium exercises (texts, drawings, clips) never ship in the app: only the Worker sends them, after RevenueCat
   // confirms Premium, so a patched app can't unlock them (docs/premium.md). Their words follow the same rules as above.
@@ -307,14 +300,6 @@ function check() {
     for (const id of premium) {
       if (items[keyOf(id)]) problems.push(`app/src/i18n/locales/${lang}/exercises.json has the Premium exercise "${keyOf(id)}": its texts belong in ${PREMIUM_LOCALES}`);
     }
-  }
-  // The free face scans the app gives are the ones the Terms promise (2.3.1, 3.1.2).
-  if (number('app/src/constants/limits.ts', /scans:\s*(\d+)/) !== number('worker/src/pages.js', /FREE_SCANS\s*=\s*(\d+)/)) {
-    problems.push('FREE_LIMITS.scans (app/src/constants/limits.ts) differs from FREE_SCANS in the Terms (worker/src/pages.js)');
-  }
-  // The free AI rating the app offers is the one the Worker gives (the Terms import the same number).
-  if (number('app/src/constants/limits.ts', /ratings:\s*(\d+)/) !== number('worker/src/lib/ratingAccess.js', /FREE_RATINGS\s*=\s*(\d+)/)) {
-    problems.push('FREE_LIMITS.ratings (app/src/constants/limits.ts) differs from FREE_RATINGS (worker/src/lib/ratingAccess.js)');
   }
   // The free days the app gives are the ones the Terms promise (2.3.1).
   if (number('app/src/constants/weeks.ts', /freeDays:\s*(\d+)/) !== number('worker/src/pages.js', /FREE_DAYS\s*=\s*(\d+)/)) {
@@ -336,7 +321,7 @@ function check() {
   return problems;
 }
 
-module.exports = { check, findClaims, trackingPackages, CLAIMS, RATING_CLAIMS };
+module.exports = { check, findClaims, trackingPackages, offersFreeAi, CLAIMS, RATING_CLAIMS, FREE_AI };
 
 if (require.main === module) {
   const problems = check();

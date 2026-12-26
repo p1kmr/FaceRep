@@ -21,6 +21,11 @@
       "full": "Von allem etwas, täglich im Wechsel"
     }
   },
+  "scan": {
+    "title": "Hol dir deinen Wert aus dem Gesichtsscan",
+    "body": "Etwa 30 Sekunden, 6 kleine Bewegungen. Sieh, welcher Teil deines Gesichts sich am wenigsten bewegt, und du weißt, wo du anfangen kannst.",
+    "skip": "Nicht jetzt"
+  },
   "safety": {
     "points": {
       "gentle": "Beweg dich langsam und sanft. Ein leichtes Brennen im Muskel ist okay, Schmerz nicht.",

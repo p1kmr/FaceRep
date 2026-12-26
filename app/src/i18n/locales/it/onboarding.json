@@ -21,6 +21,11 @@
       "full": "Un po' di tutto, a giorni alterni"
     }
   },
+  "scan": {
+    "title": "Scopri il punteggio della tua scansione del viso",
+    "body": "Circa 30 secondi, 6 piccoli movimenti. Scopri quale parte del tuo viso si muove di meno, così sai da dove iniziare.",
+    "skip": "Non ora"
+  },
   "safety": {
     "points": {
       "gentle": "Muoviti piano e con delicatezza. Un leggero bruciore nel muscolo va bene, il dolore no.",

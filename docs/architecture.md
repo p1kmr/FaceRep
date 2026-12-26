@@ -7,7 +7,7 @@ Same layout as Elowa: layer folders (`state`, `hooks`, `services`, `constants`, 
 app/src/
 ├── app/            Routes (Expo Router). Thin: read hooks, render components. No business logic.
 │   ├── _layout.tsx          providers, splash, Stack with onboarding guard
-│   ├── onboarding/          welcome → guide → goal
+│   ├── onboarding/          welcome → guide → goal → scan (the first face scan; only with face tracking)
 │   ├── (tabs)/              Today · Exercises · Progress · Settings (native iOS tab bar)
 │   ├── coach.tsx            the AI Coach, a sheet opened by the floating button; ?q= starts a question
 │   ├── exercise/[id].tsx    exercise detail
@@ -220,6 +220,8 @@ Graphite and steel with the muscle red of the drawings (`constants/theme/themes/
 splash hides) for headlines and big numbers: `AppText variant="brand"`, in capitals, as in the store screenshots.
 Anton is taller than the `lineHeight` we give it (fontSize + 6) and iOS cuts the top of a short line, so `AppText` adds
 the missing room on top as padding and takes it back as a negative margin: set fontSize and lineHeight as designed.
+A text that may shrink (`adjustsFontSizeToFit`) must be an `AppText` too: iOS shrinks it to 4 points when its box is a hair
+lower than its line, so `AppText` makes the line 0.02 points lower (`utils/fitLine.ts`). iOS ignores `minimumFontScale`.
 Gradients are drawn with react-native-svg (`components/ui/Gradient.tsx`): React Native has no CSS gradients. A fade
 uses a see-through theme color (`plateFade`); `Gradient` moves its alpha into `stopOpacity`, because on the iPhone the
 alpha inside a stop color is ignored. The web preview draws both right, so check a new fade in the Simulator. Text on a
@@ -266,7 +268,12 @@ from their exercise (`services/progress/sessionRows.ts`, tested); the hold isn't
 `components/coach/AskBubble.tsx`, rendered once in the root layout over every main screen (hidden on the Coach itself,
 the workout player and the modals). Tap opens the Coach sheet; drag moves it, it snaps to the nearest side and the spot is
 remembered (`settings.askButton`: visible, side, y as a 0–1 fraction so it fits any screen). On the first 3 app opens it
-wiggles and shows `AskHint` with shortcuts that open the Coach with a question ready. Settings → Coach button hides it.
+wiggles and shows `AskHint` with shortcuts that open the Coach with a question ready (`hooks/useAskHint.ts`: when it shows;
+once more after a new face scan, 3 times in all, never again once it was used or closed). **After a face scan** the tip shows
+the scan's lowest score ("Start here · Eye squint 78") and its first two shortcuts are about that area ("Plan exercises for my
+eyes", "How do I train around my eyes?"); without a scan they are general (`services/chat/askHint.ts`, pure, tested). The Coach
+is Premium (docs/premium.md): without it the tip says so, the sheet opens and says so, and Send opens the paywall with the
+question kept in the box. Settings → Coach button hides it.
 `Screen` keeps `ASK_BUTTON_ROOM` free at the bottom so it never covers the last row. There is no Coach tab: one way in, as in Elowa.
 
 ## Reminders

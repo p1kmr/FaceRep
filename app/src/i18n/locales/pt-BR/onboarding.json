@@ -21,6 +21,11 @@
       "full": "Um pouco de tudo, em dias alternados"
     }
   },
+  "scan": {
+    "title": "Veja a pontuação do seu escaneamento facial",
+    "body": "Cerca de 30 segundos, 6 movimentos pequenos. Veja qual parte do seu rosto se move menos e saiba por onde começar.",
+    "skip": "Agora não"
+  },
   "safety": {
     "points": {
       "gentle": "Faça os movimentos devagar e com suavidade. Uma leve queimação no músculo é normal; dor, não.",

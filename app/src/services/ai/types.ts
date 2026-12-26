@@ -2,7 +2,7 @@ import type { ExerciseId, Goal } from '@/constants/exercises';
 import type { ReminderKind } from '@/constants/reminders';
 import type { Reminder } from '@/services/reminders/reminders';
 
-/** freeUsed: the server says this month's free answers are gone; device: it couldn't verify this iPhone. */
+/** freeUsed: the server says this app ID has no Premium (402); device: it couldn't verify this iPhone. */
 export type AiError = 'notConfigured' | 'offline' | 'rateLimited' | 'freeUsed' | 'device' | 'server';
 
 export class AiRequestError extends Error {

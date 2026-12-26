@@ -6,8 +6,8 @@ Read this before changing purchases, the paywall, AI limits or the Worker's acce
 ## The idea in one paragraph
 
 There are no accounts. On first launch the app makes a **random ID** (a UUID, no personal data) and keeps it in the iOS
-Keychain. That ID is the user's identity everywhere: RevenueCat stores purchases under it, the Cloudflare Worker counts
-free Coach answers under it and sends the Premium exercises to it once RevenueCat says it's Premium. Apple handles the payment. **RevenueCat is the source of truth** for "is this ID Premium?".
+Keychain. That ID is the user's identity everywhere: RevenueCat stores purchases under it, and the Cloudflare Worker
+answers the Coach's questions, rates photos and sends the Premium exercises to it once RevenueCat says it's Premium. Apple handles the payment. **RevenueCat is the source of truth** for "is this ID Premium?".
 The app asks RevenueCat with the public SDK key; the Worker asks again with the secret key, because anyone could call the
 Worker directly. **Apple DeviceCheck** proves a request comes from the app on a real iPhone.
 
@@ -18,7 +18,7 @@ iPhone app ── purchase/restore (react-native-purchases, public appl_ key) �
   │  POST /chat { appUserId, deviceToken, question, history, context }          │ GET /v1/subscribers/<appUserId> (sk_ key)
   │  POST /content { appUserId } → token + pack; GET /content/files/… (token)   │
   └──────────────────────────────────────────────► Cloudflare Worker ───────────┘
-                                                     │  D1: free_usage (per ID per month), rate_limits (per day)
+                                                     │  D1: rate_limits (per day), free_usage (1.0.1 only)
                                                      ├──► Apple DeviceCheck (token validation only)
                                                      ├──► Gemini API, backup Workers AI (only if access is allowed)
                                                      └──► its private assets: the Premium exercises (§2b)
@@ -36,17 +36,28 @@ iPhone app ── purchase/restore (react-native-purchases, public appl_ key) �
 |---|---|
 | `services/purchases/purchases.ts` | **The only file that imports `react-native-purchases`.** Public key `EXPO_PUBLIC_RC_IOS_KEY` (via `constants/config.ts`); entitlement `premium`. `fetchPlans` keeps a plan's free trial only when StoreKit says this buyer can still get it (`checkTrialOrIntroductoryPriceEligibility`). |
 | `services/purchases/plans.ts` | Store-neutral plans (`$rc_weekly`, `$rc_monthly`, `$rc_annual`), which ones to show, fallback prices, free-trial days, which trials to keep (`keepEligibleIntros`), "Save X%" (yearly vs monthly). |
-| `state/premium/*` | Reducer: `ready`, `isPremium`, `plans`, `appUserId`, `aiUsage`. Tests in `__tests__/reducer.test.ts`. |
+| `state/premium/*` | Reducer: `ready`, `isPremium`, `plans`, `appUserId`. Tests in `__tests__/reducer.test.ts`. |
 | `state/premium/PremiumProvider.tsx` | Single-flight init. **Always ends with `ready`**, even offline; failures leave the user on Free. |
 | `hooks/usePremium.ts`, `hooks/usePaywall.ts` | What screens read; plan cards, buy, restore, double-tap guard. The paywall loads the plans again each time it opens (the one load at launch can fail), and Buy tries once more before saying "not available". |
-| `components/paywall/PaywallView.tsx` | Price, period, trial and auto-renew text next to the button; Restore, Terms (Apple EULA via our page) and Privacy links. |
+| `components/paywall/PaywallView.tsx` | From top to bottom: a low photo, the title, the three plans, then everything Premium gives. All three prices show without scrolling on every iPhone size (the photo gets lower on a small one, a long title gets smaller). Price, period, trial and auto-renew text next to the button; Restore, Terms (Apple EULA via our page) and Privacy links. |
+| `constants/paywall.ts` | What the paywall is about. The title and the first benefit repeat what was tapped: `router.push(paywallFor('scan'))` (also `'coach'`, `'rating'`); plain `/paywall` is about the exercises. Every topic lists all of Premium. |
 
 Rules
 - `isPremium` is only written from RevenueCat results.
 - Without a RevenueCat key (web, Expo Go) everything works, as Free.
-- **(FaceRep)** Free: **days 1 to 3 of the weekly workouts** (`WEEKS.freeDays`), made from the free exercises (`FREE_EXERCISE_IDS`: one or two per area, none that loads the jaw), those exercises on their own in the library, streaks and progress, 3 Coach answers a month. From day 4 the weeks need Premium: a locked day names one of its free exercises and shows the others locked. Premium: **every day and every exercise**, in the weeks and in the library, and **unlimited AI Coach answers** (the Worker's `LIMITS` stop only abuse: 100 a day per app ID, far beyond normal use; the Terms mention fair use, the app never shows the number). The app says "Days 1 to 3 are free", never "trial".
-- `FREE_LIMITS.aiPerMonth = 3` (`constants/limits.ts`), refilled on the 1st. The app's count is for display and to open the paywall early; the Worker is the authority. A 402 `freeUsed` syncs the app to "all used".
-- **(FaceRep)** AI consent (guideline 5.1.2(i)) comes before the first question, and the paywall also says the Coach uses Google Gemini (Cloudflare Workers AI as a backup), so nobody pays before knowing where questions go.
+- **(FaceRep)** Free: **days 1 to 3 of the weekly workouts** (`WEEKS.freeDays`), made from the free exercises (`FREE_EXERCISE_IDS`: one or two per area, none that loads the jaw), those exercises on their own in the library, streaks and progress, reminders, and **one face scan that shows its lowest score** (docs/face-scan.md "Free and Premium"). From day 4 the weeks need Premium: a locked day names one of its free exercises and shows the others locked. Premium: **every day and every exercise**, in the weeks and in the library, **every score of the face scan and unlimited scans**, **a full AI rating once a day**, and **unlimited AI Coach answers** (the Worker's `LIMITS` stop only abuse: 100 a day per app ID, far beyond normal use; the Terms mention fair use, the app never shows the number). The app says "Days 1 to 3 are free", never "trial".
+- **(FaceRep) The AI is Premium only, from version 1.0.2** (the owner's choice: there were no paid users, and every AI
+  answer costs money). No free Coach answers (3 a month before) and no free AI rating (1 before). The Coach still opens
+  without Premium, with its examples and a line that says it's Premium; Send opens the paywall and the question stays
+  in the box. The Worker checks it again (402 before anything else is asked). What people already have stays: chats and
+  ratings on the iPhone can still be read.
+- **Version 1.0.1 and earlier keep their free uses** (3 answers a month, 1 AI rating), because their paywall, store text
+  and Terms promised them and they use the same Worker. From 1.0.2 the app sends its version (`X-FaceRep-Version`,
+  `services/ai/apiHeaders.ts`); a request without it gets the old limits (`worker/src/lib/freeLimits.js`). So the Worker
+  can be deployed before the new version is out. Leaving the header out only gives a patched app those same few
+  answers. Remove `freeLimits.js`, and its lines in the Terms, when hardly anyone has 1.0.1 any more.
+- **(FaceRep)** The paywall comes before the AI consent: without Premium nothing is sent, so there's nothing to consent
+  to yet. AI consent (guideline 5.1.2(i)) comes before the first question, and the paywall also says the Coach uses Google Gemini (Cloudflare Workers AI as a backup), so nobody pays before knowing where questions go.
 
 ## 2b. Premium exercises come only from the Worker
 The Premium exercises' texts (every language), drawings and clips are **not in the app**: a patched app that flips
@@ -79,9 +90,10 @@ Order for every `POST /chat` (`worker/src/lib/handler.js`):
 2. **Daily rate limit** in D1: 40 per ID / 120 per IP per day. IPs only as a daily HMAC. D1 down → 503 (fail closed).
 3. **Access** (`access.js`):
    - **Premium?** RevenueCat REST v1 with `REVENUECAT_SECRET_KEY`. RevenueCat unreachable → 503.
-   - **Free, DeviceCheck configured:** no `deviceToken` → 403; Apple says invalid → 403.
-   - **Free:** D1 `free_usage` for (ID, month) ≥ 3 → 402.
-4. The model answers (Gemini, or Workers AI when it fails) → `commit()` adds 1 to the free count. A failed model call is not counted.
+   - **Free, from 1.0.2** (the request has `X-FaceRep-Version`): 402, nothing else is checked.
+   - **Free, 1.0.1 and earlier** (`freeLimits.js`), DeviceCheck configured: no `deviceToken` → 403; Apple says invalid → 403.
+   - **Free, 1.0.1 and earlier:** D1 `free_usage` for (ID, month) ≥ 3 → 402.
+4. The model answers (Gemini, or Workers AI when it fails) → `commit()` adds 1 to the free count (1.0.1 and earlier). A failed model call is not counted.
 
 **(FaceRep) DeviceCheck bits are not used.** Apple keeps one pair of bits per iPhone **per developer team, shared by all
 your apps**. Elowa uses bit0 for "free answers used this month", so FaceRep only validates the token and never reads or
@@ -148,9 +160,8 @@ Status codes the app understands (`app/src/services/ai/client.ts`): 429 `rateLim
 - The Premium exercises' IDs (like `04-mewing`) and reps are in the app, because the weeks are worked out on the iPhone; their names, steps, pictures and clips aren't.
 - RevenueCat outage = no Coach for anyone (503), and no first download of the Premium exercises (what's already on an iPhone keeps working).
 - Every Premium download is one Worker request plus one per file (about 80 per picture set): Cloudflare's free plan allows 100,000 requests a day. With many new subscribers a day, move to the Workers Paid plan.
-- Free-count months are UTC on the server and local in the app; the server wins.
-- Without DeviceCheck bits, someone who erases the iPhone (wiping the Keychain) gets 3 new free answers. Acceptable.
+- The free face scan is counted on the iPhone (the scan never needs the server), so deleting and reinstalling the app gives a new one, and a patched app can show every score. Acceptable: no AI and no Premium exercise comes with it.
 
 ## 8. Tests
-- App: `state/premium/__tests__/reducer.test.ts`, `services/purchases/__tests__/*.test.ts`, `services/ai/__tests__/client.test.ts`, `state/chat/__tests__/reducer.test.ts`, `services/workout/__tests__/today.test.ts` (the free days and locked days), `services/content/__tests__/*` and `state/content/__tests__/reducer.test.ts` (the pack, the download, the cache), `scripts/__tests__/review-check.test.js` (no Premium exercise in the app).
-- Worker (`cd worker && npm test`): `test/access.test.js` (Premium, free count, DeviceCheck token), `test/chat.test.js` (handler, model fallback, prompt rules, rate limits, pages), `test/catalog.test.js` (the Coach's exercise list matches the app, free ones included), `test/workouts.test.js` (a free user's Coach names no Premium exercise), `test/content.test.js` (tokens, `/content` only for Premium, files only with a token, the pack complete in both guides and every language).
+- App: `state/premium/__tests__/reducer.test.ts`, `services/purchases/__tests__/*.test.ts`, `services/ai/__tests__/client.test.ts`, `state/chat/__tests__/reducer.test.ts`, `services/workout/__tests__/today.test.ts` (the free days and locked days), `services/content/__tests__/*` and `state/content/__tests__/reducer.test.ts` (the pack, the download, the cache), `scripts/__tests__/review-check.test.js` (no Premium exercise in the app; what's free and Premium the same everywhere).
+- Worker (`cd worker && npm test`): `test/access.test.js` (Premium, free count, DeviceCheck token), `test/index.test.js` (the version header: no free AI from 1.0.2, the old limits without it), `test/chat.test.js` (handler, model fallback, prompt rules, rate limits, pages), `test/catalog.test.js` (the Coach's exercise list matches the app, free ones included), `test/workouts.test.js` (a free user's Coach names no Premium exercise), `test/content.test.js` (tokens, `/content` only for Premium, files only with a token, the pack complete in both guides and every language).

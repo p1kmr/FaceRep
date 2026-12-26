@@ -44,6 +44,9 @@ the right FaceRep values are in `eas.json`.)
 npx eas-cli@latest build --profile production --platform ios
 npx eas-cli@latest submit --platform ios --latest
 ```
+`.easignore` in the repo's root keeps the upload to `app/` (26 MB, about a minute). EAS builds the files on your disk, also
+uncommitted ones in `app/`, so commit first. `npx eas-cli@latest build:inspect --platform ios --profile production --stage
+archive --output <folder>` shows what would go up.
 In App Store Connect → TestFlight, add yourself as an internal tester and install with the TestFlight app. Purchases
 there use the **sandbox** (Settings → App Store → Sandbox Account on the iPhone): nothing is charged, and a monthly
 subscription renews every few minutes.
@@ -85,7 +88,17 @@ Delete the app first so onboarding and permissions start fresh.
       lists day 1 to 7, today open with Start, a later day opens to its exercises, a done day is green with "Done" and
       opens to what you did that day. Start Today's workout, finish one exercise and End: the alert says the day counts
       once at least half is done, and Today still shows the same day; do at least half and End: the day is done.
-- [ ] **Coach:** consent screen first; 3 free answers; a reminder proposal only applies after Confirm. Ask "Move my
+- [ ] **First face scan (1.0.2, a new install without Premium):** the onboarding ends with "Get your face scan score"; both
+      buttons work. The result shows one score ("Start here"), the others with a lock, and the paywall button; "Plan
+      exercises with the Coach" opens the Coach with the question filled in, and Send opens the paywall (nothing sent,
+      the question still there). Back on Today, the tip next to the Coach button shows the same lowest score and two
+      questions about its area. The full list is in docs/face-scan.md §5.
+- [ ] **Paywall:** all three prices show without scrolling (also on an iPhone SE), and the title fits what you tapped:
+      the scan result ("Unlock all scores and plan"), Send in the Coach ("Unlock the AI Coach"), AI rating in the scan's
+      intro ("Unlock the AI rating"), a locked exercise or Settings → Get Premium ("Unlock every exercise").
+- [ ] **Update from 1.0.1 without deleting the app:** its scans keep every score, its AI rating and Coach chats still
+      open, New scan and Send open the paywall.
+- [ ] **Coach (Premium, sandbox purchase):** consent screen first; a reminder proposal only applies after Confirm. Ask "Move my
       workout reminder to 7 PM" and "Delete my mewing reminder": each shows a card, and only Confirm changes Settings →
       Reminders. Ask "a quick 5-minute jaw routine": Start opens the player with those exercises. Say "I did my jaw
       exercises without the app": the Coach says a workout is saved when it's finished in the app (no card). The

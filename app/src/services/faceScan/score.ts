@@ -87,6 +87,21 @@ export function smallestMove(score: ScanScore): MoveScore | null {
   return score.moves.reduce((low, m) => (m.score < low.score ? m : low));
 }
 
+/** A number of the results: Movement, Balance or one move. */
+export type ScanPart = 'movement' | 'balance' | ScanMoveId;
+
+/**
+ * What a free scan shows (docs/face-scan.md "Free and Premium"): only the lowest move's score, without its sides. The
+ * other numbers are left out here, so no screen can show one by mistake; `hidden` names the ones there are to unlock.
+ */
+export function lockScore(score: ScanScore, lowest: MoveScore): { score: ScanScore; hidden: ScanPart[] } {
+  const others = score.moves.filter((m) => m.id !== lowest.id).map((m) => m.id);
+  return {
+    score: { movement: null, balance: null, moves: [{ ...lowest, left: null, right: null, balance: null }] },
+    hidden: [...(score.movement === null ? [] : (['movement'] as const)), ...(score.balance === null ? [] : (['balance'] as const)), ...others],
+  };
+}
+
 /** Change from an earlier number to a later one; null when either is missing. */
 export const change = (now: number | null, before: number | null | undefined): number | null =>
   now === null || before === null || before === undefined ? null : now - before;

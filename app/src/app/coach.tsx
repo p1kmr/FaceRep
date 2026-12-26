@@ -16,8 +16,8 @@ import { IconButton } from '@/components/ui/IconButton';
 import { SheetHeader } from '@/components/ui/SheetHeader';
 import { COACH_SUGGESTIONS } from '@/constants/coach';
 import { LINKS } from '@/constants/links';
+import { paywallFor } from '@/constants/paywall';
 import { useChat } from '@/hooks/useChat';
-import { useFreeAiLabel } from '@/hooks/useFreeAiLabel';
 import { useGuide } from '@/hooks/useGuide';
 import { usePremium } from '@/hooks/usePremium';
 import { isSimulator } from '@/services/faceTracking';
@@ -25,8 +25,8 @@ import { isReminderProposal, isWorkoutProposal } from '@/state/chat/selectors';
 import { makeStyles } from '@/theme/makeStyles';
 
 /**
- * The AI Coach (Premium; a few free answers a month), opened from the floating button on every main
- * screen or the Today card. Long-press an answer to report it. The clock opens the chat history, the pencil a new chat.
+ * The AI Coach (Premium: without it Send opens the paywall and the question stays), opened from the floating button on
+ * every main screen, or from a face scan's result with "Plan exercises for my <area>" filled in. Long-press an answer to report it. The clock opens the chat history, the pencil a new chat.
  */
 export default function CoachScreen() {
   const { t } = useTranslation('coach');
@@ -37,12 +37,10 @@ export default function CoachScreen() {
   const styles = useStyles();
   const chat = useChat();
   const { isPremium } = usePremium();
-  const freeLabel = useFreeAiLabel();
   // Words that differ for the chosen guide ("skincare for men / women"), via i18next context.
   const guide = useGuide();
   const scroll = useRef<ScrollView>(null);
   const empty = !chat.messages.length && !chat.pending;
-  const unlock = t('unlock');
 
   const autoSent = useRef<string | null>(null);
   const { send: sendQuestion } = chat;
@@ -112,7 +110,7 @@ export default function CoachScreen() {
             <View style={styles.error}>
               <AppText>{t(`errors.${chat.error}`)}</AppText>
               {chat.error === 'freeUsed' ? (
-                <Button title={unlock} onPress={() => router.push('/paywall')} />
+                <Button title={t('seePremium')} onPress={() => router.push(paywallFor('coach'))} />
               ) : chat.error !== 'notConfigured' ? (
                 <Button title={t('errors.retry')} variant="secondary" onPress={chat.retry} />
               ) : null}
@@ -120,10 +118,10 @@ export default function CoachScreen() {
           ) : null}
         </ScrollView>
         <View style={styles.footer}>
-          {!isPremium && freeLabel ? (
-            <Pressable onPress={() => router.push('/paywall')} accessibilityRole="button">
+          {!isPremium ? (
+            <Pressable onPress={() => router.push(paywallFor('coach'))} accessibilityRole="button">
               <AppText variant="caption" muted center>
-                {freeLabel} · <AppText variant="caption" style={styles.link}>{unlock}</AppText>
+                {t('premium')} <AppText variant="caption" style={styles.link}>{t('seePremium')}</AppText>
               </AppText>
             </Pressable>
           ) : null}

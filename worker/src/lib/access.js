@@ -2,16 +2,17 @@
  * Who may use the AI, checked on the server (the app's own checks can be skipped by anyone
  * calling the URL directly):
  * - Premium (RevenueCat says the "premium" entitlement is active) → yes (daily limits still apply).
- * - Free → FREE_PER_MONTH Coach answers per calendar month (UTC), counted per app ID in D1.
- *   With DeviceCheck set up, the request must also carry a valid Apple DeviceCheck token (a real
- *   iPhone running this app). The app ID lives in the Keychain, so reinstalling keeps the count.
+ * - Free → FREE_PER_MONTH Coach answers: none, the Coach is Premium. Only apps up to 1.0.1 still get their small free
+ *   allowance per calendar month (freeLimits.js), counted per app ID in D1. With DeviceCheck set up, such a request
+ *   must also carry a valid Apple DeviceCheck token (a real iPhone running this app). The app ID lives in the
+ *   Keychain, so reinstalling keeps the count.
  *
  * DeviceCheck's two bits are NOT used here: Apple keeps one pair of bits per iPhone per developer
  * team, shared by all of the team's apps, and Elowa already uses bit0 for its own free answers.
  */
 
-/** Same as FREE_LIMITS.aiPerMonth in the app. */
-export const FREE_PER_MONTH = 3;
+/** Free Coach answers a month: none, as the app says everywhere (npm run review:check). */
+export const FREE_PER_MONTH = 0;
 export const ENTITLEMENT = 'premium';
 
 const monthOf = (now) => now.toISOString().slice(0, 7);
@@ -76,6 +77,9 @@ export function createAccessCheck({ isPremium, freeUsage, deviceCheck, freePerMo
     const premium = await isPremium(appUserId, now);
     if (premium === 'unavailable') return deny(503, 'unavailable');
     if (premium) return { ...open, premium: true };
+
+    // Nothing free to give: Premium only, so there's no iPhone to check and nothing to count.
+    if (freePerMonth <= 0) return deny(402, 'freeUsed');
 
     const month = monthOf(now);
     if (deviceCheck) {

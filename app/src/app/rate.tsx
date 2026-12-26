@@ -11,6 +11,8 @@ import { RatingConsent } from '@/components/rating/RatingConsent';
 import { FaceGuide } from '@/components/scan/FaceGuide';
 import { ScanCamera } from '@/components/scan/ScanCamera';
 import { IconButton } from '@/components/ui/IconButton';
+import { LightStatusBar } from '@/components/ui/LightStatusBar';
+import { paywallFor } from '@/constants/paywall';
 import { useFaceRatings } from '@/hooks/useFaceRatings';
 import { useFaceScans } from '@/hooks/useFaceScans';
 import { useRatingCapture } from '@/hooks/useRatingCapture';
@@ -35,8 +37,8 @@ const RETRY: RatingError[] = ['noFace', 'manyFaces', 'unclear', 'offline', 'serv
  * The AI rating's own camera (docs/face-rating.md), opened from a face scan's result when the scan has no rating: "Get
  * your AI rating", or another try after an error. The consent first if it wasn't given, then the front camera takes one
  * photo when the face is straight and close enough; it's sent with the scan's numbers to our Worker (Google Gemini rates
- * it), deleted, and the rating is saved under the scan's id, so the result shows it. ?scan=<scan id>. Without a rating left: the paywall,
- * or a note when Premium's for today is done.
+ * it), deleted, and the rating is saved under the scan's id, so the result shows it. ?scan=<scan id>. Without Premium: the paywall; a
+ * note when today's rating is done.
  */
 export default function RateScreen() {
   const { scan } = useLocalSearchParams<{ scan?: string }>();
@@ -49,7 +51,7 @@ export default function RateScreen() {
   const settings = useSettings();
   const dispatch = useSettingsDispatch();
   const [permission, requestPermission] = useCameraPermissions();
-  // Decided when the screen opens: this rating may use the free one.
+  // Decided when the screen opens: this rating is today's.
   const [allowed] = useState(!!scan && ratings.canRate);
   // paused: the camera is off while an alert asks what next.
   const [phase, setPhase] = useState<'consent' | 'camera' | 'paused' | 'sending'>(settings.ratingConsent === true ? 'camera' : 'consent');
@@ -64,7 +66,7 @@ export default function RateScreen() {
   const fail = (kind: RatingError) => {
     haptics.warning();
     if (kind === 'freeUsed') {
-      router.replace('/paywall');
+      router.replace(paywallFor('rating'));
       return;
     }
     const key = kind === 'notConfigured' ? 'server' : kind;
@@ -119,12 +121,12 @@ export default function RateScreen() {
     },
   });
 
-  // Opened without a rating left: Premium's for today is done (a note), else the paywall.
+  // Opened without a rating to make: Premium's for today is done (a note), else the paywall.
   useEffect(() => {
     if (allowed) return;
     if (!scan || !ratings.available) router.replace('/');
     else if (ratings.isPremium) Alert.alert(t('rating:error.today.title'), t('rating:error.today.body'), [{ text: t('rating:error.close'), onPress: close }]);
-    else router.replace('/paywall');
+    else router.replace(paywallFor('rating'));
     // Only when the screen opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -155,12 +157,13 @@ export default function RateScreen() {
 
   if (!allowed) return <View style={styles.root} />;
 
-  if (phase === 'consent') return <RatingConsent isPremium={ratings.isPremium} onConsent={agree} onClose={close} />;
+  if (phase === 'consent') return <RatingConsent onConsent={agree} onClose={close} />;
 
   const sending = phase === 'sending';
   const tone = sending || !capture.issue ? 'good' : capture.issue === 'find' ? 'none' : 'warn';
   return (
     <View style={styles.root}>
+      <LightStatusBar />
       {/* A new camera view for each try, like the face scan. */}
       <ScanCamera key={id} active={phase === 'camera'} onFace={capture.onFace} />
       <FaceGuide

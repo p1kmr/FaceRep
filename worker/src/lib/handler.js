@@ -38,7 +38,7 @@ export async function handleChat({ method, rawBody, ip }, { ai, model, fallbackM
   if (limit === 'limited') return { status: 429, body: { error: 'rateLimited' } };
   if (limit !== 'ok') return { status: 503, body: { error: 'unavailable' } };
 
-  // Premium or free answers left (402 = free answers used up, 403 = not a real iPhone app).
+  // Premium or free answers left (402 = neither, 403 = not a real iPhone app; free answers: 1.0.1 only).
   const access = checkAccess ? await checkAccess(input) : { ok: true, premium: false, commit: async () => {} };
   if (!access.ok) return { status: access.status, body: access.body };
   // Without Premium the Coach only knows the free exercises (catalog.js idsFor).

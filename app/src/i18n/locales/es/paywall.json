@@ -1,11 +1,27 @@
 {
-  "headline": "Desbloquea todos los ejercicios",
-  "subhead": "Los días 1 a {{free}} de los entrenamientos semanales son gratis, con una selección de ejercicios. Premium desbloquea todos los días siguientes, todos los ejercicios, respuestas ilimitadas del Coach con IA y escaneos faciales ilimitados.",
+  "topics": {
+    "exercises": {
+      "headline": "Desbloquea todos los ejercicios",
+      "subhead": "Los días 1 a {{free}} de los entrenamientos semanales son gratis. Premium desbloquea todos los siguientes y todos los ejercicios."
+    },
+    "scan": {
+      "headline": "Desbloquea puntuaciones y plan",
+      "subhead": "Mira todas las puntuaciones de tu escaneo facial y deja que el Coach con IA te planifique ejercicios."
+    },
+    "coach": {
+      "headline": "Desbloquea el Coach con IA",
+      "subhead": "Responde a tus preguntas y planifica ejercicios para la zona que pidas."
+    },
+    "rating": {
+      "headline": "Desbloquea la valoración con IA",
+      "subhead": "Una valoración nueva cada día, con cada parte, tu enfoque y un consejo."
+    }
+  },
   "benefits": {
     "exercises": "Toda la biblioteca de ejercicios, para cada zona de la cara",
     "weeks": "Todos los días de tus entrenamientos semanales, una combinación nueva cada día",
-    "coach": "Respuestas ilimitadas del Coach con IA sobre técnica y rutina",
-    "scans": "Escaneos faciales ilimitados: sigue cómo se mueve tu cara con el tiempo",
+    "coach": "Respuestas ilimitadas del Coach con IA, con ejercicios planificados para la zona que pidas",
+    "scans": "Escaneos faciales ilimitados con todas las puntuaciones: sigue cómo se mueve tu cara con el tiempo",
     "rating": "Una valoración con IA completa al día: cada parte, tu enfoque y un consejo"
   },
   "aiNote": "Las preguntas al Coach las responde una IA (Google Gemini, o Cloudflare Workers AI como respaldo). Te pediremos permiso antes de tu primera pregunta.",

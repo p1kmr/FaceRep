@@ -3,15 +3,15 @@ import { createContext, useCallback, useEffect, useReducer, useRef, type ReactNo
 import { useTranslation } from 'react-i18next';
 
 import { CHAT_LIMITS } from '@/constants/limits';
+import { paywallFor } from '@/constants/paywall';
 import { ratingAvailable } from '@/hooks/useFaceRatings';
-import { usePremium, usePremiumDispatch } from '@/hooks/usePremium';
+import { usePremium } from '@/hooks/usePremium';
 import { useReminders } from '@/hooks/useReminders';
 import { useProgressSummary } from '@/hooks/useProgress';
 import { useSettings } from '@/hooks/useSettings';
 import { requestChat } from '@/services/ai/client';
 import { AiRequestError, type CoachAction } from '@/services/ai/types';
 import { deleteAllChats, deleteChat as deleteSavedChat, loadChat, loadHistory, saveTurn } from '@/services/chat/chatRepo';
-import { aiAnswerUsed, aiFreeUsedUp } from '@/state/premium/actions';
 import { createId } from '@/utils/ids';
 
 import { actionResolved, allChatsDeleted, answerReceived, chatDeleted, chatOpened, chatStarted, hydrateChat, questionSent, requestFailed } from './actions';
@@ -20,7 +20,7 @@ import type { ChatState } from './types';
 
 interface ChatContextValue extends ChatState {
   thinking: boolean;
-  /** False when it didn't send (consent or paywall opened, busy, empty): keep the draft. */
+  /** False when it didn't send (paywall or consent opened, busy, empty): keep the draft. */
   send: (question: string) => boolean;
   retry: () => void;
   /** A new, empty chat (the open one stays in History). */
@@ -38,18 +38,17 @@ interface ChatContextValue extends ChatState {
 export const ChatContext = createContext<ChatContextValue | null>(null);
 
 /**
- * The AI Coach. Its chats are saved in SQLite on this iPhone only; it opens the most recent one. Each question sends
- * the open chat's last few turns plus an anonymous training context (goal, streak), the reminder list (names, times,
- * days) and whether the AI rating works here, after AI consent. Only answered questions count toward the free monthly allowance. What the Coach
- * proposes (reminder changes, a routine to start) happens only when the user confirms it.
+ * The AI Coach (Premium). Its chats are saved in SQLite on this iPhone only; it opens the most recent one. Each question
+ * sends the open chat's last few turns plus an anonymous training context (goal, streak), the reminder list (names,
+ * times, days) and whether the AI rating works here, only with Premium and after AI consent. What the Coach proposes
+ * (reminder changes, a routine to start) happens only when the user confirms it.
  */
 export function ChatProvider({ children }: { children: ReactNode }) {
   const { i18n, t } = useTranslation('coach');
   // A new chat until History has loaded (and when nothing is saved yet).
   const [state, dispatch] = useReducer(chatReducer, initialChatState, (s) => ({ ...s, chatId: createId() }));
   const { aiConsent, goal } = useSettings();
-  const { isPremium, freeAiLeft, appUserId, month } = usePremium();
-  const premiumDispatch = usePremiumDispatch();
+  const { isPremium, appUserId } = usePremium();
   const { streak, workoutsLast7Days } = useProgressSummary();
   const reminderList = useReminders();
   const lastQuestion = useRef('');
@@ -86,33 +85,32 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         const answer = { id: createId(), role: 'assistant' as const, text: answerText, createdAt: new Date().toISOString() };
         const wanted = asking.current === question.id;
         dispatch(answerReceived(question, answer, reply.actions));
-        premiumDispatch(aiAnswerUsed(month));
         if (wanted) await saveTurn(chatId, question, answer).catch(() => {});
       } catch (err) {
         const kind = err instanceof AiRequestError ? err.kind : 'server';
-        if (kind === 'freeUsed') premiumDispatch(aiFreeUsedUp(month));
         dispatch(requestFailed(question.id, kind));
       }
     },
-    [state, i18n.language, t, goal, streak, workoutsLast7Days, reminderList.reminders, premiumDispatch, month],
+    [state, i18n.language, t, goal, streak, workoutsLast7Days, reminderList.reminders],
   );
 
   const send = useCallback(
     (raw: string) => {
       const text = raw.trim().slice(0, CHAT_LIMITS.questionChars);
       if (!text || thinking || !appUserId || !state.hydrated) return false;
-      if (!aiConsent) {
-        router.push('/ai-consent');
+      // The Coach is Premium. The paywall comes first: nobody is asked to allow what they can't use yet.
+      if (!isPremium) {
+        router.push(paywallFor('coach'));
         return false;
       }
-      if (!isPremium && freeAiLeft <= 0) {
-        router.push('/paywall');
+      if (!aiConsent) {
+        router.push('/ai-consent');
         return false;
       }
       ask(text, appUserId);
       return true;
     },
-    [thinking, appUserId, state.hydrated, aiConsent, isPremium, freeAiLeft, ask],
+    [thinking, appUserId, state.hydrated, aiConsent, isPremium, ask],
   );
 
   const retry = useCallback(() => {

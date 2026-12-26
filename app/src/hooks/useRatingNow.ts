@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, type AlertButton } from 'react-native';
 
+import { paywallFor } from '@/constants/paywall';
 import type { RatingError } from '@/services/faceRating/types';
 import { haptics } from '@/services/haptics';
 import { createId } from '@/utils/ids';
@@ -13,7 +14,7 @@ const RETRY: RatingError[] = ['noFace', 'manyFaces', 'unclear', 'offline', 'serv
 
 /**
  * "AI rating now" in the face scan's choice (docs/face-rating.md): the relaxed face's photo alone is sent (no scan is
- * saved) and the rating gets its own id; then its result (rate-result), the paywall when the free rating is used, or an
+ * saved) and the rating gets its own id; then its result (rate-result), the paywall when the server doesn't see Premium, or an
  * alert with another try (`onRetry`: the scan from the start).
  */
 export function useRatingNow({ takePhoto, onRetry }: { takePhoto: () => Promise<string | null>; onRetry: () => void }) {
@@ -31,7 +32,7 @@ export function useRatingNow({ takePhoto, onRetry }: { takePhoto: () => Promise<
     }
     haptics.warning();
     if (error === 'freeUsed') {
-      router.replace('/paywall');
+      router.replace(paywallFor('rating'));
       return;
     }
     const key = error === 'notConfigured' ? 'server' : error;

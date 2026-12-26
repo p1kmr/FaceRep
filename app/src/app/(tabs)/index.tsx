@@ -11,6 +11,7 @@ import { TodayHeader } from '@/components/today/TodayHeader';
 import { WeekStrip } from '@/components/today/WeekStrip';
 import { Screen } from '@/components/ui/Screen';
 import type { FaceArea } from '@/constants/faceMap';
+import { useFirstScan } from '@/hooks/useFirstScan';
 import { useFirstWeekday } from '@/hooks/useFirstWeekday';
 import { usePremium } from '@/hooks/usePremium';
 import { useProgressState, useProgressSummary } from '@/hooks/useProgress';
@@ -34,6 +35,7 @@ export default function TodayScreen() {
   const today = useToday();
   const firstWeekday = useFirstWeekday();
   const [monthOpen, setMonthOpen] = useState(false);
+  useFirstScan();
 
   const start = () => router.push({ pathname: '/workout', params: { kind: 'today' } });
   const unlock = () => router.push('/paywall');

@@ -6,13 +6,13 @@ Three jobs:
   is valid for an hour; each file needs the token. The files are this Worker's private static assets, built into
   `.content/` by `npm run content` (it runs before `npm run deploy` and `npm run dev`) from the app's
   `assets/guides/` and `content/locales/<lang>/exercises.json` (`src/lib/content.js`, `scripts/content.js`,
-  docs/premium.md §2b). Free users' Coach names only the free exercises.
-- `POST /chat`: the AI Coach. With the user's reminder list it can also propose reminder changes (function calling, `src/lib/reminders.js`), and it can propose a short routine to start (`src/lib/workouts.js`); the app shows each for the user to confirm. It never saves a workout. Receives a question (+ the last few turns and an anonymous training context), checks it, applies daily limits and the Premium / free-allowance check, asks **Google's Gemini API** (Workers AI when Gemini fails) and returns a cleaned-up answer.
+  docs/premium.md §2b). The Coach of 1.0.1's free users names only the free exercises.
+- `POST /chat`: the AI Coach. With the user's reminder list it can also propose reminder changes (function calling, `src/lib/reminders.js`), and it can propose a short routine to start (`src/lib/workouts.js`); the app shows each for the user to confirm. It never saves a workout. Receives a question (+ the last few turns and an anonymous training context), checks it, applies daily limits and the Premium check, asks **Google's Gemini API** (Workers AI when Gemini fails) and returns a cleaned-up answer.
 - `POST /rate`: the AI rating (docs/face-rating.md). One selfie from the app's camera (sent only after the rating's
   consent) goes to **Google's Gemini API** only (never Workers AI: the consent names Google) with the prompt in
-  `src/lib/ratingPrompt.js`; the answer is checked and cleaned in `src/lib/ratingAnswer.js`. Without Premium the app gets
-  the overall score and its summary, `FREE_RATINGS` (1) in all on a verified iPhone; Premium gets every part and a tip,
-  `PREMIUM_PER_DAY` (1) a day (`src/lib/ratingAccess.js`, table `rating_usage`, counts only). The photo is never stored or
+  `src/lib/ratingPrompt.js`; the answer is checked and cleaned in `src/lib/ratingAnswer.js`. Premium only: every part
+  and a tip, `PREMIUM_PER_DAY` (1) a day; apps up to 1.0.1 still get their one free rating (`src/lib/freeLimits.js`), the
+  overall score and its summary, on a verified iPhone (`src/lib/ratingAccess.js`, table `rating_usage`, counts only). The photo is never stored or
   logged. Needs RevenueCat (`REVENUECAT_SECRET_KEY`): without it the route stays closed.
 - `GET /privacy`, `/terms`, `/support`: the public pages App Store Connect asks for (`src/pages.js`), so no separate website is needed.
 
@@ -21,7 +21,8 @@ iPhone app ──(question + anonymous context)──► Cloudflare Worker ─�
                                                  • strict input check (validate.js)
                                                  • fair-use ceiling: 100/day per app ID, 300/day per IP (D1)
                                                  • Premium? RevenueCat REST (secret key)
-                                                 • free: 3 answers/month per app ID; DeviceCheck token must be valid
+                                                 • free: 402, the AI is Premium only (1.0.1 and earlier, which send no
+                                                   version header: 3 answers/month per app ID, valid DeviceCheck token)
 ```
 
 | Where | What | Cost at the start |
@@ -70,7 +71,7 @@ curl -X POST "https://facerep-api.<your-subdomain>.workers.dev/chat" -H "Content
 ```
 Logs: Cloudflare dashboard → Workers & Pages → `facerep-api` → **Logs** (outcomes only, never request bodies).
 
-### D. Premium and free limits (do this before release)
+### D. Premium check (do this before release)
 
 Until this is done, anyone who finds the URL can use the Coach (only the daily limits stop them).
 
@@ -107,9 +108,12 @@ Turn on step 2 only once the app build that sends DeviceCheck tokens is the one 
 | `SUPPORT_EMAIL` | `kindcodelabs@gmail.com` | Support address, shown on the legal pages |
 | `LEGAL_NAME` | empty (optional) | Your name or business; empty shows "the developer of FaceRep" |
 
-The free allowance is `FREE_PER_MONTH` in `src/lib/access.js` and must match `FREE_LIMITS.aiPerMonth` in the app.
+The AI has no free use from app version 1.0.2: `FREE_PER_MONTH` in `src/lib/access.js` and `FREE_RATINGS` in
+`src/lib/ratingAccess.js` are 0. Apps up to 1.0.1 send no `X-FaceRep-Version` header and keep the free uses they were
+sold with (`src/lib/freeLimits.js`: 3 answers a month, 1 AI rating), so this Worker can go live before 1.0.2 does.
+The free face scans are `FREE_SCANS` in `src/pages.js` (the Terms) and must match `FREE_LIMITS.scans` in the app.
 The free days are `FREE_DAYS` in `src/pages.js` (the Terms) and must match `WEEKS.freeDays` in the app.
-The free AI rating is `FREE_RATINGS` in `src/lib/ratingAccess.js` and must match `FREE_LIMITS.ratings` in the app.
+`npm run review:check` in `app/` compares all of them.
 
 **AI rating:** the table `rating_usage` comes with migration 0003, so after pulling this run `npm run db:migrate` once
 before `npm run deploy` (until then `/rate` answers 503 and nothing else changes). To try the prompt on your own photos

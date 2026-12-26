@@ -92,12 +92,13 @@ const slides = [
   }),
   // 3 The face scan, then what it gives (Scan. Measure. Compare.): his face in the oval while it's measured, and the
   // results' two rings with the change since the last scan rising under his chin like the results sheet, off the
-  // bottom of the slide (art.js makes it long enough); the scan's privacy line as a chip over the screen's top buttons.
+  // bottom of the slide (art.js makes it long enough); the scan's privacy line as a chip over the screen's top left
+  // button, short of the speaker button on the right in every language (Portuguese has the longest line).
   slide(2, {
     shot: 'scan', device: phone(150, 930, 1040, 3),
     images: [
       art('rings', '{locale}/pop-rings.png', 49, 2122, { scale: 1.2, rotation: -3, zIndex: 7 }),
-      art('private', '{locale}/scan-private.png', 100, 1057, { scale: 0.8, rotation: -1, zIndex: 8 }),
+      art('private', '{locale}/scan-private.png', 64, 1059, { scale: 0.78, rotation: -1, zIndex: 8 }),
     ],
   }),
   // 4 Progress: the streak and the face scan chart, the chart lifted out of the screen.
@@ -138,10 +139,10 @@ const slides = [
     ],
   }),
   // 9 The Coach: a routine and a reminder it prepared (the real Coach, sim-capture.js); the reminder card lifted out of
-  // the screen. Its place differs by up to 16 pt between languages (597–613): the 16% bigger card covers it in each.
+  // the screen. With Premium it sits in the same place in every language (sim/<lang>/regions.json `card`).
   slide(8, {
     shot: 'coach', device: COACH,
-    images: [lifted('card', '{locale}/pop-card.png', COACH, [17, 605, 406, 155], { pop: 1.16, tilt: -4 })],
+    images: [lifted('card', '{locale}/pop-card.png', COACH, [17, 637, 406, 155], { pop: 1.16, tilt: -4 })],
   }),
 ];
 

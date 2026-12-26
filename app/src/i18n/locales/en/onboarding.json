@@ -21,6 +21,11 @@
       "full": "A bit of everything, alternating days"
     }
   },
+  "scan": {
+    "title": "Get your face scan score",
+    "body": "About 30 seconds, 6 small moves. See which part of your face moves the least, so you know where to start.",
+    "skip": "Not now"
+  },
   "safety": {
     "points": {
       "gentle": "Move slowly and gently. A light burn in the muscle is fine; pain is not.",

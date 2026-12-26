@@ -3,10 +3,10 @@
 // Usage: node sim-seed.js [--guide woman|man] [--goal full|jawline|cheekbones|lips|eyes|massage] [--done 11] [--today YYYY-MM-DD]
 //                         [--scans 0-5] [--photos] [--mirror]
 //        node sim-seed.js --onboarding   (a fresh start: onboarding shows, no workouts)
-//        --scans N writes N weekly face scans (the newest two days ago); with fewer than 3 a free scan is left for a
-//        live one (scan?start=1). --photos turns scan photos on, --mirror the workout mirror (grant the camera too).
-//        --new-id also forgets the app's random ID and its count of free Coach answers (run `xcrun simctl keychain
-//        booted reset` too): the next launch makes a new ID with 3 fresh free Coach answers.
+//        --scans N writes N weekly face scans (the newest two days ago), with every score open like scans
+//        made with Premium; with none the free scan is left for a live one (scan?start=1). --photos turns scan photos on, --mirror the workout mirror (grant the camera too).
+//        --new-id also forgets the app's random ID (run `xcrun simctl keychain booted reset` too): the next launch
+//        makes a new one, a free user.
 // It clears earlier demo workouts and the Coach chat first. It never writes the web capture's fixed demo ID: in the
 // Simulator the app keeps its own random ID, so no two Simulators share one with the server.
 // Apply it (docs/screenshots.md §4): launch the app once, quit it, then
@@ -40,8 +40,7 @@ const lines = [
   'DELETE FROM chat_messages;',
   // Every scan, also the ones a live capture made (their Simulator photos stay as files, never shown).
   'DELETE FROM face_scans;',
-  // A new ID has 3 free Coach answers on the server; the app's own count of them starts again too.
-  ...(args.includes('--new-id') ? ["DELETE FROM kv WHERE key IN ('facerep.appUserId', 'facerep.aiUsage');"] : []),
+  ...(args.includes('--new-id') ? ["DELETE FROM kv WHERE key = 'facerep.appUserId';"] : []),
   ...seedSql({ guide, goal, today, done, onboarded, scans, scanPhotos, mirror }).split('\n').filter((l) => !l.includes("'facerep.appUserId'")),
 ];
 console.log(lines.join('\n'));

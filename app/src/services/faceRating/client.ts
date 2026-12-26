@@ -1,5 +1,6 @@
 import { CONFIG } from '@/constants/config';
 import { RATING } from '@/constants/faceRating';
+import { API_HEADERS } from '@/services/ai/apiHeaders';
 import { getDeviceCheckToken } from '@/services/ai/deviceCheck';
 
 import { parseRatingReply } from './parse';
@@ -10,9 +11,9 @@ const FACE_ERRORS: Record<string, RatingError> = { none: 'noFace', many: 'manyFa
 
 /**
  * POSTs the photo (a base64 JPEG), and after a full scan its numbers, to our Worker (worker/src/lib/rating.js), which
- * has Google Gemini rate it and checks Premium and the free rating itself. Only ever called after the rating's consent (5.1.2(i)). Status codes: 402 the
- * free rating is used, 429 today's rating is done (Premium) or too many tries, 403 not a verified iPhone, 422 no
- * single clear face (not counted).
+ * has Google Gemini rate it and checks Premium itself. Only ever called after the rating's consent (5.1.2(i)). Status
+ * codes: 402 not Premium, 429 today's rating is done or too many tries, 403 not a verified iPhone, 422 no single clear
+ * face (not counted).
  */
 export async function requestRating(
   input: { appUserId: string; locale: string; photo: string; scan?: RatingScan },
@@ -23,11 +24,11 @@ export async function requestRating(
   const timer = setTimeout(() => controller.abort(), RATING.requestTimeoutMs);
   let response: Response;
   try {
-    // Proves to the server this is FaceRep on a real iPhone (the free rating is counted per app ID).
+    // Proves to the server this is FaceRep on a real iPhone (the ratings are counted per app ID).
     const deviceToken = await getDeviceCheckToken();
     response = await fetchImpl(CONFIG.rateUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: API_HEADERS,
       body: JSON.stringify(deviceToken ? { ...input, deviceToken } : input),
       signal: controller.signal,
     });

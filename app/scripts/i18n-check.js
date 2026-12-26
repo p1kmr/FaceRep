@@ -1,4 +1,4 @@
-// Checks that every language has the same namespaces, keys and {{placeholders}} as English (same script as Elowa).
+// Checks that every language has the same namespaces, keys and {{placeholders}} as English, and French its no-break spaces.
 // Also the Premium exercises' texts, which the Worker sends after purchase (never in the app): same layout, in
 // worker/content/locales. `npm run i18n:check`; also run by `npm test` (scripts/__tests__/i18n-check.test.js).
 // No dependencies.
@@ -28,6 +28,9 @@ function load(root, lang) {
   );
 }
 
+/** French punctuation stays on its line: a no-break space before ? ! : ; % » and after «, never an ordinary one. */
+const looseFrench = (text) => / [?!:;%»]|« /.test(text);
+
 const placeholders = (text) => [...text.matchAll(/{{\s*(\w+)\s*}}/g)].map((m) => m[1]).sort().join(',');
 
 /** Every problem as a sentence; empty when all languages match English. */
@@ -50,6 +53,7 @@ function check(root = ROOT) {
           problems.push(`${lang}/${ns}.json "${key}" has different {{placeholders}} than English`);
       }
       for (const key of Object.keys(theirs)) {
+        if (lang === 'fr' && looseFrench(theirs[key])) problems.push(`fr/${ns}.json "${key}" needs a no-break space at its punctuation`);
         if (key in entries) continue;
         // A language may add a "_zero" form to an English plural (pt-BR says "0 treinos", not "0 treino").
         const other = key.endsWith('_zero') ? entries[`${key.slice(0, -'_zero'.length)}_other`] : undefined;

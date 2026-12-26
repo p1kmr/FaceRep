@@ -14,8 +14,8 @@ import type { FaceScanState } from './types';
 const VERSION = 1;
 
 export interface FaceScanActions {
-  /** Saves a finished scan (SQLite first, then state) and returns it. */
-  save: (scan: { id: string; moves: RawScan; photo: string | null }) => Promise<FaceScan>;
+  /** Saves a finished scan (SQLite first, then state) and returns it. `open`: made with Premium, so every score shows. */
+  save: (scan: { id: string; moves: RawScan; photo: string | null; open: boolean }) => Promise<FaceScan>;
   /** Deletes a scan and its photo. */
   remove: (scan: FaceScan) => Promise<void>;
   removePhoto: (scan: FaceScan) => Promise<void>;
@@ -45,9 +45,9 @@ export function FaceScanProvider({ children }: { children: ReactNode }) {
 
   const actions = useMemo<FaceScanActions>(
     () => ({
-      save: async ({ id, moves, photo }) => {
+      save: async ({ id, moves, photo, open }) => {
         const now = new Date();
-        const scan: FaceScan = { id, takenAt: now.toISOString(), day: todayISO(now), moves, photo };
+        const scan: FaceScan = { id, takenAt: now.toISOString(), day: todayISO(now), moves, photo, open };
         // Like a workout: shown for now even if the write fails (it just won't survive a restart).
         await insertScan(scan).catch(() => {});
         dispatch(scanAdded(scan));

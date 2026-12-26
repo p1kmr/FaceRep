@@ -5,14 +5,22 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { AVAILABLE_GUIDES } from '@/constants/exerciseImages';
+import { faceScanMode } from '@/services/faceTracking';
 import { makeStyles } from '@/theme/makeStyles';
 
 import { ProgressDots } from './ProgressDots';
 
-export type OnboardingStepId = 'guide' | 'goal';
+export type OnboardingStepId = 'guide' | 'goal' | 'scan';
 
-/** Steps after the welcome screen, in order (progress dots). "Who the pictures show" only when there's a choice. */
-export const ONBOARDING_STEPS: OnboardingStepId[] = [...(AVAILABLE_GUIDES.length > 1 ? (['guide'] as const) : []), 'goal'];
+/**
+ * Steps after the welcome screen, in order (progress dots). "Who the pictures show" only when there's a choice, the face
+ * scan only on an iPhone that can do it (face tracking).
+ */
+export const ONBOARDING_STEPS: OnboardingStepId[] = [
+  ...(AVAILABLE_GUIDES.length > 1 ? (['guide'] as const) : []),
+  'goal',
+  ...(faceScanMode !== null ? (['scan'] as const) : []),
+];
 
 interface OnboardingStepProps {
   step: OnboardingStepId;

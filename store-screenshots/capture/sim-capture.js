@@ -6,10 +6,13 @@
 // Usage: node sim-capture.js [lang …] [--only today,scan,…] [--device <udid>]
 //        node sim-capture.js [lang …] --regions   (only measures the cards again from the saved screens)
 // Before: build the app into an iPhone 17 Pro Max Simulator and open it once (§4 steps 1–2), then `node camera.js`.
-// The Coach goes last: each language gets a new app ID (3 free answers), so it resets the Simulator's Keychain.
+// The Coach goes last, after every language's other screens: it's Premium, so the script shows the Simulator's app ID
+// and waits until you gave it Premium in RevenueCat (docs/screenshots.md §4). `--only coach --keep-id` takes it again with
+// the last run's ID, while that still has Premium: no new grant, no waiting.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
@@ -21,6 +24,8 @@ const args = process.argv.slice(2);
 const opt = (name) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : null);
 const DEVICE = opt('device') ?? 'booted';
 const ONLY = opt('only')?.split(',') ?? null;
+const KEEP_ID = args.includes('--keep-id');
+if (KEEP_ID && ONLY?.join() !== 'coach') throw new Error('--keep-id is for --only coach: the other screens show a free user');
 const langs = args.filter((a, i) => !a.startsWith('--') && !['--only', '--device'].includes(args[i - 1]));
 const LOCALES = { en: 'en_US', es: 'es_ES', 'pt-BR': 'pt_BR', de: 'de_DE', fr: 'fr_FR', it: 'it_IT', ja: 'ja_JP', ko: 'ko_KR' };
 
@@ -43,11 +48,11 @@ const SCREENS = [
   { name: 'workout-mirror-man', seed: ['--guide', 'man', '--done', '2', '--mirror'], camera: { mirror: 'mirror-man' }, url: CHEEKS, at: CHEEK_SQUEEZE },
   // The relaxed face's hold, about three quarters measured, after "Photo saved on this iPhone" appeared.
   { name: 'scan', seed: ['--done', '2', '--photos'], camera: { scan: 'scan' }, url: 'facerep://scan?start=1', at: 6.9 },
-  // A free user's three scans (the chart's points) and a month of workouts.
+  // Three scans with every score, as with Premium (the chart's points; slides 3 and 4 say so), and a month of workouts.
   { name: 'scan-result', seed: ['--done', '30', '--scans', '3'], url: 'facerep://scan-result?id=demo-scan-3' },
   { name: 'progress', seed: ['--done', '30', '--scans', '3'], url: 'facerep://progress' },
   { name: 'guide', seed: ['--onboarding'], url: 'facerep://onboarding/guide' },
-  { name: 'coach', seed: ['--done', '11', '--new-id'], coach: true },
+  { name: 'coach', seed: ['--done', '11'], coach: true },
 ];
 
 const run = (cmd, cmdArgs, input) => execFileSync(cmd, cmdArgs, { input, encoding: 'utf8', stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'] });
@@ -174,10 +179,10 @@ async function measure(lang) {
 }
 
 async function coach(lang, out) {
-  // A new app ID with 3 free answers (sim-seed.js --new-id clears the saved one; the Keychain keeps the old one).
-  simctl('keychain', DEVICE, 'reset');
   await launch(lang);
-  const questions = [COPY[lang].chat.routine, COPY[lang].chat.ask2];
+  await sleep(6); // the app asks RevenueCat again at each launch
+  const { chat } = COPY[lang];
+  const questions = [chat.before, chat.routine, chat.ask2].filter(Boolean);
   for (const q of questions) {
     const before = Number(sql("SELECT COUNT(*) FROM chat_messages WHERE role = 'assistant'"));
     simctl('openurl', DEVICE, `facerep://coach?q=${encodeURIComponent(q)}&send=1`);
@@ -192,6 +197,15 @@ async function coach(lang, out) {
   for (const line of sql("SELECT role || ': ' || text FROM chat_messages ORDER BY created_at, rowid").split('\n')) console.log(`    ${line}`);
 }
 
+/** The Coach is Premium: waits until the Simulator's app ID has it. */
+async function waitForPremium() {
+  const id = JSON.parse(sql("SELECT value FROM kv WHERE key = 'facerep.appUserId'")).data;
+  console.log(`\nThe Coach needs Premium. In RevenueCat → FaceRep → Customers, open this ID and grant the entitlement "premium" for one day:\n  ${id}`);
+  const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
+  await prompt.question('Press Enter when it is granted. ');
+  prompt.close();
+}
+
 const regionsFile = (lang) => path.join(HERE, 'sim', lang, 'regions.json');
 
 if (args.includes('--regions')) {
@@ -199,30 +213,42 @@ if (args.includes('--regions')) {
   process.exit(0);
 }
 
-// Every screen shows a free user (docs/screenshots.md §1): start from a new app ID, never one with Premium.
-seed(['--new-id']);
-simctl('keychain', DEVICE, 'reset');
+// Every screen but the Coach shows a free user (docs/screenshots.md §1): start from a new app ID, never one with Premium.
+if (!KEEP_ID) {
+  seed(['--new-id']);
+  simctl('keychain', DEVICE, 'reset');
+}
 
-for (const lang of langs.length ? langs : LANGS) {
+const wanted = SCREENS.filter((s) => !ONLY || ONLY.includes(s.name));
+const runLangs = langs.length ? langs : LANGS;
+for (const lang of runLangs) {
   const dir = path.join(HERE, 'sim', lang);
   fs.mkdirSync(dir, { recursive: true });
-  for (const screen of SCREENS) {
-    if (ONLY && !ONLY.includes(screen.name)) continue;
-    const out = path.join(dir, `${screen.name}.png`);
+  for (const screen of wanted.filter((s) => !s.coach)) {
     seed(screen.seed);
     cameras(screen.camera);
-    if (screen.coach) {
-      await coach(lang, out);
-    } else {
-      await launch(lang);
-      if (screen.url) {
-        simctl('openurl', DEVICE, screen.url);
-        await sleep(screen.at ?? 2.5);
-      }
-      shot(out);
+    await launch(lang);
+    if (screen.url) {
+      simctl('openurl', DEVICE, screen.url);
+      await sleep(screen.at ?? 2.5);
     }
+    shot(path.join(dir, `${screen.name}.png`));
     console.log(`${lang}: ${screen.name}`);
   }
-  await measure(lang);
 }
+const coachScreen = wanted.find((s) => s.coach);
+if (coachScreen) {
+  if (!KEEP_ID) {
+    seed(coachScreen.seed);
+    await launch(runLangs[0]); // makes the app ID when this run started with a new one
+    await waitForPremium();
+  }
+  for (const lang of runLangs) {
+    seed(coachScreen.seed);
+    cameras(coachScreen.camera);
+    await coach(lang, path.join(HERE, 'sim', lang, `${coachScreen.name}.png`));
+    console.log(`${lang}: ${coachScreen.name}`);
+  }
+}
+for (const lang of runLangs) await measure(lang);
 simctl('terminate', DEVICE, BUNDLE);

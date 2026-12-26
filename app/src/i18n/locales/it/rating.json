@@ -2,7 +2,6 @@
   "title": "Valutazione IA",
   "intro": {
     "body": "Una foto del tuo viso e un’IA dà la sua stima: un punteggio su 10 con un breve riepilogo.",
-    "free": "Hai una valutazione con il punteggio complessivo e un riepilogo. Premium aggiunge ogni parte, le tue priorità e un consiglio, con una nuova valutazione ogni giorno.",
     "premium": "Premium: ogni parte, le tue priorità e un consiglio. Una nuova valutazione al giorno."
   },
   "consent": {
@@ -50,7 +49,7 @@
       "body": "Qualcosa non ha funzionato da parte nostra. Riprova tra un momento. Questo tentativo non conta."
     },
     "freeUsed": {
-      "title": "Hai usato la tua valutazione IA gratuita",
+      "title": "La valutazione IA fa parte di Premium",
       "body": "Premium dà una nuova valutazione IA ogni giorno, con ogni parte, le tue priorità e un consiglio."
     },
     "today": {

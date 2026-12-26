@@ -2,10 +2,11 @@ import { Image } from 'expo-image';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LINKS } from '@/constants/links';
+import { PAYWALL_BENEFITS, type PaywallBenefit, type PaywallTopic } from '@/constants/paywall';
 import { WEEKS } from '@/constants/weeks';
 import { useGuideImages } from '@/hooks/useGuide';
 import type { PlanCard } from '@/hooks/usePaywall';
@@ -18,6 +19,7 @@ import { Button } from '../ui/Button';
 import { PlanCardView } from './PlanCardView';
 
 interface PaywallViewProps {
+  topic: PaywallTopic;
   cards: PlanCard[];
   loading: boolean;
   busy: boolean;
@@ -26,22 +28,28 @@ interface PaywallViewProps {
   onClose: () => void;
 }
 
-const BENEFITS: { key: string; icon: SymbolViewProps['name'] }[] = [
-  { key: 'exercises', icon: 'square.grid.2x2.fill' },
-  { key: 'weeks', icon: 'calendar' },
-  { key: 'coach', icon: 'sparkles' },
-  { key: 'scans', icon: 'faceid' },
-  { key: 'rating', icon: 'star.fill' },
-];
+const ICONS: Record<PaywallBenefit, SymbolViewProps['name']> = {
+  exercises: 'square.grid.2x2.fill',
+  weeks: 'calendar',
+  coach: 'sparkles',
+  scans: 'faceid',
+  rating: 'star.fill',
+};
+
+/** The photo gives way on smaller iPhones, so the title, all three prices and the first benefit show without scrolling. */
+const heroHeight = (windowHeight: number) => Math.max(64, Math.round(windowHeight * 0.4) - 200);
+/** Both guides' photos: eyebrows to mouth in that low strip. */
+const HERO_POSITION = { top: '28%', left: '50%' } as const;
 
 /**
- * Pure UI: knows nothing about RevenueCat. Yearly is pre-selected. Price, period, trial and
- * auto-renewal are stated next to the button, and Restore / Terms / Privacy are always visible
- * (App Store guideline 3.1.2).
+ * Pure UI: knows nothing about RevenueCat. The title repeats what was tapped (`topic`), and the plans come before the
+ * list. Yearly is pre-selected. Price, period, trial and auto-renewal are stated next to the button, and Restore /
+ * Terms / Privacy are always visible (App Store guideline 3.1.2).
  */
-export function PaywallView({ cards, loading, busy, onPurchase, onRestore, onClose }: PaywallViewProps) {
+export function PaywallView({ topic, cards, loading, busy, onPurchase, onRestore, onClose }: PaywallViewProps) {
   const { t } = useTranslation('paywall');
   const { colors } = useTheme();
+  const { height } = useWindowDimensions();
   const styles = useStyles();
   const [selected, setSelected] = useState<PlanId>('yearly');
   const { hero } = useGuideImages();
@@ -56,8 +64,8 @@ export function PaywallView({ cards, loading, busy, onPurchase, onRestore, onClo
   return (
     <SafeAreaView style={styles.root} edges={['bottom']}>
       <ScrollView contentContainerStyle={styles.content} bounces={false}>
-        <View style={styles.hero}>
-          <Image source={hero.paywall} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" />
+        <View style={[styles.hero, { height: heroHeight(height) }]}>
+          <Image source={hero.paywall} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={HERO_POSITION} />
           <SafeAreaView edges={['top']} style={styles.top}>
             <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('close')} hitSlop={12} style={styles.close}>
               <SymbolView name="xmark" size={15} weight="bold" tintColor={colors.onImage} />
@@ -66,24 +74,25 @@ export function PaywallView({ cards, loading, busy, onPurchase, onRestore, onClo
         </View>
         <View style={styles.body}>
           <View style={styles.titles}>
-            <AppText variant="title" center accessibilityRole="header">
-              {t('headline')}
+            <AppText variant="title" center accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5}>
+              {t(`topics.${topic}.headline`)}
             </AppText>
-            <AppText muted center>
-              {t('subhead', { free: WEEKS.freeDays })}
+            {/* "standard" keeps a last word from standing alone on its line, like iOS's own labels. */}
+            <AppText muted center lineBreakStrategyIOS="standard">
+              {t(`topics.${topic}.subhead`, { free: WEEKS.freeDays })}
             </AppText>
-          </View>
-          <View style={styles.benefits}>
-            {BENEFITS.map((b) => (
-              <View key={b.key} style={styles.benefit}>
-                <SymbolView name={b.icon} size={20} tintColor={colors.primary} />
-                <AppText style={styles.benefitText}>{t(`benefits.${b.key}`)}</AppText>
-              </View>
-            ))}
           </View>
           <View style={[styles.plans, loading && styles.loading]} accessibilityRole="radiogroup">
             {cards.map((c) => (
               <PlanCardView key={c.id} card={c} selected={c.id === card.id} onPress={() => setSelected(c.id)} />
+            ))}
+          </View>
+          <View style={styles.benefits}>
+            {PAYWALL_BENEFITS[topic].map((benefit) => (
+              <View key={benefit} style={styles.benefit}>
+                <SymbolView name={ICONS[benefit]} size={20} tintColor={colors.primary} />
+                <AppText style={styles.benefitText}>{t(`benefits.${benefit}`)}</AppText>
+              </View>
             ))}
           </View>
           <AppText variant="caption" muted center>
@@ -124,7 +133,7 @@ export function PaywallView({ cards, loading, busy, onPurchase, onRestore, onClo
 const useStyles = makeStyles(({ colors, tokens }) => ({
   root: { flex: 1, backgroundColor: colors.background },
   content: { paddingBottom: tokens.space.lg },
-  hero: { height: 300, backgroundColor: colors.heroBackground },
+  hero: { backgroundColor: colors.heroBackground },
   top: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: tokens.space.lg, paddingTop: tokens.space.sm },
   close: {
     width: 32,
@@ -139,7 +148,7 @@ const useStyles = makeStyles(({ colors, tokens }) => ({
   benefits: { gap: tokens.space.md },
   benefit: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.md },
   benefitText: { flex: 1 },
-  plans: { gap: tokens.space.lg, paddingTop: tokens.space.sm },
+  plans: { gap: tokens.space.lg },
   loading: { opacity: 0.6 },
   footer: { paddingHorizontal: tokens.space.lg, paddingTop: tokens.space.sm, paddingBottom: tokens.space.sm, gap: tokens.space.sm },
   // Wraps when a language's words don't fit one line (German on a 375-pt iPhone).

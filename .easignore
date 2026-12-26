@@ -1,0 +1,40 @@
+# What EAS Build uploads: only app/. Without this file it's about 340 MB (EAS adds a git copy of the whole repository, with
+# the reels and the store pictures), with it about 26 MB.
+# EAS reads this file INSTEAD of every .gitignore: a rule added to .gitignore or app/.gitignore goes here too.
+# No slash after app: EAS asks about the folder's name without one, and would leave it out.
+/*
+!/app
+.git
+
+# dependencies and generated files
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/app/ios/
+/app/android/
+.kotlin/
+*.orig.*
+*.tsbuildinfo
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+*.ipa
+*.apk
+.DS_Store
+example
+
+# env & secrets
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.p8
+*.p12
+*.key
+*.pem
+*.jks
+*.mobileprovision

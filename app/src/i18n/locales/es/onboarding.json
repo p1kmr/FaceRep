@@ -21,6 +21,11 @@
       "full": "Un poco de todo, alternando días"
     }
   },
+  "scan": {
+    "title": "Descubre la puntuación de tu escaneo facial",
+    "body": "Unos 30 segundos, 6 movimientos pequeños. Mira qué parte de tu cara se mueve menos y sabrás por dónde empezar.",
+    "skip": "Ahora no"
+  },
   "safety": {
     "points": {
       "gentle": "Muévete despacio y con suavidad. Un ligero ardor en el músculo está bien; el dolor, no.",

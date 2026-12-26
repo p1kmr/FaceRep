@@ -4,6 +4,7 @@ import { isExerciseId, type ExerciseId } from '@/constants/exercises';
 import { REMINDER, REMINDER_KINDS, type ReminderKind } from '@/constants/reminders';
 import { cleanDays, cleanTimes } from '@/services/reminders/reminders';
 
+import { API_HEADERS } from './apiHeaders';
 import { getDeviceCheckToken } from './deviceCheck';
 import {
   AiRequestError,
@@ -64,7 +65,7 @@ export function parseChatReply(value: unknown): ChatReply | null {
 
 /**
  * POST to our own proxy (the Cloudflare Worker in worker/). The model and its keys live only
- * there. Status codes: 429 too many today, 402 free answers used up, 403 not a verified iPhone.
+ * there. Status codes: 429 too many today, 402 not Premium, 403 not a verified iPhone.
  */
 export async function requestChat(
   input: {
@@ -84,11 +85,11 @@ export async function requestChat(
   const timer = setTimeout(() => controller.abort(), CONFIG.aiTimeoutMs);
   let response: Response;
   try {
-    // Proves to the server this is FaceRep on a real iPhone (free answers are counted per iPhone).
+    // Proves to the server this is FaceRep on a real iPhone.
     const deviceToken = await getDeviceCheckToken();
     response = await fetchImpl(CONFIG.aiUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: API_HEADERS,
       body: JSON.stringify(deviceToken ? { ...input, deviceToken } : input),
       signal: controller.signal,
     });

@@ -1,6 +1,6 @@
 import { SCAN_MOVES } from '@/constants/faceScan';
 
-import { change, cleanRawScan, percentile, scoreMove, scoreScan, smallestMove, tooStill } from '../score';
+import { change, cleanRawScan, lockScore, percentile, scoreMove, scoreScan, smallestMove, tooStill } from '../score';
 
 describe('face scan scores', () => {
   it('takes percentiles between neighbours', () => {
@@ -45,6 +45,27 @@ describe('face scan scores', () => {
     expect(four.movement).toBe(Math.round((50 + 75 + 50 + 100) / 4));
     expect(four.balance).toBe(75);
     expect(smallestMove(four)?.id).toBe('eyeSquint');
+  });
+
+  it('locks a free scan: only the lowest score is left, without its sides; the others are names', () => {
+    const full = scoreScan({
+      eyeSquint: { l: 0.35, r: 0.3 },
+      smile: { l: 0.9, r: 0.45 },
+      lipPucker: { c: 0.45 },
+      cheekPuff: { c: 0.7 },
+    });
+    const lowest = smallestMove(full);
+    if (!lowest) throw new Error('four moves have a lowest one');
+    const { score, hidden } = lockScore(full, lowest);
+    expect(score).toEqual({ movement: null, balance: null, moves: [{ id: 'eyeSquint', score: lowest.score, left: null, right: null, balance: null }] });
+    expect(hidden).toEqual(['movement', 'balance', 'smile', 'lipPucker', 'cheekPuff']);
+  });
+
+  it('names Movement and Balance as locked only when the scan has them', () => {
+    const three = scoreScan({ smile: { l: 0.5, r: 0.5 }, lipPucker: { c: 0.5 }, cheekPuff: { c: 0.5 } });
+    const lowest = smallestMove(three);
+    if (!lowest) throw new Error('three moves have a lowest one');
+    expect(lockScore(three, lowest).hidden).toEqual(three.moves.map((m) => m.id).filter((id) => id !== lowest.id));
   });
 
   it('calls a scan too still when no move went far enough (a still face or a picture)', () => {

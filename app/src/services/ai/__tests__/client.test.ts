@@ -1,6 +1,7 @@
 import { AiRequestError } from '../types';
 
 jest.mock('@/constants/config', () => ({ CONFIG: { aiUrl: 'https://example.test/chat', aiTimeoutMs: 1000 } }));
+jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { version: '1.0.2' } } }));
 jest.mock('../deviceCheck', () => ({ getDeviceCheckToken: async () => 'dGVzdHRva2VuMTIzNDU2Nzg=' }));
 
 // eslint-disable-next-line import/first
@@ -67,6 +68,13 @@ describe('AI client', () => {
     await expect(requestChat(input, fetchImpl)).resolves.toEqual({ answer: 'Keep your tongue flat on the palate.', actions: [] });
     const body = JSON.parse((fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
     expect(body).toMatchObject({ ...input, deviceToken: 'dGVzdHRva2VuMTIzNDU2Nzg=' });
+  });
+
+  it('sends the app version, so the server knows this app has no free answers (1.0.1 sent none)', async () => {
+    const fetchImpl = respond(200, { answer: 'Keep your tongue flat on the palate.' });
+    await requestChat(input, fetchImpl);
+    const init = (fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1];
+    expect(init.headers).toEqual({ 'Content-Type': 'application/json', 'X-FaceRep-Version': '1.0.2' });
   });
 
   it('tells the server whether the AI rating works on this iPhone', async () => {

@@ -12,7 +12,8 @@ The name lives in `CONFIG.appName` (`app/src/constants/config.ts`), `app/app.jso
 
 - **No login.** A random ID in the Keychain identifies the user (docs/premium.md).
 - **On-device data.** Workouts, chat history and settings live in SQLite on the iPhone (`expo-sqlite`).
-- **Free exercises, paid AI.** Premium (RevenueCat) unlocks unlimited Coach answers (fair use); free users get 3 a month.
+- **Free exercises, paid AI.** Free: a set of exercises, days 1 to 3, reminders and one face scan with its lowest score. Premium
+  (RevenueCat) unlocks every exercise and day, every scan score, the AI rating and unlimited Coach answers (fair use); docs/premium.md.
 - **AI on Cloudflare.** The Coach runs through our Worker on Workers AI; no AI key in the app.
 - **Eight languages.** English, Spanish, Portuguese (Brazil), German, French, Italian, Japanese and Korean (docs/i18n.md); App Store text per language in docs/store-listing.md.
 

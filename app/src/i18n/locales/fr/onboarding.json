@@ -21,6 +21,11 @@
       "full": "Un peu de tout, en alternant chaque jour"
     }
   },
+  "scan": {
+    "title": "Découvre le score de ton scan du visage",
+    "body": "Environ 30 secondes, 6 petits mouvements. Vois quelle partie de ton visage bouge le moins, pour savoir par où commencer.",
+    "skip": "Plus tard"
+  },
   "safety": {
     "points": {
       "gentle": "Bouge lentement et en douceur. Une légère brûlure dans le muscle, ça va ; une douleur, non.",

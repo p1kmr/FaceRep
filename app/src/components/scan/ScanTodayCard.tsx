@@ -13,8 +13,8 @@ import { haptics } from '@/services/haptics';
 import { makeStyles } from '@/theme/makeStyles';
 
 /**
- * Today's nudge for the face scan: shown when this iPhone can scan, a scan is left (free or Premium) and there's none
- * from the last week. Before the first scan it names the AI rating (part of the scan) while one can be made. Never
+ * Today's nudge for the face scan: shown when this iPhone can scan, a scan is left (the free one, or Premium) and there's none
+ * from the last week. Before the first scan it names the AI rating (part of the scan) while one can be made (Premium). Never
  * shown to lead to the paywall.
  */
 export function ScanTodayCard() {

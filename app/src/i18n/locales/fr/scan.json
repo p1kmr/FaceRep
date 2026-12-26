@@ -6,10 +6,9 @@
     "hold": "Tiens ton iPhone à hauteur des yeux, à environ un avant-bras.",
     "private": "Tes mouvements sont lus sur cet iPhone et envoyés seulement pour l’évaluation IA, si elle est activée.",
     "start": "Lancer le scan",
-    "freeLeft_one": "{{count}} scan gratuit restant",
-    "freeLeft_other": "{{count}} scans gratuits restants",
     "note": "Le scan lit le mouvement, pas la forme du visage ni l’apparence. Ce n’est pas un test médical."
   },
+  "free": "Ton scan gratuit montre un score : par où commencer. Premium les montre tous.",
   "photo": {
     "askTitle": "Enregistrer une photo de progrès ?",
     "askBody": "{{app}} peut prendre une photo de ton visage détendu au début de chaque scan, pour comparer dans le temps. Elle reste dans {{app}} sur cet iPhone : jamais envoyée, ni dans les sauvegardes. Supprime-la quand tu veux.",
@@ -117,7 +116,7 @@
     "moves": "Mouvements",
     "sides": "Gauche {{left}} · Droite {{right}}",
     "notRead": "Non lu cette fois",
-    "smallest": "Plus petit mouvement",
+    "start": "Commence ici",
     "practice": "Exercices pour cette zone",
     "photo": "Photo enregistrée sur cet iPhone",
     "how": "Comment c’est mesuré",
@@ -125,19 +124,38 @@
     "done": "Terminé",
     "delete": "Supprimer le scan",
     "deleteTitle": "Supprimer ce scan ?",
-    "deleteBody": "Ses chiffres, sa photo et son évaluation IA sont supprimés de cet iPhone. Il compte toujours comme un de tes scans gratuits.",
+    "deleteBody": "Ses chiffres, sa photo et son évaluation IA sont supprimés de cet iPhone. Sans Premium, il compte toujours comme ton scan gratuit.",
     "deleteConfirm": "Supprimer",
     "notFound": "Ce scan a été supprimé."
   },
+  "locked": {
+    "title": "Autres scores",
+    "start": "Le score le plus bas de ce scan : un bon point de départ.",
+    "body": "Premium montre tous les scores, et le Coach IA prépare des exercices pour cette zone.",
+    "unlock": "Débloquer les scores et le plan"
+  },
+  "plan": {
+    "button": "Prévoir des exercices avec le Coach",
+    "question": {
+      "forehead": "Prépare des exercices pour mon front",
+      "eyes": "Prépare des exercices pour mes yeux",
+      "cheeks": "Prépare des exercices pour mes joues",
+      "lips": "Prépare des exercices pour mes lèvres"
+    },
+    "train": {
+      "forehead": "Comment entraîner mon front ?",
+      "eyes": "Comment entraîner le tour des yeux ?",
+      "cheeks": "Comment entraîner mes joues ?",
+      "lips": "Comment entraîner mes lèvres ?"
+    }
+  },
   "card": {
     "emptyTitle": "Scan du visage",
-    "emptyBody": "30 secondes, 6 mouvements : vois jusqu’où ton visage bouge et si les deux côtés bougent autant. Ajoute une évaluation IA si tu veux.",
+    "emptyBody": "30 secondes, 6 mouvements : vois jusqu’où ton visage bouge et si les deux côtés bougent autant. Avec Premium, tu peux ajouter une évaluation IA.",
     "start": "Lancer ton premier scan",
     "new": "Nouveau scan",
     "unlock": "Scans illimités avec Premium",
     "last": "Dernier scan : {{date}}",
-    "freeLeft_one": "{{count}} scan gratuit restant",
-    "freeLeft_other": "{{count}} scans gratuits restants",
     "photos": "Photos de progrès",
     "photosCount_one": "{{count}} photo",
     "photosCount_other": "{{count}} photos",

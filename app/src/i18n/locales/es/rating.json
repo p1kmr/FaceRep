@@ -2,7 +2,6 @@
   "title": "Valoración con IA",
   "intro": {
     "body": "Una foto de tu cara y una IA da su estimación: una puntuación sobre 10 con un breve resumen.",
-    "free": "Tienes una valoración con la puntuación general y un resumen. Premium añade cada parte, tu enfoque y un consejo, con una valoración nueva cada día.",
     "premium": "Premium: cada parte, tu enfoque y un consejo. Una valoración nueva al día."
   },
   "consent": {
@@ -50,7 +49,7 @@
       "body": "Algo falló por nuestra parte. Inténtalo de nuevo en un momento. Este intento no cuenta."
     },
     "freeUsed": {
-      "title": "Ya usaste tu valoración con IA gratis",
+      "title": "La valoración con IA es parte de Premium",
       "body": "Premium da una valoración con IA nueva cada día, con cada parte, tu enfoque y un consejo."
     },
     "today": {

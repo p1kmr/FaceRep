@@ -91,6 +91,10 @@ test('model: falls back once; reads both response shapes; cleans markdown and re
   assert.equal(extractText(null), '');
   assert.equal(cleanAnswer('<think>hmm</think>## Tip\n**Hold** it.\n- one\n- two'), 'Tip\nHold it.\none\ntwo');
   assert.equal(cleanAnswer('x'.repeat(2000)).length, 1500);
+  // The fallback's empty thought reached the chat on 2026-12-25; one cut off by the token limit has no end mark.
+  assert.equal(cleanAnswer('<|channel>thought\n<channel|>'), '');
+  assert.equal(cleanAnswer('<|channel>thought\nplan<channel|>Hold it.'), 'Hold it.');
+  assert.equal(cleanAnswer('<|channel>thought\nplan without an end'), '');
   assert.equal(await generateAnswer({ ai: fakeAi([{ response: '   ' }]), messages: [], model: 'm' }), null);
 });
 
@@ -100,6 +104,16 @@ test('prompt: safety and honesty rules are always in the system prompt', () => {
   assert.match(system.content, /do not change bone structure/);
   assert.match(system.content, /Never diagnose/);
   assert.match(system.content, /No attractiveness ratings/);
+});
+
+// Found on 2026-12-25: with a routine the Coach wrote "you will start to see changes in muscle tone over several weeks".
+test('prompt: no promised results, and results only when the user asks about them', () => {
+  const [system] = buildMessages({ ...validateChatRequest(body), canPropose: true, premium: true });
+  assert.match(system.content, /Never promise results or timelines, in any language: never say the user will see, feel, notice or can expect a change/);
+  assert.match(system.content, /Talk about results only when the user asks about them/);
+  assert.match(system.content, /with a routine, say only which areas it works: nothing about results, changes, toning, consistency or weeks/);
+  // Japanese answers called the focus "full" the whole body.
+  assert.match(system.content, /"full" means the whole face, never the whole body/);
 });
 
 test('prompt: the Coach points to the AI rating only when the app says it works on this iPhone', () => {
@@ -174,7 +188,10 @@ test('pages: privacy, terms and support render with the app name; unknown paths 
   assert.match(privacy, /Only for a face scan with the AI rating turned on/);
   const terms = await renderPage('/terms', env).text();
   assert.match(terms, /unlimited\s+AI Coach answers for personal use/);
-  assert.match(terms, /3 face scans are free/);
+  assert.match(terms, /and 1\s+face scan are free/);
+  assert.match(terms, /The AI Coach and the AI rating are part of Premium only/);
+  // The same page serves 1.0.1 and earlier, which keep the free amounts they were released with.
+  assert.match(terms, /1\.0\.1 and earlier: 3 face scans with every score, 3 AI Coach\s+answers a month and 1 AI rating/);
   assert.match(terms, /automated or abusive use/);
   // The fair-use ceiling is never advertised.
   assert.doesNotMatch(terms, new RegExp(`${LIMITS.perUser}\\s+(AI Coach\\s+)?(answers|questions)|${LIMITS.perUser}\\s+(a|per)\\s+day`, 'i'));

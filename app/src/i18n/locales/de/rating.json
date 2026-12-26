@@ -2,7 +2,6 @@
   "title": "KI-Bewertung",
   "intro": {
     "body": "Ein Foto deines Gesichts, und eine KI gibt ihre Einschätzung: eine Wertung bis 10 mit einer kurzen Zusammenfassung.",
-    "free": "Du bekommst eine Bewertung mit der Gesamtwertung und einer Zusammenfassung. Premium zeigt zusätzlich jeden Bereich, deinen Fokus und einen Tipp, mit einer neuen Bewertung pro Tag.",
     "premium": "Premium: jeder Bereich, dein Fokus und ein Tipp. Eine neue Bewertung pro Tag."
   },
   "consent": {
@@ -50,7 +49,7 @@
       "body": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch einmal. Dieser Versuch zählt nicht."
     },
     "freeUsed": {
-      "title": "Deine kostenlose KI-Bewertung ist verbraucht",
+      "title": "Die KI-Bewertung gehört zu Premium",
       "body": "Premium gibt dir jeden Tag eine neue KI-Bewertung, mit jedem Bereich, deinem Fokus und einem Tipp."
     },
     "today": {

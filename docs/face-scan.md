@@ -9,7 +9,32 @@ and the scan's numbers stay on the iPhone unless the AI rating is on. From 1.0.1
 Then the user picks **AI rating now** (that photo alone, no scan saved) or **the moves**, and after them the photo goes
 with the scan's numbers.
 
-Free users get **3 scans in all**; Premium has unlimited scans.
+## Free and Premium (from 1.0.2)
+
+| | Free | Premium |
+|---|---|---|
+| Scans | **1 in all** (`FREE_LIMITS.scans`) | unlimited |
+| Its result | the **lowest score** of the six moves, tagged "Start here"; Movement, Balance and the other moves show as names with a lock | every score, both sides, the change, the chart |
+| Exercises for the lowest area | "Plan exercises with the Coach" opens the Coach with "Plan exercises for my <area>" filled in; Send opens the paywall | the Coach plans them; each move also links to its exercises |
+| AI rating | no | one a day (docs/face-rating.md) |
+
+- **The first scan is the last step of the onboarding** (`onboarding/scan.tsx`): "Get your face scan score", with Start
+  scan and Not now. It exists only where the scan works (`faceScanMode`), so other iPhones never see it. Start scan ends
+  the onboarding and Today opens the scan's own intro over itself (`useFirstScan`); the camera is asked for only there.
+- **Said before, not after** (2.3.1, 3.1.2): the onboarding step and the scan's intro say "Your free scan shows one score:
+  where to start. Premium shows them all."
+- **"Start here", never "worst" or "weakest"**, and "face scan score", never "face score": the scan reads movement, and
+  the app is rated 13+ (1.4.1, 2.3.1).
+- **A locked number never reaches a screen:** `selectScoredScans` runs `lockScore` (`services/faceScan/score.ts`), which
+  keeps the lowest move and only the names of the rest. The readings themselves stay in SQLite, so buying Premium shows
+  the whole scan at once.
+- **What people already have stays visible:** `face_scans.open` (migration 7, default 1) is 1 for every scan made before
+  1.0.2 and for each one made with Premium; those keep every score, also after Premium ends. Only a scan made without
+  Premium in 1.0.2 is locked. Someone who made a scan in 1.0.1 has used the free one.
+- **The Coach's question** (`usePlanQuestion`) names the area of the lowest move only (`SCAN_MOVES[id].area`: forehead,
+  eyes, cheeks or lips), never a score. It's filled in, not sent: the user reads it and taps Send.
+- **The tip next to the Coach button** (`AskHint`) picks the scan up on the next main screen: it shows the lowest score and
+  offers two questions about its area, filled in the same way (docs/architecture.md "Floating Coach button").
 
 ## 1. What it measures, and why these numbers
 
@@ -38,7 +63,8 @@ exercises can change, so the scan stays honest: no score of looks, face shape, s
   capped at `full`, so it agrees with the "Left 72 · Right 65" shown. A move smaller than 0.12 on both sides has no
   balance (too small to judge). The headline Balance needs at least 2 of the 3.
 - **Change:** each number against the scan before ("+5 since Oct 12").
-- **Smallest move:** tagged on the results, with a link to the exercises for its face area.
+- **Lowest score:** tagged "Start here" on the results, with a link to the exercises for its face area (Premium), and
+  what the Coach's question is about.
 
 ARKit's "Left" is the user's own left side, which is on the left of the mirrored picture.
 
@@ -59,11 +85,13 @@ accept that history changes after an update.
 ## 2. The flow
 
 ```
-Today card (none in 7 days) ┐
+Onboarding's last step      ┐
+Today card (none in 7 days) ┤
 Progress → Face scan        ├─► /scan  intro: tips, the photo question (once), Start
 Paywall when no free scan  ─┘          camera: find face → 3-2-1 → relax (photo) → [AI rating on: AI rating now → /rate-result,
                                        or the moves] → 6 moves (prepare 1.2 s → hold 2.5 s → relax 1 s; Skip)
-                                       → save → /scan-result (rings, change, moves, how it's measured)
+                                       → save → /scan-result (rings, change, moves, how it's measured; free: the lowest
+                                       score, the others locked) → the Coach with a question filled in
 Progress → Face scan: latest numbers, chart (last 12), New scan, Progress photos (/scan-photos), the scans
 ```
 
@@ -116,8 +144,8 @@ Progress → Face scan: latest numbers, chart (last 12), New scan, Progress phot
   jut, no clench.
 - **5.1.1, 5.1.2(vi):** face data is used only for the user's own scan, on the device (and, with the AI rating's
   consent, for that rating's note); never for identification, advertising or data mining.
-- **3.1.1 / 3.1.2:** 3 free scans in all, then the paywall (in-app purchase). The paywall lists "Unlimited face scans",
-  the Terms list the free scans, and `review:check` keeps `FREE_LIMITS.scans` equal to `FREE_SCANS` in the Terms.
+- **3.1.1 / 3.1.2:** 1 free scan that shows its lowest score, said before it starts, then the paywall (in-app purchase).
+  The paywall lists "Unlimited face scans with every score", the Terms list the free scan, and `review:check` keeps `FREE_LIMITS.scans` equal to `FREE_SCANS` in the Terms.
 - **The free limit is kept in the app.** The scan runs only on the iPhone, so there is nothing the Worker could hold
   back. A patched app could skip the limit; accepted (it gives no Premium exercises or Coach answers).
 - **2.1:** iPhones without face tracking (older than A12) don't show the scan at all. Every iPhone keeps the app.
@@ -142,9 +170,19 @@ change then needs no new build. Otherwise use TestFlight.
       the mirror showed it, upright and mirrored, without buttons.
 - [ ] **Left and right:** do the eye squint with only your left eye. The result should show Left higher than Right.
       If it's reversed, swap `left`/`right` in `SCAN_MOVES` (a JS change).
-- [ ] Results: Movement and Balance, every move with a bar, "Smallest move" with its exercises link, How it's measured.
-- [ ] A second scan: the change shows ("+3 since …"), the chart has two points, Today hides its card for 7 days.
-- [ ] Free user: after 3 scans, New scan says "Unlimited scans with Premium" and opens the paywall.
+- [ ] New install, free: the onboarding ends with "Get your face scan score". Start scan opens the scan's intro over Today
+      (once; not again after a restart); Not now goes to Today, whose card offers the scan.
+- [ ] Free result: one ring with the lowest score and "Start here", the others as names with a lock (VoiceOver reads no
+      number for them), "Unlock all scores and plan" opens the paywall with the same title. Progress shows the same one
+      score, no chart.
+- [ ] "Plan exercises with the Coach": the Coach opens with "Plan exercises for my …" filled in; Send opens the paywall
+      and the question is still there after closing it. With Premium: the consent first, then a routine card.
+- [ ] Close the result: a moment later the tip next to the Coach button shows the same lowest score, two questions about that
+      area and "The AI Coach is part of Premium." A tap opens the Coach with the question filled in; Send opens the paywall.
+- [ ] Buy Premium (sandbox) from the free result: it shows every score as soon as the paywall closes.
+- [ ] Update from 1.0.1 with scans: they still show every score and the chart; New scan opens the paywall.
+- [ ] Premium results: Movement and Balance, every move with a bar, "Start here" with its exercises link, How it's measured.
+- [ ] A second scan (Premium): the change shows ("+3 since …"), the chart has two points, Today hides its card for 7 days.
 - [ ] Leave the app mid-scan: back to the intro, nothing saved. Pull down Control Center mid-scan: the scan pauses and
       goes on after. Settings → Delete all data removes scans and photos.
 - [ ] Never "The camera stopped". If it shows, note the error number: 102 = a sensor failed (does Face ID work on this
@@ -182,7 +220,8 @@ These are JavaScript changes. Run `npm test` after.
 - `services/faceTracking.ts` (still the only import of the module: `faceScanMode`, photo functions).
 - `constants/faceScan.ts`, `services/faceScan/` (engine, readings, score, history, simulatedFace, scansRepo: all pure
   but the repo, with tests), `state/faceScan/`, `hooks/useFaceScans.ts`, `useScanRun.ts`, `useScanCues.ts`,
-  `useScanFailure.ts`, `useScanSession.ts`, `useScanPhotosSetting.ts`.
-- Screens: `app/scan.tsx`, `scan-result.tsx`, `scan-photos.tsx`; `components/scan/`; the Today card, the Progress
+  `useScanFailure.ts`, `useScanSession.ts`, `useScanPhotosSetting.ts`, `useFirstScan.ts`, `usePlanQuestion.ts`,
+  `useAskHint.ts` (the tip next to the Coach button).
+- Screens: `app/onboarding/scan.tsx`, `app/scan.tsx`, `scan-result.tsx`, `scan-photos.tsx`; `components/scan/`; the Today card, the Progress
   section, Settings → Training → Face scan photos, the paywall benefit.
 - Texts: `i18n/locales/<lang>/scan.json` (every app language), camera purpose string (`locales-native`, `app.json`).
