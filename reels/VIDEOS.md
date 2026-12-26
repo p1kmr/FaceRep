@@ -57,7 +57,7 @@ Of 048 to 057, post the Mac's file: the lettering on signs and bubbles was fixed
 | `029-mewing-vs-press` | Mewing vs tongue press | 18.7 s | Duet, Mac | no | `38 Mewing vs press.mp4` | 38 | ? |  |
 | `030-three-mistakes` | 3 looksmax mistakes | 23.1 s | cloud session, Mac | early version | `39 Three mistakes.mp4` | 39 | ? |  |
 | `031-not-symmetrical` | Your face isn't symmetrical | 17.6 s | cloud session, Duet | early version | no | no (40 is kept for it) | ? |  |
-| `031-three-signs-us` | 3 signs (US account, Logan) | 43 s | Mac | no | `new-account/01 Three signs.mp4` | `new-account/` 01 | ? | can't be rendered from GitHub yet: `art/` lacks `c06-campus.png` and `c08-average.png` (older ones are in `art/v1/`). Voice clips n-8 and n-9 say the app's name wrong |
+| `031-three-signs-us` | 3 signs (US account, Logan) | 43 s | Mac | no | `new-account/01 Three signs.mp4` | `new-account/` 01 | ? | can be rendered from GitHub since the Mac added its last two pictures. `script.md` says that voice clips n-8 and n-9 sound like "FaceRad": listen from 0:22 to 0:29 before posting |
 | `032-face-shape` | You can't train your face shape | 22.9 s | cloud session, Duet | early version | no | no (41 is kept for it) | ? |  |
 | `033-face-fat` | You can't burn face fat | 23.9 s | cloud session, Duet | early version | no | no (42 is kept for it) | ? |  |
 | `034-not-a-smile` | That's not a smile | 17 s | cloud session, Duet | early version | no | no (43 is kept for it) | ? |  |
@@ -164,7 +164,7 @@ The very first promo, from 27 to 29 Nov 2026, in `promo-sample/` of the branch `
 | `reel_charon.mp4`, the same with another voice | 26.7 s | cloud session | no | no | no | ? |
 
 In another project of the owner's, not public: 19 Christmas reels with Brody (r1 to r19, 19 Dec 2026), silent videos with their voices beside them,
-and 14 reels that only an app there draws (no finished file is known).
+and 14 reels that an app there draws: the finished files of 10 are on the Mac (`facerep-10-reels/`, below); none is known of the other 4, the promos.
 
 ## Only on the Mac
 
@@ -173,7 +173,7 @@ Filled in on the Mac on 26 Dec 2026. It looked in `reels/all-reels-for-gdrive/` 
 - **Post texts:** `post-texts/` has the post text of every file in the Mac's Drive folder, under the same name (captions, tags and settings per app).
   The photo posts have theirs in `photos/`.
 - **`031-three-signs-us`:** `c06-campus.png` and `c08-average.png` are now in `art/`. They are the ones from `art/v1/`, which the finished MP4 used too;
-  the Mac has no newer ones. The other pictures of Logan got a stronger blue in his eyes after that MP4 was made. The note in its row is from before this.
+  the Mac has no newer ones. The other pictures of Logan got a stronger blue in his eyes after that MP4 was made.
 - **`018-photo-tricks`:** never finished. There are only test pictures, and no `script.md`.
 - **Drive 20 to 24:** the Mac still has the old versions. The finished ones with the voice are on the branch `claude/brave-pasteur-ct5tkr`.
 - **`brody-christmas/` and `facerep-10-reels/`:** both were made in the owner's other project, so their code isn't here.
