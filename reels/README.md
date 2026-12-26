@@ -6,6 +6,7 @@ from jsdelivr, checked against its hash, as in Reel Studio).
 
 | File | What it does |
 |---|---|
+| `VIDEOS.md` | **the one list of every reel and slideshow**, with who made it and where its finished MP4 is; Duet and the Mac both keep it up to date |
 | `plan.md` | the research, the formats, the character idea and the next step: read it first |
 | `scripts-11-15.md` | the next five scripts (reels 025-029), after the owner's Doc "FaceRep reels: rulebook and hook scripts" (scripts 1-10) |
 | `NNN-name/script.md` | the shots, the words and the post text, for the owner's OK |
