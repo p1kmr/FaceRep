@@ -1,0 +1,20 @@
+{
+  "cast": {
+    "narrator": { "voice": "Fenrir", "style": "A young American guy, about 24, telling a friend three things that might surprise him, like a viral TikTok voiceover: warm, confident and a little teasing, a quick pace with almost no pauses inside a line. 'Number three', 'Number two' and 'And number one' land crisp, each followed straight away by the sign. 'Want an AI's take on yours?' is curious and playful. 'Average was never an insult.' is a warm, confident payoff. 'So, how many did you get? Comment your number.' is playful, with a small smile" }
+  },
+  "lines": [
+    { "id": "n-1", "who": "narrator", "text": "Three signs you're better looking than you think." },
+    { "id": "n-2", "who": "narrator", "text": "And number one, almost nobody believes about themselves." },
+    { "id": "n-3", "who": "narrator", "text": "Number three: you hate photos of yourself." },
+    { "id": "n-4", "who": "narrator", "text": "Your whole life, you've seen your face flipped in the mirror." },
+    { "id": "n-5", "who": "narrator", "text": "In a study, friends liked the real photo better. That's the face they know." },
+    { "id": "n-6", "who": "narrator", "text": "Number two: people say you looked intimidating before they knew you." },
+    { "id": "n-7", "who": "narrator", "text": "Often, that's your brows. In studies, low, relaxed brows read as dominant." },
+    { "id": "n-8", "who": "narrator", "text": "Want an AI's take on yours? FaceRep's face scan gives you an AI rating out of 10." },
+    { "id": "n-9", "who": "narrator", "text": "Search FaceRep on the App Store." },
+    { "id": "n-10", "who": "narrator", "text": "And number one: you think your face is just average." },
+    { "id": "n-11", "who": "narrator", "text": "In studies, faces blended into an average were rated better looking than most real ones." },
+    { "id": "n-12", "who": "narrator", "text": "Average was never an insult." },
+    { "id": "n-13", "who": "narrator", "text": "So, how many did you get? Comment your number." }
+  ]
+}

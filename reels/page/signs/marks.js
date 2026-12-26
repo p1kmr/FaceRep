@@ -57,17 +57,22 @@ export function numberCard(c, t, at, n, title, { dark = false } = {}) {
 }
 
 // The face scan's mesh on c01-front: thin lines to each dot's 3 nearest dots, shown down to the scan line (screen y).
-const EDGES = (() => {
+// `mesh` is the guy's dots (page/signs/face.js by default, page/signs/logan.js for 031).
+const EDGES = new Map();
+function edgesOf(mesh) {
+  if (EDGES.has(mesh)) return EDGES.get(mesh);
   const out = new Set();
-  MESH.forEach((p, i) => {
-    MESH.map((q, j) => [Math.hypot(p[0] - q[0], p[1] - q[1]), j]).filter(([, j]) => j !== i)
+  mesh.forEach((p, i) => {
+    mesh.map((q, j) => [Math.hypot(p[0] - q[0], p[1] - q[1]), j]).filter(([, j]) => j !== i)
       .sort((a, b) => a[0] - b[0]).slice(0, 3).forEach(([, j]) => out.add(i < j ? `${i}-${j}` : `${j}-${i}`));
   });
-  return [...out].map((key) => key.split('-').map(Number));
-})();
-export function faceMesh(c, cam, y, alpha = 1) {
+  const edges = [...out].map((key) => key.split('-').map(Number));
+  EDGES.set(mesh, edges);
+  return edges;
+}
+export function faceMesh(c, cam, y, alpha = 1, mesh = MESH) {
   if (alpha <= 0) return;
-  const pts = MESH.map((p) => toScreen(p, cam));
+  const pts = mesh.map((p) => toScreen(p, cam)), lines = edgesOf(mesh);
   c.save();
   c.globalAlpha = alpha;
   c.shadowColor = CYAN;
@@ -75,7 +80,7 @@ export function faceMesh(c, cam, y, alpha = 1) {
   c.strokeStyle = 'rgba(62, 216, 228, 0.6)';
   c.lineWidth = 2.5;
   c.beginPath();
-  for (const [a, b] of EDGES) {
+  for (const [a, b] of lines) {
     if (pts[a][1] > y || pts[b][1] > y) continue;
     c.moveTo(...pts[a]);
     c.lineTo(...pts[b]);
